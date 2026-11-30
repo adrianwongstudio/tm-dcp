@@ -1,6 +1,6 @@
-import {$, S, T, esc, sayCount, sig} from './core.js?v=cac5c17822';
-import {openLiveDetail} from './detail.js?v=cac5c17822';
-import {LOC} from './lang.js?v=cac5c17822';
+import {$, S, T, esc, sayCount, sig} from './core.js?v=3e0b5606b9';
+import {openLiveDetail} from './detail.js?v=3e0b5606b9';
+import {LOC} from './lang.js?v=3e0b5606b9';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -241,6 +241,7 @@ function drawMapPins(fit){
 
   const total=(S.geo.clubs||[]).length;
   const roster=S.l&&S.l.clubs?S.l.clubs.length:null;
+  $('mpLeads').hidden=String(S.did)!=='21';
   $('mpChip').textContent=clubs.length===total
     ? T('{n} clubs',{n:total}) : T('{n} of {all}',{n:clubs.length,all:total});
   // The gap between the roster and the map is the honest part of this

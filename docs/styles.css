@@ -1054,3 +1054,7 @@ th[data-k][aria-sort]{color:var(--ink)}
 .srnote{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+
+.mapleads{font:600 14px/1 "Source Sans 3",system-ui,sans-serif;color:var(--ink);
+  border-bottom:1px solid currentColor;text-decoration:none}
+.mapleads:hover{opacity:.8}

@@ -29,7 +29,7 @@ function loadLive(url){
   // created this program year has no finished years and nothing to redraw.
   // the map may have drawn before any club had a score; it has them now
   S.livebyno=null;
-  if(S.geo) drawMap();
+  if(S.geo||S.geoNone) drawMap();
   if(S.d){
     // the history drew before it knew there was an open year to offer
     if(!S.yearPicked&&L.py) S.year=LIVE;

@@ -220,11 +220,15 @@ function openClubPopup(no){
 
 /* Active clubs in the roster that have no pin: online-only, or no address on
    file. Listed by name so the map never hides a club the reports show. */
+function unplacedClubs(){
+  const placed=new Set(((S.geo&&S.geo.clubs)||[]).map(c=>c.n));
+  return ((S.l&&S.l.clubs)||[]).filter(c=>c.status==='Active'&&!placed.has(c.n))
+    .sort((a,b)=>a.m.localeCompare(b.m,LOC()));
+}
+
 function drawUnplaced(){
   const box=$('mpUnplaced');
-  const placed=new Set((S.geo.clubs||[]).map(c=>c.n));
-  const rows=((S.l&&S.l.clubs)||[]).filter(c=>c.status==='Active'&&!placed.has(c.n))
-    .sort((a,b)=>a.m.localeCompare(b.m,LOC()));
+  const rows=unplacedClubs();
   box.hidden=!rows.length;
   $('mpUnplacedSum').textContent=T('{n} clubs with no map location',{n:rows.length});
   $('mpUnplacedList').innerHTML=rows.map(c=>
@@ -285,7 +289,7 @@ export function standDownMap(why){
   // A district with no locations gets no section at all; a browser that could
   // not load the library gets a line saying so, because the heading is
   // already in the navigation by then.
-  if(!why){sec.hidden=true;return;}
+  if(!why){sec.hidden=true;S.geoNone=true;return;}
   sec.hidden=false;
   $('mpCanvas').hidden=true;
   $('mpDiv').innerHTML='';
@@ -296,9 +300,22 @@ export function standDownMap(why){
   const fb=$('mpFallback'); fb.hidden=false; fb.textContent=why;
 }
 
+/* A district with no pins at all, every club online or unaddressed, still
+   has clubs the reports show: the section becomes just the list, open. */
+function drawUnplacedOnly(){
+  const sec=$('map');
+  if(!sec||!S.l||!unplacedClubs().length){standDownMap('');return;}
+  sec.hidden=false;
+  for(const el of [$('mpCanvas'),$('mpDiv'),$('mpq'),$('mpRestrict'),$('mpOnline'),
+    $('mpList'),$('mpChip'),$('mpLeads'),$('mpNote'),$('mpFallback'),
+    sec.querySelector('.maplegend'),sec.querySelector('.howto')]) if(el) el.hidden=true;
+  drawUnplaced();
+  $('mpUnplaced').open=true;
+}
+
 export function drawMap(){
   const sec=$('map');
-  if(!sec||!S.geo||!(S.geo.clubs||[]).length){standDownMap('');return;}
+  if(!sec||!S.geo||!(S.geo.clubs||[]).length){drawUnplacedOnly();return;}
   if(typeof L==='undefined'||!L.markerClusterGroup){
     standDownMap(T('The map could not load in this browser. Every club on it is also in Every Club, Year by Year below.'));
     return;

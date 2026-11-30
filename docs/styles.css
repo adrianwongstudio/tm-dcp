@@ -1058,3 +1058,4 @@ th[data-k][aria-sort]{color:var(--ink)}
 .mapleads{font:600 14px/1 "Source Sans 3",system-ui,sans-serif;color:var(--ink);
   border-bottom:1px solid currentColor;text-decoration:none}
 .mapleads:hover{opacity:.8}
+#mpUnplacedList .maprow{grid-template-columns:1fr}

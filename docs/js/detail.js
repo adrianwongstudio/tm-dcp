@@ -1,10 +1,10 @@
-import {TARGETS} from './charts.js?v=3e0b5606b9';
-import {drawYearTable, setYear} from './clubtable.js?v=3e0b5606b9';
-import {$, S, T, badge, esc, ink, shortYr, sig, spark} from './core.js?v=3e0b5606b9';
-import {clubScore, clubYears, districtName} from './explorer.js?v=3e0b5606b9';
-import {LOC, boardUrl} from './lang.js?v=3e0b5606b9';
-import {asofText, cspMark} from './live.js?v=3e0b5606b9';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=3e0b5606b9';
+import {TARGETS} from './charts.js?v=180e28e031';
+import {drawYearTable, setYear} from './clubtable.js?v=180e28e031';
+import {$, S, T, badge, esc, ink, shortYr, sig, spark} from './core.js?v=180e28e031';
+import {clubScore, clubYears, districtName} from './explorer.js?v=180e28e031';
+import {LOC, boardUrl} from './lang.js?v=180e28e031';
+import {asofText, cspMark} from './live.js?v=180e28e031';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=180e28e031';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves

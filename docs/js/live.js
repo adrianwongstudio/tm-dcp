@@ -1,8 +1,8 @@
-import {drawYearTable} from './clubtable.js?v=3e0b5606b9';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=3e0b5606b9';
-import {LOC} from './lang.js?v=3e0b5606b9';
-import {drawSmall} from './smallclubs.js?v=3e0b5606b9';
-import {dprefix} from './workbooks.js?v=3e0b5606b9';
+import {drawYearTable} from './clubtable.js?v=180e28e031';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=180e28e031';
+import {LOC} from './lang.js?v=180e28e031';
+import {drawSmall} from './smallclubs.js?v=180e28e031';
+import {dprefix} from './workbooks.js?v=180e28e031';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];

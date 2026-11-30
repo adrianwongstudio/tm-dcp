@@ -1,6 +1,6 @@
-import {$, S, T, esc, sayCount, sig} from './core.js?v=3e0b5606b9';
-import {openLiveDetail} from './detail.js?v=3e0b5606b9';
-import {LOC} from './lang.js?v=3e0b5606b9';
+import {$, S, T, esc, sayCount, sig} from './core.js?v=180e28e031';
+import {openLiveDetail} from './detail.js?v=180e28e031';
+import {LOC} from './lang.js?v=180e28e031';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -218,6 +218,22 @@ function openClubPopup(no){
   parent.bindPopup(()=>clusterPopup(parent.getAllChildMarkers())).openPopup();
 }
 
+/* Active clubs in the roster that have no pin: online-only, or no address on
+   file. Listed by name so the map never hides a club the reports show. */
+function drawUnplaced(){
+  const box=$('mpUnplaced');
+  const placed=new Set((S.geo.clubs||[]).map(c=>c.n));
+  const rows=((S.l&&S.l.clubs)||[]).filter(c=>c.status==='Active'&&!placed.has(c.n))
+    .sort((a,b)=>a.m.localeCompare(b.m,LOC()));
+  box.hidden=!rows.length;
+  $('mpUnplacedSum').textContent=T('{n} clubs with no map location',{n:rows.length});
+  $('mpUnplacedList').innerHTML=rows.map(c=>
+    `<li><button type="button" class="maprow" data-club="${esc(c.n)}">`+
+    `<span class="maprow-name">${esc(c.m)}</span>`+
+    `<span class="maprow-meta">${esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`+
+    `</button></li>`).join('');
+}
+
 function drawMapPins(fit){
   if(!S.map||!S.mapLayer) return;
   const clubs=mapVisible();
@@ -252,6 +268,8 @@ function drawMapPins(fit){
       ? T('{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.',
           {n:total,all:roster})
       : T('Locations from Toastmasters’ Find a Club listing, refreshed monthly.');
+
+  drawUnplaced();
 
   if(fit&&markers.length){
     try{S.map.fitBounds(L.latLngBounds(markers.map(m=>m.getLatLng())),
@@ -338,6 +356,10 @@ export function drawMap(){
     // bounds the map reports are of a box one pixel wide.
     S.map.on('moveend',drawMapList);
     S.map.on('resize',drawMapList);
+    $('mpUnplacedList').onclick=e=>{
+      const b=e.target.closest('.maprow[data-club]');
+      if(b) openLiveDetail(b.dataset.club);
+    };
     $('mpList').onclick=e=>{
       const b=e.target.closest('.maprow[data-club]'); if(!b) return;
       const no=b.dataset.club;

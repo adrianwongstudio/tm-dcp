@@ -1,6 +1,6 @@
-import {$, S, T, esc, sayCount, sig} from './core.js?v=a1cd5a4cdd';
-import {openLiveDetail} from './detail.js?v=a1cd5a4cdd';
-import {LOC} from './lang.js?v=a1cd5a4cdd';
+import {$, S, T, esc, sayCount, sig} from './core.js?v=d32e7e376c';
+import {openLiveDetail} from './detail.js?v=d32e7e376c';
+import {LOC} from './lang.js?v=d32e7e376c';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -226,11 +226,18 @@ function unplacedClubs(){
     .sort((a,b)=>a.m.localeCompare(b.m,LOC()));
 }
 
+/* The division filter and the search narrow this list too, so a club found by
+   name is found whether or not it has a pin. Membership and online filters
+   need data these clubs do not carry, so while one is on the list stands down
+   rather than guess. */
 function drawUnplaced(){
   const box=$('mpUnplaced');
-  const rows=unplacedClubs();
+  const q=(S.mapQ||'').trim().toLowerCase();
+  const rows=S.mapRestrict||S.mapOnline?[]:unplacedClubs().filter(c=>
+    (!S.mapDiv||c.d===S.mapDiv)&&(!q||c.m.toLowerCase().includes(q)||c.n.includes(q)));
   box.hidden=!rows.length;
-  $('mpUnplacedSum').textContent=T('{n} clubs with no map location',{n:rows.length});
+  if(q&&rows.length) box.open=true;
+  $('mpUnplacedSum').textContent=(rows.length===1?T('{n} club with no map location',{n:1}):T('{n} clubs with no map location',{n:rows.length}));
   $('mpUnplacedList').innerHTML=rows.map(c=>
     `<li><button type="button" class="maprow" data-club="${esc(c.n)}">`+
     `<span class="maprow-name">${esc(c.m)}</span>`+

@@ -303,13 +303,23 @@ def test_map_filters_without_restriction_data(browser, base):
 
 def test_map_list(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
-    page.wait_for_selector("#mpList .maprow")
-    names = page.locator("#mpList .maprow .maprow-name").all_inner_texts()
+    page.wait_for_selector("#mpListRows .maprow")
+    names = page.locator("#mpListRows .maprow .maprow-name").all_inner_texts()
     check("the list is alphabetical", names, sorted(names, key=str.casefold))
     # text_content, not inner_text: the heading is uppercased in CSS and
     # inner_text would be asserting the stylesheet rather than the count.
     check("the count matches the rows",
           page.locator("#mpListCount").text_content(), f"{len(names)} clubs in view")
+    # Clubs with no pin close the panel in their own group, outside the count.
+    page.locator("#mpDiv button", has_text="Division G").click()
+    nomap = page.locator("#mpNoMapRows .maprow .maprow-name").all_inner_texts()
+    check("an online-only club is listed without a pin",
+          "Engaging Humour Toastmasters Club" in nomap, True)
+    page.locator("#mpDiv button", has_text="All divisions").click()
+    page.locator("#mpOnline").click()
+    check("and stays listed under Meets online",
+          page.locator("#mpNoMapRows .maprow").count() > 0, True)
+    page.locator("#mpOnline").click()
     # A club inside a collapsed cluster is still in view, so the list is
     # longer than the pins drawn individually.
     check("clustered clubs are listed too",
@@ -317,7 +327,7 @@ def test_map_list(browser, base):
 
     # Opening a club comes before the zoom, because zooming can empty the list
     # and there would be no row left to click.
-    row = page.locator("#mpList .maprow").first
+    row = page.locator("#mpListRows .maprow").first
     club_no = row.get_attribute("data-club")
     club_name = row.locator(".maprow-name").inner_text()
     row.click()
@@ -363,7 +373,7 @@ def test_map_list(browser, base):
     # zooms until the list changes rather than assuming a fixed number of
     # steps. How far it has to go depends on where the district sits.
     before = len(names)
-    rows = lambda: page.locator("#mpList .maprow").count()
+    rows = lambda: page.locator("#mpListRows .maprow").count()
     for _ in range(6):
         page.locator(".leaflet-control-zoom-in").click()
         if wait_until(lambda: rows() != before, timeout=2.0):
@@ -374,7 +384,7 @@ def test_map_list(browser, base):
 
 def test_map_list_edges(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
-    page.wait_for_selector("#mpList .maprow")
+    page.wait_for_selector("#mpListRows .maprow")
 
     page.locator("#mpq").fill("zzzznotaclub")
     page.wait_for_selector("#mpList .mapempty")
@@ -382,7 +392,7 @@ def test_map_list_edges(browser, base):
           page.locator("#mpList .mapempty").is_visible(), True)
     check("and the count agrees", page.locator("#mpListCount").text_content(),
           "0 clubs in view")
-    check("no stale rows are left behind", page.locator("#mpList .maprow").count(), 0)
+    check("no stale rows are left behind", page.locator("#mpListRows .maprow").count(), 0)
 
     # A dissolved district has no geo.json, so the whole section stands down.
     page.goto(f"{base}/?d=01")
@@ -391,12 +401,12 @@ def test_map_list_edges(browser, base):
           page.locator("#mpList").is_visible(), False)
 
     page.goto(f"{base}/?d=61")
-    page.wait_for_selector("#mpList .maprow")
-    other = page.locator("#mpList .maprow .maprow-name").all_inner_texts()
+    page.wait_for_selector("#mpListRows .maprow")
+    other = page.locator("#mpListRows .maprow .maprow-name").all_inner_texts()
     check("another district brings its own clubs", other[:5] == [], False)
     page.goto(f"{base}/?d=21")
-    page.wait_for_selector("#mpList .maprow")
-    d21 = page.locator("#mpList .maprow .maprow-name").all_inner_texts()
+    page.wait_for_selector("#mpListRows .maprow")
+    d21 = page.locator("#mpListRows .maprow .maprow-name").all_inner_texts()
     check("and they are not the district we came from", other[:5] == d21[:5], False)
     page.close()
 
@@ -406,7 +416,7 @@ def test_map_stands_down_completely(browser, base):
     display rule silently beats. A map that cannot draw would otherwise leave
     an empty 620px column and two dead filter groups beside the fallback."""
     page = open_page(browser, f"{base}/?d=21", [])
-    page.wait_for_selector("#mpList .maprow")
+    page.wait_for_selector("#mpListRows .maprow")
     shown = page.evaluate("""(() => {
       const stuck = [];
       for (const id of ['mpCanvas', 'mpq', 'mpList', 'mpRestrict', 'mpOnline']) {

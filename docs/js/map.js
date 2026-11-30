@@ -1,6 +1,6 @@
-import {$, S, T, esc, sayCount, sig} from './core.js?v=d32e7e376c';
-import {openLiveDetail} from './detail.js?v=d32e7e376c';
-import {LOC} from './lang.js?v=d32e7e376c';
+import {$, S, T, esc, sayCount, sig} from './core.js?v=4966488b1f';
+import {openLiveDetail} from './detail.js?v=4966488b1f';
+import {LOC} from './lang.js?v=4966488b1f';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -156,6 +156,15 @@ function drawMapList(){
           esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`:'')+
         `</button></li>`).join('')
     : `<li class="mapempty">${esc(T('No clubs in view.'))}</li>`;
+  // Clubs with no pin are never "in view", so they close the panel instead.
+  const nomap=unplacedVisible();
+  $('mpNoMapHead').hidden=!nomap.length;
+  $('mpNoMapHead').textContent=T('No map location');
+  $('mpNoMapRows').innerHTML=nomap.map(c=>
+    `<li><button type="button" class="maprow" data-nomap data-club="${esc(c.n)}">`+
+    `<span class="maprow-name">${esc(c.m)}</span>`+
+    `<span class="maprow-meta">${esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`+
+    `</button></li>`).join('');
 }
 
 /* Opening a club from the map should show where it is, not just what it is.
@@ -226,15 +235,20 @@ function unplacedClubs(){
     .sort((a,b)=>a.m.localeCompare(b.m,LOC()));
 }
 
-/* The division filter and the search narrow this list too, so a club found by
-   name is found whether or not it has a pin. Membership and online filters
-   need data these clubs do not carry, so while one is on the list stands down
-   rather than guess. */
+/* The division filter and the search narrow the unmapped clubs too, so a club
+   found by name is found whether or not it has a pin. Online-only clubs are the
+   bulk of them, so "Meets online" leaves them showing; the membership filters
+   need data these clubs do not carry, so while one is on they stand down. */
+function unplacedVisible(){
+  const q=(S.mapQ||'').trim().toLowerCase();
+  return S.mapRestrict?[]:unplacedClubs().filter(c=>
+    (!S.mapDiv||c.d===S.mapDiv)&&(!q||c.m.toLowerCase().includes(q)||c.n.includes(q)));
+}
+
 function drawUnplaced(){
   const box=$('mpUnplaced');
-  const q=(S.mapQ||'').trim().toLowerCase();
-  const rows=S.mapRestrict||S.mapOnline?[]:unplacedClubs().filter(c=>
-    (!S.mapDiv||c.d===S.mapDiv)&&(!q||c.m.toLowerCase().includes(q)||c.n.includes(q)));
+  const q=(S.mapQ||'').trim();
+  const rows=unplacedVisible();
   box.hidden=!rows.length;
   if(q&&rows.length) box.open=true;
   $('mpUnplacedSum').textContent=(rows.length===1?T('{n} club with no map location',{n:1}):T('{n} clubs with no map location',{n:rows.length}));
@@ -387,6 +401,7 @@ export function drawMap(){
     $('mpList').onclick=e=>{
       const b=e.target.closest('.maprow[data-club]'); if(!b) return;
       const no=b.dataset.club;
+      if(b.hasAttribute('data-nomap')){openLiveDetail(no);return;}
       zoomToClub(no,()=>openClubPopup(no));
     };
   }

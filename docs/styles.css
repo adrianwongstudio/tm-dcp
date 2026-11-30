@@ -1059,3 +1059,7 @@ th[data-k][aria-sort]{color:var(--ink)}
   border-bottom:1px solid currentColor;text-decoration:none}
 .mapleads:hover{opacity:.8}
 #mpUnplacedList .maprow{grid-template-columns:1fr}
+.maprow[data-nomap]{grid-template-columns:1fr}
+.maplistscroll{flex:1;overflow:auto;min-height:0}
+.maplistscroll .maplistrows{overflow:visible;flex:none}
+.maplistscroll .maplistcount{border-top:1px solid var(--line-soft)}

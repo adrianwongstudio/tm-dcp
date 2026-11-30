@@ -108,7 +108,8 @@ def test_club_drawer(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
     drawer = page.locator("#detail")
     check("the drawer starts closed and inert", page.evaluate("document.getElementById('detail').inert"), True)
-    row = page.locator(".clubrow").first
+    page.locator(".divsum").first.click()
+    row = page.locator(".clubrow:visible").first
     row.focus()
     page.keyboard.press("Enter")
     page.wait_for_selector("#detail.open")

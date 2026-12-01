@@ -245,7 +245,7 @@
  "Every club as of <b>{date}</b>. Sorted by score, lowest last.": "截至 <b>{date}</b> 的全部俱乐部。按得分排序，最低的排在最后。",
  "<b>Find who is struggling</b>clubs under three goals last year": "<b>找出陷入困境的俱乐部</b>去年目标不足三项的俱乐部",
  "<b>Fix the district-wide gap</b>completion on the weakest goal": "<b>弥补全大区的短板</b>最弱目标的达成率",
- "Every club in the district,<br><em>lit by how far it got</em>.": "全大区每一个俱乐部，<br><em>以它走到多远来点亮</em>。",
+ "Toastmasters Distinguished Status": "Toastmasters 卓越状态",
  "Read this club's {year} record, which District {district} holds": "查看该俱乐部 {year} 年的记录，由 {district} 保存",
  "Every club at the close of {year}. Sorted by score, lowest last.": "{year} 结束时的全部俱乐部。按得分排序，最低的排在最后。",
  "Excel workbook · {clubs} clubs · {pairs} club-years · {years} year": "Excel 工作簿 · {clubs} 个俱乐部 · {pairs} 个俱乐部年度 · {years} 个年度",

@@ -245,7 +245,7 @@
  "Every club as of <b>{date}</b>. Sorted by score, lowest last.": "Tous les clubs au <b>{date}</b>. Triés par score, le plus faible en dernier.",
  "<b>Find who is struggling</b>clubs under three goals last year": "<b>Repérer qui est en difficulté</b>clubs sous trois objectifs l'an dernier",
  "<b>Fix the district-wide gap</b>completion on the weakest goal": "<b>Combler l'écart du district</b>réalisation de l'objectif le plus faible",
- "Every club in the district,<br><em>lit by how far it got</em>.": "Chaque club du district,<br><em>éclairé par le chemin parcouru</em>.",
+ "Toastmasters Distinguished Status": "Statut Distinguished de Toastmasters",
  "Read this club's {year} record, which District {district} holds": "Consulter le bilan {year} de ce club, conservé par le District {district}",
  "Every club at the close of {year}. Sorted by score, lowest last.": "Tous les clubs à la clôture de {year}. Triés par score, le plus faible en dernier.",
  "Excel workbook · {clubs} clubs · {pairs} club-years · {years} year": "Classeur Excel · {clubs} clubs · {pairs} club-années · {years} année",

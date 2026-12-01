@@ -245,7 +245,7 @@
  "Every club as of <b>{date}</b>. Sorted by score, lowest last.": "كل الأندية حتى <b>{date}</b>. مرتبة حسب النتيجة، والأدنى في الآخر.",
  "<b>Find who is struggling</b>clubs under three goals last year": "<b>اعرف من يتعثر</b>أندية دون ثلاثة أهداف في السنة الماضية",
  "<b>Fix the district-wide gap</b>completion on the weakest goal": "<b>عالج الفجوة في كل القطاع</b>نسبة الإنجاز في أضعف هدف",
- "Every club in the district,<br><em>lit by how far it got</em>.": "كل نادٍ في القطاع،<br><em>مضاءً بقدر ما بلغ</em>.",
+ "Toastmasters Distinguished Status": "حالة التميّز في Toastmasters",
  "Read this club's {year} record, which District {district} holds": "اطّلع على سجل هذا النادي لسنة {year}، وهو لدى القطاع {district}",
  "Every club at the close of {year}. Sorted by score, lowest last.": "كل الأندية عند ختام {year}. مرتبة حسب النتيجة، والأدنى في الآخر.",
  "Excel workbook · {clubs} clubs · {pairs} club-years · {years} year": "ملف Excel · {clubs} ناديًا · {pairs} سنة-نادٍ · {years} سنة",

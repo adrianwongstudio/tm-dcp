@@ -1,7 +1,7 @@
-import {SHORT, TARGETS} from './charts.js?v=4966488b1f';
-import {$, S, T, esc} from './core.js?v=4966488b1f';
-import {LOC} from './lang.js?v=4966488b1f';
-import {retileMap} from './map.js?v=4966488b1f';
+import {SHORT, TARGETS} from './charts.js?v=ee510e1d2d';
+import {$, S, T, esc} from './core.js?v=ee510e1d2d';
+import {LOC} from './lang.js?v=ee510e1d2d';
+import {retileMap} from './map.js?v=ee510e1d2d';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -91,7 +91,7 @@ export function applySiteConfig(d){
   if(s.eyebrow) S.eyebrow=s.eyebrow;
   setEyebrow();
   setUpdateNote(s);
-  document.title=`${name||T('Club Health')} \u2014 ${T(s.title_suffix||'Club Health Board')}`;
+  document.title=`${name||T('Club Health')} \u2014 ${T(s.title_suffix||'Toastmasters Distinguished Status')}`;
   if(name){ set('footSource',el=>el.textContent=
     /^District\s+\S+$/.test(name)?T('District {n}',{n:name.split(/\s+/)[1]}):name); }
   ['footRepo','navData'].forEach(id=>{ if(s.repo_url) set(id,el=>el.href=s.repo_url); });

@@ -1,4 +1,4 @@
-# Toastmasters — Club Health Board
+# Toastmasters Distinguished Status
 
 Five years of Distinguished Club Program results, plus the year still running,
 for every club in **all 162 districts Toastmasters has listed across that

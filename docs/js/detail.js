@@ -1,10 +1,10 @@
-import {TARGETS} from './charts.js?v=e26930b327';
-import {drawYearTable, setYear} from './clubtable.js?v=e26930b327';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=e26930b327';
-import {clubScore, clubYears, districtName} from './explorer.js?v=e26930b327';
-import {LOC, boardUrl} from './lang.js?v=e26930b327';
-import {asofText, cspMark} from './live.js?v=e26930b327';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=e26930b327';
+import {TARGETS} from './charts.js?v=928b88c84c';
+import {drawYearTable, setYear} from './clubtable.js?v=928b88c84c';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=928b88c84c';
+import {clubScore, clubYears, districtName} from './explorer.js?v=928b88c84c';
+import {LOC, boardUrl} from './lang.js?v=928b88c84c';
+import {asofText, cspMark} from './live.js?v=928b88c84c';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=928b88c84c';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -54,9 +54,9 @@ function awayYears(clubNo){
   return map;
 }
 
-/* The drawer's heading: the name, and who coaches the club today. */
+/* The drawer's heading: the name, then who coaches the club today. */
 function drawName(c){
-  $('dname').innerHTML=esc(c.m)+coachMark(c.n);
+  $('dname').textContent=c.m;
   $('dcoach').innerHTML=(S.coaches[c.n]||[]).map(([name,began])=>`<div>${coachMark(c.n)}${
     esc(T('Club coach: {name}, began {date}',{name,date:fmtDay(began)}))}</div>`).join('');
 }

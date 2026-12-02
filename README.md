@@ -165,9 +165,9 @@ they have no clubs to put on a map.
 Scripts resolve paths from this folder, so the working directory is free.
 
     uv run scripts/districts.py          # the district list
+    uv run scripts/coaches.py            # club coaches, before the workbooks
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
-    uv run scripts/coaches.py            # club coaches
     uv run scripts/crosslink.py          # after a full build, before stamping
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
@@ -230,7 +230,9 @@ A yellow coach mark sits beside every club whose coach is `PENDING` on the
 Club Coaches daily report, matched by club number; the club panel names each
 coach and the begin date. It is today's coach, whichever year is on screen.
 `coaches.py` saves the report in the Sunday refresh, since the page cannot read
-it cross-origin. A district whose fetch fails keeps last week's file.
+it cross-origin. A district whose fetch fails keeps last week's file. Every
+downloaded workbook carries the coach and begin date, so `coaches.py` runs before
+`build_all.py`.
 
 ## A club that changed district
 

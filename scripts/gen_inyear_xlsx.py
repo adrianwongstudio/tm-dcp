@@ -49,9 +49,18 @@ def prior_year(district):
             out[c['n']]=(y['f'], y.get('st') or '')
     return out,last
 
+def coaches(district):
+    """{club number: (names, begin dates)} from coaches.json, if there is one."""
+    f=_p('docs','d',district,'coaches.json')
+    if not os.path.exists(f): return {}
+    with open(f,encoding='utf-8') as fh:
+        return {n:tuple("; ".join(c[i] for c in v) for i in (0,1))
+                for n,v in json.load(fh).items()}
+
 def build(district):
     L=json.load(open(_p('docs','d',district,'live.json'),encoding='utf-8'))
     prior,pyl=prior_year(district)
+    coach=coaches(district)
     wb=Workbook(); ws=wb.active; ws.title="Club Health"
 
     head=["Division","Area","Club No","Club Name","Goals met","of 10","Ceiling",
@@ -59,6 +68,7 @@ def build(district):
           "Next deadline","What closes then","Club Success Plan"]
     head+= [f"{ROWLBL[i]} (need {TARGETS[i]})" for i in range(12)]
     head+= [f"{pyl} final",f"{pyl} status"] if pyl else []
+    head+= ["Club coach","Coach began"]
     ws.append(head)
     for c in range(1,len(head)+1):
         cell=ws.cell(row=1,column=c); cell.font=HDRF
@@ -76,6 +86,7 @@ def build(district):
               "not yet" if c.get("csp") else "")]
         row+= [(c['v'][i] if c['v'][i] is not None else "") for i in range(12)]
         if pyl: row+=[pf,pst]
+        row+=coach.get(c['n'],("",""))
         ws.append(row)
         r=ws.max_row
         # shade each goal cell by whether it is met, and grey out shut windows
@@ -97,7 +108,7 @@ def build(district):
             ws.cell(row=r,column=15).fill=SHORT
         for cc in range(1,len(head)+1): ws.cell(row=r,column=cc).border=THIN
 
-    widths=[9,7,10,38,10,7,9,18,10,8,11,12,14,26,17]+[13]*12+[13,20]
+    widths=[9,7,10,38,10,7,9,18,10,8,11,12,14,26,17]+[13]*12+([13,20] if pyl else [])+[34,22]
     for i,w in enumerate(widths[:len(head)],1): ws.column_dimensions[get_column_letter(i)].width=w
     ws.freeze_panes="E2"; ws.auto_filter.ref=f"A1:{get_column_letter(len(head))}{ws.max_row}"
 

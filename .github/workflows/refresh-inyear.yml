@@ -42,14 +42,14 @@ jobs:
       - name: Refresh the district list
         run: uv run python scripts/districts.py
 
-      - name: Rebuild every district's open year
-        run: uv run python scripts/build_all.py
-
       - name: Refresh club coaches
         # A different host from the dashboard: if it is down, last week's
         # files stay and the DCP data still publishes.
         continue-on-error: true
         run: uv run python scripts/coaches.py
+
+      - name: Rebuild every district's open year
+        run: uv run python scripts/build_all.py
 
       - name: Link clubs across districts
         run: uv run python scripts/crosslink.py

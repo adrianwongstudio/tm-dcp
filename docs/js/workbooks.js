@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=928b88c84c';
-import {TARGETS} from './charts.js?v=928b88c84c';
-import {GOAL10} from './clubtable.js?v=928b88c84c';
-import {S, shortYr} from './core.js?v=928b88c84c';
-import {GOALROWS, fetchAway} from './detail.js?v=928b88c84c';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=928b88c84c';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=928b88c84c';
+import {LIVE} from './board.js?v=c5c19408d0';
+import {TARGETS} from './charts.js?v=c5c19408d0';
+import {GOAL10} from './clubtable.js?v=c5c19408d0';
+import {S, shortYr, coachCells} from './core.js?v=c5c19408d0';
+import {GOALROWS, fetchAway} from './detail.js?v=c5c19408d0';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=c5c19408d0';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=c5c19408d0';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -189,6 +189,7 @@ export function clubXlsx(ref,D,L,away){
   const rows=[];
   rows.push([TTL(c.m)]);
   rows.push([`Club ${Number(c.n)}`,`Division ${c.d||'\u2014'}`,`Area ${c.a||'\u2014'}`]);
+  (S.coaches[c.n]||[]).forEach(([name,began])=>rows.push(['Club coach',name,`began ${began}`]));
   rows.push([]);
 
   if(live){
@@ -322,7 +323,8 @@ export function historyXlsx(){
   r1.push([]);
   r1.push([H('Div'),H('Area'),H('Club No'),H('Club'),...Y.map(y=>H(yl(y))),
            H('Latest recognition'),H('Members'),H('Base'),H('Net growth'),
-           H('On the roster now'),H('Years brought from another district')]);
+           H('On the roster now'),H('Years brought from another district'),
+           H('Club coach'),H('Coach began')]);
   list.forEach(c=>{
     const latest=Y.slice().reverse().map(y=>clubYear(c,y).rec).find(Boolean)||{};
     const net=(latest.md!=null&&latest.mb!=null)?latest.md-latest.mb:null;
@@ -338,19 +340,19 @@ export function historyXlsx(){
       latest.st||'\u2014',
       latest.md==null?'\u2014':latest.md, latest.mb==null?'\u2014':latest.mb,
       net==null?'\u2014':net,
-      goneFromRoster(c.n)?'no':'yes', brought]);
+      goneFromRoster(c.n)?'no':'yes', brought, ...coachCells(c.n)]);
   });
   r1.push([]);
   r1.push(['A shaded score was earned in another district. The club number survives a']);
   r1.push(['realignment and the district does not, so the score follows the club.']);
   if(L) r1.push([`The last column is ${L.py}, still running: goals met so far, not a year-end score.`]);
   sheets.push({name:'Year by year',rows:r1,
-    widths:[6,7,10,38,...Y.map(()=>9),24,10,8,11,18,40]});
+    widths:[6,7,10,38,...Y.map(()=>9),24,10,8,11,18,40,34,22]});
 
   const r2=[];
   r2.push([H('Div'),H('Area'),H('Club No'),H('Club'),H('Year'),H('Closed'),H('Goals met'),
            H('Recognition'),H('Members'),H('Base'),H('Net growth'),
-           ...G12.map((g,j)=>H(`${g} (need ${TARGETS[j]})`))]);
+           ...G12.map((g,j)=>H(`${g} (need ${TARGETS[j]})`)),H('Club coach'),H('Coach began')]);
   list.forEach(c=>Y.forEach(y=>{
     const {rec:d}=clubYear(c,y); if(!d) return;
     const net=(d.md!=null&&d.mb!=null)?d.md-d.mb:null;
@@ -361,10 +363,10 @@ export function historyXlsx(){
       ...G12.map((g,j)=>{
         const v=d.g?d.g[j]:null, need=TARGETS[j];
         return v==null?'\u2014':{v,s:v>=need?2:3};
-      })]);
+      }),...coachCells(c.n)]);
   }));
   sheets.push({name:'Goal detail',rows:r2,
-    widths:[6,7,10,38,11,9,10,24,10,8,11,...G12.map(()=>13)]});
+    widths:[6,7,10,38,11,9,10,24,10,8,11,...G12.map(()=>13),34,22]});
 
   return buildXlsx(sheets);
 }
@@ -413,7 +415,7 @@ function scopeXlsx(kind,label,clubs){
   r1.push([H('Area'),H('Club No'),H('Club'),H('Goals met'),H('Of'),H('Ceiling'),
     H('Best still possible'),H('Members'),H('Base'),H('Net growth'),
     H('Meets membership rule'),H('Next deadline'),H('What closes then'),
-    ...G12.map((g,j)=>H(`${g} (need ${TG[j]})`))]);
+    ...G12.map((g,j)=>H(`${g} (need ${TG[j]})`)),H('Club coach'),H('Coach began')]);
   inScope.forEach(c=>{
     const l=live(c);
     if(!l){ r1.push([c.a,Number(c.n),c.m,'no current data']); return; }
@@ -426,10 +428,10 @@ function scopeXlsx(kind,label,clubs){
         const v=l.v[j],need=TG[j],met=v!=null&&v>=need;
         const st=l.st[OWNER[j]];
         return {v:v==null?'—':v,s:met?2:(st==='d'?4:3)};
-      })]);
+      }),...coachCells(c.n)]);
   });
   sheets.push({name:'Clubs',rows:r1,
-    widths:[7,10,36,10,6,9,17,10,8,11,20,14,26,...G12.map(()=>13)]});
+    widths:[7,10,36,10,6,9,17,10,8,11,20,14,26,...G12.map(()=>13),34,22]});
 
   /* --- the windows about to shut, and who is short --- */
   if(L&&L.agg.close&&L.agg.close.length){
@@ -448,27 +450,27 @@ function scopeXlsx(kind,label,clubs){
         `${short.length} of ${lv.length} clubs short`]);
       if(!w.open){ r2.push(['','This window has not opened yet.']); r2.push([]); return; }
       if(!short.length){ r2.push(['','Every club here has met it.']); r2.push([]); return; }
-      r2.push([H('Area'),H('Club'),H('Has'),H('Needs'),H('Short by')]);
+      r2.push([H('Area'),H('Club'),H('Has'),H('Needs'),H('Short by'),H('Club coach'),H('Coach began')]);
       short.sort((a,b)=>(a.a||'').localeCompare(b.a||'')||a.m.localeCompare(b.m))
-        .forEach(c=>r2.push([c.a,c.m,{v:c.v[j],s:3},TG[j],{v:TG[j]-c.v[j],s:3}]));
+        .forEach(c=>r2.push([c.a,c.m,{v:c.v[j],s:3},TG[j],{v:TG[j]-c.v[j],s:3},...coachCells(c.n)]));
       r2.push([]);
     });
-    sheets.push({name:'What shuts next',rows:r2,widths:[8,38,10,10,11]});
+    sheets.push({name:'What shuts next',rows:r2,widths:[8,38,10,10,11,34,22]});
   }
 
   /* --- the closed years behind them --- */
   const r3=[];
   r3.push([TTL('Year-end goals met')]);
   r3.push([]);
-  r3.push([H('Area'),H('Club'),...Y.map(y=>H(shortYr(y))),H(`Status ${shortYr(Y[Y.length-1])}`)]);
+  r3.push([H('Area'),H('Club'),...Y.map(y=>H(shortYr(y))),H(`Status ${shortYr(Y[Y.length-1])}`),H('Club coach'),H('Coach began')]);
   inScope.forEach(c=>{
     const l=live(c);
     r3.push([(l&&l.a)||c.a,c.m,...Y.map(y=>{
       const f=(c.y[y]||{}).f;
       return f==null?'—':{v:f,s:f>=5?2:3};
-    }),(c.y[Y[Y.length-1]]||{}).st||'—']);
+    }),(c.y[Y[Y.length-1]]||{}).st||'—',...coachCells(c.n)]);
   });
-  sheets.push({name:'Five years',rows:r3,widths:[8,38,...Y.map(()=>9),26]});
+  sheets.push({name:'Five years',rows:r3,widths:[8,38,...Y.map(()=>9),26,34,22]});
 
   return buildXlsx(sheets);
 }

@@ -352,5 +352,7 @@
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.": "本大区 {all} 个俱乐部中有 {n} 个公布了地址，其余的要么只进行线上聚会，要么尚未填写地址。",
  "{n} of {all}": "{all} 个中的 {n} 个",
  "Has a club coach": "有俱乐部教练",
- "Club coach: {name}, began {date}": "俱乐部教练：{name}，开始日期 {date}"
+ "Club coach: {name}, began {date}": "俱乐部教练：{name}，开始日期 {date}",
+ "Club coach": "俱乐部教练",
+ "Coach began": "教练开始日期"
 }

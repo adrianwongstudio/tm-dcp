@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc} from './core.js?v=928b88c84c';
-import {openDetail, openLiveDetail} from './detail.js?v=928b88c84c';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=928b88c84c';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c5c19408d0';
+import {openDetail, openLiveDetail} from './detail.js?v=c5c19408d0';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c5c19408d0';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -34,7 +34,7 @@ function smallXlsx(o){
   const [y0,y1]=o.years, H=t=>({v:t,s:5});
   const rows=[[{v:T('Clubs Not in Good Standing'),s:6}],[],
     [H(T('Club')),H(T('Club number')),H(T('Division')),H(T('Area')),
-     H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1}))],
-    ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,...c.c.map(n=>n==null?'':{v:n,s:n<o.limit?3:0})])];
-  return buildXlsx([{name:'Under 8 on Oct 1st',rows,widths:[44,14,10,8,16,16]}]);
+     H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1})),H(T('Club coach')),H(T('Coach began'))],
+    ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,...c.c.map(n=>n==null?'':{v:n,s:n<o.limit?3:0}),...coachCells(c.n)])];
+  return buildXlsx([{name:'Under 8 on Oct 1st',rows,widths:[44,14,10,8,16,16,34,22]}]);
 }

@@ -352,5 +352,7 @@
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.": "{n} des {all} clubs du district ont publié une adresse. Les autres se réunissent en ligne ou ne l'ont pas renseignée.",
  "{n} of {all}": "{n} sur {all}",
  "Has a club coach": "A un coach de club",
- "Club coach: {name}, began {date}": "Coach du club : {name}, depuis le {date}"
+ "Club coach: {name}, began {date}": "Coach du club : {name}, depuis le {date}",
+ "Club coach": "Coach du club",
+ "Coach began": "Début du coach"
 }

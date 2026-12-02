@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=ee510e1d2d';
-import {TARGETS} from './charts.js?v=ee510e1d2d';
-import {GOAL10} from './clubtable.js?v=ee510e1d2d';
-import {S, shortYr} from './core.js?v=ee510e1d2d';
-import {GOALROWS, fetchAway} from './detail.js?v=ee510e1d2d';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=ee510e1d2d';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=ee510e1d2d';
+import {LIVE} from './board.js?v=e26930b327';
+import {TARGETS} from './charts.js?v=e26930b327';
+import {GOAL10} from './clubtable.js?v=e26930b327';
+import {S, shortYr} from './core.js?v=e26930b327';
+import {GOALROWS, fetchAway} from './detail.js?v=e26930b327';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=e26930b327';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=e26930b327';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser

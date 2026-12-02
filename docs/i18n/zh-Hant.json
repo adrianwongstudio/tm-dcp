@@ -350,5 +350,7 @@
  "{n} clubs in view": "視野中有 {n} 個分會",
  "{n} clubs shown": "已顯示 {n} 個分會",
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.": "本大區 {all} 個分會中有 {n} 個公布了地址，其餘的要麼只進行線上聚會，要麼尚未填寫地址。",
- "{n} of {all}": "{all} 個中的 {n} 個"
+ "{n} of {all}": "{all} 個中的 {n} 個",
+ "Has a club coach": "有分會教練",
+ "Club coach: {name}, began {date}": "分會教練：{name}，開始日期 {date}"
 }

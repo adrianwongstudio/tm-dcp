@@ -23,6 +23,7 @@ there, and the site remembers the last district you chose.
                                        on October 1st (built by scripts/oct1.py)
       d/<id>/inyear.xlsx               the area-director workbook
       d/<id>/geo.json                  where each club meets, monthly
+      d/<id>/coaches.json              pending club coaches, weekly
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 29 MB in the repo, of which a visitor downloads one —
@@ -88,6 +89,7 @@ pages hide the four retrospective sections and say why.
       gen_inyear_xlsx.py  one district's live.json -> inyear.xlsx
       build_all.py        every district, four threads
       clublocs.py         the only thing that talks to the Find a Club API
+      coaches.py          every current district -> coaches.json, weekly
       build_geo.py        every current district -> geo.json, monthly
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
@@ -165,6 +167,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/districts.py          # the district list
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
+    uv run scripts/coaches.py            # club coaches
     uv run scripts/crosslink.py          # after a full build, before stamping
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
@@ -178,6 +181,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_clublocs.py
     uv run scripts/test_build_geo.py
     uv run scripts/test_check_fresh.py
+    uv run scripts/test_coaches.py
 
     uv run playwright install chromium   # once per machine
     uv run tests/browser_test.py         # the site in a real browser
@@ -219,6 +223,14 @@ five-year trajectory, and division standings against the prior year.
 improved, and clubs that were above five and fell back.
 
 **Every Club, This Year** — searchable by name or number, with division, area, the ten goals, membership and a five-year trace; the year picker switches it to any finished year, and a workbook carries every club's whole run.
+
+## Club coaches
+
+A yellow coach mark sits beside every club whose coach is `PENDING` on the
+Club Coaches daily report, matched by club number; the club panel names each
+coach and the begin date. It is today's coach, whichever year is on screen.
+`coaches.py` saves the report in the Sunday refresh, since the page cannot read
+it cross-origin. A district whose fetch fails keeps last week's file.
 
 ## A club that changed district
 

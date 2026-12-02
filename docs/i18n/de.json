@@ -350,5 +350,7 @@
  "{n} clubs in view": "{n} Clubs in Sicht",
  "{n} clubs shown": "{n} Clubs angezeigt",
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.": "{n} der {all} Clubs des Distrikts haben eine Adresse veröffentlicht. Die übrigen treffen sich online oder haben keine eingetragen.",
- "{n} of {all}": "{n} von {all}"
+ "{n} of {all}": "{n} von {all}",
+ "Has a club coach": "Hat einen Club-Coach",
+ "Club coach: {name}, began {date}": "Club-Coach: {name}, seit {date}"
 }

@@ -1063,3 +1063,8 @@ th[data-k][aria-sort]{color:var(--ink)}
 .maplistscroll{flex:1;overflow:auto;min-height:0}
 .maplistscroll .maplistrows{overflow:visible;flex:none}
 .maplistscroll .maplistcount{border-top:1px solid var(--line-soft)}
+
+/* ---------- club coach mark ---------- */
+.coach{width:18px;height:20px;margin-inline-start:5px;vertical-align:-4px}
+.dcoach{font-size:13px;color:var(--ink2);margin-top:6px}
+.dcoach .coach{margin:0;margin-inline-end:6px}

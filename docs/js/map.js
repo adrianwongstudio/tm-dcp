@@ -1,6 +1,6 @@
-import {$, S, T, esc, sayCount, sig} from './core.js?v=ee510e1d2d';
-import {openLiveDetail} from './detail.js?v=ee510e1d2d';
-import {LOC} from './lang.js?v=ee510e1d2d';
+import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=e26930b327';
+import {openLiveDetail} from './detail.js?v=e26930b327';
+import {LOC} from './lang.js?v=e26930b327';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -54,7 +54,7 @@ function mapPopup(c){
   const when=[c.day,c.t].filter(Boolean).map(esc).join(' · ');
   const score=met==null?T('No score this year')
     :met===1?T('{n} goal met',{n:met}):T('{n} goals met',{n:met});
-  return `<p class="mappop-name">${esc(c.m)}</p>
+  return `<p class="mappop-name">${esc(c.m)}${coachMark(c.n)}</p>
     <p class="mappop-no">${esc(c.n)}</p>
     <dl style="margin:0">
       ${c.d?row(T('Area'),esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))):''}
@@ -151,7 +151,7 @@ function drawMapList(){
   $('mpListRows').innerHTML=inView.length
     ? inView.map(c=>`<li><button type="button" class="maprow" data-club="${esc(c.n)}">`+
         `<i class="mappin ${mapSig(mapScore(c.n))}" aria-hidden="true"></i>`+
-        `<span class="maprow-name">${esc(c.m)}</span>`+
+        `<span class="maprow-name">${esc(c.m)}${coachMark(c.n)}</span>`+
         (c.d?`<span class="maprow-meta">${
           esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`:'')+
         `</button></li>`).join('')
@@ -162,7 +162,7 @@ function drawMapList(){
   $('mpNoMapHead').textContent=T('No map location');
   $('mpNoMapRows').innerHTML=nomap.map(c=>
     `<li><button type="button" class="maprow" data-nomap data-club="${esc(c.n)}">`+
-    `<span class="maprow-name">${esc(c.m)}</span>`+
+    `<span class="maprow-name">${esc(c.m)}${coachMark(c.n)}</span>`+
     `<span class="maprow-meta">${esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`+
     `</button></li>`).join('');
 }
@@ -212,7 +212,7 @@ function clusterPopup(markers){
     <ul class="mappop-cluster">${items.map(c=>
       `<li><button type="button" class="maprow mappop-open" data-club="${esc(c.n)}">`+
       `<i class="mappin ${mapSig(mapScore(c.n))}" aria-hidden="true"></i>`+
-      `<span class="maprow-name">${esc(c.m)}</span></button></li>`).join('')}</ul>`;
+      `<span class="maprow-name">${esc(c.m)}${coachMark(c.n)}</span></button></li>`).join('')}</ul>`;
 }
 
 /* A row in the list is a name, same as a pin is a dot: clicking either should
@@ -254,7 +254,7 @@ function drawUnplaced(){
   $('mpUnplacedSum').textContent=(rows.length===1?T('{n} club with no map location',{n:1}):T('{n} clubs with no map location',{n:rows.length}));
   $('mpUnplacedList').innerHTML=rows.map(c=>
     `<li><button type="button" class="maprow" data-club="${esc(c.n)}">`+
-    `<span class="maprow-name">${esc(c.m)}</span>`+
+    `<span class="maprow-name">${esc(c.m)}${coachMark(c.n)}</span>`+
     `<span class="maprow-meta">${esc(T('Division {d}, Area {a}',{d:c.d,a:c.a}))}</span>`+
     `</button></li>`).join('');
 }

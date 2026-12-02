@@ -1,5 +1,5 @@
 export const S={d:null,year:null,mv:null,lvSort:{k:'met',dir:-1},l:null,fc:null,did:null,index:null,askedClub:null,
-  geo:null,map:null,mapLayer:null,mapDiv:'',mapQ:'',mapRestrict:'',mapOnline:false};
+  geo:null,map:null,mapLayer:null,mapDiv:'',mapQ:'',mapRestrict:'',mapOnline:false,coaches:{}};
 export const $=id=>document.getElementById(id);
 
 /* Tells a screen reader what a filter, sort or year change did to a list.
@@ -33,6 +33,9 @@ export const ink=v=>(PAIR[v]||[v])[0];
 export const on =v=>(PAIR[v]||[,'var(--ink)'])[1];
 
 export const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* The mark beside the name of a club that has a coach (coaches.json). */
+export const coachMark=n=>S.coaches[n]
+  ?`<img class="coach" src="assets/coach.svg" alt="${esc(T('Has a club coach'))}" title="${esc(T('Has a club coach'))}">`:'';
 export const sig=v=>v==null?'x':v>=5?'g':v>=3?'a':'r';
 export const shortYr=y=>y.slice(2,4)+'–'+y.slice(7,9);
 export function badge(st){

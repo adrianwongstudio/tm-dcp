@@ -350,5 +350,7 @@
  "{n} clubs in view": "{n} ناديًا ظاهرًا",
  "{n} clubs shown": "عُرض {n} ناديًا",
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.": "نشر {n} من أصل {all} ناديًا في القطاع عنوانًا. أما الباقون فيجتمعون عبر الإنترنت أو لم يُدخلوا عنوانًا.",
- "{n} of {all}": "{n} من {all}"
+ "{n} of {all}": "{n} من {all}",
+ "Has a club coach": "لدى النادي مدرب",
+ "Club coach: {name}, began {date}": "مدرب النادي: {name}، بدأ في {date}"
 }

@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=ee510e1d2d';
-import {$, S, T, badge, esc, ink, shortYr, sig} from './core.js?v=ee510e1d2d';
-import {openDetail, openLiveDetail} from './detail.js?v=ee510e1d2d';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=ee510e1d2d';
-import {scopeDownload} from './workbooks.js?v=ee510e1d2d';
+import {drawYearTable, setYear} from './clubtable.js?v=e26930b327';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=e26930b327';
+import {openDetail, openLiveDetail} from './detail.js?v=e26930b327';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=e26930b327';
+import {scopeDownload} from './workbooks.js?v=e26930b327';
 
 /* ---------- board ---------- */
 /* The year still running is a year on this board too. An area director reads
@@ -142,9 +142,9 @@ export function drawBoard(){
         if(r.md){n[r.sg]++; if(r.v===10) n.ten++;}
         // the year's result still stands, so only the name is struck: the lamp
         // is history and stays exactly as it was
-        return `<button class="clubrow" data-n="${esc(r.n)}" title="${esc(r.lbl)}" aria-label="${esc(r.lbl)}">
+        return `<button class="clubrow" data-n="${esc(r.n)}" title="${esc(r.lbl)}" aria-label="${esc(r.lbl)}${S.coaches[r.n]?'. '+esc(T('Has a club coach')):''}">
           <span class="lamp" data-sig="${r.sg}" aria-hidden="true">${r.v}</span>
-          <span class="cn${r.gone||r.md===0?' gone':''}" translate="no">${esc(r.m)}</span>${memCell2(r)}</button>`;
+          <span class="cn${r.gone||r.md===0?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${memCell2(r)}</button>`;
       }).join('');
       const av=sorted.filter(r=>r.md).map(r=>r.v), aa=avg(av);
       const aacol=live?'var(--ink)':aa==null?'var(--muted)':aa>=5?'var(--green)':aa>=3?'var(--amber)':'var(--red)';
@@ -231,7 +231,7 @@ export function drawMv(){
   // The row keeps its table semantics; the club name inside it is the button.
   const row=r=>`<tr class="mvrow" data-n="${esc(r.n)}" data-y="${esc(r.ty)}">
     <td class="cname"><button class="rowbtn" type="button" translate="no"
-      title="${esc(T('{club} \u2014 open {year}',{club:r.m,year:r.ty}))}">${esc(r.m)}</button><span class="cmeta">${
+      title="${esc(T('{club} \u2014 open {year}',{club:r.m,year:r.ty}))}">${esc(r.m)}${coachMark(r.n)}</button><span class="cmeta">${
       esc(r.n)} · ${esc(T('Div {d}/{a}',{d:r.d,a:r.a}))}</span></td>
     <td class="arc">${r.fd} → ${r.td}</td>
     <td class="delta ${r.ch>0?'up':'down'}">${r.ch>0?'+':''}${r.ch}</td><td>${badge(r.st)}</td></tr>`;

@@ -1,15 +1,15 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=ee510e1d2d';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=ee510e1d2d';
-import {drawYearTable, setYear} from './js/clubtable.js?v=ee510e1d2d';
-import {wireContact} from './js/contact.js?v=ee510e1d2d';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=ee510e1d2d';
-import {openAskedClub} from './js/detail.js?v=ee510e1d2d';
-import {DKEY, buildDistrictNav, pickDistrict} from './js/district.js?v=ee510e1d2d';
-import {wireHistory} from './js/explorer.js?v=ee510e1d2d';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=ee510e1d2d';
-import {drawLive} from './js/live.js?v=ee510e1d2d';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=ee510e1d2d';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=ee510e1d2d';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=e26930b327';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=e26930b327';
+import {drawYearTable, setYear} from './js/clubtable.js?v=e26930b327';
+import {wireContact} from './js/contact.js?v=e26930b327';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=e26930b327';
+import {openAskedClub} from './js/detail.js?v=e26930b327';
+import {DKEY, buildDistrictNav, pickDistrict} from './js/district.js?v=e26930b327';
+import {wireHistory} from './js/explorer.js?v=e26930b327';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=e26930b327';
+import {drawLive} from './js/live.js?v=e26930b327';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=e26930b327';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=e26930b327';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands
@@ -177,6 +177,9 @@ async function boot(){
   }
   buildDistrictNav(index,did);
   const meta=index.districts[did]||{};
+  // before either document draws, so every name is drawn with its mark
+  if(meta.vc) S.coaches=await fetch(`d/${did}/coaches.json?v=${meta.vc}`).then(r=>r.json())
+    .catch(e=>{console.error('coaches failed to load',e);return {};});
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
   if(meta.gone) showGone(meta); else loadLive(`d/${did}/live.json${v(meta.v)}`);

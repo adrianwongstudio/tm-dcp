@@ -1,9 +1,9 @@
-import {LIVE, drawBoard, drawScrub} from './board.js?v=ee510e1d2d';
-import {TARGETS, drawGoalGap} from './charts.js?v=ee510e1d2d';
-import {$, S, T, badge, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=ee510e1d2d';
-import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=ee510e1d2d';
-import {clubScore, districtClubs, tableYears} from './explorer.js?v=ee510e1d2d';
-import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=ee510e1d2d';
+import {LIVE, drawBoard, drawScrub} from './board.js?v=e26930b327';
+import {TARGETS, drawGoalGap} from './charts.js?v=e26930b327';
+import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=e26930b327';
+import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=e26930b327';
+import {clubScore, districtClubs, tableYears} from './explorer.js?v=e26930b327';
+import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=e26930b327';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -176,7 +176,7 @@ export function drawYearTable(){
       : badge(c.recog);
     return `<tr class="lvrow" data-n="${esc(c.n)}">
       <td><button class="rowbtn" type="button" title="${esc(c.m)}"><span class="lvname${
-        c.gone?' gone':''}" translate="no">${esc(c.m)}</span></button><span class="lvnum">${
+        c.gone?' gone':''}" translate="no">${esc(c.m)}${coachMark(c.n)}</span></button><span class="lvnum">${
         esc(String(Number(c.n)))}${plan}${off}${short}</span></td>
       <td class="lvdiv">${esc(c.d||'\u2014')}</td>
       <td class="lvdiv">${esc(c.a||'\u2014')}</td>

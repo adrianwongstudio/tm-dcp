@@ -1,10 +1,10 @@
-import {TARGETS} from './charts.js?v=ee510e1d2d';
-import {drawYearTable, setYear} from './clubtable.js?v=ee510e1d2d';
-import {$, S, T, badge, esc, ink, shortYr, sig, spark} from './core.js?v=ee510e1d2d';
-import {clubScore, clubYears, districtName} from './explorer.js?v=ee510e1d2d';
-import {LOC, boardUrl} from './lang.js?v=ee510e1d2d';
-import {asofText, cspMark} from './live.js?v=ee510e1d2d';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=ee510e1d2d';
+import {TARGETS} from './charts.js?v=e26930b327';
+import {drawYearTable, setYear} from './clubtable.js?v=e26930b327';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=e26930b327';
+import {clubScore, clubYears, districtName} from './explorer.js?v=e26930b327';
+import {LOC, boardUrl} from './lang.js?v=e26930b327';
+import {asofText, cspMark} from './live.js?v=e26930b327';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=e26930b327';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -52,6 +52,13 @@ function awayYears(clubNo){
     (pair[1]||[]).forEach(y=>map[d].add(y));
   }));
   return map;
+}
+
+/* The drawer's heading: the name, and who coaches the club today. */
+function drawName(c){
+  $('dname').innerHTML=esc(c.m)+coachMark(c.n);
+  $('dcoach').innerHTML=(S.coaches[c.n]||[]).map(([name,began])=>`<div>${coachMark(c.n)}${
+    esc(T('Club coach: {name}, began {date}',{name,date:fmtDay(began)}))}</div>`).join('');
 }
 
 /* The drawer can move between years without closing. A club's division and
@@ -156,7 +163,7 @@ function renderLive(L,n,away,D){
   D=D||S.d;
   const c=L.clubs.find(x=>x.n===n); if(!c) return;
   const net=c.ng, memcol=c.memok?'var(--green)':'var(--red)';
-  $('dname').textContent=c.m;
+  drawName(c);
   $('dsub').innerHTML=`${esc(c.n)} · ${esc(T('Division {d} / Area {a}',{d:c.d,a:c.a}))} · `+
     `<b style="color:var(--ink)">${esc(T('{year} in progress',{year:L.py}))}</b> · ${
       esc(T('as of {date}',{date:asofText()}))}`+
@@ -228,7 +235,7 @@ function renderDetail(D,L,c,want,away){
   const has=k=>!!at(k).rec;
   const yr=(want&&has(want))?want:(has(S.year)?S.year:(Y.filter(has).pop()||Y[Y.length-1]));
   const got=at(yr), y=got.rec||{};
-  $('dname').textContent=c.m;
+  drawName(c);
   const now=L?L.clubs.find(x=>x.n===c.n):null;
   const yd=y.d||c.d, ya=y.a||c.a;
   const moved=now&&(now.d!==yd||now.a!==ya)

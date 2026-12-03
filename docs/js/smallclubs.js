@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c1a5b72230';
-import {openDetail, openLiveDetail} from './detail.js?v=c1a5b72230';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c1a5b72230';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c33f931533';
+import {openDetail, openLiveDetail} from './detail.js?v=c33f931533';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c33f931533';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -57,5 +57,13 @@ function smallXlsx(o){
      H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1})),H(T('Club coach')),H(T('Coach began'))],
     ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,xcell(base(c.n),o.limit),
       ...c.c.map(n=>xcell(n,o.limit)),...coachCells(c.n)])];
-  return buildXlsx([{name:'Below Eight on Oct 1',rows,widths:[44,14,10,8,16,16,16,34,22]}]);
+  /* The sheet name is translated like the rest of the workbook, which is what
+     standing.js already does with its table titles. It is a short form rather
+     than the section heading: "Clubs Below Eight Members" runs to 38 characters
+     in German and 34 in Arabic, over the 31 Excel allows, so reusing that key
+     would have cost the end of the name in two languages. sheetName() in
+     workbooks.js caps and cleans whatever arrives here, and
+     scripts/i18n_extract.py --check fails on a translation over the limit. */
+  return buildXlsx([{name:T('Below Eight on Oct 1'),rows,
+    widths:[44,14,10,8,16,16,16,34,22]}]);
 }

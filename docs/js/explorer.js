@@ -1,6 +1,6 @@
-import {LIVE} from './board.js?v=8f2bb9da7f';
-import {$, S, T} from './core.js?v=8f2bb9da7f';
-import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=8f2bb9da7f';
+import {LIVE} from './board.js?v=78a25fa479';
+import {$, S, T} from './core.js?v=78a25fa479';
+import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=78a25fa479';
 
 /* ---------- explorer ---------- */
 /* The columns of the club table: every finished year, then the one still

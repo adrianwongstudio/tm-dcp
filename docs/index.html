@@ -36,7 +36,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=e21ac48d81" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=54684d55ad","app.js":"app.js?v=8f2bb9da7f","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=7c60eef15f","i18n/de.json":"i18n/de.json?v=fef38265ba","i18n/es.json":"i18n/es.json?v=00f04c532b","i18n/fr.json":"i18n/fr.json?v=cae73e71b4","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=845ac17328","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=e8d6ac87ed"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=54684d55ad","app.js":"app.js?v=78a25fa479","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=b76ad91a16","i18n/de.json":"i18n/de.json?v=ce797296ab","i18n/es.json":"i18n/es.json?v=5d79d08608","i18n/fr.json":"i18n/fr.json?v=e2b8bb0f93","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=afd46e6c3a","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=1d80c3b6d9"}</script>
 </head>
 <body>
 
@@ -290,13 +290,14 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   <p class="note" data-i18n>From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.</p>
 </section>
 
-<!-- Clubs under 8 members on October 1st, this program year and last. Drawn by
+<!-- Clubs under 8 members on October 1st, this program year and last, with the
+     30 June membership base alongside. Drawn by
      live.js from live.json's oct1 block, so a dissolved district never shows it. -->
 <section id="small8" hidden>
   <div class="sechead">
-    <div class="secheadrow"><h2 data-i18n>Clubs Not in Good Standing</h2>
+    <div class="secheadrow"><h2 data-i18n>Clubs Below Eight Members</h2>
       <span class="secchip" id="s8Chip"></span></div>
-    <p class="instruct" data-i18n>Every club with fewer than 8 members on October 1st this year, with last year's count alongside. Select a club for its full record.</p>
+    <p class="instruct" data-i18n>Every club with fewer than eight members on 1 October this year, with its membership base and last year's count alongside. Eight is the minimum a club needs to keep its charter. Select a club for its full record.</p>
   </div>
   <div class="s8wrap"><table class="s8" id="s8Table"></table></div>
   <div class="dlbar">
@@ -306,7 +307,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <span data-i18n>Download the spreadsheet</span></button>
     <p class="dlwhy" data-i18n>The same list as an Excel workbook, for the club growth director.</p>
   </div>
-  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
+  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. The membership base is the club's paid membership on 30 June, the figure Toastmasters measures the year against, so a base under eight means the club was already short when the year began. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
 </section>
 </div>
 
@@ -613,7 +614,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=8f2bb9da7f"></script>
+<script type="module" src="app.js?v=78a25fa479"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

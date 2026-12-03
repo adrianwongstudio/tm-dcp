@@ -240,11 +240,21 @@ downloaded workbook carries the coach and begin date, so `coaches.py` runs befor
 
 ## Clubs to chase
 
-Three tables sit above *Clubs Not in Good Standing*: October dues (renewals not
+Three tables sit above *Clubs Below Eight Members*: October dues (renewals not
 here, new club, low), July and January officer lists not here, and Club Success
 Plans not submitted. `standing.py` saves them from the Toastmasters daily
 reports in the Sunday refresh. April dues is left out until the April 2027
 report opens; add its tableID to `REPORTS` then.
+
+*Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
+December 2026. Good standing is a dues-and-paperwork status settled at the
+renewal deadlines, which the dues table above already carries, and the
+Toastmasters daily reports measure deficient clubs against the start-of-year
+membership base rather than a current count — so the old title promised two
+things this table does not hold. It now names what it counts, and carries the
+30 June membership base beside the two October counts, read from the live club
+record so the figure needs no rebuild. A base under eight means the club was
+already short when the year began.
 
 ## A club that changed district
 

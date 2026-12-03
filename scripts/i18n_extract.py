@@ -66,7 +66,9 @@ def from_js(path):
 # the recognition levels arrive in the data, and the counting words come out of
 # an array. They are shown to the reader all the same, so a catalogue needs
 # them and this script has to know they are not orphans.
-ARRAYS = ("SHORT", "GOAL10", "NUM")
+# STATUS holds the daily reports' own status wording, which reaches the page
+# through standing.json rather than the markup, so it is invisible to from_js.
+ARRAYS = ("SHORT", "GOAL10", "NUM", "STATUS")
 # config.json's own wording reaches the page through the data documents
 CONFIG_KEYS = ("eyebrow", "title_suffix")
 UPDATE_KEYS = ("cadence", "weekday")
@@ -121,8 +123,8 @@ def main():
     check = "--check" in sys.argv
     sources = js_sources()
     # from_data looks for whole array literals, so it is given the modules
-    # joined rather than one at a time: SHORT, GOAL10, NUM and LVL now live in
-    # four different ones.
+    # joined rather than one at a time: SHORT, GOAL10, NUM, STATUS and LVL now
+    # live in five different ones.
     js_src = "".join(open(p, encoding="utf-8").read() for p in sources)
     keys = from_markup(C.p("docs", "index.html"))
     for path in sources:

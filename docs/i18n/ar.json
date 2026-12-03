@@ -335,5 +335,11 @@
  "President's Distinguished": "متميز رئاسي",
  "No map location": "بلا موقع على الخريطة",
  "{n} club with no map location": "{n} نادٍ بلا موقع على الخريطة",
- "{n} clubs with no map location": "{n} ناديًا بلا موقع على الخريطة"
+ "{n} clubs with no map location": "{n} ناديًا بلا موقع على الخريطة",
+ "Renewals not here": "التجديدات لم تصل",
+ "Low - Minimum requirement not yet met": "منخفض — لم يُستوفَ الحد الأدنى بعد",
+ "List Not Here": "القائمة لم تصل",
+ "Not Submitted": "لم تُقدَّم",
+ "New club": "نادٍ جديد",
+ "New club, chartered {date}": "نادٍ جديد، تأسس في {date}"
 }

@@ -1,7 +1,7 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=bc9364807d';
-import {LOC} from './lang.js?v=bc9364807d';
-import {openClub} from './smallclubs.js?v=bc9364807d';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=bc9364807d';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=7a1e70ff28';
+import {LOC} from './lang.js?v=7a1e70ff28';
+import {openClub} from './smallclubs.js?v=7a1e70ff28';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=7a1e70ff28';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */
@@ -13,11 +13,36 @@ const TABLES=[
 const monthName=r=>new Date(r.y,r.mo-1).toLocaleDateString(LOC(),{month:'long',year:'numeric'});
 const heads=t=>[T('Division'),T('Area'),...(t.month?[T('Month')]:[]),T('Status')];
 
+/* The daily reports answer in English and standing.json keeps the status as the
+   report wrote it, so it is mapped here: the Status column was the one part of
+   these three tables that stayed English in every other language, and
+   i18n_extract cannot see a string that arrives in the data. These are the
+   report's own words, kept verbatim as catalogue keys, so the English column
+   still reads like the report a district officer has open beside it. ARRAYS in
+   scripts/i18n_extract.py names this array so the keys are collected.
+   An unmapped status is shown as it arrived, which reads as untranslated
+   rather than as missing. */
+const STATUS=['Renewals not here','Low - Minimum requirement not yet met',
+  'List Not Here','Not Submitted'];
+
+/* "New Club" carries the charter date, which the report writes US-style
+   (11/10/2026). That reads as a different day to most of the board's readers,
+   so the date is parsed and formatted through LOC() like every other date. */
+function statusText(s){
+  if(s.startsWith('New Club')){
+    const m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return m?T('New club, chartered {date}',{date:new Date(+m[3],+m[1]-1,+m[2])
+      .toLocaleDateString(LOC(),{year:'numeric',month:'long',day:'numeric'})}):T('New club');
+  }
+  const hit=STATUS.find(k=>s.startsWith(k));
+  return hit?T(hit):s;
+}
+
 /* Division and area as the board writes them; the report's own for a club the
    board does not have. */
-function values(t,r){
+function values(t,r,raw){
   const c=S.l.clubs.find(c=>c.n===r.n)||r;
-  return [c.d,c.a,...(t.month?[monthName(r)]:[]),r.s];
+  return [c.d,c.a,...(t.month?[monthName(r)]:[]),raw?r.s:statusText(r.s)];
 }
 
 export function drawStanding(){
@@ -40,7 +65,7 @@ function draw(t,rows){
 function xlsx(t,rows){
   const head=[T('Club'),T('Club number'),...heads(t),T('Club coach'),T('Coach began')];
   const out=[[{v:T(t.title),s:6}],[],head.map(v=>({v,s:5})),
-    ...rows.map(r=>[r.m,r.n,...values(t,r),...coachCells(r.n)])];
+    ...rows.map(r=>[r.m,r.n,...values(t,r,true),...coachCells(r.n)])];
   const widths=[44,14,10,8,...(t.month?[18]:[]),38,34,22];
   return buildXlsx([{name:T(t.title).slice(0,31),rows:out,widths}]);
 }

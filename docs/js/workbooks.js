@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=7a1e70ff28';
-import {TARGETS} from './charts.js?v=7a1e70ff28';
-import {GOAL10} from './clubtable.js?v=7a1e70ff28';
-import {S, shortYr, coachCells} from './core.js?v=7a1e70ff28';
-import {GOALROWS, fetchAway} from './detail.js?v=7a1e70ff28';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=7a1e70ff28';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=7a1e70ff28';
+import {LIVE} from './board.js?v=c1a5b72230';
+import {TARGETS} from './charts.js?v=c1a5b72230';
+import {GOAL10} from './clubtable.js?v=c1a5b72230';
+import {S, shortYr, coachCells} from './core.js?v=c1a5b72230';
+import {GOALROWS, fetchAway} from './detail.js?v=c1a5b72230';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=c1a5b72230';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=c1a5b72230';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -68,6 +68,45 @@ function sheetXml(rows,widths){
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${body}</sheetData></worksheet>`;
 }
 
+/* ---------- sheet names ----------
+   Excel's own limits, applied where every workbook passes rather than at each
+   call site. Three of these names arrive translated (the table titles in
+   standing.js), and a catalogue is edited by someone with no way to know Excel
+   stops at 31 characters. French already sits on the line: "Renouvellements
+   des cotisations" is exactly 31 and the officer-list name is 30, so the next
+   wording change to either would have been cut mid-word with nothing on screen
+   to show it had happened. Excel also refuses to open a workbook whose sheet
+   names collide, which a truncation can cause by itself, so the names are made
+   unique here too.
+
+   scripts/i18n_extract.py --check fails on a translation over the limit, which
+   is where a too-long name belongs: a name that has to be cut is a name the
+   reader does not get. This keeps the file openable if one ever gets past. */
+const SHEETCAP=31;
+function sheetName(raw,taken){
+  // : \ / ? * [ ] are refused outright, as is a leading or trailing apostrophe
+  let s=String(raw==null?'':raw).replace(/[:\\/?*[\]]/g,' ')
+    .replace(/\s+/g,' ').trim().replace(/^'+|'+$/g,'').trim();
+  if(s.length>SHEETCAP){
+    const cut=s.slice(0,SHEETCAP), sp=cut.lastIndexOf(' ');
+    /* Cut at a word boundary when the limit lands inside a word, so the name
+       reads as a clipped phrase rather than as a misspelling. Chinese has no
+       spaces to find and falls back to the plain cut, which is academic there:
+       those names run to seven characters. */
+    s=(s[SHEETCAP]!==' '&&sp>SHEETCAP-12?cut.slice(0,sp):cut).trim();
+  }
+  if(!s) s='Sheet';
+  // Excel compares sheet names without case. A suffix that would not fit eats
+  // into the name rather than past the limit.
+  let out=s,n=2;
+  while(taken.has(out.toLowerCase())){
+    const tag=` (${n++})`;
+    out=(s.length+tag.length>SHEETCAP?s.slice(0,SHEETCAP-tag.length).trim():s)+tag;
+  }
+  taken.add(out.toLowerCase());
+  return out;
+}
+
 export function buildXlsx(sheets){
   const STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -103,9 +142,10 @@ ${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" Content
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const taken=new Set(), names=sheets.map(s=>sheetName(s.name,taken));
   const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-<sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`;
+<sheets>${names.map((n,i)=>`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`;
   const wbr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 ${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}

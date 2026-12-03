@@ -1,7 +1,7 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=7a1e70ff28';
-import {LOC} from './lang.js?v=7a1e70ff28';
-import {openClub} from './smallclubs.js?v=7a1e70ff28';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=7a1e70ff28';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c1a5b72230';
+import {LOC} from './lang.js?v=c1a5b72230';
+import {openClub} from './smallclubs.js?v=c1a5b72230';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c1a5b72230';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */
@@ -67,5 +67,5 @@ function xlsx(t,rows){
   const out=[[{v:T(t.title),s:6}],[],head.map(v=>({v,s:5})),
     ...rows.map(r=>[r.m,r.n,...values(t,r,true),...coachCells(r.n)])];
   const widths=[44,14,10,8,...(t.month?[18]:[]),38,34,22];
-  return buildXlsx([{name:T(t.title).slice(0,31),rows:out,widths}]);
+  return buildXlsx([{name:T(t.title),rows:out,widths}]);
 }

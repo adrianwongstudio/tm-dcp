@@ -278,7 +278,7 @@
  "Division {d}, Area {a}": "{d} 中區 {a} 小區",
  "Download the spreadsheet for this club": "下載該分會的試算表",
  "Every club the district holds that has published an address, lit by the same score as the grid above: five goals or more is Distinguished, three or four is partway, under three needs help.": "本大區所有公布了地址的分會，均以與上方表格相同的得分著色：五項或以上目標為優秀，三或四項為中途，不足三項則需要幫助。",
- "Every club with fewer than eight members on 1 October this year, with its membership base and last year's count alongside. Select a club for its full record.": "本年度 10 月 1 日會員人數不足八人的所有分會，並列出其會員基數與上一年度的人數。選擇一個分會查看其完整記錄。",
+ "Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.": "本年度 10 月 1 日會員人數不足八人的所有分會，並列出其基數與上一年度的人數。選擇一個分會查看其完整記錄。",
  "Filter by division to see one division's own geography, and whether its areas are drawn around how far members actually travel.": "按中區篩選，可以查看某一中區自身的地理範圍，以及它的小區劃分是否真的貼合會員實際的出行距離。",
  "Find the clubs that need help, and the nearest ones that could give it.": "找出需要幫助的分會，以及最近能夠提供幫助的分會。",
  "Locations from Toastmasters’ Find a Club listing, refreshed monthly.": "地點資訊來自 Toastmasters 的 Find a Club 名錄，每月更新一次。",
@@ -298,7 +298,7 @@
  "Restricted means the club publishes a prerequisite for membership. Toastmasters uses one sentence for professional and educational prerequisites alike, so this covers a company club and an advanced club equally and does not say which a club is. Meets online marks a club a member could attend without travelling, whether it meets online only or in a room as well.": "「有限制」表示該分會公布了加入的前提條件。Toastmasters 對職業類和教育類前提條件使用同一句話，因此這既涵蓋公司分會，也涵蓋進階分會，並不說明具體是哪一種。「提供線上聚會」標記的是會員無需出行即可參加的分會，無論它只在線上聚會，還是同時也有實體場地。",
  "Search clubs on the map": "在地圖上搜索分會",
  "The club's own site": "該分會自己的網站",
- "The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. The membership base is the club's paid membership on 30 June, the figure Toastmasters measures the year against, so a base under eight means the club was already short when the year began. Eight is also where good standing sits, but Toastmasters settles that on dues received for eight members, three of them renewing, which this table does not check, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.": "數據採集於每年 10 月 20 日，因為儀表板要到月中才會顯示 10 月的續會情況。會員基數是分會在 6 月 30 日的繳費會員人數，也是 Toastmasters 衡量整個年度所依據的數字，因此基數不足八人意味著該分會在年度開始時人數就已不足。八人也是資格達標的門檻，但 Toastmasters 是以收到八名會員的會費、其中三名為續會會員來認定的，而本表並不核查這一點，因此請把它當作預警名單，並以會費續繳表為準。短橫線表示該分會不在去年的報告中。沒有會員的分會不計入其中。",
+ "The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Eight is also where good standing sits, but Toastmasters settles that on dues received for eight members, three of them renewing, which this table does not check, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.": "數據採集於每年 10 月 20 日，因為儀表板要到月中才會顯示 10 月的續會情況。八人也是資格達標的門檻，但 Toastmasters 是以收到八名會員的會費、其中三名為續會會員來認定的，而本表並不核查這一點，因此請把它當作預警名單，並以會費續繳表為準。短橫線表示該分會不在去年的報告中。沒有會員的分會不計入其中。",
  "The map could not load in this browser. Every club on it is also in Every Club, Year by Year below.": "此瀏覽器無法載入地圖。地圖上的每個分會也都出現在下方的「每個分會，逐年查看」中。",
  "The same list as an Excel workbook, for the club growth director.": "同一份名單的 Excel 工作簿版本，供分會發展總監使用。",
  "The trace is the club's whole run, oldest year to newest, against a dashed line at five goals. Area is the area that supported the club in the year shown.": "走勢線是該分會從最早到最近年度的完整歷程，並以五項目標處的虛線作為參照。小區是指支持該分會的小區，以所示年度為準。",
@@ -341,5 +341,6 @@
  "List Not Here": "名單未到",
  "Not Submitted": "未提交",
  "New club": "新分會",
- "New club, chartered {date}": "新分會，{date}成立"
+ "New club, chartered {date}": "新分會，{date}成立",
+ "<strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.": "<strong>基數</strong>是分會在 6 月 30 日的繳費會員人數，也是本計畫年度的起始人數。基數不足八人表示該分會在年度開始時人數就已不足。"
 }

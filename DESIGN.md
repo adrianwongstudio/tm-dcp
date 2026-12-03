@@ -612,6 +612,25 @@ language — check what Toastmasters' own material calls it before changing a
 catalogue, and update this table (and the matching line in each catalogue's
 own `_about`) when a language gets confirmed or a term changes.
 
+**The recognition levels are composed, not guessed.** `Distinguished`,
+`Select`, `President's` and `Smedley` were each already settled in every
+catalogue, so `Select Distinguished`, `President's Distinguished` and
+`Distinguished Clubs` are built from those renderings rather than translated
+afresh: Distinguido/Distinguido Selecto/Distinguido Presidencial,
+優秀/精選優秀/總會長優秀, and German keeping all four in English because the
+catalogue already keeps `Distinguished` in English. That keeps the four levels
+reading as one scale in each language. They are still machine-assisted and
+still await a District translation team, exactly as each catalogue's `_about`
+says.
+
+**`i18n_extract.py --check` is a gate, so it has to stay green.** It was red
+for some time on 13 missing and 39 orphan keys — the orphans mostly copy that
+had been rewritten in the markup, the missing ones the division and area goal
+strips and the map's unplaced-clubs panel, which therefore showed English
+inside an otherwise translated page. A missing key fails quietly by design, so
+nothing but this check reports it: run it after any English edit, and fix what
+it names in the same change rather than leaving it for later.
+
 **The workbooks stay in English**, deliberately. Sheet names, column headers
 and note rows are not translated. Toastmasters' own dashboard exports are in
 English, a workbook is passed between people and pasted into other

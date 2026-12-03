@@ -1,17 +1,19 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=78a25fa479';
-import {openDetail, openLiveDetail} from './detail.js?v=78a25fa479';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=78a25fa479';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=bc9364807d';
+import {openDetail, openLiveDetail} from './detail.js?v=bc9364807d';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=bc9364807d';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
    every club short this year. A null last-year count means the club was not on
    that report.
 
-   The table is named for what it counts, not for a status. "Good standing" is a
-   dues-and-paperwork status settled at the renewal deadlines — the Dues
-   Renewals table carries that — and Toastmasters' own deficient-club reports
-   measure the start-of-year base, not a current count. A title borrowing either
-   term would promise a list this one does not hold. */
+   The table is named for what it counts, not for a status. Policy 2.0 section 4
+   makes a club paid and in good standing when World Headquarters has dues for
+   at least eight members, three of them members in the previous renewal
+   period — a second test this table never checks, and one the Dues Renewals
+   table is closer to. Toastmasters' own deficient-club reports measure the
+   start-of-year base rather than a current count. A title borrowing either term
+   would promise a list this one does not hold. */
 const cell=(n,limit)=>n==null?'<td class="num none">—</td>'
   :`<td class="num${n<limit?' low':''}">${n}</td>`;
 const xcell=(n,limit)=>n==null?'':{v:n,s:n<limit?3:0};

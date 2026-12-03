@@ -247,14 +247,23 @@ reports in the Sunday refresh. April dues is left out until the April 2027
 report opens; add its tableID to `REPORTS` then.
 
 *Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
-December 2026. Good standing is a dues-and-paperwork status settled at the
-renewal deadlines, which the dues table above already carries, and the
-Toastmasters daily reports measure deficient clubs against the start-of-year
-membership base rather than a current count — so the old title promised two
-things this table does not hold. It now names what it counts, and carries the
-30 June membership base beside the two October counts, read from the live club
-record so the figure needs no rebuild. A base under eight means the club was
-already short when the year began.
+December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol
+settles good standing on dues, not on a head count: a club is "considered paid
+and in good standing when its dues have been received by World Headquarters for
+the current dues period for a minimum of eight (8) members—at least three (3) of
+whom were members of the club during the previous renewal period." Eight is
+therefore the right number, but the three-renewing-member test is one this table
+never checks, and the table reads 20 October rather than the renewal deadline.
+The daily reports also measure deficient clubs against the start-of-year
+membership base rather than a current count. So the old title claimed a status
+this table only approximates; *Dues Renewals* above is the closer record.
+
+The table now names what it counts, and carries the 30 June membership base
+beside the two October counts, read from the live club record so the figure
+needs no rebuild. A base under eight means the club was already short when the
+year began. Note that eight is not a charter threshold — Policy 2.0, section 2
+requires 20 members to charter a club, and the stated consequence of unpaid dues
+is suspension from active status, not loss of charter.
 
 ## A club that changed district
 

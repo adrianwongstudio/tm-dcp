@@ -6,14 +6,26 @@
 
 Three separate problems, and only the first is cosmetic.
 
-**1. It names a policy status the table does not measure.** *Good standing* is a
-Toastmasters status settled by dues and paperwork at the two renewal deadlines.
-The table shows a membership count on one date, 1 October. A club can pay for
-eight and still appear here a month later; a club of thirty that skipped its
-renewal is in real trouble and does not appear at all. The table that actually
-carries good standing is *Dues Renewals*, two sections above.
-*(The exact policy wording is not quoted here — confirm against current
-Toastmasters policy before this line reaches the README.)*
+**1. It names a policy status the table does not measure.** Verified against
+Toastmasters' Policy and Protocol, **Policy 2.0: Club and Membership
+Eligibility, section 4, Good Standing of Clubs**, read 3 December 2026:
+
+> A Member Club is considered paid and in good standing when its dues have been
+> received by World Headquarters for the current dues period for a minimum of
+> eight (8) members—at least three (3) of whom were members of the club during
+> the previous renewal period.
+
+So good standing turns on **dues received**, and on a **three-renewing-member
+test this table never checks**. Eight is the right number — the earlier draft of
+this note was wrong to call good standing a "paperwork" status; officer lists,
+training and the Club Success Plan appear nowhere in section 4. But the table
+reads 20 October rather than the renewal deadline, and models no renewing-member
+condition, so it approximates the status rather than reporting it. *Dues
+Renewals*, two sections above, is the closer record.
+
+Section 4 also sets the consequence as suspension from active status, and
+section 2 requires **20** members to charter a club. Eight is therefore not a
+charter threshold, and the shipped instruction line saying so was corrected.
 
 **2. It reads as a verdict, not a list.** Every other section on the page is
 named for what it contains: *Dues Renewals*, *Club Officer Lists*, *Club

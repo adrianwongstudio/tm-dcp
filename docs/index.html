@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=54684d55ad">
+<link rel="stylesheet" href="styles.css?v=32c129536c">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=e21ac48d81" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=54684d55ad","app.js":"app.js?v=c33f931533","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=74ba0bca5a","i18n/de.json":"i18n/de.json?v=479e97486e","i18n/es.json":"i18n/es.json?v=35fa3c3a55","i18n/fr.json":"i18n/fr.json?v=9204bff973","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=aa5f5f67be","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=4c9b5d97e2"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=32c129536c","app.js":"app.js?v=0284dc5dbc","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=40c2a88265","i18n/de.json":"i18n/de.json?v=60d4ce350e","i18n/es.json":"i18n/es.json?v=65c77dc28d","i18n/fr.json":"i18n/fr.json?v=afdf27ae0f","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=a80008217c","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=18fcd94fba"}</script>
 </head>
 <body>
 
@@ -297,7 +297,8 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>Clubs Below Eight Members</h2>
       <span class="secchip" id="s8Chip"></span></div>
-    <p class="instruct" data-i18n>Every club with fewer than eight members on 1 October this year, with its membership base and last year's count alongside. Select a club for its full record.</p>
+    <p class="instruct" data-i18n>Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.</p>
+    <p class="s8key" data-i18n><strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.</p>
   </div>
   <div class="s8wrap"><table class="s8" id="s8Table"></table></div>
   <div class="dlbar">
@@ -307,7 +308,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <span data-i18n>Download the spreadsheet</span></button>
     <p class="dlwhy" data-i18n>The same list as an Excel workbook, for the club growth director.</p>
   </div>
-  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. The membership base is the club's paid membership on 30 June, the figure Toastmasters measures the year against, so a base under eight means the club was already short when the year began. Eight is also where good standing sits, but Toastmasters settles that on dues received for eight members, three of them renewing, which this table does not check, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
+  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Eight is also where good standing sits, but Toastmasters settles that on dues received for eight members, three of them renewing, which this table does not check, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
 </section>
 </div>
 
@@ -614,7 +615,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=c33f931533"></script>
+<script type="module" src="app.js?v=0284dc5dbc"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

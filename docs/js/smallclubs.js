@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c33f931533';
-import {openDetail, openLiveDetail} from './detail.js?v=c33f931533';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c33f931533';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=0284dc5dbc';
+import {openDetail, openLiveDetail} from './detail.js?v=0284dc5dbc';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=0284dc5dbc';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -41,7 +41,7 @@ export function drawSmall(){
   const [y0,y1]=o.years;
   $('s8Chip').textContent=T('{n} clubs',{n:o.clubs.length});
   $('s8Table').innerHTML=`<thead><tr><th>${esc(T('Club'))}</th><th>${esc(T('Division'))}</th><th>${esc(T('Area'))}</th>
-    <th class="num">${esc(T('Membership base'))}</th>
+    <th class="num">${esc(T('Base'))}</th>
     <th class="num">${esc(T('Oct 1st {y}',{y:y0}))}</th><th class="num">${esc(T('Oct 1st {y}',{y:y1}))}</th></tr></thead>
     <tbody>${o.clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td>${esc(c.m)}${coachMark(c.n)}</td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
       ${cell(base(c.n),o.limit)}${cell(c.c[0],o.limit)}${cell(c.c[1],o.limit)}</tr>`).join('')}</tbody>`;
@@ -53,7 +53,7 @@ export function drawSmall(){
 function smallXlsx(o){
   const [y0,y1]=o.years, H=t=>({v:t,s:5});
   const rows=[[{v:T('Clubs Below Eight Members'),s:6}],[],
-    [H(T('Club')),H(T('Club number')),H(T('Division')),H(T('Area')),H(T('Membership base')),
+    [H(T('Club')),H(T('Club number')),H(T('Division')),H(T('Area')),H(T('Base')),
      H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1})),H(T('Club coach')),H(T('Coach began'))],
     ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,xcell(base(c.n),o.limit),
       ...c.c.map(n=>xcell(n,o.limit)),...coachCells(c.n)])];

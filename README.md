@@ -284,6 +284,7 @@ membership base rather than a current count. So the old title claimed a status
 this table only approximates; *Dues Renewals* above is the closer record.
 
 The table now names what it counts, and carries the 30 June membership base
+(headed *Base*, defined above the table)
 beside the two October counts, read from the live club record so the figure
 needs no rebuild. A base under eight means the club was already short when the
 year began. Note that eight is not a charter threshold — Policy 2.0, section 2

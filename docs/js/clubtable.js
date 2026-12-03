@@ -1,9 +1,9 @@
-import {LIVE, drawBoard, drawScrub} from './board.js?v=c33f931533';
-import {TARGETS, drawGoalGap} from './charts.js?v=c33f931533';
-import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=c33f931533';
-import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=c33f931533';
-import {clubScore, districtClubs, tableYears} from './explorer.js?v=c33f931533';
-import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=c33f931533';
+import {LIVE, drawBoard, drawScrub} from './board.js?v=0284dc5dbc';
+import {TARGETS, drawGoalGap} from './charts.js?v=0284dc5dbc';
+import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=0284dc5dbc';
+import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=0284dc5dbc';
+import {clubScore, districtClubs, tableYears} from './explorer.js?v=0284dc5dbc';
+import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=0284dc5dbc';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a

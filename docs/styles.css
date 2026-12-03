@@ -743,6 +743,7 @@ th[data-k][aria-sort]{color:var(--ink)}
 .dlmeta{display:block;margin-top:4px;font-size:12px;color:var(--muted);
   font-variant-numeric:tabular-nums}
 
+.s8key{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 .s8wrap{overflow:auto;max-height:288px;border:1px solid var(--line-soft);border-radius:10px}
 .s8{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .s8 th,.s8 td{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:left}

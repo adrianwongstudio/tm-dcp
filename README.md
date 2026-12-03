@@ -246,6 +246,17 @@ Plans not submitted. `standing.py` saves them from the Toastmasters daily
 reports in the Sunday refresh. April dues is left out until the April 2027
 report opens; add its tableID to `REPORTS` then.
 
+The reports answer in English and `standing.json` keeps each status as the
+report wrote it, so `STATUS` in `docs/js/standing.js` maps those words onto
+catalogue keys — until December 2026 the Status column was the one part of these
+three tables that stayed English in every other language, because
+`i18n_extract.py` cannot see a string that arrives in the data. That array is
+named in the script's `ARRAYS`, which is what collects the keys. *New Club*
+carries the charter date, which the report writes US-style (11/10/2026) and the
+page now formats through the reader's locale. A status the map does not know is
+shown as it arrived. The downloaded workbook keeps the report's own words, so a
+sheet can be read beside the report it came from.
+
 *Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
 December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol
 settles good standing on dues, not on a head count: a club is "considered paid

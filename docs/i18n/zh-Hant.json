@@ -335,5 +335,11 @@
  "President's Distinguished": "總會長優秀",
  "No map location": "無地圖位置",
  "{n} club with no map location": "{n} 個分會無地圖位置",
- "{n} clubs with no map location": "{n} 個分會無地圖位置"
+ "{n} clubs with no map location": "{n} 個分會無地圖位置",
+ "Renewals not here": "續會未到",
+ "Low - Minimum requirement not yet met": "偏低 — 尚未達到最低要求",
+ "List Not Here": "名單未到",
+ "Not Submitted": "未提交",
+ "New club": "新分會",
+ "New club, chartered {date}": "新分會，{date}成立"
 }

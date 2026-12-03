@@ -335,5 +335,11 @@
  "President's Distinguished": "President's Distinguished",
  "No map location": "Kein Kartenstandort",
  "{n} club with no map location": "{n} Club ohne Kartenstandort",
- "{n} clubs with no map location": "{n} Clubs ohne Kartenstandort"
+ "{n} clubs with no map location": "{n} Clubs ohne Kartenstandort",
+ "Renewals not here": "Verlängerungen nicht eingegangen",
+ "Low - Minimum requirement not yet met": "Niedrig — Mindestanforderung noch nicht erfüllt",
+ "List Not Here": "Liste nicht eingegangen",
+ "Not Submitted": "Nicht eingereicht",
+ "New club": "Neuer Club",
+ "New club, chartered {date}": "Neuer Club, gechartert am {date}"
 }

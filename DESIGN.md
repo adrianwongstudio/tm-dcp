@@ -631,10 +631,37 @@ inside an otherwise translated page. A missing key fails quietly by design, so
 nothing but this check reports it: run it after any English edit, and fix what
 it names in the same change rather than leaving it for later.
 
-**The workbooks stay in English**, deliberately. Sheet names, column headers
-and note rows are not translated. Toastmasters' own dashboard exports are in
-English, a workbook is passed between people and pasted into other
-spreadsheets, and a sheet name is limited to 31 characters.
+**The workbooks are English in one module and translated in two**, which is a
+split, not a policy. It is recorded here because the line that used to stand in
+this spot said they were all English, and that stopped being true without
+anyone noticing.
+
+| Module | Sheet names | Headers and labels | Data values |
+|---|---|---|---|
+| `workbooks.js` | English | English (73 bare `H('…')`, no `T()` at all) | as exported |
+| `standing.js` | **translated** (`T(t.title)`) | translated | month via `LOC()`, status English |
+| `smallclubs.js` | English literal | **translated** (`H(T('…'))`) | numbers only |
+
+The original reasoning still holds for `workbooks.js`, and it is the one a
+district officer passes around: Toastmasters' own dashboard exports are in
+English, a workbook gets pasted into other spreadsheets, and a sheet name is
+limited to 31 characters. The two newer modules were written with `T()` because
+everything else in them went through `T()`, and nobody weighed it against this
+section.
+
+Two things to settle if anyone touches this again. **The sheet-name difference
+between `standing.js` and `smallclubs.js` is not intentional** — one translates
+and the other does not, for no reason beyond which was written first.
+Translating a sheet name is riskier than translating a cell: Excel caps it at 31
+characters and rejects `: \ / ? * [ ]`, and the French *Renouvellements des
+cotisations* is already **exactly 31**, so the next catalogue edit could silently
+truncate a sheet name through `.slice(0, 31)`. And in `standing.js` the
+**status column stays in the report's own English** even though its headers are
+translated, so that a downloaded sheet can be read beside the report it came
+from; the on-screen table translates it.
+
+Whichever way it is resolved, it should be resolved in one direction across all
+three, and this table updated.
 
 ---
 

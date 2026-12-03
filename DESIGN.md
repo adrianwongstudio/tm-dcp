@@ -649,19 +649,37 @@ limited to 31 characters. The two newer modules were written with `T()` because
 everything else in them went through `T()`, and nobody weighed it against this
 section.
 
-Two things to settle if anyone touches this again. **The sheet-name difference
-between `standing.js` and `smallclubs.js` is not intentional** — one translates
-and the other does not, for no reason beyond which was written first.
-Translating a sheet name is riskier than translating a cell: Excel caps it at 31
-characters and rejects `: \ / ? * [ ]`, and the French *Renouvellements des
-cotisations* is already **exactly 31**, so the next catalogue edit could silently
-truncate a sheet name through `.slice(0, 31)`. And in `standing.js` the
-**status column stays in the report's own English** even though its headers are
-translated, so that a downloaded sheet can be read beside the report it came
-from; the on-screen table translates it.
+**The sheet-name difference between `standing.js` and `smallclubs.js` is not
+intentional** — one translates and the other does not, for no reason beyond
+which was written first. That is still open. What is no longer open is the
+hazard underneath it, because translating a sheet name is riskier than
+translating a cell: Excel caps a sheet name at 31 characters, rejects
+`: \ / ? * [ ]`, and refuses to open a workbook whose sheet names collide.
 
-Whichever way it is resolved, it should be resolved in one direction across all
-three, and this table updated.
+Both ends of that are now guarded.
+
+- `sheetName()` in `workbooks.js` is the single chokepoint every sheet name
+  passes through. It strips the rejected characters, caps the name at 31 — at a
+  word boundary where the cap lands inside a word, so a cut name reads as a
+  clipped phrase rather than a misspelling — and makes the names unique. The
+  `.slice(0, 31)` that used to sit at the `standing.js` call site is gone, so
+  there is one rule and not two.
+- `scripts/i18n_extract.py --check` **fails** when a translation of one of the
+  three table titles exceeds 31 characters. This is the layer that matters: a
+  name the runtime has to cut is a name the reader never sees, so it should be
+  caught before it ships, not repaired afterwards.
+
+The margin was thinner than it looked. French *Renouvellements des cotisations*
+is **exactly 31** and *Listes des officiers des clubs* is 30, so either one
+being reworded would have gone over. `SHEET_KEYS` in `i18n_extract.py` has to
+be kept in step with `TABLES` in `standing.js`.
+
+Separately, in `standing.js` the **status column stays in the report's own
+English** even though its headers are translated, so that a downloaded sheet can
+be read beside the report it came from; the on-screen table translates it.
+
+If the translate-or-not question is settled, it should be settled in one
+direction across all three modules, and this table updated.
 
 ---
 

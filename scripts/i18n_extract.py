@@ -69,6 +69,15 @@ def from_js(path):
 # STATUS holds the daily reports' own status wording, which reaches the page
 # through standing.json rather than the markup, so it is invisible to from_js.
 ARRAYS = ("SHORT", "GOAL10", "NUM", "STATUS")
+# The three table titles are also workbook sheet names, and Excel stops a sheet
+# name at 31 characters. docs/js/workbooks.js cuts an over-long one at a word
+# boundary so the file still opens, but a name that has to be cut is a name the
+# reader never sees, so it is caught here instead. French leaves no room: two of
+# these are already 30 and 31 characters, so the next rewording of either would
+# go over. Keep this list in step with TABLES in docs/js/standing.js.
+SHEET_CAP = 31
+SHEET_KEYS = ("Dues Renewals", "Club Officer Lists", "Club Success Plan")
+
 # config.json's own wording reaches the page through the data documents
 CONFIG_KEYS = ("eyebrow", "title_suffix")
 UPDATE_KEYS = ("cadence", "weekday")
@@ -143,7 +152,7 @@ def main():
             fh.write("\n")
         print(f"  wrote {os.path.relpath(src_path, C.p())}")
 
-    stale = 0
+    stale = overlong = 0
     for name in sorted(os.listdir(d)):
         if not name.endswith(".json") or name.startswith("_"):
             continue
@@ -161,7 +170,17 @@ def main():
             print(f"      orphan:  {k[:90]}")
         stale += len(missing) + len(orphan)
 
-    if check and stale:
+        over = [(k, cat[k]) for k in SHEET_KEYS
+                if k in cat and len(cat[k]) > SHEET_CAP]
+        for k, v in over:
+            print(f"      sheet name {len(v)} > {SHEET_CAP} chars: {v}  ({k})")
+        overlong += len(over)
+
+    if overlong:
+        print(f"  {overlong} sheet name(s) over {SHEET_CAP} characters: Excel "
+              "cuts these, so the reader loses the end of the name")
+
+    if check and (stale or overlong):
         sys.exit(1)
 
 

@@ -257,6 +257,14 @@ page now formats through the reader's locale. A status the map does not know is
 shown as it arrived. The downloaded workbook keeps the report's own words, so a
 sheet can be read beside the report it came from.
 
+These three table titles are also workbook sheet names, and Excel stops a sheet
+name at 31 characters. `i18n_extract.py --check` fails when a translation of one
+goes over, listed in its `SHEET_KEYS` — keep that in step with `TABLES` in
+`docs/js/standing.js`. The margin is thin: French is already at 31 and 30
+characters. `sheetName()` in `docs/js/workbooks.js` is the backstop, capping
+every sheet name at a word boundary and keeping the names unique so the file
+still opens.
+
 *Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
 December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol
 settles good standing on dues, not on a head count: a club is "considered paid

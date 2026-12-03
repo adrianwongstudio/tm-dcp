@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=3e63ad8203">
+<link rel="stylesheet" href="styles.css?v=54684d55ad">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=e21ac48d81" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=3e63ad8203","app.js":"app.js?v=8f2bb9da7f","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=7c60eef15f","i18n/de.json":"i18n/de.json?v=fef38265ba","i18n/es.json":"i18n/es.json?v=00f04c532b","i18n/fr.json":"i18n/fr.json?v=cae73e71b4","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=845ac17328","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=e8d6ac87ed"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=54684d55ad","app.js":"app.js?v=8f2bb9da7f","districts.json":"districts.json?v=e21ac48d81","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=7c60eef15f","i18n/de.json":"i18n/de.json?v=fef38265ba","i18n/es.json":"i18n/es.json?v=00f04c532b","i18n/fr.json":"i18n/fr.json?v=cae73e71b4","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=845ac17328","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=e8d6ac87ed"}</script>
 </head>
 <body>
 
@@ -239,7 +239,8 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 </section>
 
 <!-- Drawn by standing.js from standing.json. -->
-<section class="wrap sec" id="dues" hidden>
+<div class="wrap sec duo">
+<section id="dues" hidden>
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>Dues Renewals</h2>
       <span class="secchip" id="duesChip"></span></div>
@@ -255,7 +256,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   <p class="note" data-i18n>From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.</p>
 </section>
 
-<section class="wrap sec" id="ofl" hidden>
+<section id="ofl" hidden>
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>Club Officer Lists</h2>
       <span class="secchip" id="oflChip"></span></div>
@@ -270,8 +271,10 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   </div>
   <p class="note" data-i18n>From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.</p>
 </section>
+</div>
 
-<section class="wrap sec" id="plan" hidden>
+<div class="wrap sec duo">
+<section id="plan" hidden>
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>Club Success Plan</h2>
       <span class="secchip" id="planChip"></span></div>
@@ -289,7 +292,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 
 <!-- Clubs under 8 members on October 1st, this program year and last. Drawn by
      live.js from live.json's oct1 block, so a dissolved district never shows it. -->
-<section class="wrap sec" id="small8" hidden>
+<section id="small8" hidden>
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>Clubs Not in Good Standing</h2>
       <span class="secchip" id="s8Chip"></span></div>
@@ -305,6 +308,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   </div>
   <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
 </section>
+</div>
 
 <section class="wrap board" id="board">
   <div class="sechead">

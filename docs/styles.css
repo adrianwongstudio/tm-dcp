@@ -752,6 +752,15 @@ th[data-k][aria-sort]{color:var(--ink)}
 .s8 .low{color:var(--red-ink);font-weight:700}
 .s8 .none{color:var(--muted)}
 
+/* two lists side by side; shared rows keep their tables level */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:32px}
+.duo>section{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+.duo>section[hidden],.duo:not(:has(>section:not([hidden]))){display:none}
+.duo .dlbar{align-self:start}
+.duo .s8 th,.duo .s8 td{padding:10px 8px}
+.duo .s8wrap{max-height:420px}
+@media (max-width:940px){.duo,.duo>section{display:block}.duo>section+section{margin-top:44px}}
+
 .foot{border-top:1px solid var(--line);margin-top:44px;padding-block:34px;font-size:13px;color:var(--muted)}
 .foot .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 .foot a{color:var(--ink2)}

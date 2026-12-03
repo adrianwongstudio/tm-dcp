@@ -354,5 +354,12 @@
  "Has a club coach": "有分會教練",
  "Club coach: {name}, began {date}": "分會教練：{name}，開始日期 {date}",
  "Club coach": "分會教練",
- "Coach began": "教練開始日期"
+ "Coach began": "教練開始日期",
+ "Dues Renewals": "會費續繳",
+ "Club Officer Lists": "分會幹事名單",
+ "Month": "月份",
+ "Follow up with every club whose renewals are missing, short or new.": "請跟進每個續費缺漏、不足或新成立的分會。",
+ "Follow up with every club whose officer list has not arrived.": "請跟進每個尚未提交幹事名單的分會。",
+ "Follow up with every club that has not submitted its plan.": "請跟進每個尚未提交計畫的分會。",
+ "From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.": "資料來自 Toastmasters 每日報告，每週日儲存。選擇任一分會查看完整紀錄。"
 }

@@ -1,8 +1,9 @@
-import {drawYearTable} from './clubtable.js?v=c5c19408d0';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=c5c19408d0';
-import {LOC} from './lang.js?v=c5c19408d0';
-import {drawSmall} from './smallclubs.js?v=c5c19408d0';
-import {dprefix} from './workbooks.js?v=c5c19408d0';
+import {drawYearTable} from './clubtable.js?v=8f2bb9da7f';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=8f2bb9da7f';
+import {LOC} from './lang.js?v=8f2bb9da7f';
+import {drawStanding} from './standing.js?v=8f2bb9da7f';
+import {drawSmall} from './smallclubs.js?v=8f2bb9da7f';
+import {dprefix} from './workbooks.js?v=8f2bb9da7f';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -63,6 +64,7 @@ export function drawLive(){
       <div class="barval">${cnt[k]}</div></div>`;}).join('');
 
   drawSmall();
+  drawStanding();
   $('lvXlsx').href=`d/${S.did}/inyear.xlsx`;
   $('lvXlsx').setAttribute('download',`${dprefix()}_InYear_${L.py}.xlsx`);
   $('lvXlsxMeta').textContent=T('Excel workbook · {clubs} clubs · snapshot {date}',

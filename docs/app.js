@@ -1,15 +1,15 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=c5c19408d0';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=c5c19408d0';
-import {drawYearTable, setYear} from './js/clubtable.js?v=c5c19408d0';
-import {wireContact} from './js/contact.js?v=c5c19408d0';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=c5c19408d0';
-import {openAskedClub} from './js/detail.js?v=c5c19408d0';
-import {DKEY, buildDistrictNav, pickDistrict} from './js/district.js?v=c5c19408d0';
-import {wireHistory} from './js/explorer.js?v=c5c19408d0';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=c5c19408d0';
-import {drawLive} from './js/live.js?v=c5c19408d0';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=c5c19408d0';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=c5c19408d0';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=8f2bb9da7f';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=8f2bb9da7f';
+import {drawYearTable, setYear} from './js/clubtable.js?v=8f2bb9da7f';
+import {wireContact} from './js/contact.js?v=8f2bb9da7f';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=8f2bb9da7f';
+import {openAskedClub} from './js/detail.js?v=8f2bb9da7f';
+import {DKEY, buildDistrictNav, pickDistrict} from './js/district.js?v=8f2bb9da7f';
+import {wireHistory} from './js/explorer.js?v=8f2bb9da7f';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=8f2bb9da7f';
+import {drawLive} from './js/live.js?v=8f2bb9da7f';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=8f2bb9da7f';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=8f2bb9da7f';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands
@@ -180,6 +180,8 @@ async function boot(){
   // before either document draws, so every name is drawn with its mark
   if(meta.vc) S.coaches=await fetch(`d/${did}/coaches.json?v=${meta.vc}`).then(r=>r.json())
     .catch(e=>{console.error('coaches failed to load',e);return {};});
+  if(meta.vs&&!meta.gone) S.standing=await fetch(`d/${did}/standing.json?v=${meta.vs}`).then(r=>r.json())
+    .catch(e=>{console.error('standing failed to load',e);return null;});
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
   if(meta.gone) showGone(meta); else loadLive(`d/${did}/live.json${v(meta.v)}`);

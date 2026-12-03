@@ -354,5 +354,12 @@
  "Has a club coach": "لدى النادي مدرب",
  "Club coach: {name}, began {date}": "مدرب النادي: {name}، بدأ في {date}",
  "Club coach": "مدرب النادي",
- "Coach began": "بدأ المدرب"
+ "Coach began": "بدأ المدرب",
+ "Dues Renewals": "تجديد الرسوم",
+ "Club Officer Lists": "قوائم مسؤولي الأندية",
+ "Month": "الشهر",
+ "Follow up with every club whose renewals are missing, short or new.": "تابع كل نادٍ تجديداته مفقودة أو ناقصة أو جديدة.",
+ "Follow up with every club whose officer list has not arrived.": "تابع كل نادٍ لم تصل قائمة مسؤوليه.",
+ "Follow up with every club that has not submitted its plan.": "تابع كل نادٍ لم يقدّم خطته.",
+ "From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.": "من تقارير Toastmasters اليومية، تُحفظ كل يوم أحد. اختر أي نادٍ لعرض سجله الكامل."
 }

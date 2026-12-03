@@ -354,5 +354,12 @@
  "Has a club coach": "有俱乐部教练",
  "Club coach: {name}, began {date}": "俱乐部教练：{name}，开始日期 {date}",
  "Club coach": "俱乐部教练",
- "Coach began": "教练开始日期"
+ "Coach began": "教练开始日期",
+ "Dues Renewals": "会费续缴",
+ "Club Officer Lists": "俱乐部干事名单",
+ "Month": "月份",
+ "Follow up with every club whose renewals are missing, short or new.": "请跟进每个续费缺失、不足或新成立的俱乐部。",
+ "Follow up with every club whose officer list has not arrived.": "请跟进每个尚未提交干事名单的俱乐部。",
+ "Follow up with every club that has not submitted its plan.": "请跟进每个尚未提交计划的俱乐部。",
+ "From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.": "数据来自 Toastmasters 每日报告，每周日保存。选择任一俱乐部查看完整记录。"
 }

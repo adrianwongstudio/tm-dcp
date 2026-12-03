@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=c5c19408d0';
-import {openDetail, openLiveDetail} from './detail.js?v=c5c19408d0';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c5c19408d0';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=8f2bb9da7f';
+import {openDetail, openLiveDetail} from './detail.js?v=8f2bb9da7f';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=8f2bb9da7f';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -8,6 +8,14 @@ import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=c5c19408d0';
    that report. */
 const cell=(n,limit)=>n==null?'<td class="num none">—</td>'
   :`<td class="num${n<limit?' low':''}">${n}</td>`;
+
+/* The open year first, as the club search does; a club that has left the live
+   roster has only its finished years to open. */
+export function openClub(n){
+  if(S.l.clubs.some(c=>c.n===n)) return openLiveDetail(n);
+  const i=(S.d.clubs||[]).findIndex(c=>c.n===n);
+  if(i>=0) openDetail(i);
+}
 
 export function drawSmall(){
   const o=S.l.oct1, sec=$('small8');
@@ -19,13 +27,7 @@ export function drawSmall(){
     <th class="num">${esc(T('Oct 1st {y}',{y:y0}))}</th><th class="num">${esc(T('Oct 1st {y}',{y:y1}))}</th></tr></thead>
     <tbody>${o.clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td>${esc(c.m)}${coachMark(c.n)}</td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
       ${cell(c.c[0],o.limit)}${cell(c.c[1],o.limit)}</tr>`).join('')}</tbody>`;
-  $('s8Table').querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>{
-    // the open year first, as the club search does; a club that has left the
-    // live roster has only its finished years to open
-    const n=tr.dataset.n;
-    if(S.l.clubs.some(c=>c.n===n)) return openLiveDetail(n);
-    const i=(S.d.clubs||[]).findIndex(c=>c.n===n);
-    if(i>=0) openDetail(i);};});
+  $('s8Table').querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>openClub(tr.dataset.n);});
   $('s8Xlsx').onclick=()=>saveBlob(smallXlsx(o),`${dprefix()}_Under8_Oct1_${y0}.xlsx`,
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }

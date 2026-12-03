@@ -48,6 +48,10 @@ jobs:
         continue-on-error: true
         run: uv run python scripts/coaches.py
 
+      - name: Refresh dues, officer list and success plan status
+        continue-on-error: true
+        run: uv run python scripts/standing.py
+
       - name: Rebuild every district's open year
         run: uv run python scripts/build_all.py
 

@@ -24,6 +24,7 @@ there, and the site remembers the last district you chose.
       d/<id>/inyear.xlsx               the area-director workbook
       d/<id>/geo.json                  where each club meets, monthly
       d/<id>/coaches.json              pending club coaches, weekly
+      d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 29 MB in the repo, of which a visitor downloads one —
@@ -91,6 +92,7 @@ pages hide the four retrospective sections and say why.
       clublocs.py         the only thing that talks to the Find a Club API
       coaches.py          every current district -> coaches.json, weekly
       build_geo.py        every current district -> geo.json, monthly
+      standing.py         every current district -> standing.json, weekly
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
       crosslink.py        each club's other districts, and the scores it brought
@@ -166,6 +168,7 @@ Scripts resolve paths from this folder, so the working directory is free.
 
     uv run scripts/districts.py          # the district list
     uv run scripts/coaches.py            # club coaches, before the workbooks
+    uv run scripts/standing.py           # dues, officer lists, success plan
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
     uv run scripts/crosslink.py          # after a full build, before stamping
@@ -182,6 +185,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_build_geo.py
     uv run scripts/test_check_fresh.py
     uv run scripts/test_coaches.py
+    uv run scripts/test_standing.py
 
     uv run playwright install chromium   # once per machine
     uv run tests/browser_test.py         # the site in a real browser
@@ -233,6 +237,14 @@ coach and the begin date. It is today's coach, whichever year is on screen.
 it cross-origin. A district whose fetch fails keeps last week's file. Every
 downloaded workbook carries the coach and begin date, so `coaches.py` runs before
 `build_all.py`.
+
+## Clubs to chase
+
+Three tables sit above *Clubs Not in Good Standing*: October dues (renewals not
+here, new club, low), July and January officer lists not here, and Club Success
+Plans not submitted. `standing.py` saves them from the Toastmasters daily
+reports in the Sunday refresh. April dues is left out until the April 2027
+report opens; add its tableID to `REPORTS` then.
 
 ## A club that changed district
 

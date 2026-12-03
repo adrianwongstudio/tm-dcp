@@ -354,5 +354,12 @@
  "Has a club coach": "A un coach de club",
  "Club coach: {name}, began {date}": "Coach du club : {name}, depuis le {date}",
  "Club coach": "Coach du club",
- "Coach began": "Début du coach"
+ "Coach began": "Début du coach",
+ "Dues Renewals": "Renouvellements des cotisations",
+ "Club Officer Lists": "Listes des officiers des clubs",
+ "Month": "Mois",
+ "Follow up with every club whose renewals are missing, short or new.": "Relancez chaque club dont les renouvellements sont absents, insuffisants ou nouveaux.",
+ "Follow up with every club whose officer list has not arrived.": "Relancez chaque club dont la liste des officiers n'est pas arrivée.",
+ "Follow up with every club that has not submitted its plan.": "Relancez chaque club qui n'a pas soumis son plan.",
+ "From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.": "D'après les rapports quotidiens de Toastmasters, enregistrés chaque dimanche. Sélectionnez un club pour voir sa fiche complète."
 }

@@ -257,13 +257,19 @@ page now formats through the reader's locale. A status the map does not know is
 shown as it arrived. The downloaded workbook keeps the report's own words, so a
 sheet can be read beside the report it came from.
 
-These three table titles are also workbook sheet names, and Excel stops a sheet
-name at 31 characters. `i18n_extract.py --check` fails when a translation of one
-goes over, listed in its `SHEET_KEYS` — keep that in step with `TABLES` in
-`docs/js/standing.js`. The margin is thin: French is already at 31 and 30
-characters. `sheetName()` in `docs/js/workbooks.js` is the backstop, capping
-every sheet name at a word boundary and keeping the names unique so the file
-still opens.
+These three table titles are also workbook sheet names, as is *Below Eight on
+Oct 1* in `docs/js/smallclubs.js`, and Excel stops a sheet name at 31
+characters. `i18n_extract.py --check` fails when a translation of one goes over,
+listed in its `SHEET_KEYS` — keep that in step with `TABLES` in
+`docs/js/standing.js` and the `buildXlsx` call in `docs/js/smallclubs.js`. The
+margin is thin: French is already at 31 and 30 characters on the table titles.
+`sheetName()` in `docs/js/workbooks.js` is the backstop, capping every sheet
+name at a word boundary and keeping the names unique so the file still opens.
+
+`smallclubs.js` uses a short sheet-name key rather than its section heading,
+because *Clubs Below Eight Members* is 38 characters in German and 34 in Arabic.
+The workbooks from `workbooks.js` keep English sheet names deliberately; see
+DESIGN.md.
 
 *Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
 December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol

@@ -69,14 +69,16 @@ def from_js(path):
 # STATUS holds the daily reports' own status wording, which reaches the page
 # through standing.json rather than the markup, so it is invisible to from_js.
 ARRAYS = ("SHORT", "GOAL10", "NUM", "STATUS")
-# The three table titles are also workbook sheet names, and Excel stops a sheet
+# Every workbook sheet name that arrives translated, and Excel stops a sheet
 # name at 31 characters. docs/js/workbooks.js cuts an over-long one at a word
 # boundary so the file still opens, but a name that has to be cut is a name the
-# reader never sees, so it is caught here instead. French leaves no room: two of
-# these are already 30 and 31 characters, so the next rewording of either would
-# go over. Keep this list in step with TABLES in docs/js/standing.js.
+# reader never sees, so it is caught here instead. French leaves no room on the
+# three table titles: two are already 30 and 31 characters, so the next
+# rewording of either would go over. Keep this list in step with TABLES in
+# docs/js/standing.js and the buildXlsx call in docs/js/smallclubs.js.
 SHEET_CAP = 31
-SHEET_KEYS = ("Dues Renewals", "Club Officer Lists", "Club Success Plan")
+SHEET_KEYS = ("Dues Renewals", "Club Officer Lists", "Club Success Plan",
+              "Below Eight on Oct 1")
 
 # config.json's own wording reaches the page through the data documents
 CONFIG_KEYS = ("eyebrow", "title_suffix")

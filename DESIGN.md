@@ -644,7 +644,7 @@ anyone noticing.
 |---|---|---|---|
 | `workbooks.js` | English | English (73 bare `H('…')`, no `T()` at all) | as exported |
 | `standing.js` | **translated** (`T(t.title)`) | translated | month via `LOC()`, status English |
-| `smallclubs.js` | English literal | **translated** (`H(T('…'))`) | numbers only |
+| `smallclubs.js` | **translated** (`T('…')`) | **translated** (`H(T('…'))`) | numbers only |
 
 The original reasoning still holds for `workbooks.js`, and it is the one a
 district officer passes around: Toastmasters' own dashboard exports are in
@@ -653,12 +653,21 @@ limited to 31 characters. The two newer modules were written with `T()` because
 everything else in them went through `T()`, and nobody weighed it against this
 section.
 
-**The sheet-name difference between `standing.js` and `smallclubs.js` is not
-intentional** — one translates and the other does not, for no reason beyond
-which was written first. That is still open. What is no longer open is the
-hazard underneath it, because translating a sheet name is riskier than
-translating a cell: Excel caps a sheet name at 31 characters, rejects
-`: \ / ? * [ ]`, and refuses to open a workbook whose sheet names collide.
+The sheet-name difference between `standing.js` and `smallclubs.js` was not
+intentional — one translated and the other did not, for no reason beyond which
+was written first. **`smallclubs.js` now translates its sheet name too**, so the
+two tables that are read in the reader's own language agree, and `workbooks.js`
+stays English for the reason above: it is the file a district officer passes
+around beside Toastmasters' own English exports.
+
+`smallclubs.js` uses a short key, `Below Eight on Oct 1`, rather than the
+section heading. *Clubs Below Eight Members* runs to **38 characters in German**
+and 34 in Arabic, so reusing that key would have cost the end of the name in two
+languages — the gate below catches exactly that, and did.
+
+Translating a sheet name is riskier than translating a cell: Excel caps a sheet
+name at 31 characters, rejects `: \ / ? * [ ]`, and refuses to open a workbook
+whose sheet names collide.
 
 Both ends of that are now guarded.
 
@@ -668,22 +677,25 @@ Both ends of that are now guarded.
   clipped phrase rather than a misspelling — and makes the names unique. The
   `.slice(0, 31)` that used to sit at the `standing.js` call site is gone, so
   there is one rule and not two.
-- `scripts/i18n_extract.py --check` **fails** when a translation of one of the
-  three table titles exceeds 31 characters. This is the layer that matters: a
-  name the runtime has to cut is a name the reader never sees, so it should be
-  caught before it ships, not repaired afterwards.
+- `scripts/i18n_extract.py --check` **fails** when a translation of any
+  translated sheet name exceeds 31 characters — the three table titles and
+  `smallclubs.js`'s own. This is the layer that matters: a name the runtime has
+  to cut is a name the reader never sees, so it should be caught before it
+  ships, not repaired afterwards.
 
 The margin was thinner than it looked. French *Renouvellements des cotisations*
 is **exactly 31** and *Listes des officiers des clubs* is 30, so either one
-being reworded would have gone over. `SHEET_KEYS` in `i18n_extract.py` has to
-be kept in step with `TABLES` in `standing.js`.
+being reworded would have gone over. `SHEET_KEYS` in `i18n_extract.py` has to be
+kept in step with `TABLES` in `standing.js` and the `buildXlsx` call in
+`smallclubs.js`.
 
 Separately, in `standing.js` the **status column stays in the report's own
 English** even though its headers are translated, so that a downloaded sheet can
 be read beside the report it came from; the on-screen table translates it.
 
-If the translate-or-not question is settled, it should be settled in one
-direction across all three modules, and this table updated.
+If `workbooks.js` is ever brought in line too, the same two rules apply: register
+its sheet names in `SHEET_KEYS` and keep them short enough that no language has
+to be cut. Update this table with it.
 
 ---
 

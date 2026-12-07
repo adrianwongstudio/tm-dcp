@@ -1,5 +1,5 @@
-import {$, T, esc, shortYr} from './core.js?v=989a2552f7';
-import {boardUrl} from './lang.js?v=989a2552f7';
+import {$, T, esc, shortYr} from './core.js?v=3758ea3a25';
+import {boardUrl} from './lang.js?v=3758ea3a25';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the

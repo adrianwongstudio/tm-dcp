@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=43b57ee8b1';
-import {openDetail, openLiveDetail} from './detail.js?v=43b57ee8b1';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=43b57ee8b1';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=989a2552f7';
+import {openDetail, openLiveDetail} from './detail.js?v=989a2552f7';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=989a2552f7';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for

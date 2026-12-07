@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=43b57ee8b1';
-import {openLiveDetail} from './detail.js?v=43b57ee8b1';
-import {LOC} from './lang.js?v=43b57ee8b1';
+import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=989a2552f7';
+import {openLiveDetail} from './detail.js?v=989a2552f7';
+import {LOC} from './lang.js?v=989a2552f7';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third

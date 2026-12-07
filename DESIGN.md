@@ -14,6 +14,16 @@ Type and colour follow the **Toastmasters International Brand Manual**. The
 manual governs the brand but says nothing about status, so the board's
 traffic-light reading is the one place the design keeps colours of its own.
 
+## The brand is locked
+
+`tests/brand_test.py` runs on every pull request. It fails on a colour that is
+not on its approved list or is written outside a token, a font other than the
+two brand faces and their fallbacks, text under the contrast bar in either
+theme, or a missing website disclaimer (manual p.37, in the footer).
+
+Do not edit the approved list to make a change pass. A new entry needs the
+manual page, or the status or contrast reason, that justifies it.
+
 ---
 
 ## The five rules
@@ -25,9 +35,8 @@ traffic-light reading is the one place the design keeps colours of its own.
    decoration. The traffic lights carry status and nothing else.
 3. **Spend colour where it decides something.** A pip, a bar, a badge, an
    urgency chip. Not on numerals, dates, arrows and icons all at once.
-4. **Mono carries numbers and IDs.** Words and dates go to the sans, set with
-   tabular figures. Never switch to mono partway through a sentence. A
-   right-aligned two-word mono label that wraps is the worst case.
+4. **Figures line up.** Numbers are Source Sans 3 with tabular figures. There
+   is no monospace face.
 5. **Every text colour clears 4.5:1** (3:1 for large text) against the surface
    it actually sits on, in both themes, including the surface a row takes on
    hover. This outranks any value in this document.
@@ -57,35 +66,33 @@ derived from them.
 
 | Token | Light | Dark | Job |
 |---|---|---|---|
-| `--paper` | `#F6F7F7` | `#00121C` | page ground; wide-table rows |
-| `--sunk` | `#F0F1F1` | `#001622` | inset surface; the pinned mobile rail |
-| `--card` | `#FFFFFF` | `#001B2A` | raised surface: panels, cards, table headers |
-| `--line` | `#D0D5D4` | `rgba(255,255,255,.10)` | hairline |
-| `--line-soft` | `#E5E8E8` | `rgba(255,255,255,.06)` | row separators |
-| `--ink` | `#004165` | `#F5F6F6` | headings, numerals, primary text |
-| `--ink2` | `#3B6980` | `#BEC5C4` | body, deck, column labels |
-| `--muted` | `#477085` | `#A9B2B1` | metadata, captions |
+| `--paper` | `#F5F5F5` | `#004165` | page ground; wide-table rows |
+| `--sunk` | `#F0F1F1` | `#003451` | inset surface; the pinned mobile rail |
+| `--card` | `#FFFFFF` | `#00395A` | raised surface: panels, cards, table headers |
+| `--line` | `#D0D5D4` | `rgba(255,255,255,.18)` | hairline |
+| `--line-soft` | `#E5E8E8` | `rgba(255,255,255,.10)` | row separators |
+| `--ink` | `#004165` | `#FFFFFF` | headings, numerals, primary text |
+| `--ink2` | `#3B6980` | `#D4D8D8` | body, deck, column labels |
+| `--muted` | `#477085` | `#BEC5C4` | metadata, captions |
 | `--ink4` | `#4D7286` | `#A9B2B1` | the quietest tier: club numbers, window names |
 
-Light neutrals are tints of Cool Gray; the light ink tiers are Loyal Blue
-lightened, not grey. The dark grounds are Loyal Blue taken almost to black, so
-the two themes are the same two hues at opposite ends.
+The light page is Fair Gray (p.18) and the light ink tiers are Loyal Blue
+lightened. The dark page is Loyal Blue itself, with every surface on it a shade
+darker, so the page ground is the hardest case for light text and measuring
+there covers the rest.
 
-The **sunk** surface sets `--ink4`, not the page ground. It is the quietest
-tier and sits in the densest place, so it has the least headroom of any ink.
-`#4E7488` measured 4.684:1 on `--paper` and 5.027:1 on `--card` but failed at
-**4.442:1** on `--sunk`, the current-year table's ground, where it sets 184
-club numbers just under the bar. It is now
-`#4D7286`: 4.811 on `--paper`, 5.164 on `--card`, 4.563 on `--sunk`. Measure
-it against all three, and against the hover surface, when you retune it.
+**The masthead is Loyal Blue in both themes** (p.15: primaries carry the large
+areas). `.mast` redefines the tokens its controls already read, and uses Happy
+Yellow for hover and focus, since maroon does not show on blue.
 
 ### Brand as interface
 
 | Token | Light | Dark | Job |
 |---|---|---|---|
 | `--maroon` | `#772432` | `#772432` | **fill only**, always with white text |
-| `--maroon-ink` | `#772432` | `#B4878E` | the brand as type: links, eyebrow, disclosure trigger, hero italic |
-| `--maroon-wash` | 10% | 14% | active nav item |
+| `--maroon-edge` | `#772432` | white 55% | the edge that gives a maroon button a shape on blue |
+| `--maroon-ink` | `#772432` | `#D6BDC1` | the brand as type: links, eyebrow, disclosure trigger, hero emphasis |
+| `--maroon-wash` | maroon 10% | black 22% | tinted ground |
 | `--maroon-rule` | 45% | 50% | disclosure underline and panel edge |
 
 **Never write `--maroon` into a `color:`.** Three places in `app.js` did and
@@ -106,7 +113,7 @@ fifth value.
 |---|---|---|---|
 | 5–10 goals | `--green` `#46B583` | `--green-on` `#062015` | `#1F6E4C` / `#7FD3AB` |
 | 3–4 goals | `--amber` `#F2DF74` | `--amber-on` `#1E1403` | `#7A5405` / `#F2DF74` |
-| 0–2 goals | `--red` `#CA4B44` | `--red-on` `#FFFFFF` | `#A33128` / `#EE8B84` |
+| 0–2 goals | `--red` `#CA4B44` | `--red-on` `#FFFFFF` | `#A33128` / `#F5ABA6` |
 
 The **fills are identical in both themes**: one hue per status, and only
 lightness moves, so the two themes read as one product. Amber never takes
@@ -117,8 +124,8 @@ near-white track, so on paper every status fill carries a hairline
 `--fill-edge` (`rgba(0,0,0,.45)`) as an inset ring. It is barely visible on
 green and red and is what gives the yellow a shape. A bounded
 component satisfies WCAG 1.4.11 through its boundary: the edge measures 3.2:1
-against the yellow and 3.8:1 against the track. In dark the same fills sit at
-13:1 on the ink ground, so `--fill-edge` is `transparent` there.
+against the yellow and 3.8:1 against the track. On Loyal Blue the red and
+neutral fills fall under 3:1, so dark takes a light `--fill-edge`.
 
 Green and red are functional colours, not brand ones. The traffic-light
 reading needs the three to stay distinct from each other and from True
@@ -155,15 +162,12 @@ use of colour and the worst case for red-green colour blindness.
 ## Type
 
 Gotham and Myriad Pro are licensed, so the board uses the manual's own free
-alternates: **Montserrat** for headings and **Source Sans 3** for body, with
-Arial and Segoe UI, the manual's tertiary faces, behind them in the stack.
-**IBM Plex Mono** carries tabular figures and club numbers; the manual does not
-govern monospace. All three are served from `docs/fonts/` (Montserrat and
-Source Sans 3 as single variable files, Plex Mono in the two weights the
-figures use) and declared by `@font-face` at the top of `styles.css`. A board
-opened on a conference floor should not wait on a third-party handshake before
-any type appears, and the files carry the Latin Extended and Vietnamese ranges
-the club names need. `index.html` preloads the two the first screen is set in.
+alternates: **Montserrat** for headings and **Source Sans 3** for everything
+else (p.23-25), with Segoe UI and Arial, the manual's tertiary faces, behind
+them. Both are single variable files served from `docs/fonts/` and declared at
+the top of `styles.css`, so no type waits on a third party, and they carry the
+Latin Extended and Vietnamese ranges the club names need. Neither is
+synthesised into an italic: the manual forbids altering the faces.
 
 | Role | Desktop | Mobile (≤768px) |
 |---|---|---|
@@ -173,8 +177,8 @@ the club names need. `index.html` preloads the two the first screen is set in.
 | Instruction line | Source Sans 3 19px / 1.5, `--ink`, max 88ch | 18px |
 | Deck | 18px / 1.6, `--ink2`, max 62ch | 17px |
 | Body, table | 14–16px / 1.55 | 16px |
-| Metadata | IBM Plex Mono 11–13px | — |
-| Column label | IBM Plex Mono 11px, `.1em`, uppercase | — |
+| Metadata | Source Sans 3 11–13px | — |
+| Column label | Source Sans 3 11px, `.1em`, uppercase | — |
 
 Montserrat is loaded at 500/600/700/800 and Source Sans 3 at 400–700; anything
 else gets synthesised, which is visible at 33px.
@@ -292,7 +296,7 @@ and does nothing.
 
 ### Hero
 
-Two columns, `minmax(0,1fr) 400px`, gap 64px, stacking under 980px. Left: mono
+Two columns, `minmax(0,1fr) 400px`, gap 64px, stacking under 980px. Left: 
 eyebrow in `--maroon-ink`, headline with the second line in `<em>` (the closing
 period stays outside the em in `--ink`), deck, the update note, then a legend
 of three dots. Right: the router card, four rows of `64px 1fr`, each with a
@@ -303,7 +307,7 @@ an anchor to the section it names.
 
 Under the deck, above the traffic-light legend, 14px: the cadence in
 `--maroon-ink`, the *Next Update* label in `--muted`, the moment itself in
-mono: **"New data every Sunday · Next Update Sun 18 Oct, 9:00 AM PDT"**. The
+: **"New data every Sunday · Next Update Sun 18 Oct, 9:00 AM PDT"**. The
 cadence is the second phrase in the hero to take the headline's maroon. Rule 2
 holds everywhere a reader can click, and the hero is where the page is allowed
 to speak rather than offer. The in-year heading says when the data was taken
@@ -348,14 +352,14 @@ An empty cadence drops the line altogether.
 </div>
 ```
 
-The chip is mono 12px `--muted` and is filled from the data, not the markup, so
+The chip is 12px `--muted` and is filled from the data, not the markup, so
 it follows the year in view. The disclosure is a native `<details>`, so it works
 with JS off, and a `beforeprint` handler opens every one for a print, closing
 afterwards only the ones it opened.
 
 The two live sections carry the snapshot date **in the heading** rather than
 only in a footnote: `<span class="updated">(data as of <b>date</b>)</span>` at
-17px, the date itself in mono `--red-ink`. It says *data as of* because the
+17px, the date itself in `--ink`. It says *data as of* because the
 date is Toastmasters', not ours. The dashboard's export carries its own `As of`
 line and publishes about a day behind, so a board built on the 11th reads
 `Oct 10, 2026`, which looked like a stale build under *updated*. The hero's
@@ -363,7 +367,7 @@ update note says when the page itself next moves, and the two must not be
 confused. `asofText()` formats the date from `asof_iso` in the reader's
 locale, like every other date on the page. It sits in the heading because the
 first question about a live board is how old it is. The Current Year repeats
-the same date inside its instruction line (`#cyAsof`, mono, sized to the
+the same date inside its instruction line (`#cyAsof`, sized to the
 sentence around it) so the sentence stays true on its own.
 
 `.sechead.withctl` is the variant that puts controls on the heading row: the
@@ -376,12 +380,12 @@ Six columns, `table-layout: fixed`, widths on the header cells rather than a
 
 | # | Column | Width | Treatment |
 |---|---|---|---|
-| 1 | Club | 250px | name 15px/700 clamped to two lines; number under it in mono 11px `--ink4`, with the plan flag beside it |
-| 2 | Div | 56px | mono 14px, **14px left indent** — without it a wrapped name reads as touching the letter |
-| 3 | Score | 96px | right; value 19px/800 **`--ink`**, `/10` in mono `--ink4` |
+| 1 | Club | 250px | name 15px/700 clamped to two lines; number under it in 11px `--ink4`, with the plan flag beside it |
+| 2 | Div | 56px | 14px, **14px left indent** — without it a wrapped name reads as touching the letter |
+| 3 | Score | 96px | right; value 19px/800 **`--ink`**, `/10` in `--ink4` |
 | 4 | Ten goals | 210px | ten 13px pips, gap 3, `padding-left: 24px` |
 | 5 | Members | 128px | right; count 15px `--ink`, delta in a fixed 22px box, status ink |
-| 6 | Next deadline | 1fr | right; urgency chip **only inside 30 days**, then date in mono, then window name in a 150px box |
+| 6 | Next deadline | 1fr | right; urgency chip **only inside 30 days**, then date in , then window name in a 150px box |
 
 Rows are 56px on `--paper` with the header raised on `--card`; at the old 76px a
 screen held half as many clubs. No zebra striping. The whole row opens the
@@ -402,7 +406,7 @@ load-bearing, since the date beside it already names the deadline. At **1190px**
 the six fixed columns cannot fit at all, so the table drops to `table-layout:
 auto` with a pinned club column while the page around it stays desktop.
 
-Footer: pip legend left, `N of N clubs · snapshot <date>` right in mono `--ink4`.
+Footer: pip legend left, `N of N clubs · snapshot <date>` right in `--ink4`.
 
 ### Area cards
 
@@ -415,7 +419,7 @@ balancing fills greedily: four cards across three columns lands 2-2-0 and
 empties the third, where two columns land 2-2 and fill both. Drops to 2 under
 1024px and 1 under 640px.
 
-Card: `--card`, hairline, radius 5, `12px 13px`, mono 10px area label with a
+Card: `--card`, hairline, radius 5, `12px 13px`, 10px area label with a
 borderless download button pushed to its right. Each club row is a 20px circular
 badge (status fill + status ink + the `--fill-edge` ring) beside the name in
 `--ink`. The badge carries the colour and the name carries the ink. Clubs rank from most
@@ -454,7 +458,7 @@ Both wide tables carry `.stick`. **Pin the cell, not the table:**
   rather than a rendering fault.
 - 220px from 1190px down, narrowing to 150px at 768px, where the name wraps to
   two lines rather than truncating and rows go to 54px
-- under the name, mono 11px carrying division/area
+- under the name, 11px carrying division/area
 - year columns 72px (64px under 480px), values 16px tabular
 
 The five-year table orders its **year columns newest-first** below 768px, so the
@@ -504,7 +508,7 @@ fixed sentence about what the data shows cannot be true on all of them.
 **Said in words.** A chevron on the wordmark was too quiet for a first-time
 reader, so *Change district* sits beside the utilities in words. The
 membership figures down an area card are labelled *Members*. The snapshot date
-is a fact, not a warning, so it is `--ink` in the sans, not red in the mono.
+is a fact, not a warning, so it is `--ink`, not red.
 
 ---
 
@@ -718,7 +722,7 @@ Required before shipping any new coloured label, in **both** themes:
 
 Both themes report **zero failures** as shipped. Where a brand value cannot
 clear the bar as type, it is replaced by a tint of the same hue (`--maroon-ink`
-in dark) or kept to fills only. The one functional colour a shade off its
+in dark) or kept to fills only. `brand_test.py` runs this audit. The one functional colour a shade off its
 handoff is `--red`: white on `#D2564F` measures 4.08:1, and the lamps carrying
 it are small bold type, not large.
 
@@ -785,7 +789,7 @@ versions from the index it has already loaded.
 The trace (`spark()` in `core.js`) is the line of goals met per year, a dotted
 rule at the 5-goal mark, labelled with a bold `5` in full ink on the leading edge (muted, regular figures are the data; the bold one is the reference), and the goal count above each year's
 point, so a reader sees where the club stood without hovering. The last point
-takes the status colour; the numbers are muted mono type.
+takes the status colour; the numbers are muted type.
 
 ## Division standings drill-down
 

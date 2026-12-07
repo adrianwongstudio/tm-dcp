@@ -489,6 +489,16 @@ def test_nav_collapses_before_phone_width(browser, base):
     page.close()
 
 
+def test_phone_bar_is_one_row(browser, base):
+    for lang in ("en", "ar"):
+        page = open_page(browser, f"{base}/?d=21&lang={lang}", [], viewport={"width": 375, "height": 800})
+        middles = page.eval_on_selector_all(
+            ".brandmark,.distpick,.langpick,.themetoggle,.menubtn",
+            "els => els.map(e => { const r = e.getBoundingClientRect(); return Math.round(r.y + r.height / 2) })")
+        check(f"{lang}: the phone bar keeps one row", len(set(middles)), 1)
+        page.close()
+
+
 def test_phone_menu(browser, base):
     page = open_page(browser, f"{base}/?d=21", [], viewport={"width": 390, "height": 800})
     btn = page.locator("#menubtn")
@@ -562,7 +572,8 @@ def main():
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
-                      test_phone_menu, test_trend_percentages, test_language, test_district_paths):
+                      test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
+                      test_language, test_district_paths):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

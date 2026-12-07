@@ -169,9 +169,15 @@ body,body *{font-variant-numeric:tabular-nums!important}
      button on one row. The nav and the other utilities fold under it, so the
      wrappers around them dissolve and every control becomes a flex item of
      the bar, ordered by hand. */
-  .mast .wrap{padding-block:12px;flex-wrap:wrap;gap:8px}
+  .mast .wrap{padding-block:12px;flex-wrap:wrap;gap:6px}
   .mastright,.mastutil{display:contents}
-  .brandmark{margin-inline-end:auto}
+  .brandmark{gap:8px}
+  .brandname{font-size:18px}
+  /* The district pill keeps one tap but drops its words: a chevron beside
+     the district it switches. The select still carries the name. */
+  .distpick{margin-inline-end:auto}
+  .mast .distbtn{width:28px;height:28px;padding:0;justify-content:center}
+  .mast .distbtn span{display:none}
   .distpick{order:1}.langpick{order:2}.themetoggle{order:3}.menubtn{display:grid;order:4}
   .langbtn #langLabel{display:none}
   .mast .mastnav,.mast .contactbtn{display:none}

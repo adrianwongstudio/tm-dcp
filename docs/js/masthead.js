@@ -1,7 +1,8 @@
-import {SHORT, TARGETS} from './charts.js?v=61cea646e4';
-import {$, S, T, esc} from './core.js?v=61cea646e4';
-import {LOC} from './lang.js?v=61cea646e4';
-import {retileMap} from './map.js?v=61cea646e4';
+import {SHORT, TARGETS} from './charts.js?v=311205d54a';
+import {$, S, T, esc} from './core.js?v=311205d54a';
+import {dName} from './district.js?v=311205d54a';
+import {LOC} from './lang.js?v=311205d54a';
+import {retileMap} from './map.js?v=311205d54a';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -91,9 +92,8 @@ export function applySiteConfig(d){
   if(s.eyebrow) S.eyebrow=s.eyebrow;
   setEyebrow();
   setUpdateNote(s);
-  document.title=`${name||T('Club Health')} \u2014 ${T(s.title_suffix||'Toastmasters Distinguished Status')}`;
-  if(name){ set('footSource',el=>el.textContent=
-    /^District\s+\S+$/.test(name)?T('District {n}',{n:name.split(/\s+/)[1]}):name); }
+  document.title=`${dName(name)||T('Club Health')} \u2014 ${T(s.title_suffix||'Toastmasters Distinguished Status')}`;
+  if(name) set('footSource',el=>el.textContent=dName(name));
   ['footRepo','navData'].forEach(id=>{ if(s.repo_url) set(id,el=>el.href=s.repo_url); });
   set('footDash',el=>{ if(d.district_id) el.href=`https://dashboards.toastmasters.org/District.aspx?id=${d.district_id}`; });
 }
@@ -171,7 +171,7 @@ export function setOpenYearRouter(){
       rows.filter(g=>g[j]!=null&&g[j]>=TARGETS[j]).length/rows.length*100));
     const rg=$('rGap'); if(rg) rg.innerHTML=Math.round(worst)+'<u>%</u>';
   }
-  const ry=$('rYears'); if(ry) ry.innerHTML='1<u>yr</u>';
+  const ry=$('rYears'); if(ry) ry.innerHTML=`1<u>${esc(T('yr'))}</u>`;
 }
 
 export function setYearPhrase(){

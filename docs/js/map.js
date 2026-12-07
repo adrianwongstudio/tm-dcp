@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=61cea646e4';
-import {openLiveDetail} from './detail.js?v=61cea646e4';
-import {LOC} from './lang.js?v=61cea646e4';
+import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=311205d54a';
+import {openLiveDetail} from './detail.js?v=311205d54a';
+import {LOC} from './lang.js?v=311205d54a';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -338,7 +338,7 @@ export function drawMap(){
   const sec=$('map');
   if(!sec||!S.geo||!(S.geo.clubs||[]).length){drawUnplacedOnly();return;}
   if(typeof L==='undefined'||!L.markerClusterGroup){
-    standDownMap(T('The map could not load in this browser. Every club on it is also in Every Club, Year by Year below.'));
+    standDownMap(T('The map could not load in this browser. Every club on it is also in the club table above.'));
     return;
   }
 
@@ -347,8 +347,9 @@ export function drawMap(){
   // measures zero — which draws one tile in the top corner and nothing else.
   // So the section is unhidden first and the map created after.
   if(!S.map){
-    S.map=L.map('mpCanvas',{scrollWheelZoom:false,worldCopyJump:true})
+    S.map=L.map('mpCanvas',{scrollWheelZoom:false,worldCopyJump:true,zoomControl:false})
       .setView([20,0],2);
+    L.control.zoom({zoomInTitle:T('Zoom in'),zoomOutTitle:T('Zoom out')}).addTo(S.map);
     // Scroll belongs to the page until a reader has chosen the map; a board
     // is read by scrolling past it far more often than by zooming it.
     S.map.on('click',()=>S.map.scrollWheelZoom.enable());

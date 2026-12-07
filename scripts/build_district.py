@@ -211,6 +211,7 @@ def write(district):
         names.update({c["n"]: c["m"] for c in live["clubs"]})
         live["oct1"] = oct1.build(district, live["py"], names)
         live["divgoals"] = dashboards.division_goals(district)
+        live["distgoals"] = dashboards.district_goals(district)
         with open(live_path, "w", encoding="utf-8") as fh:
             json.dump(live, fh, separators=(",", ":"))
     else:

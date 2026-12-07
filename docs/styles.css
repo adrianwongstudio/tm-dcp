@@ -669,6 +669,25 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .livegrid{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:start}
 @media (max-width:940px){.livegrid{grid-template-columns:1fr}}
 
+/* District recognition goals: one bar per measure, one tick per level. */
+#distGoals{margin-top:18px}
+.dgrow{margin-bottom:18px}
+.dghead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:6px}
+.dghead small{color:var(--muted);margin-inline-start:.5em}
+.dghead b{color:var(--ink)}
+.dgtrack{position:relative;height:12px;background:var(--line-soft);border-radius:6px;margin-inline-end:4px}
+.dgfill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink);border-radius:6px}
+.dgmark{position:absolute;inset-block:-4px;width:4px;margin-inline-start:-2px;border-radius:2px}
+.dgkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:9px}
+.dgkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
+.dgkey b{color:var(--ink)}
+#distGoals [data-l="0"]{background:var(--control-edge)}
+#distGoals [data-l="1"]{background:var(--amber);box-shadow:0 0 0 1px var(--fill-edge)}
+#distGoals [data-l="2"]{background:var(--maroon-ink)}
+#distGoals [data-l="3"]{background:var(--green)}
+.dgasof{font-size:12px;color:var(--muted);margin:0}
+#distGoals + .tally{margin-top:22px}
+
 .dl{display:flex;flex-direction:column}
 .dlrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
   padding:13px 0;border-bottom:1px solid var(--line)}

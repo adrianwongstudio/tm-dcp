@@ -375,6 +375,17 @@ sentence around it) so the sentence stays true on its own.
 `.sechead.withctl` is the variant that puts controls on the heading row: the
 heading block left, a `flex-wrap: nowrap` toolbar right (wrapping under 1080px).
 
+### District recognition goals
+
+First thing under *The Year in Progress*: one card, three bars (paid clubs,
+membership payments, Distinguished clubs), each running to the Smedley goal
+with a tick per level. The bar is `--ink`; the ticks are `--control-edge`,
+`--amber`, `--maroon-ink` and `--green`, and the key under each bar names the
+level and its target, so colour never carries it alone. Figures and goals are
+Toastmasters' district page as published, with its own snapshot date. The
+qualifying requirements (Item 1490) cannot be read from it, and the caption
+says so.
+
 ### The current-year table
 
 Six columns, `table-layout: fixed`, widths on the header cells rather than a

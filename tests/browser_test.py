@@ -546,6 +546,17 @@ def test_language(browser, base):
     page.close()
 
 
+def test_district_goals(browser, base):
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    card = page.locator("#distGoals")
+    card.wait_for(state="visible")
+    check("three district goals are drawn", card.locator(".dgrow").count(), 3)
+    check("each goal marks four levels", card.locator(".dgmark").count(), 12)
+    check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
+          "Distinguished 175 Select 179 President's 182 Smedley 187".split())
+    page.close()
+
+
 def test_district_paths(browser, base):
     problems = []
     page = open_page(browser, f"{base}/?d=999", problems)
@@ -573,7 +584,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_paths):
+                      test_language, test_district_goals, test_district_paths):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

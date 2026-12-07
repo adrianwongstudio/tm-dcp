@@ -66,8 +66,8 @@ derived from them.
 
 | Token | Light | Dark | Job |
 |---|---|---|---|
-| `--paper` | `#F5F5F5` | `#004165` | page ground; wide-table rows |
-| `--sunk` | `#F0F1F1` | `#003451` | inset surface; the pinned mobile rail |
+| `--paper` | `#F5F5F5` | `#000000` | page ground; wide-table rows |
+| `--sunk` | `#F0F1F1` | `#002B43` | inset surface; the pinned mobile rail |
 | `--card` | `#FFFFFF` | `#00395A` | raised surface: panels, cards, table headers |
 | `--line` | `#D0D5D4` | `rgba(255,255,255,.18)` | hairline |
 | `--line-soft` | `#E5E8E8` | `rgba(255,255,255,.10)` | row separators |
@@ -77,9 +77,9 @@ derived from them.
 | `--ink4` | `#4D7286` | `#A9B2B1` | the quietest tier: club numbers, window names |
 
 The light page is Fair Gray (p.18) and the light ink tiers are Loyal Blue
-lightened. The dark page is Loyal Blue itself, with every surface on it a shade
-darker, so the page ground is the hardest case for light text and measuring
-there covers the rest.
+lightened. **The dark page is black**, the owner's choice: the manual has no
+dark mode, and black is not one of its four palette colours. The brand carries
+through the Loyal Blue masthead, cards and inset surfaces.
 
 **The masthead is Loyal Blue in both themes** (p.15: primaries carry the large
 areas). `.mast` redefines the tokens its controls already read, and uses Happy

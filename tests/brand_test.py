@@ -158,6 +158,9 @@ def test_theme(browser, base, theme):
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     check(f"{theme}: the masthead is Loyal Blue",
           page.eval_on_selector(".mast", "e => getComputedStyle(e).backgroundColor"), "rgb(0, 65, 101)")
+    ground = {"light": "rgb(245, 245, 245)", "dark": "rgb(0, 0, 0)"}[theme]
+    check(f"{theme}: the page ground is as chosen",
+          page.eval_on_selector("body", "e => getComputedStyle(e).backgroundColor"), ground)
     audit(page, f"{theme} page")
     page.add_style_tag(content=".stick tbody tr{background:var(--card)}")
     audit(page, f"{theme} hovered rows")

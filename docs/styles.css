@@ -56,7 +56,7 @@
   --veil:rgba(0,20,32,.55); --pin-shadow:rgba(0,20,32,.4);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#004165; --sunk:#003451; --card:#00395A;
+  --paper:#000000; --sunk:#002B43; --card:#00395A;
   --line:rgba(255,255,255,.18); --line-soft:rgba(255,255,255,.10);
   --control-edge:#8A9FAD;
   --ink:#FFFFFF; --ink2:#D4D8D8; --muted:#BEC5C4; --ink4:#A9B2B1;
@@ -68,12 +68,12 @@
   --fill-edge:rgba(255,255,255,.55);
   --green-on:#062015; --amber-on:#1E1403; --red-on:#FFFFFF;
   --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#F5ABA6;
-  --red-wash:rgba(0,0,0,.22);
+  --red-wash:rgba(202,75,68,.22);
   --lampoff:#002B43; --pip-closed:#5F8399; --pip-open:#5F8399;
   --shadow:none;
 }}
 :root[data-theme="dark"]{
-  --paper:#004165; --sunk:#003451; --card:#00395A;
+  --paper:#000000; --sunk:#002B43; --card:#00395A;
   --line:rgba(255,255,255,.18); --line-soft:rgba(255,255,255,.10);
   --control-edge:#8A9FAD;
   --ink:#FFFFFF; --ink2:#D4D8D8; --muted:#BEC5C4; --ink4:#A9B2B1;
@@ -85,7 +85,7 @@
   --fill-edge:rgba(255,255,255,.55);
   --green-on:#062015; --amber-on:#1E1403; --red-on:#FFFFFF;
   --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#F5ABA6;
-  --red-wash:rgba(0,0,0,.22);
+  --red-wash:rgba(202,75,68,.22);
   --lampoff:#002B43; --pip-closed:#5F8399; --pip-open:#5F8399;
   --shadow:none;
 }

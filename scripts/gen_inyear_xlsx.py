@@ -57,6 +57,15 @@ def coaches(district):
         return {n:tuple("; ".join(c[i] for c in v) for i in (0,1))
                 for n,v in json.load(fh).items()}
 
+def visit_cells(club):
+    """November and May area director visits; blank where the export had no word."""
+    vis=club.get('vis')
+    return ["yes" if v else "no" for v in vis] if vis else ["",""]
+
+def plan_cell(csp):
+    """The export's Y/N Club Success Plan; blank where it was not published."""
+    return {"Y":"submitted","N":"not yet"}.get(csp,"")
+
 def build(district):
     L=json.load(open(_p('docs','d',district,'live.json'),encoding='utf-8'))
     prior,pyl=prior_year(district)
@@ -64,7 +73,7 @@ def build(district):
     wb=Workbook(); ws=wb.active; ws.title="Club Health"
 
     head=["Division","Area","Club No","Club Name","Goals met","of 10","Ceiling",
-          "Best still possible","Members","Base","Net growth","Meets membership rule",
+          "Best still possible","Nov visit","May visit","Members","Base","Net growth","Meets membership rule",
           "Next deadline","What closes then","Club Success Plan"]
     head+= [f"{ROWLBL[i]} (need {TARGETS[i]})" for i in range(12)]
     head+= [f"{pyl} final",f"{pyl} status"] if pyl else []
@@ -72,7 +81,7 @@ def build(district):
     ws.append(head)
     for c in range(1,len(head)+1):
         cell=ws.cell(row=1,column=c); cell.font=HDRF
-        cell.fill=HDRB if c<=15 else SUBB
+        cell.fill=HDRB if c<=17 else SUBB
         cell.alignment=Alignment(vertical='center',wrap_text=True,horizontal='center')
     ws.row_dimensions[1].height=46
 
@@ -80,10 +89,9 @@ def build(district):
     for c in clubs:
         pf,pst=prior.get(c['n'],(None,''))
         row=[c['d'],c['a'],int(c['n']),c['m'],c['met'],10,c['ceil'],c['best'] or "none",
-             c['md'],c['mb'],c['ng'],"yes" if c['memok'] else "no",
+             *visit_cells(c),c['md'],c['mb'],c['ng'],"yes" if c['memok'] else "no",
              (datetime.date.fromisoformat(c['nd']) if c['nd'] else None),c['ndl'] or "",
-             ("submitted" if (c.get("csp") or "").lower().startswith("requirement met") else
-              "not yet" if c.get("csp") else "")]
+             plan_cell(c.get("csp"))]
         row+= [(c['v'][i] if c['v'][i] is not None else "") for i in range(12)]
         if pyl: row+=[pf,pst]
         row+=coach.get(c['n'],("",""))
@@ -91,7 +99,7 @@ def build(district):
         r=ws.max_row
         # shade each goal cell by whether it is met, and grey out shut windows
         for i in range(12):
-            cell=ws.cell(row=r,column=16+i)
+            cell=ws.cell(row=r,column=18+i)
             cell.alignment=Alignment(horizontal='center')
             v=c['v'][i]
             # rows 8+9 share goal 9, rows 10+11 share goal 10
@@ -101,14 +109,14 @@ def build(district):
             else: cell.fill=SHORT
         ws.cell(row=r,column=5).font=BOLD
         ws.cell(row=r,column=6).font=MUT
-        if c['nd']: ws.cell(row=r,column=13).number_format='dd mmm yyyy'
+        if c['nd']: ws.cell(row=r,column=15).number_format='dd mmm yyyy'
         if c['ceil']<5: ws.cell(row=r,column=7).fill=SHORT
-        if not c['memok']: ws.cell(row=r,column=12).fill=SHORT
-        if c.get('csp') and not c['csp'].lower().startswith('requirement met'):
-            ws.cell(row=r,column=15).fill=SHORT
+        if not c['memok']: ws.cell(row=r,column=14).fill=SHORT
+        if plan_cell(c.get('csp'))=="not yet":
+            ws.cell(row=r,column=17).fill=SHORT
         for cc in range(1,len(head)+1): ws.cell(row=r,column=cc).border=THIN
 
-    widths=[9,7,10,38,10,7,9,18,10,8,11,12,14,26,17]+[13]*12+([13,20] if pyl else [])+[34,22]
+    widths=[9,7,10,38,10,7,9,18,10,10,10,8,11,12,14,26,17]+[13]*12+([13,20] if pyl else [])+[34,22]
     for i,w in enumerate(widths[:len(head)],1): ws.column_dimensions[get_column_letter(i)].width=w
     ws.freeze_panes="E2"; ws.auto_filter.ref=f"A1:{get_column_letter(len(head))}{ws.max_row}"
 

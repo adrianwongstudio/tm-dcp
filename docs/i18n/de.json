@@ -351,5 +351,10 @@
  "Paid clubs": "Bezahlte Clubs",
  "Membership payments": "Mitgliedsbeitragszahlungen",
  "Distinguished clubs": "Distinguished Clubs",
- "data as of {date}": "Stand der Daten: {date}"
+ "data as of {date}": "Stand der Daten: {date}",
+ "Visits": "Besuche",
+ "Nov": "Nov.",
+ "May": "Mai",
+ "Visits reported: {rounds}": "Gemeldete Besuche: {rounds}",
+ "No visit reported": "Kein Besuch gemeldet"
 }

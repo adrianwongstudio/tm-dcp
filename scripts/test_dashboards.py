@@ -62,6 +62,11 @@ def main():
           {"base": 173, "now": 0, "goals": [78, 87, 96, 104]})
     check("a page with no goal tables", D.parse_district_goals("<html></html>"), None)
 
+    csv_text = ('"Club","Nov Visit award","May Visit award"\n'
+                '"00000396","1","0"\n"Month of Nov, As of 12/06/2026"\n')
+    check("visit rounds by club, footer ignored",
+          D.parse_club_visits(csv_text), {"00000396": [1, 0]})
+
     # A fetch that never lands must raise, not read as a district with no clubs.
     import common as C
     real_get = C.get

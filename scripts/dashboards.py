@@ -4,7 +4,7 @@ Two endpoints carry this whole site: the home page, which lists the districts
 grouped by region, and the club performance CSV export, which carries a
 district's entire year in one file.
 """
-import os, re, sys, datetime
+import csv, io, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
@@ -135,3 +135,17 @@ def district_goals(district):
     """District recognition goals for the open year. None if the page never answered."""
     html = C.get(f"{C.BASE}/District.aspx?id={district}")
     return parse_district_goals(html) if html else None
+
+
+def parse_club_visits(text):
+    """{club number: [November round, May round]}, 1 where the visit is reported."""
+    rows = csv.DictReader(io.StringIO(text))
+    return {r["Club"]: [int(r["Nov Visit award"]), int(r["May Visit award"])]
+            for r in rows if r.get("May Visit award") is not None}
+
+
+def club_visits(district, program_year):
+    """Area director visits for the open year. None if the export never answered."""
+    text = C.get(f"{C.BASE}/export.aspx?type=CSV"
+                 f"&report=divisionperformance~{district}~~~{program_year}")
+    return parse_club_visits(text) if text else None

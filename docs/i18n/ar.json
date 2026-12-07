@@ -351,5 +351,10 @@
  "Paid clubs": "الأندية المسددة",
  "Membership payments": "مدفوعات العضوية",
  "Distinguished clubs": "الأندية المتميزة",
- "data as of {date}": "البيانات حتى {date}"
+ "data as of {date}": "البيانات حتى {date}",
+ "Visits": "الزيارات",
+ "Nov": "نوفمبر",
+ "May": "مايو",
+ "Visits reported: {rounds}": "الزيارات المسجلة: {rounds}",
+ "No visit reported": "لم تسجل أي زيارة"
 }

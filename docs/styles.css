@@ -359,7 +359,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
   break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:12px}
 @media (max-width:1024px){.areas[data-n]{columns:2}.areas[data-n="1"]{columns:1}}
 @media (max-width:640px){.areas[data-n]{columns:1}}
-.arealab{display:flex;align-items:center;gap:6px;min-height:20px;
+.arealab{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:20px;
   font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);margin:0}
 /* The membership figures down the right of an area card are two numbers with
@@ -383,7 +383,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .gs-tier.met{background:var(--green);border-color:transparent;color:var(--green-on)}
 .gs-tier.met i{color:var(--green-on)}
 .gs-togo{font-size:12px;line-height:1.2;color:var(--muted)}
-.areagrp .goalstrip{display:block;margin-bottom:8px}
+.areagrp .goalstrip{display:block;margin:4px 0 0}
 .areagrp .gs-cell{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;
   padding:7px 12px;border-inline-start:0;border-top:1px solid var(--line-soft)}
 .areagrp .gs-name+.gs-cell{border-top:0}
@@ -392,7 +392,8 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .areagrp .gs-num{font-size:18px}
 .areagrp .gs-tiers{grid-column:3}
 .areagrp .gs-togo{grid-column:1 / -1}
-.cmh{margin-inline-start:auto;font:400 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;
+.cvh{margin-inline-end:20px}
+.cmh{display:flex;margin-inline-start:auto;font:400 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;
   text-transform:uppercase;color:var(--muted)}
 .clubrow{display:flex;align-items:center;gap:8px;width:100%;padding:2px 4px 2px 0;margin:0;
   background:none;border:none;border-radius:5px;cursor:pointer;text-align:start;color:inherit;font:inherit}
@@ -427,6 +428,10 @@ body,body *{font-variant-numeric:tabular-nums!important}
   min-width:52px;font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4);white-space:nowrap}
 .cm b{font-weight:500;color:var(--ink2)}
 .cm i{font-style:normal;font-size:10.5px;min-width:20px;text-align:start}
+.cv{flex:none;display:flex;gap:4px}
+.cv i{font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-style:normal;padding:3px 4px;
+  border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.cv i.on{background:var(--green);border-color:transparent;color:var(--green-on)}
 .clubrow:hover .cn{color:var(--maroon-ink)}
 /* A club the district no longer has. The rule is drawn a shade lighter than
    the name so it reads as a mark over the text rather than part of it, and the

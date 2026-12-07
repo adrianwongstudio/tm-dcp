@@ -190,6 +190,13 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
             "district": C.district_name(district)}
 
 
+def add_visits(clubs, visits):
+    """Put each club's visit rounds on its record, where the export names it."""
+    for c in clubs:
+        if visits and c["n"] in visits:
+            c["vis"] = visits[c["n"]]
+
+
 def write(district):
     """Both files for one district. Returns (history clubs, live clubs, years).
 
@@ -212,6 +219,7 @@ def write(district):
         live["oct1"] = oct1.build(district, live["py"], names)
         live["divgoals"] = dashboards.division_goals(district)
         live["distgoals"] = dashboards.district_goals(district)
+        add_visits(live["clubs"], dashboards.club_visits(district, live["py"]))
         with open(live_path, "w", encoding="utf-8") as fh:
             json.dump(live, fh, separators=(",", ":"))
     else:

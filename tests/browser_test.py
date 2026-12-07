@@ -518,6 +518,17 @@ def test_phone_menu(browser, base):
     page.close()
 
 
+def test_trend_percentages(browser, base):
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    column = page.locator(".stackcol").first
+    total = int(page.locator(".stackn").first.inner_text().split()[0])
+    shown = [t.split() for t in column.locator(".segn").all_inner_texts()]
+    check("each band shows its count and its share",
+          shown, [[n, f"{math.floor(int(n) / total * 100 + .5)}%"] for n, *_ in shown])
+    check("all three bands are labelled", len(shown), 3)
+    page.close()
+
+
 def test_language(browser, base):
     page = open_page(browser, f"{base}/?d=21&lang=es", [])
     check("Spanish sets the document language", page.evaluate("document.documentElement.lang"), "es")
@@ -551,7 +562,7 @@ def main():
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
-                      test_phone_menu, test_language, test_district_paths):
+                      test_phone_menu, test_trend_percentages, test_language, test_district_paths):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

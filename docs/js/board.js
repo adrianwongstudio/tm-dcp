@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=0284dc5dbc';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=0284dc5dbc';
-import {openDetail, openLiveDetail} from './detail.js?v=0284dc5dbc';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=0284dc5dbc';
-import {scopeDownload} from './workbooks.js?v=0284dc5dbc';
+import {drawYearTable, setYear} from './clubtable.js?v=3758ea3a25';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=3758ea3a25';
+import {openDetail, openLiveDetail} from './detail.js?v=3758ea3a25';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=3758ea3a25';
+import {scopeDownload} from './workbooks.js?v=3758ea3a25';
 
 /* ---------- board ---------- */
 /* The year still running is a year on this board too. An area director reads

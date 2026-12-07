@@ -1,29 +1,22 @@
-/* The three families, served from this repository rather than Google Fonts.
+/* The two brand families, served from this repository rather than Google Fonts.
    A board a district director opens on a conference floor should not wait on a
    third-party handshake before any type appears, and the files carry Latin,
-   Latin Extended and Vietnamese, which the club names need. Montserrat and
-   Source Sans 3 are single variable files; Plex Mono ships the two weights the
-   figures use. swap, so the fallback shows immediately and is replaced. */
+   Latin Extended and Vietnamese, which the club names need. Both are single
+   variable files. swap, so the fallback shows immediately and is replaced. */
 @font-face{font-family:Montserrat;src:url(fonts/Montserrat-Variable.woff2) format("woff2-variations"),
   url(fonts/Montserrat-Variable.woff2) format("woff2");
   font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-Variable.woff2) format("woff2-variations"),
   url(fonts/SourceSans3-Variable.woff2) format("woff2");
   font-weight:200 900;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Regular.woff2) format("woff2");
-  font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Medium.woff2) format("woff2");
-  font-weight:500;font-style:normal;font-display:swap}
 
 :root{
   /* Toastmasters brand palette (Brand Manual p.14): True Maroon #772432,
-     Loyal Blue #004165, Cool Gray #A9B2B1, Happy Yellow #F2DF74. The neutrals
-     below are tints of Cool Gray and the ink is Loyal Blue. Happy Yellow is an
-     accent only — at 1.35:1 on white a yellow fill has no shape, so it never
-     carries a status. Green, amber and red stay functional colours: the manual
-     does not legislate status, and the board's traffic-light reading depends
-     on them staying distinct. */
-  --paper:#F6F7F7; --sunk:#F0F1F1; --card:#FFFFFF;
+     Loyal Blue #004165, Cool Gray #A9B2B1, Happy Yellow #F2DF74. The page is
+     Fair Gray (p.18), the neutrals are tints of Cool Gray and the ink is Loyal
+     Blue. Green, amber and red are status colours: the manual has none.
+     tests/brand_test.py holds the approved list; colours live only in tokens. */
+  --paper:#F5F5F5; --sunk:#F0F1F1; --card:#FFFFFF;
   --line:#D0D5D4; --line-soft:#E5E8E8;
   /* --line is a decorative hairline and measures under 3:1, so it cannot draw
      the edge of something you operate. Controls take --control-edge instead:
@@ -59,39 +52,41 @@
   --shadow:none;
   --shadow-drawer:0 -14px 44px rgba(0,38,58,.24);
   --shadow-modal:0 24px 60px rgba(0,20,32,.35);
+  --maroon-edge:#772432; --dead-on:#FFFFFF;
+  --veil:rgba(0,20,32,.55); --pin-shadow:rgba(0,20,32,.4);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#00121C; --sunk:#001622; --card:#001B2A;
-  --line:rgba(255,255,255,.10); --line-soft:rgba(255,255,255,.06);
-  --control-edge:#56707F;
-  --ink:#F5F6F6; --ink2:#BEC5C4; --muted:#A9B2B1; --ink4:#A9B2B1;
+  --paper:#004165; --sunk:#003451; --card:#00395A;
+  --line:rgba(255,255,255,.18); --line-soft:rgba(255,255,255,.10);
+  --control-edge:#8A9FAD;
+  --ink:#FFFFFF; --ink2:#D4D8D8; --muted:#BEC5C4; --ink4:#A9B2B1;
   --accent:#F2DF74; --accent-wash:rgba(242,223,116,.16);
   --badge-green:var(--green-ink); --badge-amber:var(--amber-ink); --badge-neutral:var(--ink2);
-  --maroon:#772432; --maroon-on:#FFFFFF; --maroon-ink:#B4878E;
-  --maroon-wash:rgba(180,135,142,.14); --maroon-rule:rgba(180,135,142,.5);
-  --green:#46B583; --amber:#F2DF74; --red:#CA4B44; --dead:#5C6E7A;
-  --fill-edge:transparent;
+  --maroon:#772432; --maroon-on:#FFFFFF; --maroon-ink:#D6BDC1; --maroon-edge:rgba(255,255,255,.55);
+  --maroon-wash:rgba(0,0,0,.22); --maroon-rule:rgba(214,189,193,.5);
+  --green:#46B583; --amber:#F2DF74; --red:#CA4B44; --dead:#556A77;
+  --fill-edge:rgba(255,255,255,.55);
   --green-on:#062015; --amber-on:#1E1403; --red-on:#FFFFFF;
-  --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#EE8B84;
-  --red-wash:rgba(210,86,79,.16);
-  --lampoff:#2A3945; --pip-closed:#2A3945; --pip-open:#5C6E7A;
+  --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#F5ABA6;
+  --red-wash:rgba(0,0,0,.22);
+  --lampoff:#002B43; --pip-closed:#5F8399; --pip-open:#5F8399;
   --shadow:none;
 }}
 :root[data-theme="dark"]{
-  --paper:#00121C; --sunk:#001622; --card:#001B2A;
-  --line:rgba(255,255,255,.10); --line-soft:rgba(255,255,255,.06);
-  --control-edge:#56707F;
-  --ink:#F5F6F6; --ink2:#BEC5C4; --muted:#A9B2B1; --ink4:#A9B2B1;
+  --paper:#004165; --sunk:#003451; --card:#00395A;
+  --line:rgba(255,255,255,.18); --line-soft:rgba(255,255,255,.10);
+  --control-edge:#8A9FAD;
+  --ink:#FFFFFF; --ink2:#D4D8D8; --muted:#BEC5C4; --ink4:#A9B2B1;
   --accent:#F2DF74; --accent-wash:rgba(242,223,116,.16);
   --badge-green:var(--green-ink); --badge-amber:var(--amber-ink); --badge-neutral:var(--ink2);
-  --maroon:#772432; --maroon-on:#FFFFFF; --maroon-ink:#B4878E;
-  --maroon-wash:rgba(180,135,142,.14); --maroon-rule:rgba(180,135,142,.5);
-  --green:#46B583; --amber:#F2DF74; --red:#CA4B44; --dead:#5C6E7A;
-  --fill-edge:transparent;
+  --maroon:#772432; --maroon-on:#FFFFFF; --maroon-ink:#D6BDC1; --maroon-edge:rgba(255,255,255,.55);
+  --maroon-wash:rgba(0,0,0,.22); --maroon-rule:rgba(214,189,193,.5);
+  --green:#46B583; --amber:#F2DF74; --red:#CA4B44; --dead:#556A77;
+  --fill-edge:rgba(255,255,255,.55);
   --green-on:#062015; --amber-on:#1E1403; --red-on:#FFFFFF;
-  --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#EE8B84;
-  --red-wash:rgba(210,86,79,.16);
-  --lampoff:#2A3945; --pip-closed:#2A3945; --pip-open:#5C6E7A;
+  --green-ink:#7FD3AB; --amber-ink:#F2DF74; --red-ink:#F5ABA6;
+  --red-wash:rgba(0,0,0,.22);
+  --lampoff:#002B43; --pip-closed:#5F8399; --pip-open:#5F8399;
   --shadow:none;
 }
 *{box-sizing:border-box}
@@ -99,8 +94,12 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;
   font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1,h2,h3,h4,h5,h6{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0}
 a{color:inherit}
+/* Controls would otherwise take the platform's face. Figures line up in
+   columns everywhere, and a font: shorthand resets that, hence !important. */
+button,input,select,textarea{font-family:inherit}
+body,body *{font-variant-numeric:tabular-nums!important}
 /* The row stays a row: a <tr> cannot be a button without losing its table
    semantics, so the club name inside the cell is the control. The rest of
    the row still opens the drawer through the click handler. It is a reset,
@@ -116,7 +115,8 @@ a{color:inherit}
    four destinations and three utilities before the board begins. It is a
    maroon button when focused, because it is a thing you act on. */
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:70;padding:10px 14px;border-radius:8px;
-  background:var(--maroon);color:var(--maroon-on);font-weight:600;text-decoration:none}
+  background:var(--maroon);color:var(--maroon-on);border:1px solid var(--maroon-edge);
+  font-weight:600;text-decoration:none}
 .skip:focus{top:12px;outline:2px solid var(--maroon-ink);outline-offset:3px}
 
 /* ---------- masthead ---------- */
@@ -125,7 +125,14 @@ a{color:inherit}
    smaller size so it cannot compete with them. */
 /* Sticky: the board runs to several screens, and the destinations, the
    district and the theme have to stay in reach the whole way down. */
-.mast{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:var(--card)}
+/* Loyal Blue in both themes (manual p.15: primaries carry the large areas).
+   It redefines the tokens its controls already read. Happy Yellow is the
+   hover and focus highlight, since maroon does not show on blue. */
+.mast{--card:#004165; --ink:#FFFFFF; --ink2:#FFFFFF; --muted:#F5F5F5;
+  --line:rgba(255,255,255,.22); --control-edge:#A9B2B1;
+  --maroon-ink:#F2DF74; --maroon-wash:rgba(255,255,255,.16);
+  position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);
+  background:var(--card);color:var(--ink)}
 /* The mark and the wordmark hold the left on one row, whatever the width:
    when the destinations and the utilities outrun the space they stack on the
    right, and the mark stays centred against them rather than riding the top. */
@@ -247,11 +254,11 @@ a{color:inherit}
 /* side padding comes from .wrap; only the block axis is set here */
 .hero{padding-block:52px 44px}
 .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:start}
-.eyebrow{font:400 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+.eyebrow{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
   color:var(--maroon-ink);margin:0 0 22px}
 .hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.02em;
   max-width:62ch;text-wrap:pretty}
-.hero h1 em{font-style:italic;font-weight:600;color:var(--maroon-ink)}
+.hero h1 em{font-style:normal;font-weight:600;color:var(--maroon-ink)}
 .lede{margin-top:22px;max-width:62ch;font-size:18px;line-height:1.6;color:var(--ink2)}
 .lede b{color:var(--ink);font-weight:700}
 /* It sits between the deck and the legend because it qualifies the figures
@@ -295,10 +302,10 @@ a{color:inherit}
 .yr[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* the year still running, picked out the way the drawer picks it out */
 .yr.now{color:var(--maroon-ink);border-color:color-mix(in srgb,var(--maroon-ink) 45%,transparent)}
-.yr.now[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.yr.now[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon-edge);color:var(--maroon-on)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.chip{width:11px;height:11px;border-radius:50%;flex:none}
+.chip{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px var(--fill-edge)}
 
 .grid{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
   display:flex;flex-direction:column;gap:0}
@@ -320,7 +327,7 @@ a{color:inherit}
 .dbar{flex:1 1 auto;min-width:0;height:10px;border-radius:999px;background:var(--lampoff);overflow:hidden}
 .dbar i{display:block;height:100%;border-radius:999px}
 .dnum{flex:0 0 auto;min-width:78px;display:flex;align-items:baseline;justify-content:flex-end;gap:8px;
-  font:500 12px/1 "IBM Plex Mono",monospace}
+  font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif}
 .divavg{font-size:15px}
 .dtrend{font-size:11px}
 .divbody{padding:6px 6px 18px}
@@ -347,14 +354,14 @@ a{color:inherit}
 @media (max-width:1024px){.areas[data-n]{columns:2}.areas[data-n="1"]{columns:1}}
 @media (max-width:640px){.areas[data-n]{columns:1}}
 .arealab{display:flex;align-items:center;gap:6px;min-height:20px;
-  font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+  font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);margin:0}
 /* The membership figures down the right of an area card are two numbers with
    nothing saying what they count. The column gets a label, in the area
    label's own type, pushed to the edge the figures sit on. */
-.areastat{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--ink2);margin:-2px 0 2px}
+.areastat{font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2);margin:-2px 0 2px}
 .areastat b{font-weight:600;font-size:13px}
-.dlab{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--muted);margin-inline-end:6px}
+.dlab{font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.06em;color:var(--muted);margin-inline-end:6px}
 .goalstrip{display:flex;flex-wrap:wrap;margin:0 0 12px;background:var(--sunk);
   border:1px solid var(--line);border-radius:5px}
 .gs-name{flex:0 0 100%;padding:9px 14px 0;font-size:11px;font-weight:600;line-height:1;
@@ -363,8 +370,8 @@ a{color:inherit}
   border-inline-start:1px solid var(--line)}
 .gs-name+.gs-cell{border-inline-start:0}
 .gs-lab{font-size:12px;line-height:1;color:var(--ink2)}
-.gs-num{font:600 22px/1 "IBM Plex Mono",monospace;color:var(--ink)}
-.gs-tiers{display:flex;gap:6px;font:500 12px/1 "IBM Plex Mono",monospace;color:var(--ink2)}
+.gs-num{font:600 22px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink)}
+.gs-tiers{display:flex;gap:6px;font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2)}
 .gs-tier{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid var(--line);border-radius:3px}
 .gs-tier i{font-style:normal;font-weight:600;color:var(--ink)}
 .gs-tier.met{background:var(--green);border-color:transparent;color:var(--green-on)}
@@ -379,7 +386,7 @@ a{color:inherit}
 .areagrp .gs-num{font-size:18px}
 .areagrp .gs-tiers{grid-column:3}
 .areagrp .gs-togo{grid-column:1 / -1}
-.cmh{margin-inline-start:auto;font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;
+.cmh{margin-inline-start:auto;font:400 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;
   text-transform:uppercase;color:var(--muted)}
 .clubrow{display:flex;align-items:center;gap:8px;width:100%;padding:2px 4px 2px 0;margin:0;
   background:none;border:none;border-radius:5px;cursor:pointer;text-align:start;color:inherit;font:inherit}
@@ -395,7 +402,7 @@ a{color:inherit}
 .lvrow:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:-2px}
 .clubrow:focus-visible{box-shadow:0 0 0 2px var(--maroon-ink)}
 .lamp{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;
-  font:800 11px/1 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  font:800 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
   background:var(--lampoff);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--fill-edge)}
 /* fill and ink are a pair — amber never takes white */
 .lamp[data-sig="g"]{background:var(--green);color:var(--green-on)}
@@ -411,7 +418,7 @@ a{color:inherit}
    is a fixed width so the counts line up down the area whether or not a club
    moved. */
 .cm{flex:none;display:flex;align-items:baseline;justify-content:flex-end;gap:3px;
-  min-width:52px;font:400 12px/1 "IBM Plex Mono",monospace;color:var(--ink4);white-space:nowrap}
+  min-width:52px;font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4);white-space:nowrap}
 .cm b{font-weight:500;color:var(--ink2)}
 .cm i{font-style:normal;font-size:10.5px;min-width:20px;text-align:start}
 .clubrow:hover .cn{color:var(--maroon-ink)}
@@ -447,7 +454,7 @@ a{color:inherit}
 .secheadrow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .sechead h2{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.018em}
 .sechead.sub h2{font-size:30px}
-.secchip{font:400 12px/1 "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap}
+.secchip{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);white-space:nowrap}
 .updated{font-size:17px;font-weight:400;color:var(--ink2);letter-spacing:0;white-space:nowrap}
 /* The date the figures were taken is a fact, not a warning: it is ink, not
    red. Mono carries numbers and codes, never dates, so it is set in the sans
@@ -481,21 +488,21 @@ a{color:inherit}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
 .panelhead h3{font-size:19px}
-.panelhead .cnt{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--muted);margin-inline-start:auto}
+.panelhead .cnt{font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-inline-start:auto}
 .rule{height:3px}
 .rule.up{background:var(--green)} .rule.down{background:var(--red)}
 .scroller{max-height:430px;overflow-y:auto;overflow-x:auto}
 
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{position:sticky;top:0;background:var(--card);text-align:start;
-  font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;
+  font:400 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink2);height:40px;padding:0 14px;
   border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
 td{padding:9px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--sunk)}
 .cname{font-weight:700;color:var(--ink);min-width:150px}
-.cmeta{font:400 11px/1.3 "IBM Plex Mono",monospace;color:var(--muted);display:block;margin-top:2px}
+.cmeta{font:400 11px/1.3 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);display:block;margin-top:2px}
 .yv{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;
   font-size:15px;color:var(--ink)}
 .yv.now{font-weight:700}
@@ -514,10 +521,10 @@ tbody tr:hover{background:var(--sunk)}
 /* The running year has not settled, so its dot carries no band at all: a
    hollow ring says "counted so far" without claiming an outcome. */
 .sdot[data-sig="n"]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink4)}
-.num{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap}
-.delta{font-weight:700;font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:12.5px;white-space:nowrap}
+.delta{font-weight:700;font-variant-numeric:tabular-nums;font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;white-space:nowrap}
 .delta.up{color:var(--green-ink)} .delta.down{color:var(--red-ink)}
-.arc{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.arc{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;
   background:var(--sunk);color:var(--ink2);white-space:nowrap}
 /* A badge's wash sits over the Cool Gray ground, so the composite behind the
@@ -566,8 +573,8 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
   transition:transform .26s cubic-bezier(.2,.8,.3,1)}
 .dactions{position:absolute;top:14px;inset-inline-end:18px;display:flex;gap:9px;align-items:center;z-index:2}
 .dxbtn{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
-  padding:9px 13px;border-radius:8px;border:1px solid var(--maroon);background:var(--maroon);
-  color:#fff;cursor:pointer;white-space:nowrap}
+  padding:9px 13px;border-radius:8px;border:1px solid var(--maroon-edge);background:var(--maroon);
+  color:var(--maroon-on);cursor:pointer;white-space:nowrap}
 .dxbtn:hover{filter:brightness(1.08)}
 .dxbtn svg{width:14px;height:14px;flex:none}
 @media (max-width:560px){.dxbtn span{display:none}}
@@ -576,14 +583,14 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dclose:hover{border-color:var(--maroon-ink);color:var(--maroon-ink)}
 .dtop{padding:16px 24px 0}
 .dtop h3{font-size:26px;letter-spacing:-.015em;padding-inline-end:150px}
-.dsub{font:400 12px/1 "IBM Plex Mono",monospace;color:var(--muted);margin-top:8px}
+.dsub{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-top:8px}
 .dyears{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .dyr{font:600 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;
   background:transparent;color:var(--ink2);border:1px solid var(--line);white-space:nowrap;
   transition:background .15s,color .15s,border-color .15s}
 .dyr:hover{border-color:var(--maroon-ink);color:var(--maroon-ink)}
 .dyr[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.dyr.now[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.dyr.now[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon-edge);color:var(--maroon-on)}
 .dyr.now{color:var(--maroon-ink);border-color:color-mix(in srgb,var(--maroon-ink) 45%,transparent)}
 /* A year this club spent in another district. It reads into this drawer
    without leaving the page, but the record behind it belongs to another
@@ -608,12 +615,12 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .goalrow:last-child{border-bottom:none}
 .gname{flex:1;min-width:0}
 .gtick{width:19px;height:19px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font-size:11px;font-weight:700;color:#fff}
+  font-size:11px;font-weight:700;color:var(--dead-on)}
 .gtick[data-m="1"]{background:var(--green);color:var(--green-on)} .gtick[data-m="0"]{background:var(--dead)}
 .gtick[data-m="o"]{background:transparent;box-shadow:inset 0 0 0 1.6px var(--line);color:var(--muted)}
 .gtick[data-m="d"]{background:var(--dead);opacity:.85}
 .goalrow.shut .gname{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
-.gwhen{font:500 11px/1 "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap;margin-inline-start:10px}
+.gwhen{font:500 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);white-space:nowrap;margin-inline-start:10px}
 .gsub{color:var(--muted);margin-inline-start:.35em}
 
 
@@ -632,7 +639,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .bartrack{background:var(--line-soft);border-radius:5px;height:16px;position:relative;overflow:hidden}
 .barfill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:5px;
   box-shadow:inset 0 0 0 1px var(--fill-edge);transition:width .5s cubic-bezier(.2,.8,.3,1)}
-.barval{font:600 12.5px/1 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+.barval{font:600 12.5px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
   min-width:42px;text-align:end;color:var(--ink)}
 /* Division > area > club drill-down. The native disclosure arrow is replaced
    by a chevron on the label so the bar columns stay aligned at every level. */
@@ -642,11 +649,11 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
   transition:height .5s cubic-bezier(.2,.8,.3,1);position:relative}
 .seg:first-child{border-radius:5px 5px 0 0}
 .seg:last-child{border-radius:0 0 5px 5px}
-.segn{font:600 11px/1 "IBM Plex Mono",monospace;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.stacklab{text-align:center;font:600 11.5px/1.3 "IBM Plex Mono",monospace;color:var(--muted);margin-top:10px}
+.segn{font:600 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.stacklab{text-align:center;font:600 11.5px/1.3 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-top:10px}
 /* A share says nothing about how many clubs it is a share of, and
    realignment moved those totals a long way, so each year names its own. */
-.stackn{display:block;font:400 11px/1.3 "IBM Plex Mono",monospace;color:var(--muted);margin-top:2px}
+.stackn{display:block;font:400 11px/1.3 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-top:2px}
 .chartkey{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:16px}
 .chartkey span{display:flex;align-items:center;gap:6px}
 
@@ -659,12 +666,12 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dlrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
   padding:13px 0;border-bottom:1px solid var(--line)}
 .dlrow:last-child{border-bottom:none}
-.dldays{font:700 12px/1 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+.dldays{font:700 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
   padding:7px 9px;border-radius:7px;background:var(--sunk);color:var(--ink2);white-space:nowrap}
 .dlrow[data-u="1"] .dldays{background:var(--red);color:var(--red-on)}
 .dlrow[data-u="2"] .dldays{background:color-mix(in srgb,var(--amber) 26%,transparent);color:var(--amber-ink)}
 .dlname{font-size:13.5px;color:var(--ink);line-height:1.3}
-.dlname small{display:block;font:400 11.5px/1.4 "IBM Plex Mono",monospace;color:var(--muted);margin-top:3px}
+.dlname small{display:block;font:400 11.5px/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-top:3px}
 .dlcnt{font:500 12px/1.3 "Source Sans 3","Segoe UI",Arial,sans-serif;text-align:end;white-space:nowrap;color:var(--muted)}
 .dlcnt b{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:19px;font-weight:600;color:var(--ink);display:block;
   font-variant-numeric:tabular-nums}
@@ -692,27 +699,27 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .lvname{font-size:15px;font-weight:700;color:var(--ink);line-height:1.25;padding-inline-end:32px;
   /* names wrap rather than truncate — an ellipsis hid 27 of 180 of them */
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lvnum{font:400 11px/1.2 "IBM Plex Mono",monospace;color:var(--ink4);display:block;margin-top:1px}
+.lvnum{font:400 11px/1.2 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4);display:block;margin-top:1px}
 .lvplan{font:600 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--amber-ink);
   margin-inline-start:7px;white-space:nowrap}
 /* without the indent a wrapped club name reads as touching the division letter */
-.lvdiv{font:400 14px/1 "IBM Plex Mono",monospace;color:var(--ink2);padding-inline-start:14px!important}
+.lvdiv{font:400 14px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2);padding-inline-start:14px!important}
 .lvscore{display:flex;align-items:baseline;justify-content:flex-end;gap:2px}
 .lvscore b{font:800 19px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.lvscore span{font:400 13px/1 "IBM Plex Mono",monospace;color:var(--ink4)}
+.lvscore span{font:400 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4)}
 .lvpips{padding-inline-start:24px!important}
 .lvmem{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;white-space:nowrap}
 .lvmem .memn{font:400 15px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.lvmem .memg{font:400 12px/1 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+.lvmem .memg{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
   width:22px;text-align:start;flex:none}
 .lvnd{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .lvurg{display:inline-grid;place-items:center;height:22px;padding:0 9px;border-radius:3px;
-  background:var(--red-wash);color:var(--red-ink);font:400 12px/1 "IBM Plex Mono",monospace;flex:none}
-.lvdate{font:400 13px/1 "IBM Plex Mono",monospace;color:var(--ink2);white-space:nowrap}
+  background:var(--red-wash);color:var(--red-ink);font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;flex:none}
+.lvdate{font:400 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2);white-space:nowrap}
 .lvwin{font-size:13px;color:var(--ink4);width:150px;text-align:start;flex:none;line-height:1.25}
 .lvfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;
   flex-wrap:wrap;padding-top:16px}
-.lvcount{font:400 12px/1.4 "IBM Plex Mono",monospace;color:var(--ink4);text-align:end}
+.lvcount{font:400 12px/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4);text-align:end}
 .nowg{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 th[data-k]{cursor:pointer;user-select:none;white-space:nowrap}
 th[data-k]:hover{color:var(--maroon-ink)}
@@ -735,8 +742,8 @@ th[data-k][aria-sort]{color:var(--ink)}
 .dlbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:26px 0 0;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:var(--shadow)}
 .dlbtn{display:inline-flex;align-items:center;gap:9px;font:600 13.5px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
-  padding:11px 16px;border-radius:9px;border:1px solid var(--maroon);background:var(--maroon);
-  color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+  padding:11px 16px;border-radius:9px;border:1px solid var(--maroon-edge);background:var(--maroon);
+  color:var(--maroon-on);text-decoration:none;cursor:pointer;white-space:nowrap}
 .dlbtn:hover{filter:brightness(1.08)}
 .dlbtn svg{width:15px;height:15px;flex:none}
 .dlwhy{font-size:13px;color:var(--ink2);line-height:1.45;min-width:220px;flex:1 1 260px}
@@ -765,13 +772,14 @@ th[data-k][aria-sort]{color:var(--ink)}
 .foot{border-top:1px solid var(--line);margin-top:44px;padding-block:34px;font-size:13px;color:var(--muted)}
 .foot .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 .foot a{color:var(--ink2)}
+.foot .disclaimer{flex-basis:100%}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px;max-width:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- contact ---------- */
-.modalveil{position:fixed;inset:0;background:rgba(0,20,32,.55);z-index:60;backdrop-filter:blur(2px)}
+.modalveil{position:fixed;inset:0;background:var(--veil);z-index:60;backdrop-filter:blur(2px)}
 .modal{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(560px,calc(100vw - 32px));max-height:88vh;overflow-y:auto;
   background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -882,8 +890,6 @@ th[data-k][aria-sort]{color:var(--ink)}
    device happens to pick. Naming the stack keeps one face across the page. */
 :root[lang="ar"] body,:root[lang="ar"] h1,:root[lang="ar"] h2,:root[lang="ar"] h3{
   font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
-/* Mono is for figures and codes, which stay Western digits here, so the mono
-   stack is left alone and only its Arabic fallback is named. */
 :root[lang="ar"]{font-synthesis:none}
 
 /* Everything a quarter larger. Applied as zoom rather than by raising font
@@ -937,13 +943,13 @@ th[data-k][aria-sort]{color:var(--ink)}
    the way it did before. */
 .mapbar .mapsearch{order:3;margin-inline-start:auto}
 #mpOnline{margin-inline-end:auto}
-.mapfilters button{font:500 13px/1 "Source Sans 3",system-ui,sans-serif;
+.mapfilters button{font:500 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
   color:var(--muted);background:var(--card);border:1px solid var(--control-edge);
   border-radius:999px;padding:7px 13px;cursor:pointer}
 .mapfilters button:hover{color:var(--ink);border-color:var(--maroon-rule)}
 .mapfilters button[aria-pressed="true"]{background:var(--maroon);color:var(--maroon-on);
-  border-color:var(--maroon)}
-.mapsearch{font:400 14px/1 "Source Sans 3",system-ui,sans-serif;color:var(--ink);
+  border-color:var(--maroon-edge)}
+.mapsearch{font:400 14px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink);
   background:var(--card);border:1px solid var(--control-edge);border-radius:6px;
   padding:8px 11px;min-width:0;flex:0 1 260px}
 
@@ -962,7 +968,7 @@ th[data-k][aria-sort]{color:var(--ink)}
   display:flex;flex-direction:column;background:var(--card);
   border-inline-start:1px solid var(--line)}
 .maplistcount{margin:0;padding:10px 14px;border-bottom:1px solid var(--line-soft);
-  font:600 11px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.07em;
+  font:600 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.07em;
   text-transform:uppercase;color:var(--muted)}
 .maplistrows{margin:0;padding:0;list-style:none;overflow:auto;flex:1}
 .maprow{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;width:100%;
@@ -974,10 +980,10 @@ th[data-k][aria-sort]{color:var(--ink)}
 .maprow .mappin{grid-row:1/3;align-self:center;position:static;margin:0;
   width:11px;height:11px;border-radius:50%;transform:none;border-width:0;
   box-shadow:0 0 0 1px var(--fill-edge)}
-.maprow-name{font:600 13.5px/1.35 "Source Sans 3",system-ui,sans-serif;color:var(--ink)}
-.maprow-meta{font:400 12px/1.3 "Source Sans 3",system-ui,sans-serif;color:var(--muted)}
+.maprow-name{font:600 13.5px/1.35 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink)}
+.maprow-meta{font:400 12px/1.3 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted)}
 .mapempty{padding:18px 14px;color:var(--muted);
-  font:400 13.5px/1.5 "Source Sans 3",system-ui,sans-serif}
+  font:400 13.5px/1.5 "Source Sans 3","Segoe UI",Arial,sans-serif}
 
 /* Under a laptop the list goes below the map rather than squeezing beside it:
    a column of club names 200px wide is a column of broken names. */
@@ -993,10 +999,10 @@ th[data-k][aria-sort]{color:var(--ink)}
    and the map draws one tile in the corner, so the section is only unhidden
    once there is something to draw and the map is invalidated after. */
 .mapfallback{margin:0;padding:34px 20px;text-align:center;color:var(--muted);
-  font:400 15px/1.55 "Source Sans 3",system-ui,sans-serif}
+  font:400 15px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif}
 
 .maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;
-  font:400 13px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--muted)}
+  font:400 13px/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted)}
 .maplegend span{display:inline-flex;align-items:center;gap:7px}
 
 /* A pin is a disc with a point, drawn rather than fetched: Leaflet's own
@@ -1004,7 +1010,7 @@ th[data-k][aria-sort]{color:var(--ink)}
    clubs. The hairline is --fill-edge for the same reason the board's lamps
    carry one — on paper the amber has no shape without it. */
 .mappin{width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-  border:1.5px solid var(--card);box-shadow:0 0 0 1px var(--fill-edge),0 1px 3px rgba(0,20,32,.4)}
+  border:1.5px solid var(--card);box-shadow:0 0 0 1px var(--fill-edge),0 1px 3px var(--pin-shadow)}
 .mappin.g{background:var(--green)} .mappin.a{background:var(--amber)}
 .mappin.r{background:var(--red)}   .mappin.x{background:var(--dead)}
 
@@ -1012,43 +1018,44 @@ th[data-k][aria-sort]{color:var(--ink)}
    never turns a district's trouble green. */
 .mapclu{display:flex;align-items:center;justify-content:center;width:34px;height:34px;
   border-radius:50%;border:2px solid var(--card);
-  font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;
-  box-shadow:0 0 0 1px var(--fill-edge),0 1px 4px rgba(0,20,32,.35)}
+  font:500 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1px var(--fill-edge),0 1px 4px var(--pin-shadow)}
 .mapclu.lg{width:42px;height:42px;font-size:14px}
 .mapclu.g{background:var(--green);color:var(--green-on)}
 .mapclu.a{background:var(--amber);color:var(--amber-on)}
 .mapclu.r{background:var(--red);color:var(--red-on)}
-.mapclu.x{background:var(--dead);color:#fff}
+.mapclu.x{background:var(--dead);color:var(--dead-on)}
 
 /* Leaflet's popup frame, in the board's own card. */
 .leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border-radius:8px;
   border:1px solid var(--line);box-shadow:var(--shadow-modal)}
 .leaflet-popup-tip{background:var(--card);border:1px solid var(--line)}
 .leaflet-popup-content{margin:13px 15px;min-width:190px;
-  font:400 14px/1.5 "Source Sans 3",system-ui,sans-serif}
-.leaflet-container{background:var(--sunk);font-family:"Source Sans 3",system-ui,sans-serif}
+  font:400 14px/1.5 "Source Sans 3","Segoe UI",Arial,sans-serif}
+.leaflet-container{background:var(--sunk);font-family:"Source Sans 3","Segoe UI",Arial,sans-serif}
 .leaflet-container a{color:var(--maroon-ink)}
-.leaflet-bar a{background:var(--card);color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-container .leaflet-bar a{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  background:var(--card);color:var(--ink);border-bottom-color:var(--line)}
 .leaflet-bar a:hover{background:var(--sunk);color:var(--ink)}
-.leaflet-control-attribution{background:var(--card);color:var(--muted);font-size:11px}
+.leaflet-container .leaflet-control-attribution{background:var(--card);color:var(--muted);font-size:11px}
 .leaflet-control-attribution a{color:var(--muted)}
 
-.mappop-name{font:600 15.5px/1.3 Montserrat,system-ui,sans-serif;margin:0 0 1px;color:var(--ink)}
+.mappop-name{font:600 15.5px/1.3 Montserrat,"Segoe UI",Arial,sans-serif;margin:0 0 1px;color:var(--ink)}
 /* Clubs close enough together that no zoom tells their pins apart — a short
    list by name, the same row the sidebar list already uses. */
 .mappop-cluster{list-style:none;margin:8px 0 0;padding:0;max-height:220px;overflow:auto}
 .mappop-cluster .maprow{padding:7px 2px;border-bottom:1px solid var(--line-soft)}
 .mappop-cluster .maprow:last-child{border-bottom:0}
-.mappop-no{font:400 11.5px/1.5 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);margin:0 0 8px}
+.mappop-no{font:400 11.5px/1.5 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin:0 0 8px}
 .mappop-row{display:flex;gap:8px;margin:2px 0;font-size:13.5px}
 .mappop-row dt{margin:0;color:var(--muted);flex:0 0 58px}
 .mappop-row dd{margin:0;flex:1;min-width:0}
 .mappop-score{display:inline-block;margin-top:9px;padding:2px 9px;border-radius:4px;
-  font:600 11px/1.7 "Source Sans 3",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  font:600 11px/1.7 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .mappop-score.g{background:var(--green);color:var(--green-on)}
 .mappop-score.a{background:var(--amber);color:var(--amber-on)}
 .mappop-score.r{background:var(--red);color:var(--red-on)}
-.mappop-score.x{background:var(--dead);color:#fff}
+.mappop-score.x{background:var(--dead);color:var(--dead-on)}
 .mappop-open{display:block;margin-top:10px;font-weight:600;font-size:13.5px;
   background:none;border:0;padding:0;cursor:pointer;color:var(--maroon-ink);text-align:inherit}
 
@@ -1065,7 +1072,7 @@ th[data-k][aria-sort]{color:var(--ink)}
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 
-.mapleads{font:600 14px/1 "Source Sans 3",system-ui,sans-serif;color:var(--ink);
+.mapleads{font:600 14px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink);
   border-bottom:1px solid currentColor;text-decoration:none}
 .mapleads:hover{opacity:.8}
 #mpUnplacedList .maprow{grid-template-columns:1fr}

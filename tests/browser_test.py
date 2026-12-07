@@ -443,7 +443,7 @@ def test_map_layering(browser, base):
     # two are indistinguishable and the bug hides. Dark is where it shows.
     page = open_page(browser, f"{base}/?d=21", [], color_scheme="dark")
     page.wait_for_selector(".leaflet-marker-icon")
-    card = page.evaluate("getComputedStyle(document.querySelector('.mast')).backgroundColor")
+    card = page.evaluate("getComputedStyle(document.querySelector('.router')).backgroundColor")
     check("the popup wears the board's card, not Leaflet's white",
           page.evaluate("""(() => {
             const probe = document.createElement('div');

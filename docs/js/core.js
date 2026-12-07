@@ -59,7 +59,7 @@ export function spark(vals){
   const last=pts[pts.length-1];
   const c=ink(sig(last[2])==='g'?'var(--green)':sig(last[2])==='a'?'var(--amber)':'var(--red)');
   const y5=Y(5).toFixed(1), x1=rtl?w-lead-4:lead+4, x2=rtl?w-lead-pw+4:lead+pw-4, lx=rtl?w:0;
-  const txt="font-family:'IBM Plex Mono',monospace;font-size:9.5px";
+  const txt="font-family:'Source Sans 3',Arial,sans-serif;font-size:9.5px";
   const nums=pts.map(p=>`<text x="${p[0].toFixed(1)}" y="${(p[1]-5).toFixed(1)}" text-anchor="middle" style="${txt}" fill="var(--muted)">${p[2]}</text>`).join('');
   return `<svg width="${w}" height="${h}" aria-hidden="true" style="overflow:visible">
     <line x1="${x1}" y1="${y5}" x2="${x2}" y2="${y5}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 2"/>

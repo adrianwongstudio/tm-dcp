@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=0284dc5dbc';
-import {TARGETS} from './charts.js?v=0284dc5dbc';
-import {GOAL10} from './clubtable.js?v=0284dc5dbc';
-import {S, shortYr, coachCells} from './core.js?v=0284dc5dbc';
-import {GOALROWS, fetchAway} from './detail.js?v=0284dc5dbc';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=0284dc5dbc';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=0284dc5dbc';
+import {LIVE} from './board.js?v=3758ea3a25';
+import {TARGETS} from './charts.js?v=3758ea3a25';
+import {GOAL10} from './clubtable.js?v=3758ea3a25';
+import {S, shortYr, coachCells} from './core.js?v=3758ea3a25';
+import {GOALROWS, fetchAway} from './detail.js?v=3758ea3a25';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=3758ea3a25';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=3758ea3a25';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -119,7 +119,7 @@ export function buildXlsx(sheets){
 <fill><patternFill patternType="solid"><fgColor rgb="FFD6EBDA"/><bgColor indexed="64"/></patternFill></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FFFBE0DD"/><bgColor indexed="64"/></patternFill></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FFE4E9ED"/><bgColor indexed="64"/></patternFill></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill></fills>
+<fill><patternFill patternType="solid"><fgColor rgb="FF004165"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="1"><border/></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
 <cellXfs count="7">

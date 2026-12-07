@@ -8,7 +8,7 @@ on:
     # docs/js/** matters as much as docs/app.js: the board's JavaScript lives
     # in modules now, and without it a push that only changes one runs no
     # browser tests at all.
-    paths: ["docs/index.html", "docs/app.js", "docs/js/**", "docs/styles.css", "docs/i18n/**", "tests/**", "pyproject.toml", "uv.lock"]
+    paths: ["docs/index.html", "docs/app.js", "docs/js/**", "docs/styles.css", "docs/i18n/**", "docs/fonts/**", "scripts/gen_inyear_xlsx.py", "tests/**", "pyproject.toml", "uv.lock"]
   pull_request:
   workflow_dispatch:
 
@@ -32,3 +32,6 @@ jobs:
       - run: uv run playwright install chromium
 
       - run: uv run tests/browser_test.py
+
+      - run: uv run tests/brand_test.py
+        if: success() || failure()

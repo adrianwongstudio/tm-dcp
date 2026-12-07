@@ -137,7 +137,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
    when the destinations and the utilities outrun the space they stack on the
    right, and the mark stays centred against them rather than riding the top. */
 .mast .wrap{display:flex;align-items:center;justify-content:space-between;
-  gap:12px 20px;min-height:88px;padding-block:10px;flex-wrap:nowrap}
+  gap:12px 20px;min-height:68px;padding-block:6px;flex-wrap:nowrap}
 .brandmark{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:inherit}
 /* The Toastmasters mark, at a size where the roundel still reads as itself.
    It is the organisation's own artwork and is never recoloured, so it keeps
@@ -258,20 +258,20 @@ body,body *{font-variant-numeric:tabular-nums!important}
 
 /* ---------- hero ---------- */
 /* side padding comes from .wrap; only the block axis is set here */
-.hero{padding-block:52px 44px}
-.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:start}
+.hero{padding-block:22px 18px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start}
 .eyebrow{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--maroon-ink);margin:0 0 22px}
+  color:var(--maroon-ink);margin:0 0 10px}
 .hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.02em;
   max-width:62ch;text-wrap:pretty}
 .hero h1 em{font-style:normal;font-weight:600;color:var(--maroon-ink)}
-.lede{margin-top:22px;max-width:62ch;font-size:18px;line-height:1.6;color:var(--ink2)}
+.lede{margin-top:12px;max-width:62ch;font-size:18px;line-height:1.6;color:var(--ink2)}
 .lede b{color:var(--ink);font-weight:700}
 /* It sits between the deck and the legend because it qualifies the figures
    above it. The cadence takes the headline's maroon, so the hero's one
    coloured phrase is answered by the one line that says when it moves again;
    the label stays --muted and the moment goes to the mono. */
-.updnote{margin-top:16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.updnote{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
 .updcad{color:var(--maroon-ink)}
 /* The moment the next data lands is a date inside a sentence, so it is set
    in the sans with tabular figures, like every other date on the page. It
@@ -279,15 +279,15 @@ body,body *{font-variant-numeric:tabular-nums!important}
    and the ink do. */
 .updnote b{font:600 14px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2);
   font-variant-numeric:tabular-nums}
-.legendline{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--ink2)}
+.legendline{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--ink2)}
 .legendline span{display:flex;align-items:center;gap:8px;white-space:nowrap}
 
 .router{background:var(--card);border:1px solid var(--line);border-radius:6px;
-  padding:22px 24px;align-self:start}
+  padding:12px 16px;align-self:start}
 .routerlab{font:800 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;
   color:var(--muted);padding:0 0 6px;margin:0}
 .route{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;
-  padding:12px 0;border-top:1px solid var(--line-soft);text-decoration:none;color:inherit}
+  padding:7px 0;border-top:1px solid var(--line-soft);text-decoration:none;color:inherit}
 .route:hover .routet b,.route:focus-visible .routet b{color:var(--maroon-ink)}
 .route:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
 .routen{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:28px;font-weight:700;color:var(--maroon-ink);
@@ -296,7 +296,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .routet{font-size:13px;color:var(--muted);line-height:1.35}
 .routet b{display:block;color:var(--ink);font-size:15px;font-weight:700;margin-bottom:2px;
   transition:color .15s}
-@media (max-width:980px){.herogrid{grid-template-columns:1fr;gap:32px}.hero{padding-block:40px 30px}}
+@media (max-width:980px){.herogrid{grid-template-columns:1fr;gap:18px}.hero{padding-block:18px 14px}}
 
 /* ---------- board ---------- */
 .board{padding-bottom:22px}
@@ -321,13 +321,14 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .expall:hover{border-color:var(--maroon-ink);color:var(--maroon-ink)}
 .divblock{border-top:1px solid var(--line)}
 .divblock:first-child{border-top:0}
-.divsum{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 6px;cursor:pointer;list-style:none;border-radius:8px}
+.divsum{display:flex;align-items:center;gap:14px;min-height:46px;padding:4px 6px;cursor:pointer;list-style:none;border-radius:8px}
 .divsum::-webkit-details-marker{display:none}
 .divsum:hover{background:var(--card)}
 .divsum:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:-2px}
 .divsum .chev{width:16px;height:16px;flex:none;color:var(--ink2);transition:transform .15s}
 .divblock[open]>.divsum .chev{transform:rotate(90deg)}
-.dnm{display:flex;flex-direction:column;gap:3px;flex:0 0 112px}
+.dnm{display:flex;flex-direction:column;gap:0;flex:0 0 112px}
+.dnm .dsub{margin:0}
 .divname{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .dsub{font-size:13px;color:var(--ink2)}
 .dbar{flex:1 1 auto;min-width:0;height:10px;border-radius:999px;background:var(--lampoff);overflow:hidden}
@@ -336,7 +337,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
   font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif}
 .divavg{font-size:15px}
 .dtrend{font-size:11px}
-.divbody{padding:6px 6px 18px}
+.divbody{padding:4px 6px 10px}
 .divtools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .divtools .scopedl{margin-inline-start:0}
 @media (max-width:600px){.dnm{flex-basis:92px}.dnum{min-width:62px}.dtrend{display:none}}
@@ -355,8 +356,8 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .areas[data-n="1"]{columns:1}
 .areas[data-n="2"],.areas[data-n="4"]{columns:2}
 .areagrp{background:var(--card);border:1px solid var(--line);border-radius:5px;
-  padding:12px 13px;display:flex;flex-direction:column;gap:8px;
-  break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:12px}
+  padding:9px 10px;display:flex;flex-direction:column;gap:4px;
+  break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:8px}
 @media (max-width:1024px){.areas[data-n]{columns:2}.areas[data-n="1"]{columns:1}}
 @media (max-width:640px){.areas[data-n]{columns:1}}
 .arealab{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:20px;
@@ -368,11 +369,11 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .areastat{font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink2);margin:-2px 0 2px}
 .areastat b{font-weight:600;font-size:13px}
 .dlab{font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.06em;color:var(--muted);margin-inline-end:6px}
-.goalstrip{display:flex;flex-wrap:wrap;margin:0 0 12px;background:var(--sunk);
+.goalstrip{display:flex;flex-wrap:wrap;margin:0 0 8px;background:var(--sunk);
   border:1px solid var(--line);border-radius:5px}
 .gs-name{flex:0 0 100%;padding:9px 14px 0;font-size:11px;font-weight:600;line-height:1;
   letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.gs-cell{display:flex;flex-direction:column;gap:5px;padding:8px 16px 11px;
+.gs-cell{display:flex;flex-direction:column;gap:4px;padding:5px 14px 7px;
   border-inline-start:1px solid var(--line)}
 .gs-name+.gs-cell{border-inline-start:0}
 .gs-lab{font-size:12px;line-height:1;color:var(--ink2)}
@@ -385,9 +386,9 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .gs-togo{font-size:12px;line-height:1.2;color:var(--muted)}
 .areagrp .goalstrip{display:block;margin:4px 0 0}
 .areagrp .gs-cell{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 10px;
-  padding:7px 12px;border-inline-start:0;border-top:1px solid var(--line-soft)}
+  padding:4px 10px;border-inline-start:0;border-top:1px solid var(--line-soft)}
 .areagrp .gs-name+.gs-cell{border-top:0}
-.areagrp .gs-name{padding:8px 12px 4px}
+.areagrp .gs-name{padding:6px 10px 2px}
 .areagrp .gs-lab{grid-column:1;min-width:68px}
 .areagrp .gs-num{font-size:18px}
 .areagrp .gs-tiers{grid-column:3}
@@ -447,21 +448,21 @@ body,body *{font-variant-numeric:tabular-nums!important}
   .grid{padding:14px;border-radius:12px;gap:18px}
   .cn{font-size:13px}
 }
-.tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tally{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tallyitem{flex:1 1 158px;background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:15px 17px 14px;box-shadow:var(--shadow)}
+  padding:9px 12px;box-shadow:var(--shadow)}
 .tallyn{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:33px;font-weight:600;line-height:1;
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 /* The label has to hold its own against a 33px numeral, so it carries weight
    and --ink2 rather than sitting back in --muted at 12px. */
-.tallyl{font-size:13px;font-weight:600;color:var(--ink2);margin-top:7px;
+.tallyl{font-size:13px;font-weight:600;color:var(--ink2);margin-top:3px;
   letter-spacing:0;line-height:1.32;text-wrap:balance}
 
 /* ---------- sections ---------- */
-.sec{padding-block:52px;border-top:1px solid var(--line);margin-top:44px}
+.sec{padding-block:24px;border-top:1px solid var(--line)}
 /* One instruction line carries the section; every caveat, definition and
    provenance note lives behind the disclosure. <details> so it needs no JS. */
-.sechead{margin-bottom:26px}
+.sechead{margin-bottom:12px}
 .secheadrow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .sechead h2{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.018em}
 .sechead.sub h2{font-size:30px}
@@ -475,7 +476,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
 /* the same date in the instruction line, sized to the sentence around it */
 #cyAsof{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .instruct{font-size:19px;line-height:1.5;color:var(--ink);max-width:88ch;
-  margin:14px 0 18px;text-wrap:pretty}
+  margin:4px 0 8px;text-wrap:pretty}
 .howto>summary{display:inline-flex;align-items:center;gap:6px;width:fit-content;cursor:pointer;
   list-style:none;font:700 14px/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--maroon-ink);
   border-bottom:1px solid var(--maroon-rule);padding-bottom:2px}
@@ -488,16 +489,16 @@ body,body *{font-variant-numeric:tabular-nums!important}
    does not read at 1100px — that is about 130 characters a line, and the eye
    loses the next one — so it sets in columns instead: one on a phone, two on a
    desktop, each at a measure you can actually track. */
-.howtobody{margin-top:22px;padding:16px 18px;background:var(--card);border-radius:5px;
+.howtobody{margin-top:10px;padding:12px 14px;background:var(--card);border-radius:5px;
   border-inline-start:2px solid var(--maroon-rule);font-size:15px;line-height:1.6;color:var(--ink2);
   columns:46ch;column-gap:34px}
 .howtobody p{margin:0 0 10px;break-inside:avoid}
 .howtobody p:last-child{margin-bottom:0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:860px){.pair{grid-template-columns:1fr}}
 
 .panel{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+.panelhead{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
 .panelhead h3{font-size:19px}
 .panelhead .cnt{font:500 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-inline-start:auto}
 .rule{height:3px}
@@ -509,7 +510,7 @@ th{position:sticky;top:0;background:var(--card);text-align:start;
   font:400 11px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink2);height:40px;padding:0 14px;
   border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
-td{padding:9px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+td{padding:6px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--sunk)}
 .cname{font-weight:700;color:var(--ink);min-width:150px}
@@ -546,14 +547,14 @@ tbody tr:hover{background:var(--sunk)}
 .badge[data-t="s"]{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--badge-amber)}
 .badge[data-t="d"]{background:color-mix(in srgb,var(--ink2) 14%,transparent);color:var(--badge-neutral)}
 
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 input[type=search],select{font:500 15px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;height:38px;padding:0 14px;
   border-radius:5px;border:1px solid var(--control-edge);background:var(--card);color:var(--ink);min-width:0}
 input[type=search]{flex:1 1 300px;max-width:300px}
 select{flex:none;padding-inline-end:34px}
 /* heading on the left, the two controls that drive the table on the right */
 .sechead.withctl{display:flex;align-items:flex-end;justify-content:space-between;
-  gap:16px 24px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:0}
+  gap:10px 20px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:0}
 .sechead.withctl .instruct{font-size:16px;color:var(--ink2);max-width:56ch;margin-bottom:0}
 .sechead.withctl .toolbar{margin-bottom:0;flex-wrap:nowrap;justify-content:flex-end}
 /* Three controls do not fit beside the heading on a narrow screen, and the
@@ -611,13 +612,13 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dyr.away[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* while the other district's documents are in flight */
 .dyr.wait{opacity:.5;pointer-events:none}
-.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 24px 0}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 24px 0}
 /* Eight cards. auto-fit lands on seven at most desktop widths and orphans the
    eighth on a row of its own, so the count is fixed to factors of eight — the
    row is always full, never one card trailing. */
 @media (min-width:700px){.dgrid{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1500px){.dgrid{grid-template-columns:repeat(8,1fr)}}
-.dcard{background:var(--sunk);border-radius:11px;padding:10px 13px}
+.dcard{background:var(--sunk);border-radius:11px;padding:6px 10px}
 .dcard .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .dcard .v{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:24px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
 .goalwrap{padding:10px 24px 0}
@@ -636,13 +637,13 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 
 
 /* ---------- charts ---------- */
-.charts{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.charts{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
 @media (max-width:940px){.charts{grid-template-columns:1fr}}
-.chartcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px;box-shadow:var(--shadow)}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
 .chartcard h3{font-size:18px;letter-spacing:-.01em}
-.chartcard .cap{font-size:13px;color:var(--ink2);margin:8px 0 18px;max-width:56ch}
+.chartcard .cap{font-size:13px;color:var(--ink2);margin:4px 0 10px}
 .chartcard.span2{grid-column:1/-1}
-.bars{display:flex;flex-direction:column;gap:9px}
+.bars{display:flex;flex-direction:column;gap:6px}
 .barrow{display:grid;grid-template-columns:minmax(150px,1.35fr) 1fr auto;gap:12px;align-items:center;font-size:13px}
 .barlab{color:var(--ink2);line-height:1.25}
 /* On --card the sunk ground is the card itself in dark mode, so the track
@@ -670,20 +671,20 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .chartkey span{display:flex;align-items:center;gap:6px}
 
 /* ---------- in-year / live ---------- */
-.live{padding-block:46px;border-top:1px solid var(--line);margin-top:8px}
-.livegrid{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:start}
+.live{padding-block:24px;border-top:1px solid var(--line)}
+.livegrid{display:grid;grid-template-columns:1.02fr .98fr;gap:14px;align-items:start}
 @media (max-width:940px){.livegrid{grid-template-columns:1fr}}
 
 /* District recognition goals: one bar per measure, one tick per level. */
-#distGoals{margin-top:18px}
-.dgrow{margin-bottom:18px}
-.dghead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:6px}
+#distGoals{margin-top:10px}
+.dgrow{margin-bottom:10px}
+.dghead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:4px}
 .dghead small{color:var(--muted);margin-inline-start:.5em}
 .dghead b{color:var(--ink)}
 .dgtrack{position:relative;height:12px;background:var(--line-soft);border-radius:6px;margin-inline-end:4px}
 .dgfill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink);border-radius:6px}
 .dgmark{position:absolute;inset-block:-4px;width:4px;margin-inline-start:-2px;border-radius:2px}
-.dgkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:9px}
+.dgkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:5px}
 .dgkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
 .dgkey b{color:var(--ink)}
 #distGoals [data-l="0"]{background:var(--control-edge)}
@@ -691,11 +692,11 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 #distGoals [data-l="2"]{background:var(--maroon-ink)}
 #distGoals [data-l="3"]{background:var(--green)}
 .dgasof{font-size:12px;color:var(--muted);margin:0}
-#distGoals + .tally{margin-top:22px}
+#distGoals + .tally{margin-top:10px}
 
 .dl{display:flex;flex-direction:column}
 .dlrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
-  padding:13px 0;border-bottom:1px solid var(--line)}
+  padding:7px 0;border-bottom:1px solid var(--line)}
 .dlrow:last-child{border-bottom:none}
 .dldays{font:700 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
   padding:7px 9px;border-radius:7px;background:var(--sunk);color:var(--ink2);white-space:nowrap}
@@ -770,21 +771,21 @@ th[data-k][aria-sort]{color:var(--ink)}
 .livekey span{display:flex;align-items:center;gap:8px}
 .livekey .pip{width:11px;height:11px}
 
-.dlbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:26px 0 0;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:var(--shadow)}
+.dlbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 0;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
 .dlbtn{display:inline-flex;align-items:center;gap:9px;font:600 13.5px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
   padding:11px 16px;border-radius:9px;border:1px solid var(--maroon-edge);background:var(--maroon);
   color:var(--maroon-on);text-decoration:none;cursor:pointer;white-space:nowrap}
 .dlbtn:hover{filter:brightness(1.08)}
 .dlbtn svg{width:15px;height:15px;flex:none}
-.dlwhy{font-size:13px;color:var(--ink2);line-height:1.45;min-width:220px;flex:1 1 260px}
+.dlwhy{margin:0;font-size:13px;color:var(--ink2);line-height:1.45;min-width:220px;flex:1 1 260px}
 .dlmeta{display:block;margin-top:4px;font-size:12px;color:var(--muted);
   font-variant-numeric:tabular-nums}
 
 .s8key{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
 .s8wrap{overflow:auto;max-height:288px;border:1px solid var(--line-soft);border-radius:10px}
 .s8{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-.s8 th,.s8 td{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:left}
+.s8 th,.s8 td{padding:6px 12px;border-bottom:1px solid var(--line-soft);text-align:left}
 .s8 th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .s8 th{position:sticky;top:0;background:var(--card)}
 .s8 .num{text-align:right}
@@ -792,19 +793,19 @@ th[data-k][aria-sort]{color:var(--ink)}
 .s8 .none{color:var(--muted)}
 
 /* two lists side by side; shared rows keep their tables level */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:32px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:20px}
 .duo>section{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
 .duo>section[hidden],.duo:not(:has(>section:not([hidden]))){display:none}
 .duo .dlbar{align-self:start}
-.duo .s8 th,.duo .s8 td{padding:10px 8px}
+.duo .s8 th,.duo .s8 td{padding:6px 8px}
 .duo .s8wrap{max-height:420px}
-@media (max-width:940px){.duo,.duo>section{display:block}.duo>section+section{margin-top:44px}}
+@media (max-width:940px){.duo,.duo>section{display:block}.duo>section+section{margin-top:24px}}
 
-.foot{border-top:1px solid var(--line);margin-top:44px;padding-block:34px;font-size:13px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--muted)}
 .foot .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
 .foot a{color:var(--ink2)}
 .foot .disclaimer{flex-basis:100%}
-.note{font-size:12.5px;color:var(--muted);margin-top:14px;max-width:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -818,7 +819,7 @@ th[data-k][aria-sort]{color:var(--ink)}
 .modalhead{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:20px 22px 0}
 .modalhead h3{font-size:23px;letter-spacing:-.015em}
-#contactForm{padding:16px 22px 22px;display:flex;flex-direction:column;gap:13px}
+#contactForm{padding:10px 22px 16px;display:flex;flex-direction:column;gap:8px}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld span{font:700 10.5px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.12em;
   text-transform:uppercase;color:var(--muted)}
@@ -830,8 +831,8 @@ th[data-k][aria-sort]{color:var(--ink)}
 .fld input[aria-invalid="true"],.fld textarea[aria-invalid="true"]{border-color:var(--red)}
 .fldhint{font-size:12px;color:var(--muted);margin:-4px 0 0}
 .honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
-.formmsg{font-size:13px;margin:0;min-height:1.2em}
+.formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.formmsg{font-size:13px;margin:0}
 .formmsg[data-t="err"]{color:var(--red-ink)}
 .formmsg[data-t="ok"]{color:var(--green-ink)}
 @media (max-width:560px){.modal{width:calc(100vw - 20px)}}

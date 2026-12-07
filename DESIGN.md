@@ -200,13 +200,17 @@ spacing   4 · 8 · 10 · 12 · 14 · 18 · 22 · 24 · 28 · 32 · 44 · 52 · 
 radius    2 pip · 3 chip · 4 nav item · 5 area card, table shell · 6 panel, router
           · 7 scoped download · 8–9 maroon button, field · 11 drawer card
           · 12 tally, download bar · 14 board, chart card · 16 modal · 999 year pill
-rows      masthead 64 · table header 40 · table row 56 · mobile row 54 · control 38
+rows      masthead 68 · table header 40 · table row 56 · mobile row 54 · control 38
 measure   instruction 88ch · withctl instruction 56ch · deck/prose 62ch · disclosure 60ch
 ```
 
 Small, dense things stay tight (2–6); controls you press sit in the middle
 (7–9); a surface you read *into* (a chart card, the board, the drawer, the
 modal) rounds further (11–16).
+
+The page is set tight: sections are 24px above and below their rule with no
+outer margin, cards pad 12 by 16 and sit 10 to 14 apart, and card captions run
+the card's full width.
 
 Desktop renders a quarter larger as `zoom` on `.mast`, `main` and `.foot` above
 768px. Never put it on `:root`, which walks the fixed drawer off the screen. The
@@ -298,7 +302,7 @@ and does nothing.
 
 ### Hero
 
-Two columns, `minmax(0,1fr) 400px`, gap 64px, stacking under 980px. Left: 
+Two columns, `minmax(0,1fr) 400px`, gap 32px, stacking under 980px. Left: 
 eyebrow in `--maroon-ink`, headline with the second line in `<em>` (the closing
 period stays outside the em in `--ink`), deck, the update note, then a legend
 of three dots. Right: the router card, four rows of `64px 1fr`, each with a
@@ -432,7 +436,7 @@ balancing fills greedily: four cards across three columns lands 2-2-0 and
 empties the third, where two columns land 2-2 and fill both. Drops to 2 under
 1024px and 1 under 640px.
 
-Card: `--card`, hairline, radius 5, `12px 13px`, 10px area label with a
+Card: `--card`, hairline, radius 5, `9px 10px`, 10px area label with a
 borderless download button pushed to its right. Each club row is a 20px circular
 badge (status fill + status ink + the `--fill-edge` ring) beside the name in
 `--ink`. The badge carries the colour and the name carries the ink. Clubs rank from most

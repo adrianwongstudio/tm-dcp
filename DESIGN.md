@@ -254,10 +254,12 @@ share *Trends*. Utilities are 13px `--muted`.
 The bar is sticky at `z-masthead`, so the destinations, the district and the
 theme stay in reach down a board that runs to several screens.
 
-At 760px and below the bar keeps one row: the wordmark, the language picker
-(globe and chevron only), the theme toggle and a menu button (`#menubtn`,
-`aria-expanded`, `aria-controls`). The destinations, Contact and the district
-pill fold into a panel under that row, opened by the button. Choosing a link or
+At 760px and below the bar keeps one row: the wordmark, the district picker
+(chevron only, beside the district it switches), the language picker (globe and
+chevron only), the theme toggle and a menu button (`#menubtn`,
+`aria-expanded`, `aria-controls`). It fits from 375px up; narrower phones can
+wrap. The destinations and Contact
+fold into a panel under that row, opened by the button. Choosing a link or
 pressing Escape closes it, and Escape returns focus to the button. The
 wrappers `.mastright` and `.mastutil` become `display: contents` there, so
 every control is a flex item of the bar and `order` places it.

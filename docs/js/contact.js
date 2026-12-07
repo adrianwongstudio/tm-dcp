@@ -1,4 +1,4 @@
-import {$, S, T} from './core.js?v=61cea646e4';
+import {$, S, T} from './core.js?v=311205d54a';
 
 /* ---------- contact ---------- */
 /* This is a static site with no server of its own, so there are two ways to
@@ -24,7 +24,7 @@ function newSum(){
   CONTACT.a=2+Math.floor(Math.random()*8);
   CONTACT.b=2+Math.floor(Math.random()*8);
   const l=$('cfSumLabel');
-  if(l) l.textContent=T('Spam check — what is {a} + {b}?',{a:CONTACT.a,b:CONTACT.b});
+  if(l) l.textContent=T('Spam check: what is {a} + {b}?',{a:CONTACT.a,b:CONTACT.b});
   const f=$('cfSum'); if(f){f.value='';f.removeAttribute('aria-invalid');}
 }
 function setMsg(text,kind){
@@ -56,12 +56,12 @@ function closeContact(){
 function validateContact(){
   // the whole sentence, not "Please add" plus a noun: the article and the
   // word order are the translator's business, not this function's
-  const need=[['cfName','Please add a name.'],['cfEmail','Please add an email address.'],
-              ['cfSubject','Please add a subject.'],['cfBody','Please add a message.']];
+  const need=[['cfName',T('Please add a name.')],['cfEmail',T('Please add an email address.')],
+              ['cfSubject',T('Please add a subject.')],['cfBody',T('Please add a message.')]];
   for(const [id,msg] of need){
     const el=$(id);
     if(!el.value.trim()){el.setAttribute('aria-invalid','true');el.focus();
-      return T(msg);}
+      return msg;}
     el.removeAttribute('aria-invalid');
   }
   const em=$('cfEmail');
@@ -69,12 +69,12 @@ function validateContact(){
     em.setAttribute('aria-invalid','true');em.focus();
     return T('That email address does not look right.');
   }
-  if($('cfHoney').value) return T('Sorry — that looked automated.');
+  if($('cfHoney').value) return T('Sorry, that looked automated.');
   const sum=$('cfSum');
   if(parseInt(sum.value,10)!==CONTACT.a+CONTACT.b){
     sum.setAttribute('aria-invalid','true');sum.focus();
     newSum();
-    return T('That sum was not right — here is another.');
+    return T('That sum was not right. Here is another.');
   }
   return null;
 }
@@ -97,9 +97,9 @@ async function submitContact(e){
     try{
       const r=await fetch(cfg.endpoint,{method:'POST',
         headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      if(!r.ok) throw new Error('the server replied '+r.status);
+      if(!r.ok) throw new Error(T('the server replied {status}',{status:r.status}));
       $('contactForm').reset(); newSum();
-      setMsg(T('Sent. Thank you — you will get a reply by email.'),'ok');
+      setMsg(T('Sent. Thank you. You will get a reply by email.'),'ok');
     }catch(ex){
       setMsg(T('Could not send ({error}). Please try again in a moment.',{error:ex.message}),'err');
     }finally{ $('cfSend').disabled=false; }

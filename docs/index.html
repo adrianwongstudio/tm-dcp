@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=6da8de5005">
+<link rel="stylesheet" href="styles.css?v=3f53a6f123">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=a0560d3ed3" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=6da8de5005","app.js":"app.js?v=61cea646e4","districts.json":"districts.json?v=a0560d3ed3","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=a45b4a6e1b","i18n/de.json":"i18n/de.json?v=8021750edb","i18n/es.json":"i18n/es.json?v=028f96e1cc","i18n/fr.json":"i18n/fr.json?v=9b2acb38e1","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=93e53a90a4","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=832141d663"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=3f53a6f123","app.js":"app.js?v=311205d54a","districts.json":"districts.json?v=a0560d3ed3","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=f8f79411dd","i18n/de.json":"i18n/de.json?v=07ce502bcc","i18n/es.json":"i18n/es.json?v=82896cf652","i18n/fr.json":"i18n/fr.json?v=3ca9a355ff","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=f3715116c7","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=d0f69c7368"}</script>
 </head>
 <body>
 
@@ -316,7 +316,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <span data-i18n>Download the spreadsheet</span></button>
     <p class="dlwhy" data-i18n>The same list as an Excel workbook, for the club growth director.</p>
   </div>
-  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Eight is also where good standing sits, but Toastmasters settles that on dues received for eight members, three of them renewing, which this table does not check, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
+  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Eight is also the line for good standing, but Toastmasters decides that on dues received for eight members, three of them renewing. This table does not check that, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
 </section>
 </div>
 
@@ -359,9 +359,8 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <p class="instruct" data-i18n>Start at the top of the first chart, where support buys the most goals.</p>
       <details class="howto"><summary data-i18n>How to read this section</summary>
         <div class="howtobody">
-          <p data-i18n>Which of the ten goals the district keeps failing tells you who can fix it: training
-          and officer paperwork are set at district level, education awards club by club.</p>
-          <p data-i18n>On the year still running, a share measures pace. A goal almost nobody has met by
+          <p data-i18n>Which of the ten goals the district keeps missing tells you who can fix it: training and officer paperwork are handled at district level, education awards club by club.</p>
+          <p data-i18n>In the year still running, a share measures pace. A goal almost nobody has met by
           October is not a goal going missing, so the bars are unbanded and their order is
           what to read. The <em>Five-Year Trajectory</em> beside them always spans every
           finished year, whichever one is picked.</p>
@@ -406,9 +405,9 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <p class="instruct" id="bdTblLede"></p>
       <details class="howto"><summary data-i18n>How to read this section</summary>
         <div class="howtobody">
-          <p data-i18n>Ten squares per club, one per DCP goal. On the year still running, filled means
+          <p data-i18n>Ten squares per club, one per DCP goal. In the year still running, filled means
           achieved, outlined means still reachable and flat means the window has closed for good.
-          On a finished year nothing is reachable any more, so a square is filled or it is not.</p>
+          In a finished year nothing is reachable any more, so a square is filled or it is not.</p>
           <p data-i18n>The trace is the club's whole run, oldest year to newest, against a dashed line at five
           goals. Area is the area that supported the club in the year shown.</p>
           <p data-i18n>Figures follow the dashboard's own count, in which the two officer-training rows earn a
@@ -416,9 +415,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
           <p id="bdTblCsp" data-i18n><b>No Success Plan</b> narrows the table to clubs the dashboard has not
           recorded a Club Success Plan for. It is a prerequisite for every recognition level, so a
           club without one cannot be Distinguished however many goals it meets.</p>
-          <p data-i18n>A handful of archived years record fewer goal rows than the score the dashboard gave
-          the club, almost always a blank Jun&ndash;Aug officer-training row. The score is the
-          dashboard's own and stands, and those rows are marked because the squares cannot
+          <p data-i18n>In a handful of archived years, the goal rows add up to less than the score the dashboard gave the club, almost always because the Jun–Aug officer-training row is blank. The dashboard's score stands, and those rows are marked because the squares cannot
           account for it.</p>
         </div></details>
     </div>
@@ -460,8 +457,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
         <p data-i18n>Climbed is a club that finished under five goals and then beat that score; slipped is a club
         that was above five and fell back. Five is the Distinguished threshold, which is why it is the
         pivot.</p>
-        <p data-i18n>A club can appear on both lists in different years; the record really does swing
-        that way.</p>
+        <p data-i18n>A club can appear on both lists in different years; the record does swing that way.</p>
       </div></details>
   </div>
   <div class="toolbar">
@@ -494,7 +490,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     <div class="secheadrow"><h2 data-i18n>Where the Clubs Are</h2>
       <span class="secchip" id="mpChip"></span>
       <a class="mapleads" id="mpLeads" href="https://adrianwongstudio.github.io/d21-club-lead-assignment/"
-         target="_blank" rel="noopener" hidden>New club leads map</a></div>
+         target="_blank" rel="noopener" hidden data-i18n>New club leads map</a></div>
     <p class="instruct" data-i18n>Find the clubs that need help, and the nearest ones that could give it.</p>
     <details class="howto"><summary data-i18n>How to read this section</summary>
       <div class="howtobody">
@@ -506,13 +502,11 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
         never hides a club in trouble behind nine that are fine. Zoom in, or click it, to open it.</p>
         <p data-i18n>Filter by division to see one division's own geography, and whether its areas
         are drawn around how far members actually travel.</p>
-        <p data-i18n>Beside the map is whatever the map is currently showing, in alphabetical
-        order, so panning and zooming reads the clubs out as you go. A club inside a cluster is
+        <p data-i18n>The list beside the map names the clubs in view, in alphabetical order, and updates as you pan and zoom. A club inside a cluster is
         still in view and still listed. Choosing one opens its full record, the same as its pin.</p>
         <p data-i18n>Restricted means the club publishes a prerequisite for membership.
         Toastmasters uses one sentence for professional and educational prerequisites alike,
-        so this covers a company club and an advanced club equally and does not say which a
-        club is. Meets online marks a club a member could attend without travelling, whether
+        so this covers a company club and an advanced club equally and does not say which kind a club is. Meets online marks a club a member could attend without travelling, whether
         it meets online only or in a room as well.</p>
         <p data-i18n>A club appears here only if it has an address on Toastmasters' Find a Club
         listing. A club that meets online, or has never filled its address in, is counted in the
@@ -624,7 +618,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=61cea646e4"></script>
+<script type="module" src="app.js?v=311205d54a"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

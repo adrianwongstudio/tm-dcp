@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=61cea646e4';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=61cea646e4';
-import {openDetail, openLiveDetail} from './detail.js?v=61cea646e4';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=61cea646e4';
-import {scopeDownload} from './workbooks.js?v=61cea646e4';
+import {drawYearTable, setYear} from './clubtable.js?v=311205d54a';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=311205d54a';
+import {openDetail, openLiveDetail} from './detail.js?v=311205d54a';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=311205d54a';
+import {scopeDownload} from './workbooks.js?v=311205d54a';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -54,9 +54,9 @@ function boardRows(){
          earns its colour — recognition already banked, Distinguished put out
          of reach, and a deadline about to shut. Everything else is a rank. */
       const sg=c.now?'g':out?'r':soon?'a':'n';
-      const why=c.now?T(', {recog} already',{recog:c.now})
+      const why=c.now?T(', {recog} already',{recog:T(c.now)})
         :out?T(', Distinguished out of reach')
-        :soon?T(', {window} closes in {days} days',{window:c.ndl||T('the next deadline'),days:d}):'';
+        :soon?T(', {window} closes in {days} days',{window:c.ndl?T(c.ndl):T('the next deadline'),days:d}):'';
       return {n:c.n,m:c.m,d:c.d||'\u2014',a:c.a||'\u2014',v:c.met,sg,gone:false,
               md:c.md,ng:c.ng,memok:c.memok,vis:c.vis,
               lbl:T('{club} \u2014 {met} of 10 goals so far{why}{members}',

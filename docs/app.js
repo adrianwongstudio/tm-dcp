@@ -1,15 +1,15 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=61cea646e4';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=61cea646e4';
-import {drawYearTable, setYear} from './js/clubtable.js?v=61cea646e4';
-import {wireContact} from './js/contact.js?v=61cea646e4';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=61cea646e4';
-import {openAskedClub} from './js/detail.js?v=61cea646e4';
-import {DKEY, buildDistrictNav, pickDistrict} from './js/district.js?v=61cea646e4';
-import {wireHistory} from './js/explorer.js?v=61cea646e4';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=61cea646e4';
-import {drawLive} from './js/live.js?v=61cea646e4';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=61cea646e4';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=61cea646e4';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=311205d54a';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=311205d54a';
+import {drawYearTable, setYear} from './js/clubtable.js?v=311205d54a';
+import {wireContact} from './js/contact.js?v=311205d54a';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=311205d54a';
+import {openAskedClub} from './js/detail.js?v=311205d54a';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=311205d54a';
+import {wireHistory} from './js/explorer.js?v=311205d54a';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=311205d54a';
+import {drawLive} from './js/live.js?v=311205d54a';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=311205d54a';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=311205d54a';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands
@@ -41,7 +41,7 @@ function loadLive(url){
 }).catch(e=>{
   console.error('in-year view failed',e);
   $('inyear').innerHTML=`<p style="color:var(--muted);padding:20px 0">${
-    esc(T('The in-year view could not load (live.json: {error}). The Finished Years section below is unaffected.',
+    esc(T('The in-year view could not load (live.json: {error}). The other sections are unaffected.',
           {error:e.message}))}</p>`;
 });
 }
@@ -111,7 +111,7 @@ function loadHistory(url){
   const ly=d.years[d.years.length-1];
   const fin=d.clubs.map(c=>(c.y[ly]||{}).f).filter(v=>v!=null);
   const hc=$('hClubs'); if(hc && hc.textContent.trim()==='\u2014') hc.textContent=d.clubs.length;
-  const ry=$('rYears'); if(ry) ry.innerHTML=d.years.length+'<u>yr</u>';
+  const ry=$('rYears'); if(ry) ry.innerHTML=`${d.years.length}<u>${esc(T('yr'))}</u>`;
   const rr=$('rRed'); if(rr) rr.textContent=fin.filter(v=>v<3).length;
   const gr=d.clubs.map(c=>c.y[ly]).filter(v=>v&&v.g);
   if(gr.length){
@@ -121,7 +121,8 @@ function loadHistory(url){
   }
 }).catch(e=>{
   document.querySelector('main').insertAdjacentHTML('afterbegin',
-   '<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">Could not load data.json. '+esc(e.message)+'</p></div>');
+   `<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">${
+     esc(T('Could not load data.json. {error}',{error:e.message}))}</p></div>`);
 });
 }
 
@@ -138,8 +139,8 @@ function showGone(meta){
   if(gd){
     gd.hidden=false;
     const set=(id,t)=>{const e=$(id); if(e) e.textContent=t;};
-    set('gdChip',meta.name||'');
-    set('gdName',meta.name||T('This district'));
+    set('gdChip',dName(meta.name||''));
+    set('gdName',dName(meta.name)||T('This district'));
     set('gdLast',meta.last?spanYr(meta.last):T('its final year'));
   }
 }

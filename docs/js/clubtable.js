@@ -1,9 +1,9 @@
-import {LIVE, drawBoard, drawScrub} from './board.js?v=61cea646e4';
-import {TARGETS, drawGoalGap} from './charts.js?v=61cea646e4';
-import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=61cea646e4';
-import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=61cea646e4';
-import {clubScore, districtClubs, tableYears} from './explorer.js?v=61cea646e4';
-import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=61cea646e4';
+import {LIVE, drawBoard, drawScrub} from './board.js?v=311205d54a';
+import {TARGETS, drawGoalGap} from './charts.js?v=311205d54a';
+import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=311205d54a';
+import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=311205d54a';
+import {clubScore, districtClubs, tableYears} from './explorer.js?v=311205d54a';
+import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=311205d54a';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -160,7 +160,7 @@ export function drawYearTable(){
     // colour appears only where it decides something: the chip is the one that
     // says act this month. The score itself is a rank, and stays ink.
     const urg=(d!=null&&d<=30)?`<span class="lvurg" title="${
-      esc(T('closes in {n} days',{n:d}))}">${d}d</span>`:'';
+      esc(T('closes in {n} days',{n:d}))}">${esc(T('{n}d',{n:d}))}</span>`:'';
     // the Success Plan is a boolean that used to compete with the score for a
     // whole column; it rides on the club line, and only when it is missing
     const plan=cspRank(c.csp)===1?`<span class="lvplan" title="${

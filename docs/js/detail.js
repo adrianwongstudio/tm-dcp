@@ -1,10 +1,11 @@
-import {TARGETS} from './charts.js?v=61cea646e4';
-import {drawYearTable, setYear} from './clubtable.js?v=61cea646e4';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=61cea646e4';
-import {clubScore, clubYears, districtName} from './explorer.js?v=61cea646e4';
-import {LOC, boardUrl} from './lang.js?v=61cea646e4';
-import {asofText, cspMark} from './live.js?v=61cea646e4';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=61cea646e4';
+import {TARGETS} from './charts.js?v=311205d54a';
+import {drawYearTable, setYear} from './clubtable.js?v=311205d54a';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=311205d54a';
+import {clubScore, clubYears, districtName} from './explorer.js?v=311205d54a';
+import {dName} from './district.js?v=311205d54a';
+import {LOC, boardUrl} from './lang.js?v=311205d54a';
+import {asofText, cspMark} from './live.js?v=311205d54a';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=311205d54a';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -245,7 +246,7 @@ function renderDetail(D,L,c,want,away){
     (!now&&L?' · '+esc(T('no longer in the district')):'')+
     (away?` · <b style="color:var(--ink)">${esc(T('District {n}',{n:away}))}</b>`
         :got.from?' · '+T('earned in <b style="color:var(--ink)">{district}</b>',
-            {district:esc(districtName(got.from))}):'');
+            {district:esc(dName(districtName(got.from)))}):'');
   const net=(y.md!=null&&y.mb!=null)?y.md-y.mb:null;
   $('dgrid').innerHTML=[
     [T('Goals met'),y.f??'—',y.f==null?'var(--muted)':sig(y.f)==='g'?'var(--green)':sig(y.f)==='a'?'var(--amber)':'var(--red)'],

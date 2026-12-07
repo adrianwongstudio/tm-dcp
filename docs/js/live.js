@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=61cea646e4';
-import {drawYearTable} from './clubtable.js?v=61cea646e4';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=61cea646e4';
-import {LOC} from './lang.js?v=61cea646e4';
-import {drawStanding} from './standing.js?v=61cea646e4';
-import {drawSmall} from './smallclubs.js?v=61cea646e4';
-import {dprefix} from './workbooks.js?v=61cea646e4';
+import {drawDistrictGoals} from './districtgoals.js?v=311205d54a';
+import {drawYearTable} from './clubtable.js?v=311205d54a';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=311205d54a';
+import {LOC} from './lang.js?v=311205d54a';
+import {drawStanding} from './standing.js?v=311205d54a';
+import {drawSmall} from './smallclubs.js?v=311205d54a';
+import {dprefix} from './workbooks.js?v=311205d54a';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -47,7 +47,7 @@ export function drawLive(){
   $('lvDl').innerHTML=(a.close||[]).map(c=>{
     const u=!c.open?0:c.days<=14?1:c.days<=60?2:0;
     return `<div class="dlrow" data-u="${u}">
-      <span class="dldays">${c.days}d</span>
+      <span class="dldays">${esc(T('{n}d',{n:c.days}))}</span>
       <span class="dlname">${esc(T(c.lbl))}<small>${esc(T('closes {date}',{date:fmtDate(c.date)}))}${
         c.open?'':' · '+esc(T('opens {date}',{date:fmtDate(c.opens)}))}</small></span>
       <span class="dlcnt">${c.open?`<b>${c.clubs}</b>${esc(T('clubs short'))}`
@@ -83,10 +83,9 @@ export function goneFromRoster(n){
   if(!S.roster) S.roster=new Set(S.l.clubs.map(c=>c.n));
   return !S.roster.has(n);
 }
-const GONE_EN='no longer in the district roster';
 /* A getter, not a constant: the catalogue is not loaded when this file is
    evaluated, only by the time anything draws. */
-Object.defineProperty(window,'GONE',{get:()=>T(GONE_EN)});
+Object.defineProperty(window,'GONE',{get:()=>T('no longer in the district roster')});
 
 // submitted sorts above not-submitted; unknown last
 /* The export publishes the Club Success Plan as Y or N. It used to be a
@@ -137,9 +136,11 @@ export function memCell(c){
   // a zero net change must render as nothing, or "23" and "0" read as "230"
   const g=(c.ng==null||c.ng===0)?'':(c.ng>0?'+'+c.ng:String(c.ng));
   const gcol=c.ng>0?'var(--green)':c.ng<0?'var(--red)':'var(--muted)';
-  const rule=c.memok==null?'':c.memok
-    ? ' — meets the membership rule' : ' — short of 20 members and of +5 net growth';
-  return `<span class="lvmem" title="${c.md} members${c.memok==null?'':' now'}, base ${c.mb}${rule}">`+
+  const vars={n:c.md,base:c.mb};
+  const tip=c.memok==null?T('{n} members, base {base}',vars)
+    :T('{n} members now, base {base}',vars)+(c.memok?T(', meets the membership rule')
+      :T(', short of 20 members and of +5 net growth'));
+  return `<span class="lvmem" title="${esc(tip)}">`+
     `<span class="memn">${c.md}</span>`+
     `<span class="memg" style="color:${ink(gcol)}">${g}</span></span>`;
 }

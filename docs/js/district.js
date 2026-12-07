@@ -1,5 +1,5 @@
-import {$, T, esc, shortYr} from './core.js?v=61cea646e4';
-import {boardUrl} from './lang.js?v=61cea646e4';
+import {$, T, esc, shortYr} from './core.js?v=311205d54a';
+import {boardUrl} from './lang.js?v=311205d54a';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the
@@ -21,12 +21,13 @@ const byNumber=(a,b)=>{
   return na&&nb?a-b:na?-1:nb?1:a.localeCompare(b);
 };
 
+/* "District 21" is the build's own wording, not a name Toastmasters
+   registered, so the word in front of the number is translated. */
+export const dName=n=>/^District\s+\S+$/.test(n||'')?T('District {n}',{n:n.split(/\s+/)[1]}):n;
+
 export function buildDistrictNav(index,did){
   const sel=$('districtPick');
   if(!sel) return;
-  // "District 21" is the build's own wording, not a name Toastmasters
-  // registered, so the word in front of the number is translated like any other
-  const dName=n=>/^District\s+\S+$/.test(n||'')?T('District {n}',{n:n.split(/\s+/)[1]}):n;
   const opt=d=>{
     const e=index.districts[d]||{};
     const lbl=e.gone?T('{district} · to {year}',{district:dName(e.name),year:shortYr(e.last||'')})

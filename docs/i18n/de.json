@@ -344,5 +344,12 @@
  "New club": "Neuer Club",
  "New club, chartered {date}": "Neuer Club, gechartert am {date}",
  "Below Eight on Oct 1": "Unter acht am 1. Okt.",
- "<strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.": "<strong>Basis</strong> ist der bezahlte Mitgliederstand des Clubs am 30. Juni, seine Ausgangszahl für dieses Programmjahr. Eine Basis unter acht bedeutet, dass der Club schon zu Jahresbeginn zu klein war."
+ "<strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.": "<strong>Basis</strong> ist der bezahlte Mitgliederstand des Clubs am 30. Juni, seine Ausgangszahl für dieses Programmjahr. Eine Basis unter acht bedeutet, dass der Club schon zu Jahresbeginn zu klein war.",
+ "District Recognition Goals": "Auszeichnungsziele des District",
+ "Recognition also needs the training report and three district plans by 30 September, and two Region Advisor meetings by 31 May. These figures do not show whether they were met.": "Für die Auszeichnung sind außerdem der Schulungsbericht und drei District-Pläne bis zum 30. September sowie zwei Treffen mit dem Region Advisor bis zum 31. Mai nötig. Diese Zahlen zeigen nicht, ob das erfüllt wurde.",
+ "base {n}": "Basis {n}",
+ "Paid clubs": "Bezahlte Clubs",
+ "Membership payments": "Mitgliedsbeitragszahlungen",
+ "Distinguished clubs": "Distinguished Clubs",
+ "data as of {date}": "Stand der Daten: {date}"
 }

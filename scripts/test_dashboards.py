@@ -50,6 +50,18 @@ def main():
           divs["A"]["areas"]["01"]["goals"], {"paid": [4, 4, 5], "dist": [2, 3, 3]})
     check("area 01 actuals", (divs["A"]["areas"]["01"]["base"], divs["A"]["areas"]["01"]["paid"]), (4, 2))
 
+    with open(os.path.join(os.path.dirname(__file__), "..", "tests", "fixtures",
+                           "district21.html"), encoding="utf-8") as fh:
+        district = D.parse_district_goals(fh.read())
+    check("district snapshot date", district["asof_iso"], "2026-12-06")
+    check("district paid clubs", district["paid"],
+          {"base": 173, "now": 158, "goals": [175, 179, 182, 187]})
+    check("district payments", district["payments"],
+          {"base": 6406, "now": 3764, "goals": [6471, 6599, 6727, 6919]})
+    check("district distinguished clubs", district["dist"],
+          {"base": 173, "now": 0, "goals": [78, 87, 96, 104]})
+    check("a page with no goal tables", D.parse_district_goals("<html></html>"), None)
+
     # A fetch that never lands must raise, not read as a district with no clubs.
     import common as C
     real_get = C.get

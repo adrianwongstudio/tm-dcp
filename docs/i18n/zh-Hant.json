@@ -344,5 +344,12 @@
  "New club": "新分會",
  "New club, chartered {date}": "新分會，{date}成立",
  "Below Eight on Oct 1": "10 月 1 日不足八人",
- "<strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.": "<strong>基數</strong>是分會在 6 月 30 日的繳費會員人數，也是本計畫年度的起始人數。基數不足八人表示該分會在年度開始時人數就已不足。"
+ "<strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.": "<strong>基數</strong>是分會在 6 月 30 日的繳費會員人數，也是本計畫年度的起始人數。基數不足八人表示該分會在年度開始時人數就已不足。",
+ "District Recognition Goals": "區級表彰目標",
+ "Recognition also needs the training report and three district plans by 30 September, and two Region Advisor meetings by 31 May. These figures do not show whether they were met.": "獲得表彰還須在 9 月 30 日前提交培訓報告和三份區級計畫，並在 5 月 31 日前與大區顧問會面兩次。這些數字無法顯示上述條件是否達成。",
+ "base {n}": "基數 {n}",
+ "Paid clubs": "已繳費分會",
+ "Membership payments": "會費繳納數",
+ "Distinguished clubs": "優秀分會",
+ "data as of {date}": "資料截至 {date}"
 }

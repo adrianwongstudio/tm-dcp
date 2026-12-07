@@ -4,7 +4,7 @@ Two endpoints carry this whole site: the home page, which lists the districts
 grouped by region, and the club performance CSV export, which carries a
 district's entire year in one file.
 """
-import os, re, sys
+import os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
@@ -100,3 +100,38 @@ def division_goals(district):
     """Division and area goals for the open year. None if the page never answered."""
     html = C.get(f"{C.BASE}/Division.aspx?id={district}")
     return parse_division_goals(html) if html else None
+
+
+_AS_OF = re.compile(r'selected="selected" value="">As of (\d{1,2}-\w{3}-\d{4})')
+_BIG = re.compile(r"chart_table_big_numbers'>([\d,]+)<")
+_TIER = re.compile(r"<br /><span>([\d,]+)</span>")
+_TABLES = (("paid", "Paid Clubs"), ("payments", "Payments"), ("dist", "Distinguished Clubs"))
+
+
+def _number(text):
+    return int(text.replace(",", ""))
+
+
+def parse_district_goals(html):
+    """The district's base, to-date figure and four recognition goals.
+
+    {"asof_iso", "paid": {"base", "now", "goals": [D, Select, President's,
+    Smedley]}, "payments": {...}, "dist": {...}}. None if the page has no tables.
+    """
+    asof = _AS_OF.search(html)
+    chunks = re.split(r"<th class='chart_table'[^>]*>(Paid Clubs|Payments|Distinguished Clubs)</th>", html)
+    tables = dict(zip(chunks[1::2], chunks[2::2]))
+    if asof is None or len(tables) < len(_TABLES):
+        return None
+    out = {"asof_iso": datetime.datetime.strptime(asof.group(1), "%d-%b-%Y").date().isoformat()}
+    for key, title in _TABLES:
+        base, now = map(_number, _BIG.findall(tables[title])[:2])
+        out[key] = {"base": base, "now": now,
+                    "goals": [_number(n) for n in _TIER.findall(tables[title])[:4]]}
+    return out
+
+
+def district_goals(district):
+    """District recognition goals for the open year. None if the page never answered."""
+    html = C.get(f"{C.BASE}/District.aspx?id={district}")
+    return parse_district_goals(html) if html else None

@@ -336,7 +336,8 @@ district: the club table and *Who Climbed, and Who Slipped*.
 ## Downloads
 
 Every download is a real workbook. `docs/d/<id>/inyear.xlsx` is one row per club
-with the twelve goal counts, membership, next deadline and Club Success Plan,
+with the twelve goal counts, the area director's November and May visits,
+membership, next deadline and Club Success Plan,
 for an area director to open alongside a club officer. Each division header and
 area card carries its own scoped download, and a club's panel exports just that
 club. Filenames carry the district, so two districts' workbooks do not collide

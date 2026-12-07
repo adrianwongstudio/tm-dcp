@@ -38,6 +38,8 @@ export const coachMark=n=>S.coaches[n]
   ?`<img class="coach" src="assets/coach.svg" alt="${esc(T('Has a club coach'))}" title="${esc(T('Has a club coach'))}">`:'';
 /* The two coach columns every download carries: names, then begin dates. */
 export const coachCells=n=>[0,1].map(i=>(S.coaches[n]||[]).map(c=>c[i]).join('; '));
+/* Nov and May visit columns for a workbook; blank where the export had no word. */
+export const visCells=vis=>[0,1].map(i=>vis?(vis[i]?'yes':'no'):'');
 export const sig=v=>v==null?'x':v>=5?'g':v>=3?'a':'r';
 export const shortYr=y=>y.slice(2,4)+'–'+y.slice(7,9);
 export function badge(st){

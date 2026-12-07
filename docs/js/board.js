@@ -1,8 +1,21 @@
-import {drawYearTable, setYear} from './clubtable.js?v=cd93d1ab16';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=cd93d1ab16';
-import {openDetail, openLiveDetail} from './detail.js?v=cd93d1ab16';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=cd93d1ab16';
-import {scopeDownload} from './workbooks.js?v=cd93d1ab16';
+import {drawYearTable, setYear} from './clubtable.js?v=61cea646e4';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=61cea646e4';
+import {openDetail, openLiveDetail} from './detail.js?v=61cea646e4';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=61cea646e4';
+import {scopeDownload} from './workbooks.js?v=61cea646e4';
+
+/* The area director's two club visits, November and May, filled once reported. */
+const rounds=()=>[T('Nov'),T('May')];
+function visCell(vis){
+  if(!vis) return '';
+  return `<span class="cv" aria-hidden="true">${rounds().map((m,i)=>
+    `<i class="${vis[i]?'on':''}">${esc(m)}</i>`).join('')}</span>`;
+}
+function visWords(vis){
+  if(!vis) return '';
+  const done=rounds().filter((_,i)=>vis[i]);
+  return '. '+(done.length?T('Visits reported: {rounds}',{rounds:done.join(', ')}):T('No visit reported'));
+}
 
 /* ---------- board ---------- */
 /* The year still running is a year on this board too. An area director reads
@@ -45,7 +58,7 @@ function boardRows(){
         :out?T(', Distinguished out of reach')
         :soon?T(', {window} closes in {days} days',{window:c.ndl||T('the next deadline'),days:d}):'';
       return {n:c.n,m:c.m,d:c.d||'\u2014',a:c.a||'\u2014',v:c.met,sg,gone:false,
-              md:c.md,ng:c.ng,memok:c.memok,
+              md:c.md,ng:c.ng,memok:c.memok,vis:c.vis,
               lbl:T('{club} \u2014 {met} of 10 goals so far{why}{members}',
                     {club:c.m,met:c.met,why,members:memWord(c.md,c.ng,c.memok)})};
     });
@@ -142,14 +155,14 @@ export function drawBoard(){
         if(r.md){n[r.sg]++; if(r.v===10) n.ten++;}
         // the year's result still stands, so only the name is struck: the lamp
         // is history and stays exactly as it was
-        return `<button class="clubrow" data-n="${esc(r.n)}" title="${esc(r.lbl)}" aria-label="${esc(r.lbl)}${S.coaches[r.n]?'. '+esc(T('Has a club coach')):''}">
+        return `<button class="clubrow" data-n="${esc(r.n)}" title="${esc(r.lbl+visWords(r.vis))}" aria-label="${esc(r.lbl+visWords(r.vis))}${S.coaches[r.n]?'. '+esc(T('Has a club coach')):''}">
           <span class="lamp" data-sig="${r.sg}" aria-hidden="true">${r.v}</span>
-          <span class="cn${r.gone||r.md===0?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${memCell2(r)}</button>`;
+          <span class="cn${r.gone||r.md===0?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${visCell(r.vis)}${memCell2(r)}</button>`;
       }).join('');
       const av=sorted.filter(r=>r.md).map(r=>r.v), aa=avg(av);
       const aacol=live?'var(--ink)':aa==null?'var(--muted)':aa>=5?'var(--green)':aa>=3?'var(--amber)':'var(--red)';
       const ag=live&&S.l&&S.l.divgoals&&S.l.divgoals[dv]?S.l.divgoals[dv].areas[a]:null;
-      const astat=`${ag?goalStrip(T('Area Goals'),ag):''}<div class="areastat">${esc(T('{n} clubs',{n:av.length}))} \u00b7 ${esc(T('DCP average'))}
+      const astat=`<div class="areastat">${esc(T('{n} clubs',{n:av.length}))} \u00b7 ${esc(T('DCP average'))}
         <b style="color:${ink(aacol)}">${aa==null?'\u2014':aa.toFixed(1)}</b></div>`;
       return `<div class="areagrp"><div class="arealab">${esc(T('Area {n}',{n:a}))}
         <button class="scopedl" data-kind="Area" data-label="${esc(a)}" data-div="${esc(dv)}"
@@ -158,7 +171,7 @@ export function drawBoard(){
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
           ${esc(T('Download the spreadsheet'))}</button>
-        <span class="cmh">${esc(T('Members'))}</span></div>${astat}${items}</div>`;
+        <span class="cmh">${sorted.some(r=>r.vis)?`<span class="cvh">${esc(T('Visits'))}</span>`:''}<span>${esc(T('Members'))}</span></span></div>${astat}${items}${ag?goalStrip(T('Area Goals'),ag):''}</div>`;
     }).join('');
     const dl=T('Download the spreadsheet for Division {n}',{n:dv});
     const dg=live&&S.l&&S.l.divgoals?S.l.divgoals[dv]:null;

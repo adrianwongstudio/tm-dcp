@@ -438,6 +438,10 @@ badge (status fill + status ink + the `--fill-edge` ring) beside the name in
 `--ink`. The badge carries the colour and the name carries the ink. Clubs rank from most
 goals to fewest, so the clubs needing help sit at the bottom.
 
+In the open year each row also carries two visit marks, *Nov* and *May*, left of
+the member count: filled green once the visit is reported, outlined until then.
+The area goals sit under the clubs, inside the same card.
+
 Division header: name in Montserrat 22px, and on the right `N clubs · avg X ▾ Y`
 with the average in status ink, the delta arrow in status ink, and the words
 between them in the sans.

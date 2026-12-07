@@ -134,6 +134,16 @@ def test_year_scrub(browser, base):
     page.close()
 
 
+def test_area_visits(browser, base):
+    page = open_page(browser, f"{base}/?d=21", [])
+    area = page.locator(".divblock[data-dv=A] .areagrp").first
+    check("every club in an area carries both visit rounds",
+          area.locator(".cv i").count(), 2 * area.locator(".clubrow").count())
+    check("the area goals sit under the clubs",
+          area.evaluate("a => a.lastElementChild.classList.contains('goalstrip')"), True)
+    page.close()
+
+
 def test_sort(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
     score = page.locator("#lvth th[data-k=met]")
@@ -579,7 +589,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for t in (test_loads_clean, test_live_region, test_contact_dialog,
-                      test_club_drawer, test_year_scrub, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
+                      test_club_drawer, test_year_scrub, test_area_visits, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,
                       test_nav_collapses_before_phone_width,

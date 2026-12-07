@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=cd93d1ab16';
-import {TARGETS} from './charts.js?v=cd93d1ab16';
-import {GOAL10} from './clubtable.js?v=cd93d1ab16';
-import {S, shortYr, coachCells} from './core.js?v=cd93d1ab16';
-import {GOALROWS, fetchAway} from './detail.js?v=cd93d1ab16';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=cd93d1ab16';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=cd93d1ab16';
+import {LIVE} from './board.js?v=61cea646e4';
+import {TARGETS} from './charts.js?v=61cea646e4';
+import {GOAL10} from './clubtable.js?v=61cea646e4';
+import {S, shortYr, coachCells, visCells} from './core.js?v=61cea646e4';
+import {GOALROWS, fetchAway} from './detail.js?v=61cea646e4';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=61cea646e4';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=61cea646e4';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -272,6 +272,12 @@ export function clubXlsx(ref,D,L,away){
       shut.forEach(r=>rows.push([{v:r.g,s:3},{v:r.what,s:3},{v:r.by,s:3}]));
       rows.push([]);
     }
+    if(live.vis){
+      rows.push([B('Area director visits')]);
+      rows.push([H('November'),H('May')]);
+      rows.push(visCells(live.vis));
+      rows.push([]);
+    }
     rows.push([B('Membership')]);
     rows.push([`${live.md} members against a base of ${live.mb}, ${
       live.ng>0?'+':''}${live.ng} net. `+(live.memok
@@ -362,7 +368,7 @@ export function historyXlsx(){
            `generated ${D.generated||''}`]);
   r1.push([]);
   r1.push([H('Div'),H('Area'),H('Club No'),H('Club'),...Y.map(y=>H(yl(y))),
-           H('Latest recognition'),H('Members'),H('Base'),H('Net growth'),
+           H('Latest recognition'),H('Nov visit'),H('May visit'),H('Members'),H('Base'),H('Net growth'),
            H('On the roster now'),H('Years brought from another district'),
            H('Club coach'),H('Coach began')]);
   list.forEach(c=>{
@@ -378,6 +384,7 @@ export function historyXlsx(){
         return {v:rec.f,s:y===LIVE?0:(away?4:(rec.f>=5?2:0))};
       }),
       latest.st||'\u2014',
+      ...visCells(L&&(L.clubs.find(x=>x.n===c.n)||{}).vis),
       latest.md==null?'\u2014':latest.md, latest.mb==null?'\u2014':latest.mb,
       net==null?'\u2014':net,
       goneFromRoster(c.n)?'no':'yes', brought, ...coachCells(c.n)]);
@@ -387,7 +394,7 @@ export function historyXlsx(){
   r1.push(['realignment and the district does not, so the score follows the club.']);
   if(L) r1.push([`The last column is ${L.py}, still running: goals met so far, not a year-end score.`]);
   sheets.push({name:'Year by year',rows:r1,
-    widths:[6,7,10,38,...Y.map(()=>9),24,10,8,11,18,40,34,22]});
+    widths:[6,7,10,38,...Y.map(()=>9),24,10,10,10,8,11,18,40,34,22]});
 
   const r2=[];
   r2.push([H('Div'),H('Area'),H('Club No'),H('Club'),H('Year'),H('Closed'),H('Goals met'),
@@ -453,7 +460,7 @@ function scopeXlsx(kind,label,clubs){
   }
   r1.push([]);
   r1.push([H('Area'),H('Club No'),H('Club'),H('Goals met'),H('Of'),H('Ceiling'),
-    H('Best still possible'),H('Members'),H('Base'),H('Net growth'),
+    H('Best still possible'),H('Nov visit'),H('May visit'),H('Members'),H('Base'),H('Net growth'),
     H('Meets membership rule'),H('Next deadline'),H('What closes then'),
     ...G12.map((g,j)=>H(`${g} (need ${TG[j]})`)),H('Club coach'),H('Coach began')]);
   inScope.forEach(c=>{
@@ -461,7 +468,7 @@ function scopeXlsx(kind,label,clubs){
     if(!l){ r1.push([c.a,Number(c.n),c.m,'no current data']); return; }
     const OWNER=[0,1,2,3,4,5,6,7,8,8,9,9];
     r1.push([l.a||c.a,Number(c.n),c.m,{v:l.met,s:1},10,
-      {v:l.ceil,s:l.ceil<5?3:0},l.best||'none',l.md,l.mb,l.ng,
+      {v:l.ceil,s:l.ceil<5?3:0},l.best||'none',...visCells(l.vis),l.md,l.mb,l.ng,
       {v:l.memok?'yes':'no',s:l.memok?0:3},
       l.nd?fmtDate(l.nd):'',l.ndl||'',
       ...G12.map((g,j)=>{
@@ -471,7 +478,7 @@ function scopeXlsx(kind,label,clubs){
       }),...coachCells(c.n)]);
   });
   sheets.push({name:'Clubs',rows:r1,
-    widths:[7,10,36,10,6,9,17,10,8,11,20,14,26,...G12.map(()=>13),34,22]});
+    widths:[7,10,36,10,6,9,17,10,10,10,8,11,20,14,26,...G12.map(()=>13),34,22]});
 
   /* --- the windows about to shut, and who is short --- */
   if(L&&L.agg.close&&L.agg.close.length){

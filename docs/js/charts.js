@@ -1,8 +1,8 @@
-import {LIVE} from './board.js?v=3758ea3a25';
-import {fillYearSelect} from './clubtable.js?v=3758ea3a25';
-import {$, S, T, esc, ink, on, shortYr, sig} from './core.js?v=3758ea3a25';
-import {asofText} from './live.js?v=3758ea3a25';
-import {spanYr} from './masthead.js?v=3758ea3a25';
+import {LIVE} from './board.js?v=76f8630d73';
+import {fillYearSelect} from './clubtable.js?v=76f8630d73';
+import {$, S, T, esc, ink, on, shortYr, sig} from './core.js?v=76f8630d73';
+import {asofText} from './live.js?v=76f8630d73';
+import {spanYr} from './masthead.js?v=76f8630d73';
 
 /* ---------- charts ---------- */
 export const TARGETS=[4,2,2,2,1,1,4,4,4,4,1,1];
@@ -57,8 +57,15 @@ export function drawTrend(){
   $('trend').innerHTML=cnt.map(o=>{
     const tot=o.g+o.a+o.r;
     // the count sits on the fill, so it takes the fill's own ink
-    const seg=(v,c)=>v?`<div class="seg" style="height:${(v/tot*100).toFixed(2)}%;background:${c}">${
-      v/tot>=.12?`<span class="segn" style="color:${on(c)}">${v}</span>`:''}</div>`:'';
+    // Count over share, so districts of different sizes compare. A thin band
+    // has room for the share alone, a sliver for neither: the tooltip has both.
+    const seg=(v,c)=>{
+      if(!v) return '';
+      const part=v/tot, pct=Math.round(part*100)+'%';
+      const text=part>=.12?`<b>${v}</b><span>${pct}</span>`:part>=.06?`<span>${pct}</span>`:'';
+      return `<div class="seg" title="${v} · ${pct}" style="height:${(part*100).toFixed(2)}%;background:${c}">${
+        text&&`<span class="segn" style="color:${on(c)}">${text}</span>`}</div>`;
+    };
     return `<div class="stackcol" style="height:100%">${seg(o.g,'var(--green)')}${seg(o.a,'var(--amber)')}${seg(o.r,'var(--red)')}</div>`;
   }).join('');
   $('trendlabs').innerHTML=Y.map((y,i)=>{

@@ -1,4 +1,4 @@
-import {$, S, T} from './core.js?v=3758ea3a25';
+import {$, S, T} from './core.js?v=76f8630d73';
 
 /* ---------- contact ---------- */
 /* This is a static site with no server of its own, so there are two ways to

@@ -463,6 +463,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 /* The label has to hold its own against a 33px numeral, so it carries weight
    and --ink2 rather than sitting back in --muted at 12px. */
+.tallyu{font-size:15px;font-weight:600;letter-spacing:0}
 .tallyl{font-size:13px;font-weight:600;color:var(--ink2);margin-top:3px;
   letter-spacing:0;line-height:1.32;text-wrap:balance}
 

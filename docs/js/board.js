@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=62510a5ad5';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=62510a5ad5';
-import {openDetail, openLiveDetail} from './detail.js?v=62510a5ad5';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=62510a5ad5';
-import {scopeDownload} from './workbooks.js?v=62510a5ad5';
+import {drawYearTable, setYear} from './clubtable.js?v=e2424e655c';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=e2424e655c';
+import {openDetail, openLiveDetail} from './detail.js?v=e2424e655c';
+import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=e2424e655c';
+import {scopeDownload} from './workbooks.js?v=e2424e655c';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -144,11 +144,11 @@ export function drawBoard(){
     // mid-year an average is a pace, not a grade, so it is not banded either
     const acol=live?'var(--ink)':ca==null?'var(--muted)':ca>=5?'var(--green)':ca>=3?'var(--amber)':'var(--red)';
     const body=areas.map(a=>{
+      // a struck club (gone, or no members left) drops to the foot of the area,
+      // whatever it scored: the list is read top-down for who to call
+      const struck=r=>!!(r.gone||r.md===0);
       const sorted=divs[dv][a].slice().sort((x,y)=>{
-        // clubs the district no longer has drop to the foot of the area, whatever
-        // they scored: the list is read top-down for who to call, and there is no
-        // one left to call at a club that has gone
-        if(x.gone!==y.gone) return x.gone?1:-1;
+        if(struck(x)!==struck(y)) return struck(x)?1:-1;
         return y.v-x.v || x.m.localeCompare(y.m);
       });
       const items=sorted.map(r=>{
@@ -157,7 +157,7 @@ export function drawBoard(){
         // is history and stays exactly as it was
         return `<button class="clubrow" data-n="${esc(r.n)}" title="${esc(r.lbl+visWords(r.vis))}" aria-label="${esc(r.lbl+visWords(r.vis))}${S.coaches[r.n]?'. '+esc(T('Has a club coach')):''}">
           <span class="lamp" data-sig="${r.sg}" aria-hidden="true">${r.v}</span>
-          <span class="cn${r.gone||r.md===0?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${visCell(r.vis)}${memCell2(r)}</button>`;
+          <span class="cn${struck(r)?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${visCell(r.vis)}${memCell2(r)}</button>`;
       }).join('');
       const av=sorted.filter(r=>r.md).map(r=>r.v), aa=avg(av);
       const aacol=live?'var(--ink)':aa==null?'var(--muted)':aa>=5?'var(--green)':aa>=3?'var(--amber)':'var(--red)';
@@ -225,12 +225,12 @@ export function drawBoard(){
 
   const a=(S.l&&S.l.agg)||{};
   $('tally').innerHTML=(live
-    ? [[T('5+ DCP points'),a.dist_now??0,a.dist_now?'var(--green)':'var(--muted)'],
-       [T('On the way to 5+ DCP'),a.dist_live??0,'var(--ink)'],
-       [T('Can no longer reach it'),a.dist_out??0,a.dist_out?'var(--red)':'var(--muted)'],
+    ? [[T('5+ DCP points'),tallyClubs(a.dist_now??0),a.dist_now?'var(--green)':'var(--muted)'],
+       [T('On the way to 5+ DCP'),tallyClubs(a.dist_live??0),'var(--ink)'],
+       [T('Can no longer reach it'),tallyClubs(a.dist_out??0),a.dist_out?'var(--red)':'var(--muted)'],
        [T('Average goals so far'),(a.avg_met??0).toFixed(2),'var(--ink)']]
-    : [[T('Distinguished or better'),n.g,'var(--green)'],[T('Stalled at 3\u20134'),n.a,'var(--amber)'],
-       [T('Under 3 goals'),n.r,'var(--red)'],[T('Perfect 10'),n.ten,'var(--ink)']]
+    : [[T('Distinguished or better'),tallyClubs(n.g),'var(--green)'],[T('Stalled at 3\u20134'),tallyClubs(n.a),'var(--amber)'],
+       [T('Under 3 goals'),tallyClubs(n.r),'var(--red)'],[T('Perfect 10'),tallyClubs(n.ten),'var(--ink)']]
   ).map(([l,v,c])=>`<div class="tallyitem"><div class="tallyn" style="color:${ink(c)}">${v}</div>
      <div class="tallyl">${esc(l)}</div></div>`).join('');
 }

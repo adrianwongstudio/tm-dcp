@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=7609539ed2';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=7609539ed2';
-import {openDetail, openLiveDetail} from './detail.js?v=7609539ed2';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=7609539ed2';
-import {scopeDownload} from './workbooks.js?v=7609539ed2';
+import {drawYearTable, setYear} from './clubtable.js?v=62510a5ad5';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=62510a5ad5';
+import {openDetail, openLiveDetail} from './detail.js?v=62510a5ad5';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=62510a5ad5';
+import {scopeDownload} from './workbooks.js?v=62510a5ad5';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -164,14 +164,14 @@ export function drawBoard(){
       const ag=live&&S.l&&S.l.divgoals&&S.l.divgoals[dv]?S.l.divgoals[dv].areas[a]:null;
       const astat=`<div class="areastat">${esc(T('{n} clubs',{n:av.length}))} \u00b7 ${esc(T('DCP average'))}
         <b style="color:${ink(aacol)}">${aa==null?'\u2014':aa.toFixed(1)}</b></div>`;
-      return `<div class="areagrp"><div class="arealab">${esc(T('Area {n}',{n:a}))}
+      return `<div class="areagrp"><div class="areaclubs"><div class="arealab">${esc(T('Area {n}',{n:a}))}
         <button class="scopedl" data-kind="Area" data-label="${esc(a)}" data-div="${esc(dv)}"
           title="${esc(T('Download the spreadsheet for Area {n}',{n:a}))}"
           aria-label="${esc(T('Download the spreadsheet for Area {n}',{n:a}))}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
           ${esc(T('Download the spreadsheet'))}</button>
-        <span class="cmh">${sorted.some(r=>r.vis)?`<span class="cvh">${esc(T('Visits'))}</span>`:''}<span>${esc(T('Members'))}</span></span></div>${astat}${items}${ag?goalStrip(T('Area Goals'),ag):''}</div>`;
+        <span class="cmh">${sorted.some(r=>r.vis)?`<span class="cvh">${esc(T('AD visits'))}</span>`:''}<span>${esc(T('Members'))}</span></span></div>${astat}${items}</div>${ag?goalStrip(T('Area Goals'),ag):''}</div>`;
     }).join('');
     const dl=T('Download the spreadsheet for Division {n}',{n:dv});
     const dg=live&&S.l&&S.l.divgoals?S.l.divgoals[dv]:null;
@@ -191,7 +191,7 @@ export function drawBoard(){
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
           ${esc(T('Download the spreadsheet'))}</button></div>
       ${dg?goalStrip(T('Division Goals'),dg):''}
-      <div class="areas" data-n="${areas.length}">${body}</div></div></details>`;
+      <div class="areas${dg?' rows':''}" data-n="${areas.length}">${body}</div></div></details>`;
   }).join('');
 
   const divs_=[...g.querySelectorAll('.divblock')], all=$('bdAll');

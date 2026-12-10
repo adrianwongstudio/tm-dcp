@@ -122,8 +122,8 @@ def build(district):
 
     # ---- area rollup ----
     a2=wb.create_sheet("By Area")
-    a2.append(["Division","Area","Clubs","Avg goals met","Distinguished now",
-               "Can still reach it","Cannot reach it","Short on next window","Meet membership rule"])
+    a2.append(["Division","Area","Clubs","Avg goals met","5+ DCP points",
+               "On the way to 5+ DCP","Cannot reach it","Short on next window","Meet membership rule"])
     for cc in range(1,10):
         cell=a2.cell(row=1,column=cc); cell.font=HDRF; cell.fill=HDRB
         cell.alignment=Alignment(vertical='center',wrap_text=True,horizontal='center')

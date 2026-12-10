@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=311205d54a';
-import {drawYearTable} from './clubtable.js?v=311205d54a';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=311205d54a';
-import {LOC} from './lang.js?v=311205d54a';
-import {drawStanding} from './standing.js?v=311205d54a';
-import {drawSmall} from './smallclubs.js?v=311205d54a';
-import {dprefix} from './workbooks.js?v=311205d54a';
+import {drawDistrictGoals} from './districtgoals.js?v=7609539ed2';
+import {drawYearTable} from './clubtable.js?v=7609539ed2';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=7609539ed2';
+import {LOC} from './lang.js?v=7609539ed2';
+import {drawStanding} from './standing.js?v=7609539ed2';
+import {drawSmall} from './smallclubs.js?v=7609539ed2';
+import {dprefix} from './workbooks.js?v=7609539ed2';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -36,8 +36,8 @@ export function drawLive(){
   const up=$('lvUpd'); if(up) up.textContent=asofText();
 
   $('lvTally').innerHTML=[
-    [T('Distinguished already'),a.dist_now,a.dist_now?'var(--green)':'var(--muted)'],
-    [T('Can still reach it'),a.dist_live,'var(--ink)'],
+    [T('5+ DCP points'),a.dist_now,a.dist_now?'var(--green)':'var(--muted)'],
+    [T('On the way to 5+ DCP'),a.dist_live,'var(--ink)'],
     [T('Can no longer reach it'),a.dist_out,a.dist_out?'var(--red)':'var(--muted)'],
     [T('Average goals met'),a.avg_met.toFixed(2),'var(--ink)'],
     [T('Meet the membership rule'),a.memok+'/'+a.clubs,'var(--ink)']

@@ -1,10 +1,10 @@
-import {LIVE} from './board.js?v=311205d54a';
-import {TARGETS} from './charts.js?v=311205d54a';
-import {GOAL10} from './clubtable.js?v=311205d54a';
-import {S, shortYr, coachCells, visCells} from './core.js?v=311205d54a';
-import {GOALROWS, fetchAway} from './detail.js?v=311205d54a';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=311205d54a';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=311205d54a';
+import {LIVE} from './board.js?v=7609539ed2';
+import {TARGETS} from './charts.js?v=7609539ed2';
+import {GOAL10} from './clubtable.js?v=7609539ed2';
+import {S, shortYr, coachCells, visCells} from './core.js?v=7609539ed2';
+import {GOALROWS, fetchAway} from './detail.js?v=7609539ed2';
+import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=7609539ed2';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=7609539ed2';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -454,8 +454,8 @@ function scopeXlsx(kind,label,clubs){
   if(lv.length){
     const avg=(lv.reduce((n,c)=>n+c.met,0)/lv.length).toFixed(2);
     r1.push([`Average goals met ${avg}`,
-      `Distinguished now ${lv.filter(c=>c.met>=5).length}`,
-      `Can still reach it ${lv.filter(c=>c.met<5&&c.ceil>=5).length}`,
+      `5+ DCP points ${lv.filter(c=>c.met>=5).length}`,
+      `On the way to 5+ DCP ${lv.filter(c=>c.met<5&&c.ceil>=5).length}`,
       `No longer able to ${lv.filter(c=>c.ceil<5).length}`]);
   }
   r1.push([]);

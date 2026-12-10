@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=e2424e655c';
-import {drawYearTable} from './clubtable.js?v=e2424e655c';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=e2424e655c';
-import {LOC} from './lang.js?v=e2424e655c';
-import {drawStanding} from './standing.js?v=e2424e655c';
-import {drawSmall} from './smallclubs.js?v=e2424e655c';
-import {dprefix} from './workbooks.js?v=e2424e655c';
+import {drawDistrictGoals} from './districtgoals.js?v=391dd71e2b';
+import {drawYearTable} from './clubtable.js?v=391dd71e2b';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=391dd71e2b';
+import {LOC} from './lang.js?v=391dd71e2b';
+import {drawStanding} from './standing.js?v=391dd71e2b';
+import {drawSmall} from './smallclubs.js?v=391dd71e2b';
+import {dprefix} from './workbooks.js?v=391dd71e2b';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -45,9 +45,9 @@ export function drawLive(){
   $('lvTally').innerHTML=[
     [T('5+ DCP points'),tallyClubs(a.dist_now),a.dist_now?'var(--green)':'var(--muted)'],
     [T('On the way to 5+ DCP'),tallyClubs(a.dist_live),'var(--ink)'],
-    [T('Can no longer reach it'),tallyClubs(a.dist_out),a.dist_out?'var(--red)':'var(--muted)'],
-    [T('Average goals met'),a.avg_met.toFixed(2),'var(--ink)'],
-    [T('Meet the membership rule'),a.memok+'/'+a.clubs,'var(--ink)']
+    [T('Cannot reach Distinguished'),tallyClubs(a.dist_out),a.dist_out?'var(--red)':'var(--muted)'],
+    [T('Average DCP score in the District'),a.avg_met.toFixed(2),'var(--ink)'],
+    [T('Meet the membership rule'),tallyClubs(a.memok+'/'+a.clubs),'var(--ink)']
   ].map(([k,v,c])=>`<div class="tallyitem"><div class="tallyn" style="color:${ink(c)}">${v}</div>
     <div class="tallyl">${esc(k)}</div></div>`).join('');
 

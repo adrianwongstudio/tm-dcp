@@ -564,6 +564,9 @@ def test_district_goals(browser, base):
     check("each goal marks four levels", card.locator(".dgmark").count(), 12)
     check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
+    check("paid clubs shows its to-date figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
+    check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
+          ["175", "179", "182", "187"])
     page.close()
 
 

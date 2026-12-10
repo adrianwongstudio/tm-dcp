@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=e2424e655c';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=e2424e655c';
-import {openDetail, openLiveDetail} from './detail.js?v=e2424e655c';
-import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=e2424e655c';
-import {scopeDownload} from './workbooks.js?v=e2424e655c';
+import {drawYearTable, setYear} from './clubtable.js?v=391dd71e2b';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=391dd71e2b';
+import {openDetail, openLiveDetail} from './detail.js?v=391dd71e2b';
+import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=391dd71e2b';
+import {scopeDownload} from './workbooks.js?v=391dd71e2b';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -227,7 +227,7 @@ export function drawBoard(){
   $('tally').innerHTML=(live
     ? [[T('5+ DCP points'),tallyClubs(a.dist_now??0),a.dist_now?'var(--green)':'var(--muted)'],
        [T('On the way to 5+ DCP'),tallyClubs(a.dist_live??0),'var(--ink)'],
-       [T('Can no longer reach it'),tallyClubs(a.dist_out??0),a.dist_out?'var(--red)':'var(--muted)'],
+       [T('Cannot reach Distinguished'),tallyClubs(a.dist_out??0),a.dist_out?'var(--red)':'var(--muted)'],
        [T('Average goals so far'),(a.avg_met??0).toFixed(2),'var(--ink)']]
     : [[T('Distinguished or better'),tallyClubs(n.g),'var(--green)'],[T('Stalled at 3\u20134'),tallyClubs(n.a),'var(--amber)'],
        [T('Under 3 goals'),tallyClubs(n.r),'var(--red)'],[T('Perfect 10'),tallyClubs(n.ten),'var(--ink)']]

@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=e2424e655c';
-import {LOC} from './lang.js?v=e2424e655c';
+import {$, S, T, esc} from './core.js?v=391dd71e2b';
+import {LOC} from './lang.js?v=391dd71e2b';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page publishes it. The bar runs to the Smedley goal; the

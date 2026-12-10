@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=311205d54a';
-import {LOC} from './lang.js?v=311205d54a';
+import {$, S, T, esc} from './core.js?v=7609539ed2';
+import {LOC} from './lang.js?v=7609539ed2';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page publishes it. The bar runs to the Smedley goal; the
@@ -16,13 +16,13 @@ export function drawDistrictGoals(){
     [T('Paid clubs'),g.paid],[T('Membership payments'),g.payments],[T('Distinguished clubs'),g.dist]
   ].map(([label,m])=>{
     const max=Math.max(m.now,m.goals[3])||1, pct=n=>(n/max*100).toFixed(2)+'%';
-    const inside=m.now/max>=.12;
+    const inside=m.now/max>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
     return `<div class="dgrow">
       <div class="dghead"><span>${esc(label)} <small>${esc(T('base {n}',{n:num(m.base)}))}</small></span></div>
-      <div class="dgtrack"><i class="dgfill" style="width:${pct(m.now)}"></i>${
+      <div class="dgtrack"><i class="dgfill" style="width:${pct(m.now)}">${inside?now:''}</i>${
         m.goals.map((n,i)=>`<i class="dgmark" data-l="${i}" style="inset-inline-start:${pct(n)}" aria-hidden="true"></i>
           <span class="dglab" data-g="${i}" style="inset-inline-start:${pct(n)}">${num(n)}</span>`).join('')}
-        <b class="dgnow${inside?'':' out'}" style="inset-inline-start:${inside?pct(m.now/2):pct(m.now)}">${num(m.now)}</b></div>
+        ${inside?'':`<b class="dgnow out" style="inset-inline-start:${pct(m.now)}">${num(m.now)}</b>`}</div>
       <div class="dgkey">${m.goals.map((n,i)=>
         `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div></div>`;
   }).join('')+`<p class="dgasof">${esc(T('data as of {date}',{date}))}</p>`;

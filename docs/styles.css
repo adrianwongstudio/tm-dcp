@@ -682,7 +682,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dghead small{color:var(--muted);margin-inline-start:.5em}
 .dgtrack{position:relative;height:20px;background:var(--line-soft);border-radius:10px;margin:18px 4px 18px 0}
 .dgfill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink);border-radius:10px}
-.dgnow{position:absolute;inset:0;text-align:center;font-size:13px;line-height:20px;color:var(--card)}
+.dgnow{position:absolute;inset:0;text-align:center;font-style:normal;font-size:13px;line-height:20px;color:var(--card)}
 .dgnow.out{inset-inline-end:auto;margin-inline-start:8px;color:var(--ink)}
 .dglab{position:absolute;bottom:calc(100% + 4px);width:4em;margin-inline-start:-2em;text-align:center;font-size:12px;font-weight:700;color:var(--ink);line-height:1}
 .dglab[data-g="1"],.dglab[data-g="3"]{bottom:auto;top:calc(100% + 4px)}

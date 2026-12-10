@@ -360,6 +360,14 @@ body,body *{font-variant-numeric:tabular-nums!important}
   break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:8px}
 @media (max-width:1024px){.areas[data-n]{columns:2}.areas[data-n="1"]{columns:1}}
 @media (max-width:640px){.areas[data-n]{columns:1}}
+.areaclubs{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+/* In the open year each area carries its goals. Areas then run one per row,
+   in order as on Toastmasters' own division page, with the goals beside the
+   clubs rather than under them. */
+.areas.rows[data-n]{columns:1}
+@media (min-width:901px){
+  .areas.rows .areagrp{flex-direction:row;align-items:flex-start;gap:16px}
+  .areas.rows .areagrp .goalstrip{flex:0 0 320px;margin:0}}
 .arealab{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:20px;
   font:500 10px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
   color:var(--muted);margin:0}

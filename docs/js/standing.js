@@ -1,7 +1,7 @@
-import {$, S, T, coachMark, esc, coachCells} from './core.js?v=7609539ed2';
-import {LOC} from './lang.js?v=7609539ed2';
-import {openClub} from './smallclubs.js?v=7609539ed2';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=7609539ed2';
+import {$, S, T, coachMark, esc, coachCells} from './core.js?v=62510a5ad5';
+import {LOC} from './lang.js?v=62510a5ad5';
+import {openClub} from './smallclubs.js?v=62510a5ad5';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=62510a5ad5';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */

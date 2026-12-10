@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=311205d54a';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=311205d54a';
-import {openDetail, openLiveDetail} from './detail.js?v=311205d54a';
-import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=311205d54a';
-import {scopeDownload} from './workbooks.js?v=311205d54a';
+import {drawYearTable, setYear} from './clubtable.js?v=7609539ed2';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=7609539ed2';
+import {openDetail, openLiveDetail} from './detail.js?v=7609539ed2';
+import {daysTo, goneFromRoster, memCell2, memWord} from './live.js?v=7609539ed2';
+import {scopeDownload} from './workbooks.js?v=7609539ed2';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -85,7 +85,7 @@ function setBoardLegend(live){
   const el=$('bdLegend'); if(!el) return;
   const row=(c,t)=>`<span><i class="chip" style="background:${c}"></i>${t}</span>`;
   el.innerHTML=live
-    ? row('var(--green)',T('Distinguished already'))+row('var(--lampoff)',T('still in play'))
+    ? row('var(--green)',T('5+ DCP points'))+row('var(--lampoff)',T('still in play'))
       +row('var(--amber)',T('deadline within 30 days'))+row('var(--red)',T('can no longer reach it'))
     : row('var(--green)',T('5\u201310 goals \u00b7 Distinguished'))+row('var(--amber)',T('3\u20134 goals'))
       +row('var(--red)',T('0\u20132 goals'));
@@ -225,8 +225,8 @@ export function drawBoard(){
 
   const a=(S.l&&S.l.agg)||{};
   $('tally').innerHTML=(live
-    ? [[T('Distinguished already'),a.dist_now??0,a.dist_now?'var(--green)':'var(--muted)'],
-       [T('Can still reach it'),a.dist_live??0,'var(--ink)'],
+    ? [[T('5+ DCP points'),a.dist_now??0,a.dist_now?'var(--green)':'var(--muted)'],
+       [T('On the way to 5+ DCP'),a.dist_live??0,'var(--ink)'],
        [T('Can no longer reach it'),a.dist_out??0,a.dist_out?'var(--red)':'var(--muted)'],
        [T('Average goals so far'),(a.avg_met??0).toFixed(2),'var(--ink)']]
     : [[T('Distinguished or better'),n.g,'var(--green)'],[T('Stalled at 3\u20134'),n.a,'var(--amber)'],

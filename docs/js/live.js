@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=62510a5ad5';
-import {drawYearTable} from './clubtable.js?v=62510a5ad5';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=62510a5ad5';
-import {LOC} from './lang.js?v=62510a5ad5';
-import {drawStanding} from './standing.js?v=62510a5ad5';
-import {drawSmall} from './smallclubs.js?v=62510a5ad5';
-import {dprefix} from './workbooks.js?v=62510a5ad5';
+import {drawDistrictGoals} from './districtgoals.js?v=e2424e655c';
+import {drawYearTable} from './clubtable.js?v=e2424e655c';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=e2424e655c';
+import {LOC} from './lang.js?v=e2424e655c';
+import {drawStanding} from './standing.js?v=e2424e655c';
+import {drawSmall} from './smallclubs.js?v=e2424e655c';
+import {dprefix} from './workbooks.js?v=e2424e655c';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -28,6 +28,13 @@ export const fmtDate=iso=>{if(!iso)return'—';
 export const daysTo=iso=>{if(!iso)return null;
   return Math.round((new Date(iso+'T00:00:00')-new Date(S.l.today+'T00:00:00'))/864e5);};
 
+/** A count of clubs for a tally tile: the number at full size, the word
+    "clubs" beside it smaller, in whatever order the language puts them. */
+export function tallyClubs(v){
+  return esc(T('{n} clubs',{n:'\u0000'})).split('\u0000')
+    .map(w=>w&&`<span class="tallyu">${w}</span>`).join(String(v));
+}
+
 export function drawLive(){
   const L=S.l,a=L.agg;
   $('lvPy').textContent=shortYr(L.py);
@@ -36,9 +43,9 @@ export function drawLive(){
   const up=$('lvUpd'); if(up) up.textContent=asofText();
 
   $('lvTally').innerHTML=[
-    [T('5+ DCP points'),a.dist_now,a.dist_now?'var(--green)':'var(--muted)'],
-    [T('On the way to 5+ DCP'),a.dist_live,'var(--ink)'],
-    [T('Can no longer reach it'),a.dist_out,a.dist_out?'var(--red)':'var(--muted)'],
+    [T('5+ DCP points'),tallyClubs(a.dist_now),a.dist_now?'var(--green)':'var(--muted)'],
+    [T('On the way to 5+ DCP'),tallyClubs(a.dist_live),'var(--ink)'],
+    [T('Can no longer reach it'),tallyClubs(a.dist_out),a.dist_out?'var(--red)':'var(--muted)'],
     [T('Average goals met'),a.avg_met.toFixed(2),'var(--ink)'],
     [T('Meet the membership rule'),a.memok+'/'+a.clubs,'var(--ink)']
   ].map(([k,v,c])=>`<div class="tallyitem"><div class="tallyn" style="color:${ink(c)}">${v}</div>

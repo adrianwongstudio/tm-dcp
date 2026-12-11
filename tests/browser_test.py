@@ -566,15 +566,17 @@ def test_district_goals(browser, base):
     check("paid clubs shows its to-date figure in the bar", card.locator("details[open] .dgnow").first.inner_text(), "158")
     check("each goal tick carries its number", card.locator("details[open] .dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
-    check("one fold per month, July to June", card.locator("details.divblock").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
+    check("one fold per month, July to June", card.locator(".divblock").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
           [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
     check("only the latest month opens", card.locator("details.divblock[open]").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
           ["2026-12"])
-    check("a month to come has no figures", card.locator('details[data-m="2027-01"] .dgrow').count(), 0)
+    check("months to come are greyed rows that do not open",
+          card.locator(".dgfuture").evaluate_all("ds=>ds.map(d=>d.tagName+' '+d.dataset.m)"),
+          [f"DIV 2027-{m:02d}" for m in range(1, 7)])
     card.locator('details[data-m="2026-10"] summary').click()
     check("opening a month shows its figures", card.locator('details[data-m="2026-10"] .dgnow').first.inner_text(), "154")
     card.locator("#dgAll").click()
-    check("expand all opens every month", card.locator("details.divblock[open]").count(), 12)
+    check("expand all opens every month with figures", card.locator("details.divblock[open]").count(), 6)
     check("the button then offers to collapse", card.locator("#dgAll").inner_text(), "Collapse all")
     card.locator("#dgAll").click()
     check("collapse all shuts every month", card.locator("details.divblock[open]").count(), 0)

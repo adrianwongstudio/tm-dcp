@@ -1,8 +1,8 @@
-import {drawYearTable, setYear} from './clubtable.js?v=95f588c94b';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=95f588c94b';
-import {openDetail, openLiveDetail} from './detail.js?v=95f588c94b';
-import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=95f588c94b';
-import {scopeDownload} from './workbooks.js?v=95f588c94b';
+import {drawYearTable, setYear} from './clubtable.js?v=0b086ce070';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=0b086ce070';
+import {openDetail, openLiveDetail} from './detail.js?v=0b086ce070';
+import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=0b086ce070';
+import {scopeDownload} from './workbooks.js?v=0b086ce070';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];

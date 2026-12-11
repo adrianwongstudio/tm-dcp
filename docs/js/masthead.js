@@ -1,8 +1,8 @@
-import {SHORT, TARGETS} from './charts.js?v=95f588c94b';
-import {$, S, T, esc} from './core.js?v=95f588c94b';
-import {dName} from './district.js?v=95f588c94b';
-import {LOC} from './lang.js?v=95f588c94b';
-import {retileMap} from './map.js?v=95f588c94b';
+import {SHORT, TARGETS} from './charts.js?v=0b086ce070';
+import {$, S, T, esc} from './core.js?v=0b086ce070';
+import {dName} from './district.js?v=0b086ce070';
+import {LOC} from './lang.js?v=0b086ce070';
+import {retileMap} from './map.js?v=0b086ce070';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against

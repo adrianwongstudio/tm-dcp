@@ -560,26 +560,26 @@ def test_district_goals(browser, base):
     page = open_page(browser, f"{base}/?d=21&lang=en", [])
     card = page.locator("#distGoals")
     card.wait_for(state="visible")
-    check("three district goals are drawn", card.locator("details[open] .dgrow").count(), 3)
-    check("paid clubs lists its four targets", card.locator("details[open] .dgrow").first.locator(".dgkey").inner_text().split(),
+    check("three district goals are drawn", card.locator(".dgrow").count(), 3)
+    check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
-    check("paid clubs shows its to-date figure in the bar", card.locator("details[open] .dgnow").first.inner_text(), "158")
-    check("each goal tick carries its number", card.locator("details[open] .dgrow").first.locator(".dglab").all_inner_texts(),
+    check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
+    check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
-    check("one fold per month, July to June", card.locator(".divblock").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
+    table = card.locator(".dgmonths")
+    check("one month table for all three goals", table.count(), 1)
+    check("the table runs July to June", table.locator("thead th[data-m]").evaluate_all("ts=>ts.map(t=>t.dataset.m)"),
           [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
-    check("only the latest month opens", card.locator("details.divblock[open]").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
-          ["2026-12"])
-    check("months to come are greyed rows that do not open",
-          card.locator(".dgfuture").evaluate_all("ds=>ds.map(d=>d.tagName+' '+d.dataset.m)"),
-          [f"DIV 2027-{m:02d}" for m in range(1, 7)])
-    card.locator('details[data-m="2026-10"] summary').click()
-    check("opening a month shows its figures", card.locator('details[data-m="2026-10"] .dgnow').first.inner_text(), "154")
-    card.locator("#dgAll").click()
-    check("expand all opens every month with figures", card.locator("details.divblock[open]").count(), 6)
-    check("the button then offers to collapse", card.locator("#dgAll").inner_text(), "Collapse all")
-    card.locator("#dgAll").click()
-    check("collapse all shuts every month", card.locator("details.divblock[open]").count(), 0)
+    check("a row per goal", table.locator("tbody th").all_inner_texts(),
+          ["Paid clubs", "Membership payments", "Distinguished clubs"])
+    paid = table.locator("tbody tr").first
+    check("paid clubs shows each month's change, July against the base, months to come blank",
+          paid.locator("td").all_inner_texts(),
+          ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
+    check("payments count July from nothing, not the base",
+          table.locator("tbody tr").nth(1).locator("td").first.inner_text(), "+1,252")
+    check("hovering a change shows the month's total", paid.locator("td").nth(3).get_attribute("title"), "154")
+    check("only the latest month is tagged", table.locator("thead th.last").text_content(), "Dec Latest")
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 

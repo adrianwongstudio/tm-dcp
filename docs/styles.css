@@ -688,6 +688,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 #distGoals{margin-top:10px}
 .dgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .dgrow{margin-bottom:10px}
+.dnm.dgmonth{flex:1}
 .dghead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:4px}
 .dghead small{color:var(--muted);margin-inline-start:.5em}
 .dgtrack{position:relative;height:20px;background:var(--line-soft);border-radius:10px;margin:18px 4px 18px 0}

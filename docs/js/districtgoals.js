@@ -1,29 +1,48 @@
-import {$, S, T, esc} from './core.js?v=dd531ee693';
-import {LOC} from './lang.js?v=dd531ee693';
+import {$, S, T, esc} from './core.js?v=95f588c94b';
+import {LOC} from './lang.js?v=95f588c94b';
+
+const OPEN=new Set();
 
 /* The district's progress to each recognition level, as Toastmasters' own
-   district page published it. The select steps back month by month: first
-   the month still running, as the Sunday refresh read it, then the last day
-   of each month already over. The bar runs to the Smedley goal; the to-date
-   figure sits in the bar and each goal's number by its tick. */
+   district page published it, one fold per month from July to June. A month
+   already over shows its last day; the month still running shows the Sunday
+   refresh; a month still to come has no figures yet. The latest month with
+   figures opens by itself. */
 export function drawDistrictGoals(){
-  const ends=S.l.distmonths||[], now=S.l.distgoals;
-  const months=now&&!ends.some(g=>g.asof_iso===now.asof_iso)?[now,...ends]:ends;
-  $('distGoals').hidden=!months.length;
-  if(!months.length) return;
-  const sel=$('dgMonth');
-  const pick=months.some(g=>g.asof_iso===sel.value)?sel.value:months[0].asof_iso;
-  sel.innerHTML=months.map(g=>`<option value="${g.asof_iso}">${esc(new Date(g.asof_iso+'T00:00:00')
-    .toLocaleDateString(LOC(),{year:'numeric',month:'short',day:'numeric'}))}</option>`).join('');
-  sel.value=pick;
-  sel.onchange=drawDistrictGoals;
-  drawGoalRows(months.find(g=>g.asof_iso===pick));
+  const now=S.l.distgoals, ends=S.l.distmonths||[];
+  const figs=now&&!ends.some(g=>g.asof_iso===now.asof_iso)?[now,...ends]:ends;
+  $('distGoals').hidden=!figs.length;
+  if(!figs.length) return;
+  const y0=+S.l.py.slice(0,4);
+  const months=Array.from({length:12},(_,i)=>{
+    const d=new Date(y0,6+i,1), key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    return {key,d,g:figs.find(g=>g.asof_iso.startsWith(key))};
+  });
+  if(!OPEN.size) OPEN.add(figs[0].asof_iso.slice(0,7));
+  $('dgRows').innerHTML=months.map(monthFold).join('');
+  const folds=[...$('dgRows').querySelectorAll('.divblock')], all=$('dgAll');
+  const sync=()=>{all.textContent=folds.every(f=>f.open)?T('Collapse all'):T('Expand all');};
+  folds.forEach(f=>f.addEventListener('toggle',()=>{
+    f.open?OPEN.add(f.dataset.m):OPEN.delete(f.dataset.m); sync();}));
+  all.onclick=()=>{const open=!folds.every(f=>f.open); folds.forEach(f=>{f.open=open;});};
+  sync();
 }
 
-function drawGoalRows(g){
+function monthFold({key,d,g}){
+  const name=d.toLocaleDateString(LOC(),{year:'numeric',month:'long'});
+  const sub=g?T('as of {date}',{date:new Date(g.asof_iso+'T00:00:00')
+    .toLocaleDateString(LOC(),{month:'short',day:'numeric'})}):T('Not yet');
+  return `<details class="divblock" data-m="${key}"${OPEN.has(key)?' open':''}><summary class="divsum">
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      <span class="dnm dgmonth"><span class="divname">${esc(name)}</span><span class="dsub">${esc(sub)}</span></span>
+    </summary><div class="divbody">${g?goalRows(g):`<p class="cap">${esc(T('Not yet'))}</p>`}</div></details>`;
+}
+
+function goalRows(g){
   const num=n=>n.toLocaleString(LOC());
   const levels=[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
-  $('dgRows').innerHTML=[
+  return [
     [T('Paid clubs'),g.paid],[T('Membership payments'),g.payments],[T('Distinguished clubs'),g.dist]
   ].map(([label,m])=>{
     const max=Math.max(m.now,m.goals[3])||1, pct=n=>(n/max*100).toFixed(2)+'%';

@@ -687,7 +687,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 /* District recognition goals: one bar per measure, one tick per level. */
 #distGoals{margin-top:10px}
 .dgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.dgrow{margin-bottom:10px}
+.dgrow{margin-bottom:22px}
 .dgmonths{overflow-x:auto;margin-top:10px}
 .dgmonths table{min-width:640px}
 .dgmonths thead th{position:static;background:var(--ink);color:var(--card);font-weight:700;height:34px;padding:0 10px}

@@ -5,7 +5,7 @@ which clubs were in the district that year — a club report page carries a
 division and an area but no district, which is how the earlier scrape came to
 file clubs under a district they were not in.
 """
-import os, sys, json, base64, datetime
+import os, sys, json, base64, calendar, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import csvmap
@@ -197,6 +197,23 @@ def add_visits(clubs, visits):
             c["vis"] = visits[c["n"]]
 
 
+def month_ends(py, today):
+    """The last day of each month of the program year that is already over."""
+    days = [datetime.date(y, m, calendar.monthrange(y, m)[1]) for m, y in C.months_of(py)]
+    return [d for d in days if d < today]
+
+
+def district_months(district, py, today, old):
+    """Month-end district goals, newest first. Dates already in old are kept."""
+    have = {g["asof_iso"]: g for g in old}
+    out = []
+    for day in reversed(month_ends(py, today)):
+        g = have.get(day.isoformat()) or dashboards.district_goals_on(district, day)
+        if g:
+            out.append(g)
+    return out
+
+
 def write(district):
     """Both files for one district. Returns (history clubs, live clubs, years).
 
@@ -213,12 +230,18 @@ def write(district):
         json.dump(hist, fh, separators=(",", ":"))
 
     live_path = os.path.join(out_dir, "live.json")
+    old = {}
+    if os.path.exists(live_path):
+        with open(live_path, encoding="utf-8") as fh:
+            old = json.load(fh)
     if live["clubs"]:
         names = {c["n"]: c["m"] for c in hist["clubs"]}
         names.update({c["n"]: c["m"] for c in live["clubs"]})
         live["oct1"] = oct1.build(district, live["py"], names)
         live["divgoals"] = dashboards.division_goals(district)
         live["distgoals"] = dashboards.district_goals(district)
+        kept = old.get("distmonths", []) if old.get("py") == live["py"] else []
+        live["distmonths"] = district_months(district, live["py"], C.today_local(), kept)
         add_visits(live["clubs"], dashboards.club_visits(district, live["py"]))
         with open(live_path, "w", encoding="utf-8") as fh:
             json.dump(live, fh, separators=(",", ":"))

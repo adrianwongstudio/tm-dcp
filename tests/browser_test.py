@@ -567,6 +567,13 @@ def test_district_goals(browser, base):
     check("paid clubs shows its to-date figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
     check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
+    live = json.load(open(os.path.join(DOCS, "d", "21", "live.json"), encoding="utf-8"))
+    check("the month select opens on the latest refresh, then each month-end",
+          page.locator("#dgMonth option").evaluate_all("os=>os.map(o=>o.value)"),
+          [live["distgoals"]["asof_iso"], "2026-11-30", "2026-10-31", "2026-09-30", "2026-08-31", "2026-07-31"])
+    page.select_option("#dgMonth", "2026-10-31")
+    check("picking a month redraws its figures", card.locator(".dgnow").first.inner_text(), "154")
+    check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 
 

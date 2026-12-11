@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=a15d5babdb';
-import {LOC} from './lang.js?v=a15d5babdb';
+import {$, S, T, esc} from './core.js?v=2ccdee5a49';
+import {LOC} from './lang.js?v=2ccdee5a49';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it. Under each goal's bar, a table of the program
@@ -61,4 +61,16 @@ function goalRows(g,months){
       <div class="dgkey">${m.goals.map((n,i)=>
         `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div>${monthTable(k,months,g)}</div>`;
   }).join('');
+}
+
+/* The four requirements the dashboard marks Y or N for the district: the
+   District Success Plan, officer training, marketing plan and communication
+   plan, in one row. Hidden when live.json carries none. */
+export function drawDistrictReqs(){
+  const r=S.l.distreqs;
+  $('dgReqs').hidden=!r;
+  if(!r) return;
+  $('dgReqs').innerHTML=[['dsp',T('DSP')],['training',T('Training')],['mkt',T('Mkt Plan')],['comm',T('Comm Plan')]]
+    .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b>${
+      esc(r[k]?T('Met'):T('Not yet'))}</span>`).join('');
 }

@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=a15d5babdb';
-import {drawYearTable} from './clubtable.js?v=a15d5babdb';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=a15d5babdb';
-import {LOC} from './lang.js?v=a15d5babdb';
-import {drawStanding} from './standing.js?v=a15d5babdb';
-import {drawSmall} from './smallclubs.js?v=a15d5babdb';
-import {dprefix} from './workbooks.js?v=a15d5babdb';
+import {drawDistrictGoals, drawDistrictReqs} from './districtgoals.js?v=2ccdee5a49';
+import {drawYearTable} from './clubtable.js?v=2ccdee5a49';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=2ccdee5a49';
+import {LOC} from './lang.js?v=2ccdee5a49';
+import {drawStanding} from './standing.js?v=2ccdee5a49';
+import {drawSmall} from './smallclubs.js?v=2ccdee5a49';
+import {dprefix} from './workbooks.js?v=2ccdee5a49';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -72,6 +72,7 @@ export function drawLive(){
       <div class="barval">${cnt[k]}</div></div>`;}).join('');
 
   drawDistrictGoals();
+  drawDistrictReqs();
   drawSmall();
   drawStanding();
   $('lvXlsx').href=`d/${S.did}/inyear.xlsx`;

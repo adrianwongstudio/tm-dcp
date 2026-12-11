@@ -583,6 +583,11 @@ def test_district_goals(browser, base):
           ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
           card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
+    check("the four requirements sit in one row", card.locator("#dgReqs .dgreq").count(), 4)
+    tops = card.locator("#dgReqs .dgreq").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
+    check("all on the same line", len(set(tops)), 1)
+    check("each says whether it was met", card.locator("#dgReqs .dgreq").all_inner_texts(),
+          ["DSP\nMet", "Training\nMet", "Mkt Plan\nMet", "Comm Plan\nMet"])
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 

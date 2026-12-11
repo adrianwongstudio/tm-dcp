@@ -4,7 +4,7 @@ Two endpoints carry this whole site: the home page, which lists the districts
 grouped by region, and the club performance CSV export, which carries a
 district's entire year in one file.
 """
-import csv, io, os, re, sys, datetime
+import csv, io, os, re, sys, datetime, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
@@ -33,6 +33,26 @@ def district_index():
     """The live district list. None if the home page cannot be read."""
     html = C.get(f"{C.BASE}/")
     return parse_district_index(html) if html else None
+
+
+# Each district's row on the home page opens with four Y/N cells: the
+# District Success Plan, officer training, marketing plan and communication plan.
+_REQ_ROW = re.compile(r"District\.aspx\?id=([0-9A-Za-z]+)&hideclub=1'\"><td[^>]*></td><td[^>]*>[^<]*</td>"
+                      + r"<td[^>]*><b>([YN])</b></td>" * 4)
+_REQS = ("dsp", "training", "mkt", "comm")
+
+
+def parse_district_requirements(html):
+    """{district id: {"dsp", "training", "mkt", "comm": bool}} from the home page."""
+    return {m[0]: dict(zip(_REQS, (v == "Y" for v in m[1:]))) for m in _REQ_ROW.findall(html)}
+
+
+@functools.cache
+def district_requirements():
+    """The four recognition requirements for every district, read once a run.
+    Empty if the home page cannot be read."""
+    html = C.get(f"{C.BASE}/")
+    return parse_district_requirements(html) if html else {}
 
 
 class FetchError(RuntimeError):

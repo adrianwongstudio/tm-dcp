@@ -28,6 +28,10 @@ def main():
     check("fourteen regions", len(regions), 14)
     check("ninety-four districts", len(ids), 94)
     check("no district listed twice", len(set(ids)), 94)
+    reqs = D.parse_district_requirements(html)
+    check("every district has its four requirements", len(reqs), 94)
+    check("district 49 has all but training", reqs["49"],
+          {"dsp": True, "training": False, "mkt": True, "comm": True})
     check("regions are in dashboard order", [r["r"] for r in regions][:3],
           ["Region 01", "Region 02", "Region 03"])
     check("District 21 sits in Region 01",

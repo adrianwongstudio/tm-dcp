@@ -580,6 +580,11 @@ def test_district_goals(browser, base):
           table.locator("tbody tr").nth(1).locator("td").first.inner_text(), "+1,252")
     check("hovering a change shows the month's total", paid.locator("td").nth(3).get_attribute("title"), "154")
     check("only the latest month is tagged", table.locator("thead th.last").text_content(), "Dec Latest")
+    check("the four requirements sit in one row", card.locator("#dgReqs .dgreq").count(), 4)
+    tops = card.locator("#dgReqs .dgreq").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
+    check("all on the same line", len(set(tops)), 1)
+    check("each says whether it was met", card.locator("#dgReqs .dgreq").all_inner_texts(),
+          ["DSP\nMet", "Training\nMet", "Mkt Plan\nMet", "Comm Plan\nMet"])
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 

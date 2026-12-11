@@ -240,6 +240,7 @@ def write(district):
         live["oct1"] = oct1.build(district, live["py"], names)
         live["divgoals"] = dashboards.division_goals(district)
         live["distgoals"] = dashboards.district_goals(district)
+        live["distreqs"] = dashboards.district_requirements().get(district)
         kept = old.get("distmonths", []) if old.get("py") == live["py"] else []
         live["distmonths"] = district_months(district, live["py"], C.today_local(), kept)
         add_visits(live["clubs"], dashboards.club_visits(district, live["py"]))

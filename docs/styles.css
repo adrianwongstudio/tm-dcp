@@ -687,6 +687,13 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 /* District recognition goals: one bar per measure, one tick per level. */
 #distGoals{margin-top:10px}
 .dgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dgreqs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+.dgreq{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;
+  border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+.dgreq b{font-size:14px;color:var(--ink);margin-inline-end:auto}
+.dgreq.met{border-color:var(--green);color:var(--ink)}
+.dgreq.met::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);order:-1}
+@media (max-width:600px){.dgreqs{grid-template-columns:repeat(2,1fr)}}
 .dgrow{margin-bottom:10px}
 .dgmonths{overflow-x:auto;margin-top:10px}
 .dgmonths table{min-width:640px}

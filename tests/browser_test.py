@@ -566,20 +566,23 @@ def test_district_goals(browser, base):
     check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
     check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
-    table = card.locator(".dgmonths")
-    check("one month table for all three goals", table.count(), 1)
+    check("every goal has its own month table, under its bar",
+          card.locator(".dgrow > .dgmonths").count(), 3)
+    table = card.locator(".dgrow").first.locator(".dgmonths")
     check("the table runs July to June", table.locator("thead th[data-m]").evaluate_all("ts=>ts.map(t=>t.dataset.m)"),
           [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
-    check("a row per goal", table.locator("tbody th").all_inner_texts(),
-          ["Paid clubs", "Membership payments", "Distinguished clubs"])
-    paid = table.locator("tbody tr").first
-    check("paid clubs shows each month's change, July against the base, months to come blank",
-          paid.locator("td").all_inner_texts(),
+    check("each month is headed by its last day, the running month by its refresh",
+          table.locator("thead th[data-m]").all_inner_texts(),
+          ["JUL 31", "AUG 31", "SEP 30", "OCT 31", "NOV 30", "DEC 9 LATEST",
+           "JAN 31", "FEB 28", "MAR 31", "APR 30", "MAY 31", "JUN 30"])
+    check("paid clubs shows each month's total, months to come blank",
+          table.locator("tr.dgtotal td").all_inner_texts(),
+          ["168", "169", "174", "154", "158", "158", "", "", "", "", "", ""])
+    check("and each month's change, July against the base",
+          table.locator("tr.dgchange td").all_inner_texts(),
           ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
-          table.locator("tbody tr").nth(1).locator("td").first.inner_text(), "+1,252")
-    check("hovering a change shows the month's total", paid.locator("td").nth(3).get_attribute("title"), "154")
-    check("only the latest month is tagged", table.locator("thead th.last").text_content(), "Dec Latest")
+          card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
     check("the four requirements sit in one row", card.locator("#dgReqs .dgreq").count(), 4)
     tops = card.locator("#dgReqs .dgreq").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
     check("all on the same line", len(set(tops)), 1)

@@ -211,7 +211,8 @@ to read this section** disclosure: a native `<details>`, so it works without JS.
 
 **The Year in Progress** — the district's progress to Distinguished, Select,
 President's and Smedley (paid clubs, membership payments and Distinguished
-clubs, read from the dashboard's district page), goals achieved so far, days to 30 June, and which
+clubs, read from the dashboard's district page: the Sunday refresh for the month
+still running, then a select to step back through each month-end), goals achieved so far, days to 30 June, and which
 goals are still mathematically reachable. A goal is unreachable once its window
 has shut. The two officer-training windows and the two administrative deadlines
 all close mid-year, so a club's ceiling can fall below Distinguished long

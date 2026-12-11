@@ -102,7 +102,7 @@ def division_goals(district):
     return parse_division_goals(html) if html else None
 
 
-_AS_OF = re.compile(r'selected="selected" value="">As of (\d{1,2}-\w{3}-\d{4})')
+_AS_OF = re.compile(r'selected="selected" value="[^"]*">As of (\d{1,2}-\w{3}-\d{4})')
 _BIG = re.compile(r"chart_table_big_numbers'>([\d,]+)<")
 _TIER = re.compile(r"<br /><span>([\d,]+)</span>")
 _TABLES = (("paid", "Paid Clubs"), ("payments", "Payments"), ("dist", "Distinguished Clubs"))
@@ -135,6 +135,18 @@ def district_goals(district):
     """District recognition goals for the open year. None if the page never answered."""
     html = C.get(f"{C.BASE}/District.aspx?id={district}")
     return parse_district_goals(html) if html else None
+
+
+def district_goals_on(district, day):
+    """District recognition goals as published on one past date of that month.
+
+    The dashboard answers a date it does not hold with its latest, so the date
+    is checked. None if that date is not on the page.
+    """
+    html = C.get(f"{C.BASE}/District.aspx?id={district}&month={day.month}"
+                 f"&day={day.month}/{day.day}/{day.year}")
+    goals = parse_district_goals(html) if html else None
+    return goals if goals and goals["asof_iso"] == day.isoformat() else None
 
 
 def parse_club_visits(text):

@@ -60,6 +60,12 @@ def main():
           {"base": 6406, "now": 3764, "goals": [6471, 6599, 6727, 6919]})
     check("district distinguished clubs", district["dist"],
           {"base": 173, "now": 0, "goals": [78, 87, 96, 104]})
+    picked = open(os.path.join(os.path.dirname(FIXTURE), "district21.html"),
+                  encoding="utf-8").read().replace(
+        'selected="selected" value="">As of 6-Dec-2026',
+        'value="">As of 6-Dec-2026</option><option selected="selected" value="12/1/2026">As of 1-Dec-2026')
+    check("a chosen past date reads as that date",
+          (D.parse_district_goals(picked) or {}).get("asof_iso"), "2026-12-01")
     check("a page with no goal tables", D.parse_district_goals("<html></html>"), None)
 
     csv_text = ('"Club","Nov Visit award","May Visit award"\n'

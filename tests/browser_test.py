@@ -108,7 +108,7 @@ def test_club_drawer(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
     drawer = page.locator("#detail")
     check("the drawer starts closed and inert", page.evaluate("document.getElementById('detail').inert"), True)
-    page.locator(".divsum").first.click()
+    page.locator("#grid .divsum").first.click()
     row = page.locator(".clubrow:visible").first
     row.focus()
     page.keyboard.press("Enter")
@@ -560,19 +560,24 @@ def test_district_goals(browser, base):
     page = open_page(browser, f"{base}/?d=21&lang=en", [])
     card = page.locator("#distGoals")
     card.wait_for(state="visible")
-    check("three district goals are drawn", card.locator(".dgrow").count(), 3)
-    check("each goal marks four levels", card.locator(".dgmark").count(), 12)
-    check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
+    check("three district goals are drawn", card.locator("details[open] .dgrow").count(), 3)
+    check("paid clubs lists its four targets", card.locator("details[open] .dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
-    check("paid clubs shows its to-date figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
-    check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
+    check("paid clubs shows its to-date figure in the bar", card.locator("details[open] .dgnow").first.inner_text(), "158")
+    check("each goal tick carries its number", card.locator("details[open] .dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
-    live = json.load(open(os.path.join(DOCS, "d", "21", "live.json"), encoding="utf-8"))
-    check("the month select opens on the latest refresh, then each month-end",
-          page.locator("#dgMonth option").evaluate_all("os=>os.map(o=>o.value)"),
-          [live["distgoals"]["asof_iso"], "2026-11-30", "2026-10-31", "2026-09-30", "2026-08-31", "2026-07-31"])
-    page.select_option("#dgMonth", "2026-10-31")
-    check("picking a month redraws its figures", card.locator(".dgnow").first.inner_text(), "154")
+    check("one fold per month, July to June", card.locator("details.divblock").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
+          [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
+    check("only the latest month opens", card.locator("details.divblock[open]").evaluate_all("ds=>ds.map(d=>d.dataset.m)"),
+          ["2026-12"])
+    check("a month to come has no figures", card.locator('details[data-m="2027-01"] .dgrow').count(), 0)
+    card.locator('details[data-m="2026-10"] summary').click()
+    check("opening a month shows its figures", card.locator('details[data-m="2026-10"] .dgnow').first.inner_text(), "154")
+    card.locator("#dgAll").click()
+    check("expand all opens every month", card.locator("details.divblock[open]").count(), 12)
+    check("the button then offers to collapse", card.locator("#dgAll").inner_text(), "Collapse all")
+    card.locator("#dgAll").click()
+    check("collapse all shuts every month", card.locator("details.divblock[open]").count(), 0)
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 

@@ -688,11 +688,14 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 #distGoals{margin-top:10px}
 .dgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .dgrow{margin-bottom:10px}
-.dnm.dgmonth{flex:1}
-.dgfuture{opacity:.45}
-.dgfuture .divsum{cursor:default}
-.dgfuture .chev{visibility:hidden}
-.dgfuture .divsum:hover{background:none}
+.dgmonths{overflow-x:auto;margin-top:10px}
+.dgmonths table{min-width:640px}
+.dgmonths thead th{position:static;background:var(--ink);color:var(--card);font-weight:700;height:34px;padding:0 10px}
+.dgmonths th small{font-size:9px;letter-spacing:.08em;margin-inline-start:4px;opacity:.85}
+.dgmonths tbody th{text-align:start;text-transform:none;letter-spacing:0;font-size:14px;height:auto;font-weight:600;color:var(--ink2);padding:8px 10px;white-space:nowrap}
+.dgmonths td{padding:8px 10px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.dgmonths td.last{font-weight:700;color:var(--ink)}
+.dgmonths tbody tr:hover{background:none}
 .dghead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:4px}
 .dghead small{color:var(--muted);margin-inline-start:.5em}
 .dgtrack{position:relative;height:20px;background:var(--line-soft);border-radius:10px;margin:18px 4px 18px 0}

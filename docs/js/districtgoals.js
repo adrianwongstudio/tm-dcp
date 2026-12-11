@@ -1,11 +1,11 @@
-import {$, S, T, esc} from './core.js?v=c57b22f6a2';
-import {LOC} from './lang.js?v=c57b22f6a2';
+import {$, S, T, esc} from './core.js?v=a15d5babdb';
+import {LOC} from './lang.js?v=a15d5babdb';
 
 /* The district's progress to each recognition level, as Toastmasters' own
-   district page published it. Each goal's bar shows the latest figures, and
-   one table under them the change in each month of the program year, July
-   to June: to the last day of a month already over, to the Sunday refresh
-   for the month still running, and blank for a month still to come. */
+   district page published it. Under each goal's bar, a table of the program
+   year, July to June: the figure on the last day of each month already over,
+   on the Sunday refresh for the month still running, blank for a month still
+   to come, and the change over the month before. */
 export function drawDistrictGoals(){
   const now=S.l.distgoals, ends=S.l.distmonths||[];
   const figs=now&&!ends.some(g=>g.asof_iso===now.asof_iso)?[now,...ends]:ends;
@@ -14,39 +14,41 @@ export function drawDistrictGoals(){
   const y0=+S.l.py.slice(0,4);
   const months=Array.from({length:12},(_,i)=>{
     const d=new Date(y0,6+i,1), key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    return {key,d,g:figs.find(g=>g.asof_iso.startsWith(key))};
+    const g=figs.find(g=>g.asof_iso.startsWith(key));
+    return {key,g,day:g?new Date(g.asof_iso+'T00:00:00'):new Date(y0,7+i,0)};
   });
   $('dgRows').innerHTML=goalRows(figs[0],months);
 }
 
-/* One table for all three goals: a row per goal, a column per month, each
-   cell the change over the month before. July counts from where the year
-   starts: the base for paid clubs, nothing for payments and distinguished
-   clubs, which count afresh each year. The month's total shows on hover. */
-function monthTable(goals,months,latest){
+/* One goal's month table: a column per month headed by its date, the total
+   on that day, and the change over the month before. July counts from where
+   the year starts: the base for paid clubs, nothing for payments and
+   distinguished clubs, which count afresh each year. */
+function monthTable(k,months,latest){
   const num=n=>n.toLocaleString(LOC());
   const sign=n=>n>0?'+'+num(n):n<0?'\u2212'+num(-n):'0';
-  const th=months.map(({key,d,g})=>{
-    const last=g===latest, name=esc(d.toLocaleDateString(LOC(),{month:'short'}));
-    return `<th data-m="${key}"${last?' class="last"':''}>${name}${last?` <small>${esc(T('Latest'))}</small>`:''}</th>`;
+  const cls=g=>g===latest?' class="last"':'';
+  const th=months.map(({key,g,day})=>`<th data-m="${key}"${cls(g)}>${
+    esc(day.toLocaleDateString(LOC(),{month:'short',day:'numeric'}))}${
+    g===latest?` <small>${esc(T('Latest'))}</small>`:''}</th>`).join('');
+  let prev=k==='paid'?latest[k].base:0;
+  const total=months.map(({g})=>`<td${cls(g)}>${g?num(g[k].now):''}</td>`).join('');
+  const change=months.map(({g})=>{
+    if(!g) return '<td></td>';
+    const ch=g[k].now-prev; prev=g[k].now;
+    return `<td${cls(g)}>${sign(ch)}</td>`;
   }).join('');
-  const rows=goals.map(([label,k])=>{
-    let prev=k==='paid'?latest[k].base:0;
-    const td=months.map(({g})=>{
-      if(!g) return '<td></td>';
-      const n=g[k].now, ch=n-prev; prev=n;
-      return `<td${g===latest?' class="last"':''} title="${esc(num(n))}">${sign(ch)}</td>`;
-    }).join('');
-    return `<tr><th scope="row">${esc(label)}</th>${td}</tr>`;
-  }).join('');
-  return `<div class="dgmonths"><table><thead><tr><th></th>${th}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="dgmonths"><table><thead><tr><th></th>${th}</tr></thead><tbody>
+    <tr class="dgtotal"><th scope="row">${esc(T('Total'))}</th>${total}</tr>
+    <tr class="dgchange"><th scope="row">${esc(T('Change'))}</th>${change}</tr></tbody></table></div>`;
 }
 
 function goalRows(g,months){
   const num=n=>n.toLocaleString(LOC());
   const levels=[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
-  const goals=[[T('Paid clubs'),'paid'],[T('Membership payments'),'payments'],[T('Distinguished clubs'),'dist']];
-  return goals.map(([label,k])=>{
+  return [
+    [T('Paid clubs'),'paid'],[T('Membership payments'),'payments'],[T('Distinguished clubs'),'dist']
+  ].map(([label,k])=>{
     const m=g[k];
     const max=Math.max(m.now,m.goals[3])||1, pct=n=>(n/max*100).toFixed(2)+'%';
     const inside=m.now/max>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
@@ -57,6 +59,6 @@ function goalRows(g,months){
           <span class="dglab" data-g="${i}" style="inset-inline-start:${pct(n)}">${num(n)}</span>`).join('')}
         ${inside?'':`<b class="dgnow out" style="inset-inline-start:${pct(m.now)}">${num(m.now)}</b>`}</div>
       <div class="dgkey">${m.goals.map((n,i)=>
-        `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div></div>`;
-  }).join('')+monthTable(goals,months,g);
+        `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div>${monthTable(k,months,g)}</div>`;
+  }).join('');
 }

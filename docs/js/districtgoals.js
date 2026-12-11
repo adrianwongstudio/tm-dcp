@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=2ccdee5a49';
-import {LOC} from './lang.js?v=2ccdee5a49';
+import {$, S, T, esc} from './core.js?v=46097a280f';
+import {LOC} from './lang.js?v=46097a280f';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it. Under each goal's bar, a table of the program
@@ -43,6 +43,14 @@ function monthTable(k,months,latest){
     <tr class="dgchange"><th scope="row">${esc(T('Change'))}</th>${change}</tr></tbody></table></div>`;
 }
 
+/* Where a figure sits on a goal's bar, 0 to 1. The ticks would crowd into
+   the last tenth on a plain scale, so the stretch up to Distinguished takes
+   the first 55% and Distinguished to Smedley (or past it) the rest. */
+function at(m){
+  const g0=m.goals[0], max=Math.max(m.now,m.goals[3]), split=.55;
+  return n=>n<=g0?(g0?n/g0*split:0):split+(n-g0)/((max-g0)||1)*(1-split);
+}
+
 function goalRows(g,months){
   const num=n=>n.toLocaleString(LOC());
   const levels=[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
@@ -50,8 +58,8 @@ function goalRows(g,months){
     [T('Paid clubs'),'paid'],[T('Membership payments'),'payments'],[T('Distinguished clubs'),'dist']
   ].map(([label,k])=>{
     const m=g[k];
-    const max=Math.max(m.now,m.goals[3])||1, pct=n=>(n/max*100).toFixed(2)+'%';
-    const inside=m.now/max>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
+    const pos=at(m), pct=n=>(pos(n)*100).toFixed(2)+'%';
+    const inside=pos(m.now)>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
     return `<div class="dgrow">
       <div class="dghead"><span>${esc(label)} <small>${esc(T('base {n}',{n:num(m.base)}))}</small></span></div>
       <div class="dgtrack"><i class="dgfill" style="width:${pct(m.now)}">${inside?now:''}</i>${
@@ -72,5 +80,5 @@ export function drawDistrictReqs(){
   if(!r) return;
   $('dgReqs').innerHTML=[['dsp',T('DSP')],['training',T('Training')],['mkt',T('Mkt Plan')],['comm',T('Comm Plan')]]
     .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b>${
-      esc(r[k]?T('Met'):T('Not yet'))}</span>`).join('');
+      esc(r[k]?T('Complete'):T('Not yet'))}</span>`).join('');
 }

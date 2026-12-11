@@ -564,6 +564,9 @@ def test_district_goals(browser, base):
     check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
     check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
+    check("the goal ticks spread over the last 45% of the bar",
+          card.locator(".dgrow").first.locator(".dgmark").evaluate_all("ms=>ms.map(m=>m.style.insetInlineStart)"),
+          ["55%", "70%", "81.25%", "100%"])
     check("each goal tick carries its number", card.locator(".dgrow").first.locator(".dglab").all_inner_texts(),
           ["175", "179", "182", "187"])
     check("every goal has its own month table, under its bar",
@@ -586,8 +589,8 @@ def test_district_goals(browser, base):
     check("the four requirements sit in one row", card.locator("#dgReqs .dgreq").count(), 4)
     tops = card.locator("#dgReqs .dgreq").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
     check("all on the same line", len(set(tops)), 1)
-    check("each says whether it was met", card.locator("#dgReqs .dgreq").all_inner_texts(),
-          ["DSP\nMet", "Training\nMet", "Mkt Plan\nMet", "Comm Plan\nMet"])
+    check("each says whether it is complete", card.locator("#dgReqs .dgreq").all_inner_texts(),
+          ["DSP\nComplete", "Training\nComplete", "Mkt Plan\nComplete", "Comm Plan\nComplete"])
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
     page.close()
 

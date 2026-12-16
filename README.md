@@ -218,8 +218,8 @@ President's and Smedley (paid clubs, membership payments and Distinguished
 clubs, read from the dashboard's district page: the Sunday refresh for the month
 still running, then a select to step back through each month-end), goals achieved so far, days to 30 June, and which
 goals are still mathematically reachable. Year tabs on the district goals step
-back through the five finished years: requirements, June 30 standing and the
-month-by-month totals. A goal is unreachable once its window
+back through the five finished years: Distinguished Status (TBD for the open year),
+requirements, June 30 standing and the month-by-month totals. A goal is unreachable once its window
 has shut. The two officer-training windows and the two administrative deadlines
 all close mid-year, so a club's ceiling can fall below Distinguished long
 before June. The Club Success Plan rides on the club line as a `No Club Success

@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=4ccc63050f';
-import {LOC} from './lang.js?v=4ccc63050f';
+import {$, S, T, esc} from './core.js?v=a02f5c7dc6';
+import {LOC} from './lang.js?v=a02f5c7dc6';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -17,7 +17,8 @@ export function drawDistrictGoals(){
   drawYearTabs(Object.keys(past).sort(),year);
   const old=year===S.l.py?null:past[year];
   const last=old&&old.months.find(g=>g.asof_iso===`${year.slice(5)}-06-30`);
-  drawReqs(old?old.reqs:S.l.distreqs,!!old);
+  const reqs=old?old.reqs:S.l.distreqs;
+  drawReqs(reqs,!!old,old?levelOf(last,reqs):T('TBD'));
   $('dgAsOf').hidden=!old;
   if(old){
     const june=new Date(+year.slice(5),5,30);
@@ -95,9 +96,20 @@ function apart(xs){
   return out;
 }
 
+const levelNames=()=>[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
+
+/* The level a finished year reached: the highest all three goals met on June
+   30, or none where a requirement was missed. A dash with no June 30 report. */
+function levelOf(g,reqs){
+  if(!g) return '\u2014';
+  const met=Math.min(...['paid','payments','dist'].map(k=>g[k].goals.filter(n=>g[k].now>=n).length));
+  const missed=Object.values(reqs||{}).includes(false);
+  return met&&!missed?levelNames()[met-1]:T('None');
+}
+
 function goalRows(g,months,open){
   const num=n=>n.toLocaleString(LOC());
-  const levels=[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
+  const levels=levelNames();
   return [
     [T('Paid clubs'),'paid'],[T('Membership payments'),'payments'],[T('Distinguished clubs'),'dist']
   ].map(([label,k])=>{
@@ -116,15 +128,14 @@ function goalRows(g,months,open){
   }).join('');
 }
 
-/* The recognition requirements the dashboard marks Y or N for the district,
-   in one row. A year did not publish every one of them; those say so rather
-   than read as missed. Hidden when there are none at all. */
-function drawReqs(r,finished){
-  $('dgReqs').hidden=!r;
-  if(!r) return;
+/* The district's level, then the recognition requirements the dashboard marks
+   Y or N, in one row. A year did not publish every one of them; those say so
+   rather than read as missed. */
+function drawReqs(r={},finished,level){
   const state=k=>k in r?(r[k]?T('Complete'):finished?T('Not completed'):T('Not yet'))
     :finished?T('Not tracked'):T('Not published yet');
-  $('dgReqs').innerHTML=[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
+  $('dgReqs').innerHTML=`<span class="dgreq dglevel"><b>${esc(T('Distinguished Status'))}</b><span>${
+    esc(level)}</span></span>`+[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
     ['mkt',T('Marketing Plan')],['comm',T('Communication Plan')],['ra',T('Region Advisor Meetings')]]
     .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b><span>${
       esc(state(k))}</span></span>`).join('');

@@ -386,7 +386,10 @@ membership payments, Distinguished clubs), each running to the Smedley goal
 with a tick per level and its number above the bar, spread apart where the
 goals are too close to read. Year tabs at the top step back through the five
 finished years, each as at June 30 with that year's month table
-(`distyears.json`). Five requirement tabs sit above the bars. The bar is `--ink`; the ticks are `--control-edge`,
+(`distyears.json`). Five requirement tabs sit above the bars, led by a
+**Distinguished Status** tab: the highest level all three goals had met on June 30
+(None if short of Distinguished or a requirement was missed), and *TBD* for the
+open year. The bar is `--ink`; the ticks are `--control-edge`,
 `--amber`, `--maroon-ink` and `--green`, and the key under each bar names the
 level and its target, so colour never carries it alone. Figures and goals are
 Toastmasters' district page as published, with its own snapshot date. The

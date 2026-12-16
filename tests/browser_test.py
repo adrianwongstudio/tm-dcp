@@ -589,10 +589,12 @@ def test_district_goals(browser, base):
           ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
           card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
-    check("the five requirements sit in one row", card.locator("#dgReqs .dgreq").count(), 5)
-    tops = card.locator("#dgReqs .dgreq").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
+    check("the open year's level waits for a prediction",
+          card.locator("#dgReqs .dglevel").inner_text(), "Distinguished Status\nTBD")
+    check("the five requirements sit in one row with the level", card.locator("#dgReqs .dgreq:not(.dglevel)").count(), 5)
+    tops = card.locator("#dgReqs .dgreq:not(.dglevel)").evaluate_all("es=>es.map(e=>Math.round(e.getBoundingClientRect().top))")
     check("all on the same line", len(set(tops)), 1)
-    check("each says whether it is complete", card.locator("#dgReqs .dgreq").all_inner_texts(),
+    check("each says whether it is complete", card.locator("#dgReqs .dgreq:not(.dglevel)").all_inner_texts(),
           ["District Success Plan (DSP)\nComplete", "District Officer Training\nComplete",
            "Marketing Plan\nComplete", "Communication Plan\nComplete",
            "Region Advisor Meetings\nNot published yet"])
@@ -604,6 +606,16 @@ def test_district_goals(browser, base):
     page.close()
 
 
+def test_district_level(browser, base):
+    page = open_page(browser, f"{base}/?d=102&lang=en", [])
+    card = page.locator("#distGoals")
+    card.wait_for(state="visible")
+    card.locator('.yr[data-y="2024-2025"]').click()
+    check("all three goals at the top tier make the district Smedley",
+          card.locator("#dgReqs .dglevel").inner_text(), "Distinguished Status\nSmedley")
+    page.close()
+
+
 def test_district_past_years(browser, base):
     page = open_page(browser, f"{base}/?d=21&lang=en", [])
     card = page.locator("#distGoals")
@@ -612,6 +624,8 @@ def test_district_past_years(browser, base):
     check("a finished year shows June 30", card.locator("#dgAsOf").inner_text(), "As at June 30, 2024")
     check("with that day's figure", card.locator(".dgnow").first.inner_text(), "96")
     check("and its three goal bars", card.locator(".dgrow").count(), 3)
+    check("a year short of a goal reaches no level",
+          card.locator("#dgReqs .dglevel").inner_text(), "Distinguished Status\nNone")
     table = card.locator(".dgrow").first.locator(".dgmonths")
     check("with its own July to June table",
           table.locator("thead th[data-m]").all_inner_texts(),
@@ -626,12 +640,12 @@ def test_district_past_years(browser, base):
     check("a month the dashboard never held is blank, and so is the change after it",
           [table.locator(f"tr.{r} td").all_inner_texts()[:2] for r in ("dgtotal", "dgchange")],
           [["", "110"], ["", ""]])
-    check("plans not published then say so", card.locator("#dgReqs .dgreq").all_inner_texts(),
+    check("plans not published then say so", card.locator("#dgReqs .dgreq:not(.dglevel)").all_inner_texts(),
           ["District Success Plan (DSP)\nComplete", "District Officer Training\nComplete",
            "Marketing Plan\nNot tracked", "Communication Plan\nNot tracked",
            "Region Advisor Meetings\nNot tracked"])
     card.locator('.yr[data-y="2025-2026"]').click()
-    check("2025-26 has all five", card.locator("#dgReqs .dgreq.met").count(), 5)
+    check("2025-26 has all five", card.locator("#dgReqs .dgreq.met:not(.dglevel)").count(), 5)
     card.locator("#dgYears .yr").last.click()
     check("back to the open year and its tables", card.locator(".dgmonths").count(), 3)
     check("which carries no June 30 line", card.locator("#dgAsOf").is_visible(), False)
@@ -665,7 +679,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_past_years, test_district_paths):
+                      test_language, test_district_goals, test_district_past_years, test_district_level, test_district_paths):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

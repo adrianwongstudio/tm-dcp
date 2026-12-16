@@ -10,6 +10,10 @@ year still running, the way a club's year chips do.
 - Year tabs at the top of the District Recognition Goals card: five finished
   years and the open one. The open year is selected by default.
 - Requirement row: DSP, Training, Mkt Plan, Comm Plan, RA Mtgs.
+- The requirement row starts with "Distinguished Status": for a finished year the
+  highest level all three goals met (None, Distinguished, Select, President's or
+  Smedley; None if a requirement was not completed); "TBD" for the open year
+  until there is a prediction.
 - A finished year shows the requirements and the three goal bars as at June 30,
   each with its July to June table of totals and changes (added at review). A
   month the dashboard holds no report for is blank.

@@ -11,7 +11,8 @@ year still running, the way a club's year chips do.
   years and the open one. The open year is selected by default.
 - Requirement row: DSP, Training, Mkt Plan, Comm Plan, RA Mtgs.
 - A finished year shows the requirements and the three goal bars as at June 30,
-  without the month table. The open year stays as it is, month table included.
+  each with its July to June table of totals and changes (added at review). A
+  month the dashboard holds no report for is blank.
 - A requirement the dashboard did not publish that year says "Not tracked", not
   "Not yet". Mkt Plan and Comm Plan start in 2025-26. RA Mtgs is published for
   2025-26 only; for the open year it says "Not published yet".
@@ -19,7 +20,7 @@ year still running, the way a club's year chips do.
 
 ## Data
 `docs/d/<id>/distyears.json`, committed, one per district with finished years:
-`{"<py>": {"goals": {asof_iso, paid, payments, dist} or null, "reqs": {key: bool}}}`.
+`{"<py>": {"months": [{asof_iso, paid, payments, dist}], "reqs": {key: bool}}}`.
 `reqs` holds only the keys that year published. Fetched once; the Rebuild
 history workflow keeps it current.
 

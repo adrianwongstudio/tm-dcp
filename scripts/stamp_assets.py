@@ -82,7 +82,8 @@ def stamp_districts():
         # every reader to re-fetch a map that has not changed.
         for key, name in (("vd", "data.json"), ("v", "live.json"),
                           ("vg", "geo.json"), ("vc", "coaches.json"),
-                          ("vs", "standing.json")):
+                          ("vs", "standing.json"),
+                          ("vy", "distyears.json")):
             h = digest_path(C.p("docs", "d", did, name))
             if h:
                 entry[key] = h

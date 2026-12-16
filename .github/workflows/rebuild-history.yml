@@ -45,6 +45,9 @@ jobs:
       - name: Rebuild every district, every year
         run: uv run python scripts/build_all.py
 
+      - name: Save each district's finished-year goals
+        run: uv run python scripts/build_distyears.py
+
       - name: Link clubs across districts
         run: uv run python scripts/crosslink.py
 

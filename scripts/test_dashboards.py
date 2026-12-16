@@ -32,6 +32,27 @@ def main():
     check("every district has its four requirements", len(reqs), 94)
     check("district 49 has all but training", reqs["49"],
           {"dsp": True, "training": False, "mkt": True, "comm": True})
+    def home(labels, marks):
+        head = "".join(f"<td class='Grid_Table Grid_Title_top4'>{n}</td>" for n in labels)
+        cells = "".join(f"<td class='Grid_Table Grid_Title_top5'><b>{m}</b></td>" for m in marks)
+        return (f"<tr><td class='Grid_Title_top4'>Region 01</td>{head}</tr>"
+                "<tr onclick=\"window.location.href='District.aspx?id=21&hideclub=1'\">"
+                f"<td class='Grid_Table_left'></td><td class='Grid_Title_top5'>District 21</td>{cells}</tr>")
+    check("a year that published two requirements",
+          D.parse_district_requirements(home(["DSP", "Training"], "YN")),
+          {"21": {"dsp": True, "training": False}})
+    check("a year that published Region Advisor meetings",
+          D.parse_district_requirements(home(["DSP", "Training", "Mkt Plan", "Comm Plan", "RA Mtgs"], "YYYNY")),
+          {"21": {"dsp": True, "training": True, "mkt": True, "comm": False, "ra": True}})
+    badged = home(["DSP", "Training"], "YY").replace(
+        "<td class='Grid_Table_left'></td>",
+        "<td class='Grid_Table_left'><img class='recog_status' src='images/D.png'/></td>")
+    check("a recognised district carries a badge before its name",
+          D.parse_district_requirements(badged), {"21": {"dsp": True, "training": True}})
+    grey = home(["DSP", "Training"], "YY").replace(
+        "<b>Y</b></td><td", "<span class='grayFont'>N</span></td><td", 1)
+    check("a past year writes N in grey",
+          D.parse_district_requirements(grey), {"21": {"dsp": False, "training": True}})
     check("regions are in dashboard order", [r["r"] for r in regions][:3],
           ["Region 01", "Region 02", "Region 03"])
     check("District 21 sits in Region 01",

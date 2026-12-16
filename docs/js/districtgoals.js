@@ -1,42 +1,75 @@
-import {$, S, T, esc} from './core.js?v=46097a280f';
-import {LOC} from './lang.js?v=46097a280f';
+import {$, S, T, esc} from './core.js?v=4ccc63050f';
+import {LOC} from './lang.js?v=4ccc63050f';
 
 /* The district's progress to each recognition level, as Toastmasters' own
-   district page published it. Under each goal's bar, a table of the program
-   year, July to June: the figure on the last day of each month already over,
-   on the Sunday refresh for the month still running, blank for a month still
-   to come, and the change over the month before. */
+   district page published it, for a chosen program year. A finished year
+   (distyears.json) shows where it stood on June 30. Under each goal's bar, a
+   table of July to June: the figure on the last day of each month, on the
+   Sunday refresh for the month still running, blank for a month still to come
+   or never reported, and the change over the month before. */
 export function drawDistrictGoals(){
   const now=S.l.distgoals, ends=S.l.distmonths||[];
   const figs=now&&!ends.some(g=>g.asof_iso===now.asof_iso)?[now,...ends]:ends;
   $('distGoals').hidden=!figs.length;
   if(!figs.length) return;
-  const y0=+S.l.py.slice(0,4);
-  const months=Array.from({length:12},(_,i)=>{
+  const past=S.distyears||{};
+  const year=past[S.dgYear]?S.dgYear:S.l.py;
+  drawYearTabs(Object.keys(past).sort(),year);
+  const old=year===S.l.py?null:past[year];
+  const last=old&&old.months.find(g=>g.asof_iso===`${year.slice(5)}-06-30`);
+  drawReqs(old?old.reqs:S.l.distreqs,!!old);
+  $('dgAsOf').hidden=!old;
+  if(old){
+    const june=new Date(+year.slice(5),5,30);
+    $('dgAsOf').textContent=last
+      ?T('As at {date}',{date:june.toLocaleDateString(LOC(),{month:'long',day:'numeric',year:'numeric'})})
+      :T('No June 30 report for this year.');
+    $('dgRows').innerHTML=last?goalRows(last,monthsOf(year,old.months),false):'';
+    return;
+  }
+  $('dgRows').innerHTML=goalRows(figs[0],monthsOf(year,figs),true);
+}
+
+/* July to June, each with the figure saved for it, if any. */
+function monthsOf(year,figs){
+  const y0=+year.slice(0,4);
+  return Array.from({length:12},(_,i)=>{
     const d=new Date(y0,6+i,1), key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
     const g=figs.find(g=>g.asof_iso.startsWith(key));
     return {key,g,day:g?new Date(g.asof_iso+'T00:00:00'):new Date(y0,7+i,0)};
   });
-  $('dgRows').innerHTML=goalRows(figs[0],months);
+}
+
+function drawYearTabs(past,year){
+  $('dgYears').hidden=!past.length;
+  const items=past.map(y=>[y,y]).concat([[S.l.py,S.l.py+' \u00b7 '+T('now')]]);
+  $('dgYears').innerHTML=items.map(([y,label])=>
+    `<button class="yr${y===S.l.py?' now':''}" data-y="${esc(y)}" aria-pressed="${y===year}">${
+      esc(label)}</button>`).join('');
+  $('dgYears').querySelectorAll('.yr').forEach(b=>b.onclick=()=>{
+    S.dgYear=b.dataset.y;
+    drawDistrictGoals();
+    $('dgYears').querySelector('[aria-pressed="true"]').focus();
+  });
 }
 
 /* One goal's month table: a column per month headed by its date, the total
    on that day, and the change over the month before. July counts from where
    the year starts: the base for paid clubs, nothing for payments and
    distinguished clubs, which count afresh each year. */
-function monthTable(k,months,latest){
+function monthTable(k,months,at30,open){
   const num=n=>n.toLocaleString(LOC());
   const sign=n=>n>0?'+'+num(n):n<0?'\u2212'+num(-n):'0';
-  const cls=g=>g===latest?' class="last"':'';
+  const latest=open?at30:null;
+  const cls=g=>g&&g===latest?' class="last"':'';
   const th=months.map(({key,g,day})=>`<th data-m="${key}"${cls(g)}>${
-    esc(day.toLocaleDateString(LOC(),{month:'short',day:'numeric'}))}${
-    g===latest?` <small>${esc(T('Latest'))}</small>`:''}</th>`).join('');
-  let prev=k==='paid'?latest[k].base:0;
+    esc(day.toLocaleDateString(LOC(),{month:'short',day:'numeric'}))}</th>`).join('');
+  let prev=k==='paid'?at30[k].base:0;
   const total=months.map(({g})=>`<td${cls(g)}>${g?num(g[k].now):''}</td>`).join('');
   const change=months.map(({g})=>{
-    if(!g) return '<td></td>';
-    const ch=g[k].now-prev; prev=g[k].now;
-    return `<td${cls(g)}>${sign(ch)}</td>`;
+    // after a month with no report there is nothing to count the change from
+    const was=prev; prev=g?g[k].now:null;
+    return `<td${cls(g)}>${g&&was!=null?sign(g[k].now-was):''}</td>`;
   }).join('');
   return `<div class="dgmonths"><table><thead><tr><th></th>${th}</tr></thead><tbody>
     <tr class="dgtotal"><th scope="row">${esc(T('Total'))}</th>${total}</tr>
@@ -51,34 +84,48 @@ function at(m){
   return n=>n<=g0?(g0?n/g0*split:0):split+(n-g0)/((max-g0)||1)*(1-split);
 }
 
-function goalRows(g,months){
+/* Where each tick's number sits. The numbers share one line above the bar, so
+   goals only a club or two apart are spread until they can be read; the ticks
+   stay where they are. */
+function apart(xs){
+  const gap=.06, out=[...xs];
+  for(let i=1;i<out.length;i++) out[i]=Math.max(out[i],out[i-1]+gap);
+  out[out.length-1]=Math.min(out[out.length-1],1);
+  for(let i=out.length-2;i>=0;i--) out[i]=Math.min(out[i],out[i+1]-gap);
+  return out;
+}
+
+function goalRows(g,months,open){
   const num=n=>n.toLocaleString(LOC());
   const levels=[T('Distinguished'),T('Select'),T("President's"),T('Smedley')];
   return [
     [T('Paid clubs'),'paid'],[T('Membership payments'),'payments'],[T('Distinguished clubs'),'dist']
   ].map(([label,k])=>{
     const m=g[k];
-    const pos=at(m), pct=n=>(pos(n)*100).toFixed(2)+'%';
+    const pos=at(m), share=x=>(x*100).toFixed(2)+'%', pct=n=>share(pos(n));
+    const labs=apart(m.goals.map(pos));
     const inside=pos(m.now)>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
     return `<div class="dgrow">
       <div class="dghead"><span>${esc(label)} <small>${esc(T('base {n}',{n:num(m.base)}))}</small></span></div>
       <div class="dgtrack"><i class="dgfill" style="width:${pct(m.now)}">${inside?now:''}</i>${
         m.goals.map((n,i)=>`<i class="dgmark" data-l="${i}" style="inset-inline-start:${pct(n)}" aria-hidden="true"></i>
-          <span class="dglab" data-g="${i}" style="inset-inline-start:${pct(n)}">${num(n)}</span>`).join('')}
+          <span class="dglab" data-g="${i}" style="inset-inline-start:${share(labs[i])}">${num(n)}</span>`).join('')}
         ${inside?'':`<b class="dgnow out" style="inset-inline-start:${pct(m.now)}">${num(m.now)}</b>`}</div>
       <div class="dgkey">${m.goals.map((n,i)=>
-        `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div>${monthTable(k,months,g)}</div>`;
+        `<span><i data-l="${i}"></i>${esc(levels[i])} <b>${num(n)}</b></span>`).join('')}</div>${monthTable(k,months,g,open)}</div>`;
   }).join('');
 }
 
-/* The four requirements the dashboard marks Y or N for the district: the
-   District Success Plan, officer training, marketing plan and communication
-   plan, in one row. Hidden when live.json carries none. */
-export function drawDistrictReqs(){
-  const r=S.l.distreqs;
+/* The recognition requirements the dashboard marks Y or N for the district,
+   in one row. A year did not publish every one of them; those say so rather
+   than read as missed. Hidden when there are none at all. */
+function drawReqs(r,finished){
   $('dgReqs').hidden=!r;
   if(!r) return;
-  $('dgReqs').innerHTML=[['dsp',T('DSP')],['training',T('Training')],['mkt',T('Mkt Plan')],['comm',T('Comm Plan')]]
-    .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b>${
-      esc(r[k]?T('Complete'):T('Not yet'))}</span>`).join('');
+  const state=k=>k in r?(r[k]?T('Complete'):finished?T('Not completed'):T('Not yet'))
+    :finished?T('Not tracked'):T('Not published yet');
+  $('dgReqs').innerHTML=[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
+    ['mkt',T('Marketing Plan')],['comm',T('Communication Plan')],['ra',T('Region Advisor Meetings')]]
+    .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b><span>${
+      esc(state(k))}</span></span>`).join('');
 }

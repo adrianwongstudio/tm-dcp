@@ -21,6 +21,7 @@ there, and the site remembers the last district you chose.
       d/<id>/data.json                 finished years
       d/<id>/live.json                 the open year, plus oct1: clubs under 8 members
                                        on October 1st (built by scripts/oct1.py)
+      d/<id>/distyears.json            district goals at June 30, finished years
       d/<id>/inyear.xlsx               the area-director workbook
       d/<id>/geo.json                  where each club meets, monthly
       d/<id>/coaches.json              pending club coaches, weekly
@@ -89,6 +90,7 @@ pages hide the four retrospective sections and say why.
       build_district.py   one district -> data.json + live.json
       gen_inyear_xlsx.py  one district's live.json -> inyear.xlsx
       build_all.py        every district, four threads
+      build_distyears.py  each district's finished years: goals and requirements
       clublocs.py         the only thing that talks to the Find a Club API
       coaches.py          every current district -> coaches.json, weekly
       build_geo.py        every current district -> geo.json, monthly
@@ -171,6 +173,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/standing.py           # dues, officer lists, success plan
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
+    uv run scripts/build_distyears.py    # district goals, finished years
     uv run scripts/crosslink.py          # after a full build, before stamping
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
@@ -186,6 +189,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_check_fresh.py
     uv run scripts/test_coaches.py
     uv run scripts/test_standing.py
+    uv run scripts/test_distyears.py
 
     uv run playwright install chromium   # once per machine
     uv run tests/browser_test.py         # the site in a real browser
@@ -213,7 +217,9 @@ to read this section** disclosure: a native `<details>`, so it works without JS.
 President's and Smedley (paid clubs, membership payments and Distinguished
 clubs, read from the dashboard's district page: the Sunday refresh for the month
 still running, then a select to step back through each month-end), goals achieved so far, days to 30 June, and which
-goals are still mathematically reachable. A goal is unreachable once its window
+goals are still mathematically reachable. Year tabs on the district goals step
+back through the five finished years: requirements, June 30 standing and the
+month-by-month totals. A goal is unreachable once its window
 has shut. The two officer-training windows and the two administrative deadlines
 all close mid-year, so a club's ceiling can fall below Distinguished long
 before June. The Club Success Plan rides on the club line as a `No Club Success

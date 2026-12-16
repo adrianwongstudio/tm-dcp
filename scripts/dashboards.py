@@ -35,23 +35,41 @@ def district_index():
     return parse_district_index(html) if html else None
 
 
-# Each district's row on the home page opens with four Y/N cells: the
-# District Success Plan, officer training, marketing plan and communication plan.
-_REQ_ROW = re.compile(r"District\.aspx\?id=([0-9A-Za-z]+)&hideclub=1'\"><td[^>]*></td><td[^>]*>[^<]*</td>"
-                      + r"<td[^>]*><b>([YN])</b></td>" * 4)
-_REQS = ("dsp", "training", "mkt", "comm")
+# Each district's row on the home page opens with Y/N cells, one per
+# requirement the year published, named by the headings on the region rows.
+_REQ_NAMES = {"DSP": "dsp", "Training": "training", "Mkt Plan": "mkt",
+              "Comm Plan": "comm", "RA Mtgs": "ra"}
+_REQ_HEAD = re.compile(rf"<td class='Grid_Table Grid_Title_top4'>({'|'.join(_REQ_NAMES)})</td>")
+# A closed year writes N as a grey span where Y stays bold.
+_MARK = r"<(?:b|span class='grayFont')>([YN])</(?:b|span)>"
+# A recognised district has its badge in the first cell.
+_REQ_ROW = re.compile(r"District\.aspx\?id=([0-9A-Za-z]+)&hideclub=1'\"><td[^>]*>(?:<img[^>]*>)?</td>"
+                      r"<td[^>]*>[^<]*</td>((?:<td[^>]*>" + _MARK.replace("([YN])", "[YN]") + "</td>)+)")
 
 
 def parse_district_requirements(html):
-    """{district id: {"dsp", "training", "mkt", "comm": bool}} from the home page."""
-    return {m[0]: dict(zip(_REQS, (v == "Y" for v in m[1:]))) for m in _REQ_ROW.findall(html)}
+    """{district id: {requirement: bool}} from a home page, open or archived."""
+    names = [_REQ_NAMES[n] for n in dict.fromkeys(_REQ_HEAD.findall(html))]
+    out = {}
+    for did, cells in _REQ_ROW.findall(html):
+        marks = re.findall(_MARK, cells)
+        if len(marks) == len(names):
+            out[did] = {k: m == "Y" for k, m in zip(names, marks)}
+    return out
 
 
 @functools.cache
 def district_requirements():
-    """The four recognition requirements for every district, read once a run.
+    """The recognition requirements for every district, read once a run.
     Empty if the home page cannot be read."""
     html = C.get(f"{C.BASE}/")
+    return parse_district_requirements(html) if html else {}
+
+
+@functools.cache
+def year_requirements(program_year):
+    """The same for one closed year, from its archived home page."""
+    html = C.get(f"{C.BASE}/{program_year}/")
     return parse_district_requirements(html) if html else {}
 
 
@@ -157,13 +175,15 @@ def district_goals(district):
     return parse_district_goals(html) if html else None
 
 
-def district_goals_on(district, day):
+def district_goals_on(district, day, program_year=None):
     """District recognition goals as published on one past date of that month.
 
     The dashboard answers a date it does not hold with its latest, so the date
-    is checked. None if that date is not on the page.
+    is checked. None if that date is not on the page. A closed year is named by
+    program_year and read from its archive.
     """
-    html = C.get(f"{C.BASE}/District.aspx?id={district}&month={day.month}"
+    stem = f"{C.BASE}/{program_year}" if program_year else C.BASE
+    html = C.get(f"{stem}/District.aspx?id={district}&month={day.month}"
                  f"&day={day.month}/{day.day}/{day.year}")
     goals = parse_district_goals(html) if html else None
     return goals if goals and goals["asof_iso"] == day.isoformat() else None

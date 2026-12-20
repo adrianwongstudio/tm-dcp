@@ -604,6 +604,7 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dclose:hover{border-color:var(--maroon-ink);color:var(--maroon-ink)}
 .dtop{padding:16px 24px 0}
 .dtop h3{font-size:26px;letter-spacing:-.015em;padding-inline-end:150px}
+.dtop .dsite{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;margin-inline-start:8px;white-space:nowrap}
 .dsub{font:400 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--muted);margin-top:8px}
 .dyears{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .dyr{font:600 12px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;

@@ -1,11 +1,11 @@
-import {TARGETS} from './charts.js?v=ab8b791b18';
-import {drawYearTable, setYear} from './clubtable.js?v=ab8b791b18';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=ab8b791b18';
-import {clubScore, clubYears, districtName} from './explorer.js?v=ab8b791b18';
-import {dName} from './district.js?v=ab8b791b18';
-import {LOC, boardUrl} from './lang.js?v=ab8b791b18';
-import {asofText, cspMark} from './live.js?v=ab8b791b18';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=ab8b791b18';
+import {TARGETS} from './charts.js?v=930f09faaf';
+import {drawYearTable, setYear} from './clubtable.js?v=930f09faaf';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=930f09faaf';
+import {clubScore, clubYears, districtName} from './explorer.js?v=930f09faaf';
+import {dName} from './district.js?v=930f09faaf';
+import {LOC, boardUrl} from './lang.js?v=930f09faaf';
+import {asofText, cspMark} from './live.js?v=930f09faaf';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=930f09faaf';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -56,10 +56,19 @@ function awayYears(clubNo){
 }
 
 /* The drawer's heading: the name, then who coaches the club today. */
-function drawName(c){
-  const g=S.geo&&(S.geo.clubs||[]).find(x=>x.n===c.n);
-  $('dname').innerHTML=esc(c.m)+(g&&g.w?` <a class="dsite" href="${esc(g.w)}" target="_blank" rel="noopener">${
+/* The club's own site sits beside its name. The location file may land after
+   the drawer opens (a shared link), so loadGeo calls this again. */
+export function drawSite(){
+  const h=$('dname'), n=h.dataset.club;
+  const g=S.geo&&(S.geo.clubs||[]).find(x=>x.n===n);
+  h.innerHTML=esc(h.dataset.name||'')+(g&&g.w?` <a class="dsite" href="${esc(g.w)}" target="_blank" rel="noopener">${
     esc(T("The club's own site"))} &rarr;</a>`:'');
+}
+
+function drawName(c){
+  $('dname').dataset.club=c.n;
+  $('dname').dataset.name=c.m;
+  drawSite();
   $('dcoach').innerHTML=(S.coaches[c.n]||[]).map(([name,began])=>`<div>${coachMark(c.n)}${
     esc(T('Club coach: {name}, began {date}',{name,date:fmtDay(began)}))}</div>`).join('');
 }

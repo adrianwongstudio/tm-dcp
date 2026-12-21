@@ -108,6 +108,28 @@ def main():
     check("and so is a payload that is not JSON we recognise",
           clublocs.parse_clubs("nope"), None)
 
+    for raw, want in [
+        ("https://5684.toastmastersclubs.org/", "https://5684.toastmastersclubs.org/"),
+        ("http://example.org/club", "http://example.org/club"),
+        ("  www.pspmi.org  ", "https://www.pspmi.org"),
+        ("psjh.toastmastersclubs.org", "https://psjh.toastmastersclubs.org"),
+        ("www.instagram.com/coxcommunicators", "https://www.instagram.com/coxcommunicators"),
+        ("http://www.berliner-redekünstler.de/", "http://www.berliner-redekünstler.de/"),
+        ("http://5913.toastmastersclubs.org./", "http://5913.toastmastersclubs.org./"),
+        ("http://n/a", ""),
+        ("http://members-03612127@toastmastersclubs.org/", ""),
+        ("N/A", ""),
+        ("coming soon", ""),
+        ("tmluminaries@yahoo.com", ""),
+        ("wechat:13818111439", ""),
+        ("go/toastmasters", ""),
+        ("http:/.toastmastersclubs.org", ""),
+        ("ttps://toastmasters.org/x", ""),
+        ("Westport Speakers Club https://5684.toastmastersclubs.org/", ""),
+        ("javascript:alert(1)", ""),
+    ]:
+        check(f"website {raw!r} -> {want!r}", clublocs.website(raw), want)
+
     check("the search URL names the district",
           clublocs.search_url("21").endswith("district=21"), True)
 

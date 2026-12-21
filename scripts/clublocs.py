@@ -65,6 +65,23 @@ def _text(value):
     return str(value).strip() if value not in (None, "") else ""
 
 
+HOST = r"[\w-]+(\.[\w-]+)+\.?"
+BARE_HOST = re.compile(rf"^{HOST}(/\S*)?$")
+WEB_URL = re.compile(rf"^https?://{HOST}(:\d+)?([/?#]\S*)?$", re.I)
+
+
+def website(value):
+    """A link a browser can follow, or "".
+
+    Officers type this field freely: bare hosts get https://, and anything that
+    is not a web address (emails, WeChat ids, "N/A") is dropped.
+    """
+    text = _text(value)
+    if BARE_HOST.match(text):
+        text = "https://" + text
+    return text if WEB_URL.match(text) else ""
+
+
 def _coord(value):
     """A finite number, or None. The API sends numbers, but not always."""
     try:
@@ -170,7 +187,7 @@ def read_club(club):
     country = _text(club.get("CountryName"))
     day = _text(club.get("MeetingDay"))
     when = _text(club.get("MeetingTime"))
-    site = _text(club.get("Website"))
+    site = website(club.get("Website"))
 
     if line:
         record["ad"] = line

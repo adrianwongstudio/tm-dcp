@@ -12,12 +12,12 @@ over for MIN_AGE_DAYS, so the report has been published.
     uv run scripts/build_monthly.py                  # all districts, all months
     uv run scripts/build_monthly.py --only 21 --years 2025-2026
 """
-import argparse, calendar, datetime, gzip, json, os, queue, sys, threading
+import argparse, calendar, datetime, gzip, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import csvmap
+import pool
 
-THREADS = 4
 MIN_AGE_DAYS = 3
 
 
@@ -77,28 +77,18 @@ def main():
 
     _, ids = C.districts_from_index()
     years = args.years or C.program_years() + [C.current_program_year()]
-    work = queue.Queue()
-    for d in args.only or ids:
-        for py in years:
-            work.put((d, py))
-    today, lock, tally = C.today_local(), threading.Lock(), {"new": 0, "failed": 0}
-
-    def worker():
-        while True:
-            try:
-                d, py = work.get_nowait()
-            except queue.Empty:
-                return
-            new, failed = build(d, py, today)
-            with lock:
-                tally["new"] += new
-                tally["failed"] += failed
-                if new or failed:
-                    print(f"  {d:>3} {py}: {new} months stored, {failed} failed", flush=True)
-
-    threads = [threading.Thread(target=worker) for _ in range(THREADS)]
-    [t.start() for t in threads]
-    [t.join() for t in threads]
+    work = [(d, py) for d in args.only or ids for py in years]
+    today, tally = C.today_local(), {"new": 0, "failed": 0}
+    for (d, py), out, err in pool.run(work, lambda w: build(*w, today)):
+        if err:
+            # a crash used to end its thread quietly and leave the run green
+            print(f"  {d:>3} {py}: crashed\n{err}", flush=True)
+            out = (0, 1)
+        new, failed = out
+        tally["new"] += new
+        tally["failed"] += failed
+        if new or failed:
+            print(f"  {d:>3} {py}: {new} months stored, {failed} failed", flush=True)
     print(f"stored {tally['new']} district-months, {tally['failed']} failed")
     if tally["failed"]:
         sys.exit(1)

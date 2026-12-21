@@ -94,6 +94,7 @@ pages hide the four retrospective sections and say why.
       build_district.py   one district -> data.json + live.json
       gen_inyear_xlsx.py  one district's live.json -> inyear.xlsx
       build_all.py        every district, four threads
+      pool.py             one function over many districts, four threads at a time
       build_distyears.py  each district's finished years: goals and requirements
       forecast_model.py   back-test the forecast -> data/forecast_model.json, once a year
       forecast.py         apply it to each district's open year -> forecast.json, weekly
@@ -218,6 +219,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_distyears.py
     uv run scripts/test_forecast_model.py
     uv run scripts/test_forecast.py
+    uv run scripts/test_pool.py
 
     node --test tests/model_test.mjs     # club logic, no browser
 

@@ -5,12 +5,10 @@ Finished years do not change, so this runs with the history rebuild, not the
 weekly refresh. The years are the ones the district's data.json holds.
 """
 import os, sys, json, argparse, datetime
-from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import dashboards
-
-THREADS = 4
+import pool
 
 
 def club_list_dist(district, py):
@@ -80,8 +78,15 @@ def main():
     # read each year's home page once, before the threads all ask for it
     for py in C.program_years():
         dashboards.year_requirements(py)
-    with ThreadPoolExecutor(THREADS) as pool:
-        counts = list(pool.map(write, ids))
+    counts, crashed = [], []
+    for d, out, err in pool.run(ids, write):
+        if err:
+            crashed.append(d)
+            print(f"  {d:>3}  crashed\n{err}", flush=True)
+        else:
+            counts.append(out)
+    if crashed:
+        sys.exit(f"crashed: {crashed}")
     years, missing = map(sum, zip(*counts))
     print(f"saved {years} district-years; {missing} month ends not on the dashboard")
     # A few gaps are the dashboard's own; a tenth of them is a broken run.

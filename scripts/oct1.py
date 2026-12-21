@@ -9,9 +9,9 @@ skipped. A club with no members is
 not running and is left out, as everywhere else on the site.
 """
 import datetime, glob, gzip, json, os
-from concurrent.futures import ThreadPoolExecutor
 import common as C
 import csvmap
+import pool
 
 LIMIT = 8
 DAY = 20
@@ -46,8 +46,9 @@ def fetch_year(py, ids):
     A club that changed district has its last-year count in the old district's
     report, so the comparison needs every district, dissolved ones included.
     """
-    with ThreadPoolExecutor(4) as pool:
-        list(pool.map(lambda d: _snap(py, d), ids))
+    errors = [f"{d}:\n{err}" for d, _, err in pool.run(ids, lambda d: _snap(py, d)) if err]
+    if errors:
+        raise RuntimeError("October snapshots failed for " + "\n".join(errors))
 
 
 _INDEX = {}

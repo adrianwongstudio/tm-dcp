@@ -41,9 +41,15 @@ def serve():
     return server, f"http://127.0.0.1:{server.server_port}"
 
 
-def open_page(browser, url, problems, **opts):
-    """A page with third parties blocked, collecting anything that goes wrong."""
+def open_page(browser, url, problems, forecast=None, **opts):
+    """A page with third parties blocked, collecting anything that goes wrong.
+    forecast: None for the committed forecast.json, "off" for none, or the
+    document the page is to be served instead."""
     page = browser.new_page(**opts)
+    if forecast:
+        body = json.dumps(forecast) if forecast != "off" else ""
+        page.route("**/forecast.json*", lambda r: r.fulfill(
+            status=404 if forecast == "off" else 200, content_type="application/json", body=body))
     page.route("**/cloudflareinsights.com/**", lambda r: r.abort())
     page.route("**/static.cloudflareinsights.com/**", lambda r: r.abort())
     page.route("**/basemaps.cartocdn.com/**", lambda r: r.abort())
@@ -557,7 +563,7 @@ def test_language(browser, base):
 
 
 def test_district_goals(browser, base):
-    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast="off")
     card = page.locator("#distGoals")
     card.wait_for(state="visible")
     check("three district goals are drawn", card.locator(".dgrow").count(), 3)
@@ -603,6 +609,70 @@ def test_district_goals(browser, base):
           ["2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026", "2026-2027 \u00b7 now"])
     check("the open year is selected first", tabs.last.get_attribute("aria-pressed"), "true")
     check("no as-of line under the bars", card.locator(".dgasof").count(), 0)
+    page.close()
+
+
+FORECAST = {"py": "2026-2027", "asof_iso": "2026-12-31", "status": "ok", "p": [0.134, 0.09, 0.04, 0.02],
+            "band": "unlikely", "weakest": "paid", "accuracy_pct": 85,
+            "accuracy_years": ["2023-2024", "2025-2026"],
+            "goals": {"paid": {"proj": 158.0, "goal": 175, "p_met": 0.1, "band": "unlikely"},
+                      "payments": {"proj": 6939.8, "goal": 6471, "p_met": 0.73, "band": "likely"},
+                      "dist": {"proj": 75.1, "goal": 78, "p_met": 0.35, "band": "toss_up"}}}
+
+
+def test_district_forecast(browser, base):
+    def level(forecast, url=f"{base}/?d=21&lang=en"):
+        page = open_page(browser, url, [], forecast=forecast)
+        page.locator("#distGoals").wait_for(state="visible")
+        return page, page.locator("#dgReqs .dglevel").inner_text()
+
+    page, text = level(FORECAST)
+    check("the open year shows a band and its range, not a percentage or a level",
+          text, "Distinguished Status\nUnlikely (10\u201330%)\nChance of Distinguished or better")
+    line = page.locator("#dgFc").inner_text()
+    check("one line names the weakest link", line,
+          "Weakest link: paid clubs, 158 projected by June 30 against 175 for Distinguished.")
+    check("and is at most twenty words", len(line.split()) <= 20, True)
+    check("the working is closed until asked for", page.locator("#dgHow").get_attribute("open"), None)
+    page.locator("#dgHow summary").click()
+    check("it lists each goal's chance in words", page.locator("#dgHowBody tbody tr").evaluate_all(
+        "rs=>rs.map(r=>r.innerText.split('\\t').join(' | '))"), [
+        "paid clubs | 158 | 175 | Unlikely (10\u201330%)",
+        "membership payments | 6,940 | 6,471 | Likely (70\u201390%)",
+        "Distinguished clubs | 75 | 78 | Toss-up (30\u201370%)"])
+    check("and the accuracy and the not-official line", page.locator("#dgHowBody p").all_inner_texts(), [
+        "Forecasts made at the end of December were right 85% of the time in 2023-24 to 2025-26.",
+        "A forecast from this site, not an official Toastmasters status. "
+        "Based on the district's month-end reports and the two years before."])
+    page.locator("#dgYears .yr").first.click()
+    check("a finished year keeps its own level and shows no forecast",
+          (page.locator("#dgReqs .dglevel").inner_text(), page.locator("#dgFc").is_hidden(),
+           page.locator("#dgHow").is_hidden()), ("Distinguished Status\nNone", True, True))
+    page.close()
+
+    on_track = {**FORECAST, "band": "very_likely", "p": [0.95] * 4}
+    on_track["goals"] = {k: {**g, "proj": g["goal"] + 1} for k, g in FORECAST["goals"].items()}
+    page, text = level(on_track)
+    check("every goal projected above its goal is on track",
+          page.locator("#dgFc").inner_text(), "All three goals are on track for Distinguished.")
+    page.close()
+
+    page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast=FORECAST, viewport={"width": 375, "height": 812})
+    page.locator("#distGoals").wait_for(state="visible")
+    page.locator("#dgHow summary").click()
+    check("on a phone the working fits without scrolling sideways", page.locator(".dgfcwrap").evaluate(
+        "w=>w.scrollWidth<=w.clientWidth"), True)
+    page.close()
+
+    page, text = level({"py": "2026-2027", "asof_iso": "2026-11-30", "status": "no_history"})
+    check("a district with no history says so", text, "Distinguished Status\nNot enough history for a forecast")
+    page.close()
+    page, text = level({"py": "2026-2027", "asof_iso": "2026-11-30", "status": "too_early"})
+    check("before the first month end it stays TBD", text, "Distinguished Status\nTBD")
+    page.close()
+    page, text = level({**FORECAST, "py": "2025-2026"})
+    check("a forecast for last year is not shown", (text, page.locator("#dgFc").is_hidden()),
+          ("Distinguished Status\nTBD", True))
     page.close()
 
 
@@ -679,7 +749,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_past_years, test_district_level, test_district_paths):
+                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

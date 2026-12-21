@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=5d32d85027">
+<link rel="stylesheet" href="styles.css?v=ea18709d1f">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
-<link rel="preload" href="districts.json?v=92e398a799" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=5d32d85027","app.js":"app.js?v=cc2cb3a90a","districts.json":"districts.json?v=92e398a799","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=b36f3d9b75","i18n/de.json":"i18n/de.json?v=3081cdfb3a","i18n/es.json":"i18n/es.json?v=d70dc41e45","i18n/fr.json":"i18n/fr.json?v=b5a29b8226","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=957aaa4942","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=cc38109e99"}</script>
+<link rel="preload" href="districts.json?v=1e88438f53" as="fetch" type="application/json" crossorigin>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=ea18709d1f","app.js":"app.js?v=675973e400","districts.json":"districts.json?v=1e88438f53","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=64605a146b","i18n/de.json":"i18n/de.json?v=f9788124fe","i18n/es.json":"i18n/es.json?v=af3759862a","i18n/fr.json":"i18n/fr.json?v=999ee803b5","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=b484118c7d","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=2139fbe443"}</script>
 </head>
 <body>
 
@@ -191,6 +191,10 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     <p class="cap" data-i18n>Recognition also needs District Officer Training and three district plans by
     30 September, and two Region Advisor meetings by 31 May. Each is shown as the dashboard reports it.</p>
     <div class="dgreqs" id="dgReqs"></div>
+    <p class="dgfc" id="dgFc" hidden></p>
+    <details class="howto" id="dgHow" hidden><summary data-i18n>How this is worked out</summary>
+      <div class="howtobody" id="dgHowBody"></div>
+    </details>
     <p class="cap" id="dgAsOf" hidden></p>
     <div id="dgRows"></div>
   </div>
@@ -621,7 +625,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=cc2cb3a90a"></script>
+<script type="module" src="app.js?v=675973e400"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

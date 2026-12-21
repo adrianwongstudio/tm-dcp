@@ -1,10 +1,10 @@
-import {drawDistrictGoals} from './districtgoals.js?v=930f09faaf';
-import {drawYearTable} from './clubtable.js?v=930f09faaf';
-import {$, S, T, esc, ink, shortYr} from './core.js?v=930f09faaf';
-import {LOC} from './lang.js?v=930f09faaf';
-import {drawStanding} from './standing.js?v=930f09faaf';
-import {drawSmall} from './smallclubs.js?v=930f09faaf';
-import {dprefix} from './workbooks.js?v=930f09faaf';
+import {drawDistrictGoals} from './districtgoals.js?v=cc2cb3a90a';
+import {drawYearTable} from './clubtable.js?v=cc2cb3a90a';
+import {$, S, T, esc, ink, shortYr} from './core.js?v=cc2cb3a90a';
+import {LOC} from './lang.js?v=cc2cb3a90a';
+import {drawStanding} from './standing.js?v=cc2cb3a90a';
+import {drawSmall} from './smallclubs.js?v=cc2cb3a90a';
+import {dprefix} from './workbooks.js?v=cc2cb3a90a';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];

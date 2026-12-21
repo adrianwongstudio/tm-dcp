@@ -1,11 +1,11 @@
-import {TARGETS} from './charts.js?v=930f09faaf';
-import {drawYearTable, setYear} from './clubtable.js?v=930f09faaf';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=930f09faaf';
-import {clubScore, clubYears, districtName} from './explorer.js?v=930f09faaf';
-import {dName} from './district.js?v=930f09faaf';
-import {LOC, boardUrl} from './lang.js?v=930f09faaf';
-import {asofText, cspMark} from './live.js?v=930f09faaf';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=930f09faaf';
+import {TARGETS} from './charts.js?v=cc2cb3a90a';
+import {drawYearTable, setYear} from './clubtable.js?v=cc2cb3a90a';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=cc2cb3a90a';
+import {clubScore, clubYears, districtName} from './explorer.js?v=cc2cb3a90a';
+import {dName} from './district.js?v=cc2cb3a90a';
+import {LOC, boardUrl} from './lang.js?v=cc2cb3a90a';
+import {asofText, cspMark} from './live.js?v=cc2cb3a90a';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=cc2cb3a90a';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -56,13 +56,13 @@ function awayYears(clubNo){
 }
 
 /* The drawer's heading: the name, then who coaches the club today. */
-/* The club's own site sits beside its name. The location file may land after
+/* The club website link sits beside its name. The location file may land after
    the drawer opens (a shared link), so loadGeo calls this again. */
 export function drawSite(){
   const h=$('dname'), n=h.dataset.club;
   const g=S.geo&&(S.geo.clubs||[]).find(x=>x.n===n);
   h.innerHTML=esc(h.dataset.name||'')+(g&&g.w?` <a class="dsite" href="${esc(g.w)}" target="_blank" rel="noopener">${
-    esc(T("The club's own site"))} &rarr;</a>`:'');
+    esc(T("Club Website"))} &rarr;</a>`:'');
 }
 
 function drawName(c){

@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=930f09faaf';
-import {drawSite, openLiveDetail} from './detail.js?v=930f09faaf';
-import {LOC} from './lang.js?v=930f09faaf';
+import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=cc2cb3a90a';
+import {drawSite, openLiveDetail} from './detail.js?v=cc2cb3a90a';
+import {LOC} from './lang.js?v=cc2cb3a90a';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -66,7 +66,7 @@ function mapPopup(c){
     ${S.l?`<button type="button" class="mappop-open" data-club="${esc(c.n)}">${
       esc(T('Open this club'))} &rarr;</button>`:''}
     ${c.w?`<a class="mappop-open" href="${esc(c.w)}" target="_blank" rel="noopener">${
-      esc(T("The club's own site"))} &rarr;</a>`:''}`;
+      esc(T("Club Website"))} &rarr;</a>`:''}`;
 }
 
 /* The one place that decides what this section shows. The pins, the chip's

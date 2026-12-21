@@ -1,8 +1,8 @@
-import {LIVE} from './board.js?v=930f09faaf';
-import {fillYearSelect} from './clubtable.js?v=930f09faaf';
-import {$, S, T, esc, ink, on, shortYr, sig} from './core.js?v=930f09faaf';
-import {asofText} from './live.js?v=930f09faaf';
-import {spanYr} from './masthead.js?v=930f09faaf';
+import {LIVE} from './board.js?v=cc2cb3a90a';
+import {fillYearSelect} from './clubtable.js?v=cc2cb3a90a';
+import {$, S, T, esc, ink, on, shortYr, sig} from './core.js?v=cc2cb3a90a';
+import {asofText} from './live.js?v=cc2cb3a90a';
+import {spanYr} from './masthead.js?v=cc2cb3a90a';
 
 /* ---------- charts ---------- */
 export const TARGETS=[4,2,2,2,1,1,4,4,4,4,1,1];

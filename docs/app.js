@@ -1,20 +1,20 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=6763b96574';
-import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=6763b96574';
-import {drawYearTable} from './js/clubtable.js?v=6763b96574';
-import {wireContact} from './js/contact.js?v=6763b96574';
-import {$, assetUrl, getJSON} from './js/dom.js?v=6763b96574';
-import {esc, shortYr} from './js/format.js?v=6763b96574';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=3cf0443caf';
+import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=3cf0443caf';
+import {drawYearTable} from './js/clubtable.js?v=3cf0443caf';
+import {wireContact} from './js/contact.js?v=3cf0443caf';
+import {$, assetUrl, getJSON} from './js/dom.js?v=3cf0443caf';
+import {esc, shortYr} from './js/format.js?v=3cf0443caf';
 import {T} from './js/i18n.js?v=4c3c02f080';
-import {S} from './js/state.js?v=6763b96574';
-import {openAskedClub} from './js/detail.js?v=6763b96574';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=6763b96574';
-import {wireHistory} from './js/explorer.js?v=6763b96574';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=6763b96574';
-import {drawLive} from './js/live.js?v=6763b96574';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=6763b96574';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=6763b96574';
-import {LIVE, onYear, setYear} from './js/year.js?v=6763b96574';
-import {TARGETS} from './js/model/clubs.js?v=6763b96574';
+import {S} from './js/state.js?v=3cf0443caf';
+import {openAskedClub} from './js/detail.js?v=3cf0443caf';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=3cf0443caf';
+import {wireHistory} from './js/explorer.js?v=3cf0443caf';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=3cf0443caf';
+import {drawLive} from './js/live.js?v=3cf0443caf';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=3cf0443caf';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=3cf0443caf';
+import {LIVE, onYear, setYear} from './js/year.js?v=3cf0443caf';
+import {TARGETS} from './js/model/clubs.js?v=3cf0443caf';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -22,105 +22,75 @@ onYear(()=>{
 });
 
 /* ---------- boot ---------- */
-/* The two documents are fetched together and race on purpose: whichever lands
-   first draws its own sections. Both are versioned from districts.json, so a
-   deploy cannot serve new markup beside stale data. */
-function loadLive(req){
- return req.then(L=>{
+/* live.json and data.json are fetched together and land in either order.
+   Each landing draws what needs only its own document, then render() draws
+   everything that reads both. render() redraws from S, so running it again
+   when the second document lands is what brings the two together. */
+
+/* Everything that reads both documents, or either. Safe to run twice. */
+function render(){
+  const L=S.l, d=S.d;
+  setEyebrow(); setYearPhrase();
+  // today's roster when it has landed, else the archive's clubs
+  const hc=$('hClubs');
+  if(hc&&L&&L.clubs) hc.textContent=L.clubs.length;
+  else if(hc&&d&&d.years.length) hc.textContent=d.clubs.length;
+  if(d&&!S.yearPicked){
+    // the board opens on the year still running, once there is one to offer;
+    // a district created this program year has no other year to show
+    S.year=(!d.years.length||(L&&L.py))?LIVE:d.years[d.years.length-1];
+  }
+  if(d&&(d.years.length||L)){
+    drawScrub();drawBoard();drawGoalGap();drawTrend();wireHistory();
+    if(L) setOpenYearRouter();
+  }
+  openAskedClub();
+}
+
+/* What needs only live.json. */
+function landLive(L){
   S.l=L;
   drawLive();
   const rd=$('rDays'); if(rd) rd.textContent=L.days;
-  setEyebrow();
-  const hc=$('hClubs'); if(hc && L.clubs) hc.textContent=L.clubs.length;
-  setYearPhrase();
-  openAskedClub();
-  // the two files race; if the history drew first it drew before it could know
-  // which clubs the district still has, so give it the roster now. A district
-  // created this program year has no finished years and nothing to redraw.
   // the map may have drawn before any club had a score; it has them now
   S.livebyno=null;
   if(S.geo||S.geoNone) drawMap();
-  if(S.d){
-    // the history drew before it knew there was an open year to offer
-    if(!S.yearPicked&&L.py) S.year=LIVE;
-    drawScrub();drawBoard();
-    // the charts were drawn against the last finished year, before this
-    // document existed to offer the open one
-    wireHistory();drawGoalGap();drawTrend();setOpenYearRouter();
-  }
-}).catch(e=>{
-  console.error('in-year view failed',e);
-  $('inyear').innerHTML=`<p style="color:var(--muted);padding:20px 0">${
-    esc(T('The in-year view could not load (live.json: {error}). The other sections are unaffected.',
-          {error:e.message}))}</p>`;
-});
+  render();
 }
 
-function loadHistory(req){
- return req.then(d=>{
-  S.d=d;S.year=(S.l&&S.l.py)?LIVE:d.years[d.years.length-1];
-  applySiteConfig(d);
-  wireContact();
-  setYearPhrase();
-  // A district created this program year has no finished years. Every
-  // retrospective section derives from them, so they are hidden rather than
-  // drawn as an empty grid beside a legend explaining nothing.
-  if(!d.years.length){
-    /* A district created this program year has one year, not none. Everything
-       that reads a single year still works on it: the board, the club table,
-       the goal completion chart and the division standings all take the open
-       year. Only two things cannot. The Five-Year Trajectory needs years to
-       have a shape, and drawTrend stands its card down. Who Climbed, and Who
-       Slipped compares one year against another, and there is no other year to
-       compare \u2014 so that section goes, with the link that pointed at it. */
-    // The movement lists compare one of a club's years against the next, and
-    // crosslink has put those years on the clubs. They are a claim about clubs,
-    // so they stand; the board above still shows the one year the district ran.
-    const CY=d.cyears||[];
-    if(CY.length>1){
-      const pairs=CY.slice(1).map((y,i)=>[CY[i],y]);
-      S.mv=pairs[pairs.length-1].join('|');
-      $('mvyear').innerHTML=pairs.map(([a,b])=>
-        `<option value="${a}|${b}">${shortYr(a)} \u2192 ${shortYr(b)}</option>`).join('');
-      $('mvyear').value=S.mv;
-      $('mvyear').onchange=e=>{S.mv=e.target.value;drawMv();};
-      drawMv();
-    }else{
-      const mv=$('movement'); if(mv) mv.hidden=true;
-    }
-    // a route to a hidden section is a dead end, and a figure it cannot
-    // compute is a dash
-    document.querySelectorAll('.router a[href="#board"]').forEach(a=>{
-      const n=a.querySelector('.routen'); if(n&&n.textContent.trim()==='\u2014') a.remove();});
-    S.year=LIVE;
-    if(S.l){
-      drawScrub();drawBoard();drawGoalGap();drawTrend();wireHistory();
-      if((d.cyears||[]).length>1) drawMv();
-      setOpenYearRouter();
-    }
-    const hc=$('hClubs');
-    if(hc && hc.textContent.trim()==='\u2014' && S.l) hc.textContent=S.l.clubs.length;
-    openAskedClub();
-    return;
-  }
-  const pairs=d.years.slice(1).map((y,i)=>[d.years[i],y]);
+/* Who Climbed, and Who Slipped compares one of a club's years against the
+   next. A district created this program year has no years of its own, but
+   crosslink has put its clubs' years on them as `cyears`, and they are a claim
+   about clubs, so they stand. With fewer than two there is nothing to
+   compare, and the section goes. */
+function setMovement(d){
+  const Y=d.years.length?d.years:(d.cyears||[]);
+  if(Y.length<2){const mv=$('movement'); if(mv) mv.hidden=true; return;}
+  const pairs=Y.slice(1).map((y,i)=>[Y[i],y]);
   S.mv=pairs[pairs.length-1].join('|');
   $('mvyear').innerHTML=pairs.map(([a,b])=>
-    `<option value="${a}|${b}">${shortYr(a)} → ${shortYr(b)}</option>`).join('');
+    `<option value="${a}|${b}">${shortYr(a)} \u2192 ${shortYr(b)}</option>`).join('');
   $('mvyear').value=S.mv;
   $('mvyear').onchange=e=>{S.mv=e.target.value;drawMv();};
-  drawScrub();drawBoard();drawGoalGap();drawTrend();drawMv();wireHistory();
-  /* The router counts clubs under three goals in the last finished year, and
-     the board now opens on the year still running. Sending a reader to a
-     figure the screen does not show is a broken promise, so the card sets the
-     year it was counting. */
-  document.querySelectorAll('.router a[href="#board"]').forEach(a=>a.addEventListener('click',()=>{
-    setYear(d.years[d.years.length-1]);}));
-  openAskedClub();
-  // router figures, read off the most recent finished year
+  drawMv();
+}
+
+/* The router's figures for the last finished year. */
+function setRouter(d){
+  if(!d.years.length){
+    // a district created this program year cannot count last year's clubs:
+    // a route to a figure it cannot compute is a dead end
+    document.querySelectorAll('.router a[href="#board"]').forEach(a=>{
+      const n=a.querySelector('.routen'); if(n&&n.textContent.trim()==='\u2014') a.remove();});
+    return;
+  }
   const ly=d.years[d.years.length-1];
+  /* The card counts clubs under three goals in the last finished year, and
+     the board opens on the year still running, so following it sets the year
+     it was counting. */
+  document.querySelectorAll('.router a[href="#board"]').forEach(a=>a.addEventListener('click',()=>{
+    setYear(ly);}));
   const fin=d.clubs.map(c=>(c.y[ly]||{}).f).filter(v=>v!=null);
-  const hc=$('hClubs'); if(hc && hc.textContent.trim()==='\u2014') hc.textContent=d.clubs.length;
   const ry=$('rYears'); if(ry) ry.innerHTML=`${d.years.length}<u>${esc(T('yr'))}</u>`;
   const rr=$('rRed'); if(rr) rr.textContent=fin.filter(v=>v<3).length;
   const gr=d.clubs.map(c=>c.y[ly]).filter(v=>v&&v.g);
@@ -129,11 +99,33 @@ function loadHistory(req){
       gr.filter(r=>r.g[j]!=null&&r.g[j]>=TARGETS[j]).length/gr.length*100));
     const rg=$('rGap'); if(rg) rg.innerHTML=Math.round(worst)+'<u>%</u>';
   }
-}).catch(e=>{
+}
+
+/* What needs only data.json. */
+function landHistory(d){
+  S.d=d;
+  applySiteConfig(d);
+  wireContact();
+  setMovement(d);
+  setRouter(d);
+  render();
+}
+
+function loadLive(req){
+ return req.then(landLive).catch(e=>{
+  console.error('in-year view failed',e);
+  $('inyear').innerHTML=`<p style="color:var(--muted);padding:20px 0">${
+    esc(T('The in-year view could not load (live.json: {error}). The other sections are unaffected.',
+          {error:e.message}))}</p>`;
+ });
+}
+
+function loadHistory(req){
+ return req.then(landHistory).catch(e=>{
   document.querySelector('main').insertAdjacentHTML('afterbegin',
    `<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">${
      esc(T('Could not load data.json. {error}',{error:e.message}))}</p></div>`);
-});
+ });
 }
 
 /* A district that no longer exists has no live.json to fetch. Fetching one

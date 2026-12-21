@@ -1,13 +1,13 @@
-import {TARGETS} from './charts.js?v=8bff9667c2';
-import {$} from './dom.js?v=8bff9667c2';
-import {badge, coachMark, esc, ink, shortYr, sig, spark} from './format.js?v=8bff9667c2';
+import {$} from './dom.js?v=5e9282604d';
+import {badge, coachMark, esc, ink, shortYr, sig, spark} from './format.js?v=5e9282604d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=8bff9667c2';
-import {clubScore, clubYears, districtName} from './explorer.js?v=8bff9667c2';
-import {dName} from './district.js?v=8bff9667c2';
-import {LOC, boardUrl} from './lang.js?v=8bff9667c2';
-import {asofText, cspMark} from './live.js?v=8bff9667c2';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=8bff9667c2';
+import {S} from './state.js?v=5e9282604d';
+import {districtName} from './explorer.js?v=5e9282604d';
+import {dName} from './district.js?v=5e9282604d';
+import {LOC, boardUrl} from './lang.js?v=5e9282604d';
+import {asofText, cspMark} from './live.js?v=5e9282604d';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=5e9282604d';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=5e9282604d';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -38,25 +38,6 @@ function fmtDay(iso){
   const d=new Date(iso+'T00:00:00');
   return d.toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'});
 }
-// Rows 9+10 earn one goal, and so do rows 11+12, so ten goals cover twelve rows.
-export const GOALROWS=[[0],[1],[2],[3],[4],[5],[6],[7],[8,9],[10,11]];
-
-
-/* Where else this club has been. A club number survives a realignment and a
-   district does not: 6,823 of 20,868 clubs changed district for 2026-27, so a
-   club's finished years and its year in progress can sit in different
-   districts. The build writes the other districts onto the club as `o`. */
-function awayYears(clubNo){
-  const h=S.d?S.d.clubs.find(c=>c.n===clubNo):null;
-  const l=S.l?S.l.clubs.find(c=>c.n===clubNo):null;
-  const map={};
-  [(h&&h.o)||[],(l&&l.o)||[]].forEach(list=>list.forEach(pair=>{
-    const d=pair[0]; map[d]=map[d]||new Set();
-    (pair[1]||[]).forEach(y=>map[d].add(y));
-  }));
-  return map;
-}
-
 /* The drawer's heading: the name, then who coaches the club today. */
 /* The club website link sits beside its name. The location file may land after
    the drawer opens (a shared link), so loadGeo calls this again. */
@@ -84,13 +65,13 @@ function renderYearPicker(clubNo, active){
   const box=$('dyears'); if(!box) return;
   const club=S.d?S.d.clubs.find(c=>c.n===clubNo):null;
   const live=S.l?S.l.clubs.find(c=>c.n===clubNo):null;
-  const years=club?clubYears().filter(y=>(club.y||{})[y]||(club.ay||{})[y]):[];
+  const years=club?clubYears(S.d).filter(y=>(club.y||{})[y]||(club.ay||{})[y]):[];
 
   const items=years.map(y=>({y,key:y,label:shortYr(y)}));
   if(live) items.push({y:(S.l.py||''),key:'__live',live:true,
                        label:(S.l.py?shortYr(S.l.py):T('now'))+' · '+T('in progress')});
   const mine=new Set(items.map(i=>i.y));
-  const away=awayYears(clubNo);
+  const away=awayYears(S.d,S.l,clubNo);
   Object.keys(away).forEach(d=>away[d].forEach(y=>{
     if(mine.has(y)) return;                 // this district's own record wins
     items.push({y,key:'@'+d+'|'+y,away:d,label:`${shortYr(y)} · D${d}`});
@@ -271,7 +252,7 @@ function renderDetail(D,L,c,want,away){
        y.csp?cspMark(y.csp,true)
             :`<span class="csp" data-v="u"><span class="cspd">?</span>${
                esc(T('Not tracked in {year}',{year:yr}))}</span>`}</div></div>`
-   +`<div class="dcard"><div class="k">${esc(T('Five-year trace'))}</div><div style="margin-top:8px">${spark(Y.map(k=>clubScore(c,k).f))}</div></div>`;
+   +`<div class="dcard"><div class="k">${esc(T('Five-year trace'))}</div><div style="margin-top:8px">${spark(Y.map(k=>clubScore(c,k,S.l).f))}</div></div>`;
   $('dgoals').innerHTML=y.g?D.goals.map((g,j)=>{
     const v=y.g[j],met=v!=null&&v>=TARGETS[j];
     return `<div class="goalrow"><span class="gtick" data-m="${met?1:0}">${met?'✓':''}</span>

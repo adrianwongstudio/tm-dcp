@@ -1,12 +1,11 @@
-import {TARGETS} from './charts.js?v=8bff9667c2';
-import {$, sayCount} from './dom.js?v=8bff9667c2';
-import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=8bff9667c2';
+import {$, sayCount} from './dom.js?v=5e9282604d';
+import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=5e9282604d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=8bff9667c2';
-import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=8bff9667c2';
-import {clubScore, districtClubs, tableYears} from './explorer.js?v=8bff9667c2';
-import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=8bff9667c2';
-import {LIVE, setYear} from './year.js?v=8bff9667c2';
+import {S} from './state.js?v=5e9282604d';
+import {openDetail, openLiveDetail} from './detail.js?v=5e9282604d';
+import {asofText, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=5e9282604d';
+import {LIVE, setYear} from './year.js?v=5e9282604d';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=5e9282604d';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -15,23 +14,6 @@ import {LIVE, setYear} from './year.js?v=8bff9667c2';
    are different documents and want different last columns \u2014 a deadline means
    something only while it can still be met, a recognition badge only once the
    year has stopped moving \u2014 so the head is drawn here rather than in markup. */
-export const GOAL10=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",
-"Level 4, Path Completion or DTM","A second Level 4, PC or DTM","New members","More new members",
-"Club officers trained","Dues & officer list on time"];
-
-/* A finished year keeps its twelve report rows, not its ten goals. Rows 9+10
-   earn one goal between them and so do rows 11+12, and a goal is met only when
-   every row feeding it is \u2014 the same rule scripts/dcp.py applies, which agrees
-   with the dashboard's own score on all 14,455 clubs of the open year. */
-function closedStates(g){
-  return GOALROWS.map(rs=>rs.every(r=>g[r]!=null&&g[r]>=TARGETS[r])?'m':'d');
-}
-
-function stRank(s){
-  s=String(s||'');
-  return /Smedley/.test(s)?0:/President/.test(s)?1:/Select/.test(s)?2:/Distinguished/.test(s)?3:4;
-}
-
 /* One row per club in the year on screen, from whichever document holds it. */
 function yearTableRows(){
   if(S.year===LIVE){
@@ -139,7 +121,7 @@ export function drawYearTable(){
 
   /* the trace is the club's whole run, so it reads every year the district
      can show, whichever one the table is on */
-  const Y=tableYears(), byN=new Map(districtClubs().map(c=>[c.n,c]));
+  const Y=tableYears(S.d,S.l), byN=new Map(districtClubs(S.d,S.l).map(c=>[c.n,c]));
   S.lvView=list;
   sayCount(list.length);
   const head=(key,lbl,cls)=>`<th${key?` data-k="${key}" tabindex="0"`:''}${
@@ -180,7 +162,7 @@ export function drawYearTable(){
       <td class="lvpips"><span class="pips">${pips}</span></td>
       <td>${memCell(c)}</td>
       ${live?'':`<td class="lvrec">${last}</td>`}
-      <td class="lvtr">${byN.has(c.n)?spark(Y.map(y=>clubScore(byN.get(c.n),y).f)):''}</td></tr>`;}).join('')
+      <td class="lvtr">${byN.has(c.n)?spark(Y.map(y=>clubScore(byN.get(c.n),y,S.l).f)):''}</td></tr>`;}).join('')
     ||`<tr><td colspan="${live?7:8}" style="color:var(--muted);padding:18px 14px">${esc(T('No clubs match.'))}</td></tr>`;
 
   $('lvth').querySelectorAll('th[data-k]').forEach(th=>{

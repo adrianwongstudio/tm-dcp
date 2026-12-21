@@ -1,14 +1,14 @@
-import {fillYearSelect} from './clubtable.js?v=8bff9667c2';
-import {$} from './dom.js?v=8bff9667c2';
-import {esc, ink, on, shortYr, sig} from './format.js?v=8bff9667c2';
+import {fillYearSelect} from './clubtable.js?v=5e9282604d';
+import {$} from './dom.js?v=5e9282604d';
+import {esc, ink, on, shortYr, sig} from './format.js?v=5e9282604d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=8bff9667c2';
-import {asofText} from './live.js?v=8bff9667c2';
-import {spanYr} from './masthead.js?v=8bff9667c2';
-import {LIVE} from './year.js?v=8bff9667c2';
+import {S} from './state.js?v=5e9282604d';
+import {asofText} from './live.js?v=5e9282604d';
+import {spanYr} from './masthead.js?v=5e9282604d';
+import {LIVE} from './year.js?v=5e9282604d';
+import {TARGETS} from './model/clubs.js?v=5e9282604d';
 
 /* ---------- charts ---------- */
-export const TARGETS=[4,2,2,2,1,1,4,4,4,4,1,1];
 export const SHORT=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",
 "Level 4 / Path Completion / DTM","A second Level 4 / PC / DTM","New members (4)","More new members (4)",
 "Officers trained, Jun–Aug","Officers trained, Nov–Feb","Renewal dues on time","Officer list on time"];

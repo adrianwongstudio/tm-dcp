@@ -126,7 +126,7 @@ def js_sources():
     paths = [C.p("docs", "app.js")]
     d = C.p("docs", "js")
     if os.path.isdir(d):
-        paths += [os.path.join(d, n) for n in os.listdir(d) if n.endswith(".js")]
+        paths += [os.path.join(r, n) for r, _, ns in os.walk(d) for n in ns if n.endswith(".js")]
     return sorted(p for p in paths if os.path.exists(p))
 
 

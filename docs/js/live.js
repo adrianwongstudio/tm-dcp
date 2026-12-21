@@ -1,13 +1,14 @@
-import {drawDistrictGoals} from './districtgoals.js?v=8bff9667c2';
-import {drawYearTable} from './clubtable.js?v=8bff9667c2';
-import {$} from './dom.js?v=8bff9667c2';
-import {esc, ink, shortYr} from './format.js?v=8bff9667c2';
+import {drawDistrictGoals} from './districtgoals.js?v=5e9282604d';
+import {drawYearTable} from './clubtable.js?v=5e9282604d';
+import {$} from './dom.js?v=5e9282604d';
+import {esc, ink, shortYr} from './format.js?v=5e9282604d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=8bff9667c2';
-import {LOC} from './lang.js?v=8bff9667c2';
-import {drawStanding} from './standing.js?v=8bff9667c2';
-import {drawSmall} from './smallclubs.js?v=8bff9667c2';
-import {dprefix} from './workbooks.js?v=8bff9667c2';
+import {S} from './state.js?v=5e9282604d';
+import {LOC} from './lang.js?v=5e9282604d';
+import {drawStanding} from './standing.js?v=5e9282604d';
+import {drawSmall} from './smallclubs.js?v=5e9282604d';
+import {dprefix} from './workbooks.js?v=5e9282604d';
+import {cspRank} from './model/clubs.js?v=5e9282604d';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -97,18 +98,6 @@ export function goneFromRoster(n){
    evaluated, only by the time anything draws. */
 Object.defineProperty(window,'GONE',{get:()=>T('no longer in the district roster')});
 
-// submitted sorts above not-submitted; unknown last
-/* The export publishes the Club Success Plan as Y or N. It used to be a
-   sentence on the club report page, and the test for it was /Met/ — which is
-   false for both "Y" and "N", so every club read as having no plan whether it
-   had one or not. 0 has a plan, 1 has none, 2 is a year that did not publish
-   the column at all; the sort and the filter both lean on that order. */
-export function cspRank(v){
-  const c=String(v||'').trim().toUpperCase().slice(0,1);
-  if(c==='Y') return 0;
-  if(c==='N') return 1;
-  return 2;
-}
 export function setLiveSort(k){
   // a new column starts ascending; the active one reverses
   S.lvSort = (S.lvSort.k===k) ? {k,dir:-S.lvSort.dir} : {k,dir:1};

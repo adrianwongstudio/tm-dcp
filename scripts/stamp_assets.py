@@ -43,7 +43,7 @@ def digest(name):
     return digest_path(C.p("docs", name))
 
 
-_IMPORT = re.compile(r"(from '\./(?:js/)?[a-z]+\.js)(\?v=[0-9a-f]+)?'")
+_IMPORT = re.compile(r"(from '\.{1,2}/(?:[a-z]+/)*[a-z]+\.js)(\?v=[0-9a-f]+)?'")
 
 
 def stamp_modules():
@@ -55,7 +55,7 @@ def stamp_modules():
     them, taken with the old hash stripped, and any change to any module
     gives every import a new URL. Returns the hash, which versions app.js.
     """
-    paths = [C.p("docs", "app.js")] + sorted(glob.glob(C.p("docs", "js", "*.js")))
+    paths = [C.p("docs", "app.js")] + sorted(glob.glob(C.p("docs", "js", "**", "*.js"), recursive=True))
     plain = {}
     for path in paths:
         with open(path, encoding="utf-8") as fh:

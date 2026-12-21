@@ -1,5 +1,5 @@
-import {$, assetUrl, getJSON} from './dom.js?v=8bff9667c2';
-import {esc} from './format.js?v=8bff9667c2';
+import {$, assetUrl, getJSON} from './dom.js?v=5e9282604d';
+import {esc} from './format.js?v=5e9282604d';
 import {DICT, setDict} from './i18n.js?v=4c3c02f080';
 
 /* ---------- language ---------- */

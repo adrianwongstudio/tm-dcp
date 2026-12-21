@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=d10ebd2412';
-import {badge, coachMark, esc, on, sig, spark} from './format.js?v=d10ebd2412';
-import {T} from './i18n.js?v=d10ebd2412';
-import {S} from './state.js?v=d10ebd2412';
-import {openDetail, openLiveDetail} from './detail.js?v=d10ebd2412';
-import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=d10ebd2412';
-import {LIVE, setYear} from './year.js?v=d10ebd2412';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=d10ebd2412';
+import {$, sayCount} from './dom.js?v=cd7916d38d';
+import {badge, coachMark, esc, on, sig, spark} from './format.js?v=cd7916d38d';
+import {T} from './i18n.js?v=cd7916d38d';
+import {S} from './state.js?v=cd7916d38d';
+import {openDetail, openLiveDetail} from './detail.js?v=cd7916d38d';
+import {daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=cd7916d38d';
+import {LIVE, setYear} from './year.js?v=cd7916d38d';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=cd7916d38d';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -186,15 +186,14 @@ export function drawYearTable(){
 
   const L=$('bdTblLede'), K=$('lvKey');
   if(L) L.innerHTML=live
-    ? T('Every club as of <b>{date}</b>. Sorted by score, lowest last.',{date:esc(asofText())})
+    ? T('Every club. Sorted by score, lowest last.')
     : T('Every club at the close of {year}. Sorted by score, lowest last.',{year:esc(S.year)});
   if(K) K.innerHTML=`<span><span class="pip" data-s="m"></span> ${esc(T('achieved'))}</span>`+
     (live?`<span><span class="pip" data-s="o"></span> ${esc(T('still reachable'))}</span>
       <span><span class="pip" data-s="d"></span> ${esc(T('window closed'))}</span>`
         :`<span><span class="pip" data-s="d"></span> ${esc(T('not achieved'))}</span>`);
   $('lvNote').textContent=live
-    ? T('{shown} of {total} clubs \u00b7 snapshot {date}',
-        {shown:list.length,total:rows.length,date:asofText()})
+    ? T('{shown} of {total} clubs',{shown:list.length,total:rows.length})
     : T('{shown} of {total} clubs \u00b7 {year} as the archive closed it',
         {shown:list.length,total:rows.length,year:S.year});
 }

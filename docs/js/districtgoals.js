@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=d10ebd2412';
-import {esc} from './format.js?v=d10ebd2412';
-import {T} from './i18n.js?v=d10ebd2412';
-import {S} from './state.js?v=d10ebd2412';
-import {LOC} from './lang.js?v=d10ebd2412';
+import {$} from './dom.js?v=cd7916d38d';
+import {esc} from './format.js?v=cd7916d38d';
+import {T} from './i18n.js?v=cd7916d38d';
+import {S} from './state.js?v=cd7916d38d';
+import {LOC} from './lang.js?v=cd7916d38d';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -24,13 +24,12 @@ export function drawDistrictGoals(){
   const fc=old?null:forecastOf();
   drawReqs(reqs,!!old,old?levelOf(last,reqs):forecastLevel(fc),fc&&fc.status==='ok'?fc.band:'');
   drawForecast(fc);
-  $('dgAsOf').hidden=!old;
+  $('dgAsOf').hidden=true;
   if(old){
-    const june=new Date(+year.slice(5),5,30);
-    $('dgAsOf').textContent=last
-      ?T('As at {date}',{date:june.toLocaleDateString(LOC(),{month:'long',day:'numeric',year:'numeric'})})
-      :T('No June 30 report for this year.');
-    if(last&&last.dist_source) $('dgAsOf').textContent+=' \u00b7 '+T('Distinguished clubs counted from the club list.');
+    const note=!last?T('No June 30 report for this year.')
+      :last.dist_source?T('Distinguished clubs counted from the club list.'):'';
+    $('dgAsOf').textContent=note;
+    $('dgAsOf').hidden=!note;
     $('dgRows').innerHTML=last?goalRows(last,monthsOf(year,old.months),false):'';
     return;
   }

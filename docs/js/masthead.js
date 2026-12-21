@@ -1,12 +1,12 @@
-import {SHORT} from './charts.js?v=3d205967e5';
-import {$} from './dom.js?v=3d205967e5';
-import {esc} from './format.js?v=3d205967e5';
-import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3d205967e5';
-import {dName} from './district.js?v=3d205967e5';
-import {LOC} from './lang.js?v=3d205967e5';
-import {retileMap} from './map.js?v=3d205967e5';
-import {TARGETS} from './model/clubs.js?v=3d205967e5';
+import {SHORT} from './charts.js?v=c72309585a';
+import {$} from './dom.js?v=c72309585a';
+import {esc, spanYr} from './format.js?v=c72309585a';
+import {T} from './i18n.js?v=c72309585a';
+import {S} from './state.js?v=c72309585a';
+import {dName} from './district.js?v=c72309585a';
+import {LOC} from './lang.js?v=c72309585a';
+import {retileMap} from './map.js?v=c72309585a';
+import {TARGETS} from './model/clubs.js?v=c72309585a';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -148,10 +148,6 @@ function setUpdateNote(s){
   el.hidden=false;
 }
 
-/* The eyebrow names the programme and the span the page covers. The span is
-   read off the data — the finished years plus the open one — rather than being
-   written into the config, so it is right the morning after a year rolls. */
-export const spanYr=y=>y.slice(0,4)+'\u2013'+y.slice(7,9);
 
 /* Thirty districts were created this program year and have no finished years
    at all, so the deck cannot claim five of them. */

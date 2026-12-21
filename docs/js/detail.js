@@ -1,13 +1,13 @@
-import {$, getJSON} from './dom.js?v=3d205967e5';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=3d205967e5';
-import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3d205967e5';
-import {districtName} from './explorer.js?v=3d205967e5';
-import {dName} from './district.js?v=3d205967e5';
-import {LOC, boardUrl} from './lang.js?v=3d205967e5';
-import {asofText, cspMark} from './live.js?v=3d205967e5';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=3d205967e5';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=3d205967e5';
+import {$} from './dom.js?v=c72309585a';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=c72309585a';
+import {T} from './i18n.js?v=c72309585a';
+import {S} from './state.js?v=c72309585a';
+import {dName, districtName} from './district.js?v=c72309585a';
+import {LOC, boardUrl} from './lang.js?v=c72309585a';
+import {asofText, cspMark} from './livefmt.js?v=c72309585a';
+import {fetchAway} from './away.js?v=c72309585a';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=c72309585a';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=c72309585a';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -99,28 +99,6 @@ function renderYearPicker(clubNo, active){
   });
 }
 
-/* The club's record in another district, read into the drawer already open.
-   This used to be a navigation — ?d=227&c=… — which answered a question about one
-   club by swapping the board, the wordmark and the URL for a district the
-   reader never asked to visit. The drawer is the only thing on this page
-   scoped to a club rather than a district, so it is where a year belonging to
-   neither should land. Both documents are fetched because the year wanted may
-   be that district's open one or a finished one, and kept because a reader
-   following a club tends to look at more than one of its years. */
-const AWAY={};
-export function fetchAway(did){
-  if(AWAY[did]) return AWAY[did];
-  const meta=(S.index&&S.index.districts&&S.index.districts[did])||{};
-  // timed like the startup files, so a stalled district falls back like a failed one
-  const one=(name,hash)=>getJSON(`d/${did}/${name}?v=${hash}`).catch(()=>null);
-  // stamp_assets only hashes a file that exists, so a missing hash is a
-  // missing document: a dissolved district has no open year, and asking for
-  // one is a 404 in the console for an answer we already have
-  return AWAY[did]=Promise.all([
-    meta.vd?one('data.json',meta.vd):Promise.resolve(null),
-    meta.v ?one('live.json',meta.v ):Promise.resolve(null),
-  ]).then(([d,l])=>({d,l}));
-}
 
 /* A fetch that fails leaves nothing honest to show in the drawer, so the old
    navigation stays as the floor: the record is real and it is over there. It

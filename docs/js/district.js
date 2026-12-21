@@ -1,7 +1,8 @@
-import {$} from './dom.js?v=3d205967e5';
-import {esc, shortYr} from './format.js?v=3d205967e5';
-import {T} from './i18n.js?v=4c3c02f080';
-import {boardUrl} from './lang.js?v=3d205967e5';
+import {$} from './dom.js?v=c72309585a';
+import {esc, shortYr} from './format.js?v=c72309585a';
+import {S} from './state.js?v=c72309585a';
+import {T} from './i18n.js?v=c72309585a';
+import {boardUrl} from './lang.js?v=c72309585a';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the
@@ -56,3 +57,9 @@ export function buildDistrictNav(index,did){
     location.assign(boardUrl({d:next,c:null}));
   };
 }
+
+/* A district's name from the index, or its number when the index lacks it. */
+export const districtName=did=>{
+  const e=S.index&&S.index.districts&&S.index.districts[did];
+  return (e&&e.name)||`District ${did}`;
+};

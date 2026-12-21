@@ -1,5 +1,5 @@
-import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3d205967e5';
+import {T} from './i18n.js?v=c72309585a';
+import {S} from './state.js?v=c72309585a';
 
 /* Every signal colour is a pair, not a value. The fill stays vivid so the
    traffic-light reading holds; ink() is the same status set as type against the
@@ -23,6 +23,10 @@ export const sig=v=>v==null?'x':v>=5?'g':v>=3?'a':'r';
 /* The traffic-light fill for a score: 5+ Distinguished, 3-4 stalled, under 3. */
 export const band=v=>v>=5?'var(--green)':v>=3?'var(--amber)':'var(--red)';
 export const shortYr=y=>y.slice(2,4)+'–'+y.slice(7,9);
+/* The eyebrow names the programme and the span the page covers. The span is
+   read off the data — the finished years plus the open one — rather than being
+   written into the config, so it is right the morning after a year rolls. */
+export const spanYr=y=>y.slice(0,4)+'\u2013'+y.slice(7,9);
 export function badge(st){
   if(!st) return '<span class="badge">—</span>';
   const t=/President/.test(st)?'p':/Select|Smedley/.test(st)?'s':'d';

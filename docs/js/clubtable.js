@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=3d205967e5';
-import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=3d205967e5';
-import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3d205967e5';
-import {openDetail, openLiveDetail} from './detail.js?v=3d205967e5';
-import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell, setLiveSort} from './live.js?v=3d205967e5';
-import {LIVE, setYear} from './year.js?v=3d205967e5';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=3d205967e5';
+import {$, sayCount} from './dom.js?v=c72309585a';
+import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=c72309585a';
+import {T} from './i18n.js?v=c72309585a';
+import {S} from './state.js?v=c72309585a';
+import {openDetail, openLiveDetail} from './detail.js?v=c72309585a';
+import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=c72309585a';
+import {LIVE, setYear} from './year.js?v=c72309585a';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=c72309585a';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -213,4 +213,10 @@ export function drawYearTable(){
   if(yp) yp.onchange=()=>setYear(yp.value);
   const sy=$('sgYear');
   if(sy) sy.onchange=()=>setYear(sy.value);
+}
+
+export function setLiveSort(k){
+  // a new column starts ascending; the active one reverses
+  S.lvSort = (S.lvSort.k===k) ? {k,dir:-S.lvSort.dir} : {k,dir:1};
+  drawYearTable();
 }

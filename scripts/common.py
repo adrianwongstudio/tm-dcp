@@ -7,11 +7,8 @@ Nothing here knows about a particular district. A district is an argument,
 never a setting — that is the whole difference between this repo and the
 single-district one it grew out of.
 """
-import os, sys, json, gzip, time, calendar, datetime, urllib.request
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:                     # pragma: no cover - Python < 3.9
-    ZoneInfo = None
+import os, sys, json, gzip, time, calendar, datetime, http.client, urllib.request
+from zoneinfo import ZoneInfo
 
 # ---------------------------------------------------------------- paths ----
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,17 +32,12 @@ TIMEZONE = CONFIG.get("timezone") or "UTC"
 
 def tz():
     """The board's own timezone, so timestamps read local to its author."""
-    if ZoneInfo is None:
-        return None
-    try:
-        return ZoneInfo(TIMEZONE)
-    except Exception:
-        return None
+    return ZoneInfo(TIMEZONE)
 
 
 def now_local():
     """Timezone-aware now."""
-    return datetime.datetime.now(tz() or datetime.timezone.utc)
+    return datetime.datetime.now(tz())
 
 
 def today_local():
@@ -69,13 +61,7 @@ WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 
 def _schedule_zone():
     """The timezone the schedule is written in — the workflow's cron, so UTC."""
-    name = UPDATES.get("timezone") or "UTC"
-    if ZoneInfo is not None:
-        try:
-            return ZoneInfo(name)
-        except Exception:
-            pass
-    return datetime.timezone.utc
+    return ZoneInfo(UPDATES.get("timezone") or "UTC")
 
 
 def _schedule_time():
@@ -212,6 +198,10 @@ def load_monthly(py, district):
 
 
 # ------------------------------------------------------------- dashboard ----
+# What a request can fail with on the wire: refused, reset, timed out, an HTTP
+# error status, or a response cut short.
+NET_ERRORS = (OSError, http.client.HTTPException)
+
 BASE = "https://dashboards.toastmasters.org"
 UA = {"User-Agent": "Mozilla/5.0 (Toastmasters DCP board)"}
 
@@ -226,7 +216,7 @@ def get(url, timeout=45, attempts=3):
         try:
             req = urllib.request.Request(url, headers=UA)
             return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
-        except Exception as exc:
+        except NET_ERRORS as exc:
             if attempt == attempts - 1:
                 print(f"  fetch failed: {url} ({type(exc).__name__}: {exc})",
                       file=sys.stderr, flush=True)
@@ -240,5 +230,5 @@ __all__ = [
     "program_years", "season_start",
     "current_program_year", "months_of", "month_ends", "last_day", "district_name",
     "districts_from_index", "monthly_path", "load_monthly",
-    "BASE", "UA", "get",
+    "NET_ERRORS", "BASE", "UA", "get",
 ]

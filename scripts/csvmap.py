@@ -81,7 +81,7 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 def _int(v):
     try:
         return int(str(v).strip())
-    except Exception:
+    except ValueError:
         return None
 
 

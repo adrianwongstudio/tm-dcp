@@ -67,15 +67,7 @@ jobs:
         run: uv run python scripts/stamp_assets.py
 
       - name: Refuse a run that lost too many districts
-        run: |
-          uv run python - <<'PY'
-          import json,sys
-          d=json.load(open('docs/districts.json'))['districts']
-          thin=[k for k,v in d.items() if not v.get('clubs')]
-          print(f"{len(d)} districts, {len(thin)} with no live clubs: {thin}")
-          if len(thin) > max(1, len(d)//10):
-              sys.exit("too many districts came back empty - refusing to commit")
-          PY
+        run: uv run python scripts/check_empty.py
 
       - name: Browser tests on the rebuilt site
         # Before the commit: a build that draws a broken page must not publish.

@@ -1,12 +1,12 @@
-import {SHORT} from './charts.js?v=5e9282604d';
-import {$} from './dom.js?v=5e9282604d';
-import {esc} from './format.js?v=5e9282604d';
+import {SHORT} from './charts.js?v=6763b96574';
+import {$} from './dom.js?v=6763b96574';
+import {esc} from './format.js?v=6763b96574';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=5e9282604d';
-import {dName} from './district.js?v=5e9282604d';
-import {LOC} from './lang.js?v=5e9282604d';
-import {retileMap} from './map.js?v=5e9282604d';
-import {TARGETS} from './model/clubs.js?v=5e9282604d';
+import {S} from './state.js?v=6763b96574';
+import {dName} from './district.js?v=6763b96574';
+import {LOC} from './lang.js?v=6763b96574';
+import {retileMap} from './map.js?v=6763b96574';
+import {TARGETS} from './model/clubs.js?v=6763b96574';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against

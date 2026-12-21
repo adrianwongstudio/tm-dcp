@@ -827,6 +827,33 @@ def test_startup_stalls_give_up(browser, base):
     page.close()
 
 
+def test_away_chip_stall_gives_up(browser, base):
+    """District 96 is dissolved; its clubs' chips lead to their years in 21."""
+    page = browser.new_page()
+    for pat in ("**/cloudflareinsights.com/**", "**/static.cloudflareinsights.com/**",
+                "**/basemaps.cartocdn.com/**"):
+        page.route(pat, lambda r: r.abort())
+    seen, pending = [], set()
+    page.route("**/d/21/*.json*", lambda r: seen.append(r))
+    page.on("request", lambda r: pending.add(r))
+    page.on("requestfinished", lambda r: pending.discard(r))
+    page.on("requestfailed", lambda r: pending.discard(r))
+    page.clock.install()
+    page.goto(f"{base}/?d=96&c=01134527")
+    page.wait_for_selector("#detail.open #dyears .dyr.away")
+    page.locator("#dyears .dyr.away").first.click()
+    while not seen or pending - {r.request for r in seen}:
+        page.wait_for_timeout(50)
+    page.clock.fast_forward(31_000)
+    try:
+        page.wait_for_url("**/?*d=21*", timeout=10_000)
+        went = True
+    except Exception:
+        went = False
+    check("a stalled away district sends the reader to it instead of waiting", went, True)
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -838,7 +865,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up):
+                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

@@ -36,7 +36,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=d844c17da0" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=d2f068ce57","app.js":"app.js?v=4c9695d523","districts.json":"districts.json?v=d844c17da0","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=e2a8970e81","i18n/de.json":"i18n/de.json?v=ceed72878f","i18n/es.json":"i18n/es.json?v=48f7363ed9","i18n/fr.json":"i18n/fr.json?v=6b727210a5","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=700e5b76f3","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=05470b6630"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=d2f068ce57","app.js":"app.js?v=d2b2a3eb9e","districts.json":"districts.json?v=d844c17da0","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=e2a8970e81","i18n/de.json":"i18n/de.json?v=ceed72878f","i18n/es.json":"i18n/es.json?v=48f7363ed9","i18n/fr.json":"i18n/fr.json?v=6b727210a5","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=700e5b76f3","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=05470b6630"}</script>
 </head>
 <body>
 
@@ -164,7 +164,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
          dashboard publishes about a day behind, so "updated" read as a
          promise the page could not keep. When the page itself next moves is
          the hero's line to answer. -->
-    <div class="secheadrow"><h2 data-i18n>The Year in Progress <span class="updated">(data as of
+    <div class="secheadrow"><h2 data-i18n>District Distinguished Progress <span class="updated">(data as of
       <b id="lvUpd">&mdash;</b>)</span></h2>
       <span class="secchip"><b id="lvPy"></b> &middot; <span data-i18n>open</span></span></div>
     <p class="instruct" data-i18n>The year still running. Start with clubs missing a window that closes soon.</p>
@@ -234,7 +234,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <div class="howtobody">
         <p data-i18n><span id="gdName">This district</span> was last listed by Toastmasters in
         <span id="gdLast">its final year</span>. It no longer exists, so the
-        <em>Year in Progress</em> section is absent and there is no in-year workbook.</p>
+        <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.</p>
         <p data-i18n>Everything below still stands: the real year-end results for the clubs
         this district held, kept because dissolving a district does not undo what its
         clubs did. Clubs carry on under whichever district took them.</p>
@@ -392,7 +392,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 
 <section class="wrap board" id="clubs">
   <!-- The club table for whichever year the board is showing. It used
-       to live in The Year in Progress as "The Current Year", which meant an
+       to live in District Distinguished Progress as "The Current Year", which meant an
        area director picked a year on this board and then scrolled to a
        different section to read the same year's clubs. One year picker now
        drives both. The head, the toolbar and the key below are drawn in JS,
@@ -618,7 +618,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=4c9695d523"></script>
+<script type="module" src="app.js?v=d2b2a3eb9e"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

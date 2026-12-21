@@ -1,6 +1,6 @@
-import {$, assetUrl, getJSON} from './dom.js?v=4c9695d523';
-import {esc} from './format.js?v=4c9695d523';
-import {DICT, setDict} from './i18n.js?v=4c9695d523';
+import {$, assetUrl, getJSON} from './dom.js?v=d2b2a3eb9e';
+import {esc} from './format.js?v=d2b2a3eb9e';
+import {DICT, setDict} from './i18n.js?v=d2b2a3eb9e';
 
 /* ---------- language ---------- */
 /* The board is read worldwide, and Toastmasters publishes its own material in

@@ -776,12 +776,17 @@ def stalled(browser, base, pattern, path="/?d=21"):
     for pat in ("**/cloudflareinsights.com/**", "**/static.cloudflareinsights.com/**",
                 "**/basemaps.cartocdn.com/**"):
         page.route(pat, lambda r: r.abort())
-    seen, page.failed = [], []
+    seen, page.failed, pending = [], [], set()
     page.route(pattern, lambda r: seen.append(r))
-    page.on("requestfailed", lambda r: page.failed.append(r.url))
+    page.on("request", lambda r: pending.add(r))
+    page.on("requestfinished", lambda r: pending.discard(r))
+    page.on("requestfailed", lambda r: (pending.discard(r), page.failed.append(r.url)))
     page.clock.install()
     page.goto(base + path)
-    while not seen:
+    # Jump only once every other request has landed: the jump expires every
+    # timeout at once, and on a slow runner it would cut off a file that was
+    # still arriving, which thirty real seconds never would.
+    while not seen or pending - {r.request for r in seen}:
         page.wait_for_timeout(50)
     page.clock.fast_forward(31_000)
     return page

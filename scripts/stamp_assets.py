@@ -43,7 +43,7 @@ def digest(name):
     return digest_path(C.p("docs", name))
 
 
-_IMPORT = re.compile(r"(from '\.{1,2}/(?:[a-z]+/)*[a-z]+\.js)(\?v=[0-9a-f]+)?'")
+_IMPORT = re.compile(r"(from '\.{1,2}/(?:[a-z0-9]+/)*[a-z0-9]+\.js)(\?v=[0-9a-f]+)?'")
 
 
 def stamp_modules():

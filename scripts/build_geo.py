@@ -17,12 +17,11 @@ can see what moved, and so an obviously wrong answer can be refused.
 Only the districts that exist today are fetched. A dissolved district keeps
 its five finished years on the board, but it has no clubs to put on a map.
 """
-import os, sys, json, argparse, threading, queue, traceback
+import os, sys, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import clublocs
-
-THREADS = 4
+import pool
 
 # A district that answers with nothing is almost always the API having a bad
 # minute, not 200 clubs closing at once. One or two is a bad afternoon; a
@@ -115,42 +114,22 @@ def main():
     current = [d for r in doc["regions"] for d in r["d"]]
 
     todo = args.only or current
-    work = queue.Queue()
-    for d in todo:
-        work.put(d)
-
-    results, lock = [], threading.Lock()
-
-    def worker():
-        while True:
-            try:
-                did = work.get_nowait()
-            except queue.Empty:
-                return
-            try:
-                out = write(did)
-            except Exception:
-                out = {"d": did, "ok": False, "why": "crashed", "kept": True}
-                with lock:
-                    print(traceback.format_exc(), flush=True)
-            with lock:
-                results.append(out)
-                if out["ok"]:
-                    note = ""
-                    if out["added"] or out["removed"]:
-                        note = f"  +{len(out['added'])} / -{len(out['removed'])}"
-                    if out["moved"]:
-                        note += f"  ~{len(out['moved'])} moved"
-                    print(f"  {did:>3}  {out['n']:4d} clubs{note}", flush=True)
-                else:
-                    kept = "kept last month's file" if out.get("kept") else "no file"
-                    print(f"  {did:>3}  SKIPPED — {out['why']} ({kept})", flush=True)
-
-    threads = [threading.Thread(target=worker, daemon=True) for _ in range(THREADS)]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    results = []
+    for did, out, err in pool.run(todo, write):
+        if err:
+            out = {"d": did, "ok": False, "why": "crashed", "kept": True}
+            print(err, flush=True)
+        results.append(out)
+        if out["ok"]:
+            note = ""
+            if out["added"] or out["removed"]:
+                note = f"  +{len(out['added'])} / -{len(out['removed'])}"
+            if out["moved"]:
+                note += f"  ~{len(out['moved'])} moved"
+            print(f"  {did:>3}  {out['n']:4d} clubs{note}", flush=True)
+        else:
+            kept = "kept last month's file" if out.get("kept") else "no file"
+            print(f"  {did:>3}  SKIPPED — {out['why']} ({kept})", flush=True)
 
     good = [r for r in results if r["ok"]]
     bad = [r for r in results if not r["ok"]]

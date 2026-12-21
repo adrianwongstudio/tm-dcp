@@ -1,6 +1,6 @@
-import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=d6847acf48';
-import {drawSite, openLiveDetail} from './detail.js?v=d6847acf48';
-import {LOC} from './lang.js?v=d6847acf48';
+import {$, S, T, coachMark, esc, sayCount, sig} from './core.js?v=351989f99f';
+import {drawSite, openLiveDetail} from './detail.js?v=351989f99f';
+import {LOC} from './lang.js?v=351989f99f';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -427,8 +427,8 @@ export function retileMap(){
     {subdomains:'abcd',maxZoom:19,attribution:TILE_CREDIT}).addTo(S.map);
 }
 
-export function loadGeo(url){
- return fetch(url).then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(g=>{
+export function loadGeo(req){
+ return req.then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(g=>{
   S.geo=g;
   drawSite();
   // A filter carried across a district change can empty the new district's

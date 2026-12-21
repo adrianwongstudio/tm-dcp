@@ -82,8 +82,10 @@ def test_live_region(browser, base):
     # #q was the standalone "Every Club, Year by Year" table's own search box;
     # the table merge renamed it to #lq when that table folded into this one.
     page.locator("#lq").fill("a")
+    page.locator("#srStatus:has-text('clubs shown')").wait_for()
     check("a search announces a count", status.inner_text().endswith("clubs shown"), True)
     page.locator("#lq").fill("zzzzzzzz")
+    page.locator("#srStatus:has-text('No clubs match.')").wait_for()
     check("an empty result is announced", status.inner_text(), "No clubs match.")
     page.close()
 
@@ -160,6 +162,17 @@ def test_sort(browser, base):
     check("sorting by name moves the marker",
           [page.locator("#lvth th[aria-sort]").count(),
            page.locator("#lvth th[data-k=name]").get_attribute("aria-sort")], [1, "ascending"])
+    sort = page.locator("#lvth th[data-k=div] button")
+    check("a sortable heading is a button", sort.count(), 1)
+    sort.focus()
+    page.keyboard.press("Enter")
+    check("Enter sorts by that column",
+          page.locator("#lvth th[data-k=div]").get_attribute("aria-sort"), "ascending")
+    check("focus stays on the heading after the redraw",
+          page.evaluate("document.activeElement.closest('th') && document.activeElement.closest('th').dataset.k"), "div")
+    page.keyboard.press("Space")
+    check("Space sorts it the other way",
+          page.locator("#lvth th[data-k=div]").get_attribute("aria-sort"), "descending")
     page.close()
 
 
@@ -751,7 +764,7 @@ def history_error(browser, base, answer, wait=None):
     page.wait_for_selector("#lvTally .tallyitem", state="attached")
     if wait:
         page.clock.fast_forward(wait)
-    msg = page.locator("main p", has_text="data.json")
+    msg = page.locator("main p[role=alert]", has_text="data.json")
     try:
         msg.wait_for(state="attached", timeout=5000)
         text = msg.inner_text()
@@ -808,7 +821,7 @@ def test_startup_stalls_give_up(browser, base):
     page.close()
     page = stalled(browser, base, "**/districts.json*")
     check("a stalled district list says it could not load",
-          appears(page, "main p:has-text('Could not load the district list')"), True)
+          appears(page, "main p[role=alert]:has-text('Could not load the district list')"), True)
     page.close()
     page = stalled(browser, base, "**/d/21/coaches.json*")
     check("a stalled side file still lets the board draw",
@@ -816,7 +829,7 @@ def test_startup_stalls_give_up(browser, base):
     page.close()
     page = stalled(browser, base, "**/d/21/live.json*")
     check("a stalled live.json says the in-year view could not load",
-          appears(page, "#inyear p:has-text('in-year view could not load')"), True)
+          appears(page, "#inyear p[role=alert]:has-text('in-year view could not load')"), True)
     page.close()
     # the map starts hidden, so the only sign is the request being given up
     page = stalled(browser, base, "**/d/21/geo.json*")

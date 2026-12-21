@@ -1,22 +1,22 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=d6847acf48';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=d6847acf48';
-import {drawYearTable, setYear} from './js/clubtable.js?v=d6847acf48';
-import {wireContact} from './js/contact.js?v=d6847acf48';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=d6847acf48';
-import {openAskedClub} from './js/detail.js?v=d6847acf48';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=d6847acf48';
-import {wireHistory} from './js/explorer.js?v=d6847acf48';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=d6847acf48';
-import {drawLive} from './js/live.js?v=d6847acf48';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=d6847acf48';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=d6847acf48';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=351989f99f';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=351989f99f';
+import {drawYearTable, setYear} from './js/clubtable.js?v=351989f99f';
+import {wireContact} from './js/contact.js?v=351989f99f';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=351989f99f';
+import {openAskedClub} from './js/detail.js?v=351989f99f';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=351989f99f';
+import {wireHistory} from './js/explorer.js?v=351989f99f';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=351989f99f';
+import {drawLive} from './js/live.js?v=351989f99f';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=351989f99f';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=351989f99f';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands
    first draws its own sections. Both are versioned from districts.json, so a
    deploy cannot serve new markup beside stale data. */
-function loadLive(url){
- return fetch(url).then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(L=>{
+function loadLive(req){
+ return req.then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(L=>{
   S.l=L;
   drawLive();
   const rd=$('rDays'); if(rd) rd.textContent=L.days;
@@ -46,8 +46,8 @@ function loadLive(url){
 });
 }
 
-function loadHistory(url){
- return fetch(url).then(r=>r.json()).then(d=>{
+function loadHistory(req){
+ return req.then(r=>r.json()).then(d=>{
   S.d=d;S.year=(S.l&&S.l.py)?LIVE:d.years[d.years.length-1];
   applySiteConfig(d);
   wireContact();
@@ -178,24 +178,27 @@ async function boot(){
   }
   buildDistrictNav(index,did);
   const meta=index.districts[did]||{};
-  // before either document draws, so every name is drawn with its mark
-  if(meta.vc) S.coaches=await fetch(`d/${did}/coaches.json?v=${meta.vc}`).then(r=>r.json())
-    .catch(e=>{console.error('coaches failed to load',e);return {};});
-  if(meta.vs&&!meta.gone) S.standing=await fetch(`d/${did}/standing.json?v=${meta.vs}`).then(r=>r.json())
-    .catch(e=>{console.error('standing failed to load',e);return null;});
-  if(meta.vy&&!meta.gone) S.distyears=await fetch(`d/${did}/distyears.json?v=${meta.vy}`).then(r=>r.json())
-    .catch(e=>{console.error('district years failed to load',e);return null;});
-  S.forecast=null;
-  if(meta.vf&&!meta.gone) S.forecast=await fetch(`d/${did}/forecast.json?v=${meta.vf}`).then(r=>r.json())
-    .catch(e=>{console.error('forecast failed to load',e);return null;});
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
-  if(meta.gone) showGone(meta); else loadLive(`d/${did}/live.json${v(meta.v)}`);
-  loadHistory(`d/${did}/data.json${v(meta.vd)}`);
+  const side=(name,hash,fallback)=>hash
+    ?fetch(`d/${did}/${name}?v=${hash}`).then(r=>r.json())
+      .catch(e=>{console.error(`${name} failed to load`,e);return fallback;})
+    :Promise.resolve(fallback);
+  const live=meta.gone?null:fetch(`d/${did}/live.json${v(meta.v)}`);
+  const hist=fetch(`d/${did}/data.json${v(meta.vd)}`);
+  const geo=meta.vg?fetch(`d/${did}/geo.json?v=${meta.vg}`):null;
+  // the side files are read while drawing, so they land before either document draws
+  [S.coaches,S.standing,S.distyears,S.forecast]=await Promise.all([
+    side('coaches.json',meta.vc,{}),
+    side('standing.json',!meta.gone&&meta.vs,null),
+    side('distyears.json',!meta.gone&&meta.vy,null),
+    side('forecast.json',!meta.gone&&meta.vf,null)]);
+  if(meta.gone) showGone(meta); else loadLive(live);
+  loadHistory(hist);
   // A third document on its own monthly schedule. Only fetched when the
   // district has one — meta.vg is written by stamp_assets only for a district
   // with a geo.json — so a district without locations costs no request and
   // the section simply never appears.
-  if(meta.vg) loadGeo(`d/${did}/geo.json?v=${meta.vg}`); else standDownMap('');
+  if(geo) loadGeo(geo); else standDownMap('');
 }
 boot();

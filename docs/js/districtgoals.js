@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=d6847acf48';
-import {LOC} from './lang.js?v=d6847acf48';
+import {$, S, T, esc} from './core.js?v=351989f99f';
+import {LOC} from './lang.js?v=351989f99f';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year

@@ -628,7 +628,7 @@ def test_district_forecast(browser, base):
 
     page, text = level(FORECAST)
     check("the open year shows a band and its range, not a percentage or a level",
-          text, "Distinguished Status\nUnlikely (10\u201330%)\nChance of Distinguished or better")
+          text, "Distinguished Status\nUnlikely (10\u201330%)")
     line = page.locator("#dgFc").inner_text()
     check("one line names the weakest link", line,
           "Weakest link: paid clubs, 158 projected by June 30 against 175 for Distinguished.")

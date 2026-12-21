@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=5ae9c28c08';
-import {LOC} from './lang.js?v=5ae9c28c08';
+import {$, S, T, esc} from './core.js?v=d6847acf48';
+import {LOC} from './lang.js?v=d6847acf48';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -188,7 +188,7 @@ function drawReqs(r={},finished,level,band=''){
   const state=k=>k in r?(r[k]?T('Complete'):finished?T('Not completed'):T('Not yet'))
     :finished?T('Not tracked'):T('Not published yet');
   $('dgReqs').innerHTML=`<span class="dgreq dglevel"${band?` data-band="${band}"`:''}><b>${esc(T('Distinguished Status'))}</b><span>${
-    esc(level)}</span>${band?`<small>${esc(T('Chance of Distinguished or better'))}</small>`:''}</span>`+[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
+    esc(level)}</span></span>`+[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
     ['mkt',T('Marketing Plan')],['comm',T('Communication Plan')],['ra',T('Region Advisor Meetings')]]
     .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b><span>${
       esc(state(k))}</span></span>`).join('');

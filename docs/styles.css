@@ -695,7 +695,6 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dglevel span{font-size:18px;font-weight:800;color:var(--ink)}
 .dgreq.met{border-color:var(--green);color:var(--ink)}
 .dgreq.met span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-inline-end:6px}
-.dglevel small{font-size:12px;color:var(--ink2);line-height:1.3}
 /* the forecast band: words carry it, the pip only tints (red low, amber middle, green high) */
 .dglevel[data-band] span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;
   margin-inline-end:6px;box-shadow:inset 0 0 0 1px var(--fill-edge)}

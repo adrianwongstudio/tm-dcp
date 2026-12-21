@@ -1,12 +1,12 @@
-import {fillYearSelect} from './clubtable.js?v=3cf0443caf';
-import {$} from './dom.js?v=3cf0443caf';
-import {esc, ink, on, shortYr, sig} from './format.js?v=3cf0443caf';
+import {fillYearSelect} from './clubtable.js?v=36b8cb34ae';
+import {$} from './dom.js?v=36b8cb34ae';
+import {esc, ink, on, shortYr, sig} from './format.js?v=36b8cb34ae';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3cf0443caf';
-import {asofText} from './live.js?v=3cf0443caf';
-import {spanYr} from './masthead.js?v=3cf0443caf';
-import {LIVE} from './year.js?v=3cf0443caf';
-import {TARGETS} from './model/clubs.js?v=3cf0443caf';
+import {S} from './state.js?v=36b8cb34ae';
+import {asofText} from './live.js?v=36b8cb34ae';
+import {spanYr} from './masthead.js?v=36b8cb34ae';
+import {LIVE} from './year.js?v=36b8cb34ae';
+import {TARGETS} from './model/clubs.js?v=36b8cb34ae';
 
 /* ---------- charts ---------- */
 export const SHORT=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",

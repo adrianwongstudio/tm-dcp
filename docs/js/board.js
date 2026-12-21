@@ -1,12 +1,12 @@
-import {drawYearTable} from './clubtable.js?v=3cf0443caf';
-import {$} from './dom.js?v=3cf0443caf';
-import {badge, coachMark, esc, ink, shortYr, sig} from './format.js?v=3cf0443caf';
+import {drawYearTable} from './clubtable.js?v=36b8cb34ae';
+import {$} from './dom.js?v=36b8cb34ae';
+import {badge, band, coachMark, esc, ink, shortYr, sig} from './format.js?v=36b8cb34ae';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3cf0443caf';
-import {openDetail, openLiveDetail} from './detail.js?v=3cf0443caf';
-import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=3cf0443caf';
-import {scopeDownload} from './workbooks.js?v=3cf0443caf';
-import {LIVE, setYear} from './year.js?v=3cf0443caf';
+import {S} from './state.js?v=36b8cb34ae';
+import {openDetail, openLiveDetail} from './detail.js?v=36b8cb34ae';
+import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=36b8cb34ae';
+import {scopeDownload} from './workbooks.js?v=36b8cb34ae';
+import {LIVE, setYear} from './year.js?v=36b8cb34ae';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -22,6 +22,9 @@ function visWords(vis){
 }
 
 /* ---------- board ---------- */
+const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>';
+
 /* Divisions the reader has opened. Every division starts closed, and the
    choice survives a change of year. */
 const OPEN=new Set();
@@ -141,7 +144,7 @@ export function drawBoard(){
     const level=trend!=null&&Math.abs(trend)<0.05;
     const tcol=(trend==null||level)?'var(--muted)':trend>0?'var(--green)':'var(--red)';
     // mid-year an average is a pace, not a grade, so it is not banded either
-    const acol=live?'var(--ink)':ca==null?'var(--muted)':ca>=5?'var(--green)':ca>=3?'var(--amber)':'var(--red)';
+    const acol=live?'var(--ink)':ca==null?'var(--muted)':band(ca);
     const body=areas.map(a=>{
       // a struck club (gone, or no members left) drops to the foot of the area,
       // whatever it scored: the list is read top-down for who to call
@@ -159,7 +162,7 @@ export function drawBoard(){
           <span class="cn${struck(r)?' gone':''}" translate="no">${esc(r.m)}${coachMark(r.n)}</span>${visCell(r.vis)}${memCell2(r)}</button>`;
       }).join('');
       const av=sorted.filter(r=>r.md).map(r=>r.v), aa=avg(av);
-      const aacol=live?'var(--ink)':aa==null?'var(--muted)':aa>=5?'var(--green)':aa>=3?'var(--amber)':'var(--red)';
+      const aacol=live?'var(--ink)':aa==null?'var(--muted)':band(aa);
       const ag=live&&S.l&&S.l.divgoals&&S.l.divgoals[dv]?S.l.divgoals[dv].areas[a]:null;
       const astat=`<div class="areastat">${esc(T('{n} clubs',{n:av.length}))} \u00b7 ${esc(T('DCP average'))}
         <b style="color:${ink(aacol)}">${aa==null?'\u2014':aa.toFixed(1)}</b></div>`;
@@ -167,8 +170,7 @@ export function drawBoard(){
         <button class="scopedl" data-kind="Area" data-label="${esc(a)}" data-div="${esc(dv)}"
           title="${esc(T('Download the spreadsheet for Area {n}',{n:a}))}"
           aria-label="${esc(T('Download the spreadsheet for Area {n}',{n:a}))}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+          ${DL_ICON}
           ${esc(T('Download the spreadsheet'))}</button>
         <span class="cmh">${sorted.some(r=>r.vis)?`<span class="cvh">${esc(T('AD visits'))}</span>`:''}<span>${esc(T('Members'))}</span></span></div>${astat}${items}</div>${ag?goalStrip(T('Area Goals'),ag):''}</div>`;
     }).join('');
@@ -186,8 +188,7 @@ export function drawBoard(){
       </summary><div class="divbody"><div class="divtools">
         <span class="dsub">${esc(T('{a} areas \u00b7 {n} clubs',{a:areas.length,n:cur.length}))}</span>
         <button class="scopedl" data-kind="Division" data-label="${esc(dv)}" title="${esc(dl)}" aria-label="${esc(dl)}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
+          ${DL_ICON}
           ${esc(T('Download the spreadsheet'))}</button></div>
       ${dg?goalStrip(T('Division Goals'),dg):''}
       <div class="areas${dg?' rows':''}" data-n="${areas.length}">${body}</div></div></details>`;

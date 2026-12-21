@@ -1,13 +1,13 @@
-import {$, getJSON} from './dom.js?v=3cf0443caf';
-import {badge, coachMark, esc, ink, shortYr, sig, spark} from './format.js?v=3cf0443caf';
+import {$, getJSON} from './dom.js?v=36b8cb34ae';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=36b8cb34ae';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3cf0443caf';
-import {districtName} from './explorer.js?v=3cf0443caf';
-import {dName} from './district.js?v=3cf0443caf';
-import {LOC, boardUrl} from './lang.js?v=3cf0443caf';
-import {asofText, cspMark} from './live.js?v=3cf0443caf';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=3cf0443caf';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=3cf0443caf';
+import {S} from './state.js?v=36b8cb34ae';
+import {districtName} from './explorer.js?v=36b8cb34ae';
+import {dName} from './district.js?v=36b8cb34ae';
+import {LOC, boardUrl} from './lang.js?v=36b8cb34ae';
+import {asofText, cspMark} from './live.js?v=36b8cb34ae';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=36b8cb34ae';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=36b8cb34ae';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -138,6 +138,19 @@ function openAway(did,year,clubNo,btn){
   }).catch(()=>{btn.classList.remove('wait');give();});
 }
 
+/* The drawer's Download button: the club's own workbook, with the years it
+   spent in other districts fetched first. */
+function wireClubDownload(c,D,L){
+  $('ddl').style.display='';
+  $('ddl').onclick=()=>{
+    const btn=$('ddl'); btn.disabled=true;
+    clubAwayDocs(c,D).then(away=>saveBlob(clubXlsx(c,D,L,away),
+      `${c.m.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')}_DCP.xlsx`,
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))
+      .finally(()=>{btn.disabled=false;});
+  };
+}
+
 /* ?c=<club number> opens that club as soon as its district's data lands.
    Whichever document arrives first and holds the club wins; the year picker
    then offers every other year the club has, here or elsewhere. */
@@ -167,7 +180,7 @@ function renderLive(L,n,away,D){
     (extra?`<div style="margin-top:9px">${v}</div>`:`<div class="v" style="color:${ink(col)||'var(--ink)'}">${v}</div>`)+`</div>`;
   $('dgrid').innerHTML=
      card(T('Goals met so far'),`${c.met}<span style="font-size:15px;color:var(--muted)">/10</span>`,
-          c.met>=5?'var(--green)':c.met>=3?'var(--amber)':'var(--red)')
+          band(c.met))
    + card(T('Members'),c.md??'—',memcol)
    + card(T('Membership base'),c.mb??'—')
    + card(T('Net growth'),net==null?'—':(net>0?'+':'')+net,
@@ -199,14 +212,7 @@ function renderLive(L,n,away,D){
   // The open year is the one a club can still act on, so this is where the
   // workbook is worth most: it carries the club's run of years and, first,
   // what is left to do before 30 June.
-  $('ddl').style.display='';
-  $('ddl').onclick=()=>{
-    const btn=$('ddl'); btn.disabled=true;
-    clubAwayDocs(c,D).then(away=>saveBlob(clubXlsx(c,D,L,away),
-      `${c.m.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')}_DCP.xlsx`,
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))
-      .finally(()=>{btn.disabled=false;});
-  };
+  wireClubDownload(c,D,L);
   openDrawer();
 }
 
@@ -243,7 +249,7 @@ function renderDetail(D,L,c,want,away){
             {district:esc(dName(districtName(got.from)))}):'');
   const net=(y.md!=null&&y.mb!=null)?y.md-y.mb:null;
   $('dgrid').innerHTML=[
-    [T('Goals met'),y.f??'—',y.f==null?'var(--muted)':sig(y.f)==='g'?'var(--green)':sig(y.f)==='a'?'var(--amber)':'var(--red)'],
+    [T('Goals met'),y.f??'—',y.f==null?'var(--muted)':band(y.f)],
     [T('Members'),y.md??'—','var(--ink)'],[T('Membership base'),y.mb??'—','var(--ink)'],
     [T('Net growth'),net==null?'—':(net>0?'+':'')+net,net==null?'var(--muted)':net>0?'var(--green)':net<0?'var(--red)':'var(--ink)'],
   ].map(([k,v,col])=>`<div class="dcard"><div class="k">${esc(k)}</div><div class="v" style="color:${ink(col)}">${v}</div></div>`).join('')
@@ -260,14 +266,7 @@ function renderDetail(D,L,c,want,away){
         style="color:var(--muted)"> / ${TARGETS[j]}</span></span></div>`;}).join('')
     :`<p style="color:var(--muted);font-size:13.5px">${esc(T('No goal detail for this year.'))}</p>`;
   renderYearPicker(c.n,away?'@'+away+'|'+yr:yr);
-  $('ddl').style.display='';
-  $('ddl').onclick=()=>{
-    const btn=$('ddl'); btn.disabled=true;
-    clubAwayDocs(c,D).then(away=>saveBlob(clubXlsx(c,D,L,away),
-      `${c.m.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')}_DCP.xlsx`,
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))
-      .finally(()=>{btn.disabled=false;});
-  };
+  wireClubDownload(c,D,L);
   openDrawer();
 }
 

@@ -79,7 +79,8 @@ def test_colours():
 
 def test_fonts():
     declared = css_declarations()
-    declared += re.findall(r"font-family:[^;\"]+", (DOCS / "js" / "core.js").read_text())
+    for p in (DOCS / "js").glob("*.js"):
+        declared += re.findall(r"font-family:[^;\"]+", p.read_text())
     used = {f for d in declared for f in families(d)}
     check("only brand fonts are named", sorted(used - FONTS), [])
     shipped = sorted(p.name for p in (DOCS / "fonts").iterdir())

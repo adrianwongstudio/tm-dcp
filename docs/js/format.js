@@ -1,34 +1,5 @@
-export const S={d:null,year:null,mv:null,lvSort:{k:'met',dir:-1},l:null,fc:null,did:null,index:null,askedClub:null,
-  geo:null,map:null,mapLayer:null,mapDiv:'',mapQ:'',mapRestrict:'',mapOnline:false,coaches:{},standing:null};
-export const $=id=>document.getElementById(id);
-
-/* The largest startup file is about 270 KB, so a request still open after
-   this long has stalled. Giving up runs the caller's failure path instead of
-   leaving the page waiting. The body is read at once, inside the timeout: a
-   response left unread while other files land would be cut off with them. */
-const FETCH_TIMEOUT=30000;
-export const getJSON=url=>fetch(url,{signal:AbortSignal.timeout(FETCH_TIMEOUT)})
-  .then(r=>r.ok?r.json():Promise.reject(new Error(r.status)));
-
-/* Tells a screen reader what a filter, sort or year change did to a list.
-   Silent until the reader has done something, so page load announces nothing. */
-let touched=false;
-['input','change','click','keydown'].forEach(t=>
-  addEventListener(t,()=>{touched=true;},{capture:true,once:true}));
-function say(text){
-  const el=$('srStatus');
-  if(touched&&el) el.textContent=text;
-}
-export const sayCount=n=>say(n?T('{n} clubs shown',{n}):T('No clubs match.'));
-export let DICT={};
-/* An imported binding cannot be reassigned from another module. */
-export const setDict=d=>{DICT=d;};
-/* T('English source', {vars}) — the English is the key and the fallback. */
-export function T(src,vars){
-  let out=DICT[src]||src;
-  if(vars) out=out.replace(/\{(\w+)\}/g,(m,k)=>k in vars?vars[k]:m);
-  return out;
-}
+import {T} from './i18n.js?v=4c3c02f080';
+import {S} from './state.js?v=8bff9667c2';
 
 /* Every signal colour is a pair, not a value. The fill stays vivid so the
    traffic-light reading holds; ink() is the same status set as type against the
@@ -76,13 +47,4 @@ export function spark(vals){
     <text x="${lx}" y="${(+y5+3).toFixed(1)}" text-anchor="${rtl?'end':'start'}" style="${txt};font-weight:700" fill="var(--ink)">5</text>
     <path d="${d}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${c}"/>${nums}</svg>`;
-}
-
-/* index.html stamps content hashes onto the data files so a deploy cannot
-   leave this script fetching a copy the preload never warmed. Falls back to
-   the plain name when nothing stamped it. */
-let ASSETS=null;
-export function assetUrl(name){
-  if(!ASSETS) ASSETS=JSON.parse($('assets').textContent);
-  return ASSETS[name]||name;
 }

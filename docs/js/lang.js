@@ -1,4 +1,4 @@
-import {$, DICT, assetUrl, esc, setDict} from './core.js?v=cc2cb3a90a';
+import {$, DICT, assetUrl, esc, setDict} from './core.js?v=77fefe50b5';
 
 /* ---------- language ---------- */
 /* The board is read worldwide, and Toastmasters publishes its own material in

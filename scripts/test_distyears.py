@@ -16,6 +16,7 @@ def check(label, got, want):
 
 
 def main():
+    Y.club_list_dist = lambda d, py: None
     asked = []
     D.district_goals_on = lambda d, day, py: asked.append((d, day, py)) or {"asof_iso": day.isoformat()}
     D.year_requirements = lambda py: {"21": {"dsp": True, "training": False}}
@@ -40,6 +41,16 @@ def main():
     check("a month the dashboard lacks is left out",
           Y.build("21", ["2023-2024"], {}), {"2023-2024": {"months": [], "reqs": {}}})
     check("a district with no finished years has none", Y.build("201", [], {}), {})
+
+    june = lambda now: [{"asof_iso": "2022-06-30", "dist": {"now": now}}]
+    Y.club_list_dist = lambda d, py: 31
+    months = june(9)
+    Y.use_club_list("21", "2021-2022", months)
+    check("a June total below the club list takes the club list's count",
+          months, [{"asof_iso": "2022-06-30", "dist": {"now": 31}, "dist_source": "club list"}])
+    months = june(31)
+    Y.use_club_list("21", "2022-2023", months)
+    check("a June total that matches the club list is left alone", months, june(31))
 
     print("FAILED" if FAILED else "OK")
     sys.exit(1 if FAILED else 0)

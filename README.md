@@ -106,6 +106,7 @@ pages hide the four retrospective sections and say why.
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
       crosslink.py        each club's other districts, and the scores it brought
       stamp_assets.py     content hashes onto the URLs index.html loads
+      check_empty.py      refuses a run where too many districts came back empty
       check_fresh.py      fails a run if any district was not rebuilt by it
       test_*.py           plain scripts; run them directly, no pytest
     tests/fixtures/       a saved home page and both CSV shapes
@@ -213,6 +214,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_build_live.py
     uv run scripts/test_clublocs.py
     uv run scripts/test_build_geo.py
+    uv run scripts/test_check_empty.py
     uv run scripts/test_check_fresh.py
     uv run scripts/test_coaches.py
     uv run scripts/test_standing.py

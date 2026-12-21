@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=56ef1a115d';
-import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=56ef1a115d';
+import {$, sayCount} from './dom.js?v=3d205967e5';
+import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=3d205967e5';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=56ef1a115d';
-import {openDetail, openLiveDetail} from './detail.js?v=56ef1a115d';
-import {asofText, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=56ef1a115d';
-import {LIVE, setYear} from './year.js?v=56ef1a115d';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=56ef1a115d';
+import {S} from './state.js?v=3d205967e5';
+import {openDetail, openLiveDetail} from './detail.js?v=3d205967e5';
+import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell, setLiveSort} from './live.js?v=3d205967e5';
+import {LIVE, setYear} from './year.js?v=3d205967e5';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=3d205967e5';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -122,7 +122,6 @@ export function drawYearTable(){
   /* the trace is the club's whole run, so it reads every year the district
      can show, whichever one the table is on */
   const Y=tableYears(S.d,S.l), byN=new Map(districtClubs(S.d,S.l).map(c=>[c.n,c]));
-  S.lvView=list;
   sayCount(list.length);
   const head=(key,lbl,cls)=>`<th${key?` data-k="${key}" tabindex="0"`:''}${
     cls?` class="${cls}"`:''}>${esc(lbl)}${key?'<span class="ar">\u25b2</span>':''}</th>`;
@@ -144,7 +143,7 @@ export function drawYearTable(){
     const plan=cspRank(c.csp)===1?`<span class="lvplan" title="${
       esc(live?T('No Club Success Plan yet'):T('No Club Success Plan'))}">${
       esc(T('No Club Success Plan'))}</span>`:'';
-    const off=c.gone?`<span class="lvplan" title="${esc(GONE)}">${esc(T('off roster'))}</span>`:'';
+    const off=c.gone?`<span class="lvplan" title="${esc(goneNote())}">${esc(T('off roster'))}</span>`:'';
     const short=c.short?`<span class="lvshort" title="${esc(T(
       "The archive's goal rows account for {shown} of the {total} goals the dashboard credited this club",
       {shown:c.met-c.short,total:c.met}))}">${esc(T('rows short'))}</span>`:'';

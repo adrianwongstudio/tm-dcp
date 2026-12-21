@@ -1,5 +1,5 @@
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3cf0443caf';
+import {S} from './state.js?v=36b8cb34ae';
 
 /* Every signal colour is a pair, not a value. The fill stays vivid so the
    traffic-light reading holds; ink() is the same status set as type against the
@@ -20,6 +20,8 @@ export const coachCells=n=>[0,1].map(i=>(S.coaches[n]||[]).map(c=>c[i]).join('; 
 /* Nov and May visit columns for a workbook; blank where the export had no word. */
 export const visCells=vis=>[0,1].map(i=>vis?(vis[i]?'yes':'no'):'');
 export const sig=v=>v==null?'x':v>=5?'g':v>=3?'a':'r';
+/* The traffic-light fill for a score: 5+ Distinguished, 3-4 stalled, under 3. */
+export const band=v=>v>=5?'var(--green)':v>=3?'var(--amber)':'var(--red)';
 export const shortYr=y=>y.slice(2,4)+'–'+y.slice(7,9);
 export function badge(st){
   if(!st) return '<span class="badge">—</span>';
@@ -38,7 +40,7 @@ export function spark(vals){
   if(pts.length<2) return `<svg width="${w}" height="${h}" aria-hidden="true"></svg>`;
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   const last=pts[pts.length-1];
-  const c=ink(sig(last[2])==='g'?'var(--green)':sig(last[2])==='a'?'var(--amber)':'var(--red)');
+  const c=ink(band(last[2]));
   const y5=Y(5).toFixed(1), x1=rtl?w-lead-4:lead+4, x2=rtl?w-lead-pw+4:lead+pw-4, lx=rtl?w:0;
   const txt="font-family:'Source Sans 3',Arial,sans-serif;font-size:9.5px";
   const nums=pts.map(p=>`<text x="${p[0].toFixed(1)}" y="${(p[1]-5).toFixed(1)}" text-anchor="middle" style="${txt}" fill="var(--muted)">${p[2]}</text>`).join('');

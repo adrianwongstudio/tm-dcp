@@ -1,14 +1,14 @@
-import {drawDistrictGoals} from './districtgoals.js?v=3cf0443caf';
-import {drawYearTable} from './clubtable.js?v=3cf0443caf';
-import {$} from './dom.js?v=3cf0443caf';
-import {esc, ink, shortYr} from './format.js?v=3cf0443caf';
+import {drawDistrictGoals} from './districtgoals.js?v=36b8cb34ae';
+import {drawYearTable} from './clubtable.js?v=36b8cb34ae';
+import {$} from './dom.js?v=36b8cb34ae';
+import {band, esc, ink, shortYr} from './format.js?v=36b8cb34ae';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=3cf0443caf';
-import {LOC} from './lang.js?v=3cf0443caf';
-import {drawStanding} from './standing.js?v=3cf0443caf';
-import {drawSmall} from './smallclubs.js?v=3cf0443caf';
-import {dprefix} from './workbooks.js?v=3cf0443caf';
-import {cspRank} from './model/clubs.js?v=3cf0443caf';
+import {S} from './state.js?v=36b8cb34ae';
+import {LOC} from './lang.js?v=36b8cb34ae';
+import {drawStanding} from './standing.js?v=36b8cb34ae';
+import {drawSmall} from './smallclubs.js?v=36b8cb34ae';
+import {dprefix} from './workbooks.js?v=36b8cb34ae';
+import {cspRank} from './model/clubs.js?v=36b8cb34ae';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -69,7 +69,7 @@ export function drawLive(){
   const cnt={};L.clubs.filter(c=>c.md).forEach(c=>{cnt[c.met]=(cnt[c.met]||0)+1;});
   const max=Math.max(...Object.values(cnt));
   $('lvBars').innerHTML=Object.keys(cnt).map(Number).sort((x,y)=>x-y).map(k=>{
-    const col=k>=5?'var(--green)':k>=3?'var(--amber)':'var(--red)';
+    const col=band(k);
     return `<div class="barrow"><div class="barlab">${
       esc(k===1?T('{n} goal met',{n:k}):T('{n} goals met',{n:k}))}</div>
       <div class="bartrack"><div class="barfill" style="width:${(cnt[k]/max*100).toFixed(1)}%;background:${col}"></div></div>
@@ -120,10 +120,14 @@ export function memWord(md,ng,memok){
   return (md===1?T(' \u2014 {n} member',{n:md}):T(' \u2014 {n} members',{n:md}))+g+rule;
 }
 
+/* Net growth as the cells print it: '+3' green, '-2' red, and nothing for no
+   change, or "23" and "0" read as "230". */
+const growth=ng=>[(ng==null||ng===0)?'':(ng>0?'+'+ng:String(ng)),
+  ng>0?'var(--green)':ng<0?'var(--red)':'var(--muted)'];
+
 export function memCell2(r){
   if(r.md==null) return '<span class="cm"></span>';
-  const g=(r.ng==null||r.ng===0)?'':(r.ng>0?'+'+r.ng:String(r.ng));
-  const gcol=r.ng>0?'var(--green)':r.ng<0?'var(--red)':'var(--muted)';
+  const [g,gcol]=growth(r.ng);
   return `<span class="cm" aria-hidden="true"><b>${r.md}</b>`+
     `<i style="color:${ink(gcol)}">${g}</i></span>`;
 }
@@ -132,9 +136,7 @@ export function memCell(c){
   if(c.md==null) return '<span class="lvmem"><span class="memn" style="color:var(--muted)">—</span></span>';
   // the count is ink; only the direction of travel carries colour, and it sits
   // in a fixed box so the counts stay in one column whether or not it is there
-  // a zero net change must render as nothing, or "23" and "0" read as "230"
-  const g=(c.ng==null||c.ng===0)?'':(c.ng>0?'+'+c.ng:String(c.ng));
-  const gcol=c.ng>0?'var(--green)':c.ng<0?'var(--red)':'var(--muted)';
+  const [g,gcol]=growth(c.ng);
   const vars={n:c.md,base:c.mb};
   const tip=c.memok==null?T('{n} members, base {base}',vars)
     :T('{n} members now, base {base}',vars)+(c.memok?T(', meets the membership rule')

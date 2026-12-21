@@ -1,13 +1,13 @@
-import {$} from './dom.js?v=5e9282604d';
-import {badge, coachMark, esc, ink, shortYr, sig, spark} from './format.js?v=5e9282604d';
+import {$, getJSON} from './dom.js?v=6763b96574';
+import {badge, coachMark, esc, ink, shortYr, sig, spark} from './format.js?v=6763b96574';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=5e9282604d';
-import {districtName} from './explorer.js?v=5e9282604d';
-import {dName} from './district.js?v=5e9282604d';
-import {LOC, boardUrl} from './lang.js?v=5e9282604d';
-import {asofText, cspMark} from './live.js?v=5e9282604d';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=5e9282604d';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=5e9282604d';
+import {S} from './state.js?v=6763b96574';
+import {districtName} from './explorer.js?v=6763b96574';
+import {dName} from './district.js?v=6763b96574';
+import {LOC, boardUrl} from './lang.js?v=6763b96574';
+import {asofText, cspMark} from './live.js?v=6763b96574';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=6763b96574';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=6763b96574';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -111,8 +111,8 @@ const AWAY={};
 export function fetchAway(did){
   if(AWAY[did]) return AWAY[did];
   const meta=(S.index&&S.index.districts&&S.index.districts[did])||{};
-  const one=(name,hash)=>fetch(`d/${did}/${name}?v=${hash}`)
-    .then(r=>r.ok?r.json():null).catch(()=>null);
+  // timed like the startup files, so a stalled district falls back like a failed one
+  const one=(name,hash)=>getJSON(`d/${did}/${name}?v=${hash}`).catch(()=>null);
   // stamp_assets only hashes a file that exists, so a missing hash is a
   // missing document: a dissolved district has no open year, and asking for
   // one is a 404 in the console for an answer we already have

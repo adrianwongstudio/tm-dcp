@@ -2,13 +2,15 @@ name: Browser tests
 
 # The site in a real Chromium: it draws, the Content-Security-Policy blocks
 # nothing it needs, and the dialog, language and live-region behaviour work.
+# The pipeline's own tests run first, so a change to scripts/ is tested on its
+# pull request rather than at the next scheduled refresh.
 on:
   push:
     branches: [main]
     # docs/js/** matters as much as docs/app.js: the board's JavaScript lives
     # in modules now, and without it a push that only changes one runs no
     # browser tests at all.
-    paths: ["docs/index.html", "docs/app.js", "docs/js/**", "docs/styles.css", "docs/i18n/**", "docs/fonts/**", "scripts/gen_inyear_xlsx.py", "tests/**", "pyproject.toml", "uv.lock"]
+    paths: ["docs/index.html", "docs/app.js", "docs/js/**", "docs/styles.css", "docs/i18n/**", "docs/fonts/**", "scripts/**", "config.json", "tests/**", "pyproject.toml", "uv.lock"]
   pull_request:
   workflow_dispatch:
 
@@ -28,6 +30,14 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           python-version: "3.12"
+
+      - name: Python tests
+        # saved fixtures only, no network
+        run: |
+          for t in scripts/test_*.py; do
+            echo "== $t"
+            uv run python "$t" || exit 1
+          done
 
       - run: node --test tests/model_test.mjs
 

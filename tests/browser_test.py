@@ -738,6 +738,38 @@ def test_district_paths(browser, base):
     page.close()
 
 
+def history_error(browser, base, answer, wait=None):
+    """The page's message when data.json is answered by `answer`, or None."""
+    page = browser.new_page()
+    for pat in ("**/cloudflareinsights.com/**", "**/static.cloudflareinsights.com/**",
+                "**/basemaps.cartocdn.com/**"):
+        page.route(pat, lambda r: r.abort())
+    page.route("**/d/21/data.json*", answer)
+    if wait:
+        page.clock.install()
+    page.goto(f"{base}/?d=21")
+    page.wait_for_selector("#lvTally .tallyitem", state="attached")
+    if wait:
+        page.clock.fast_forward(wait)
+    msg = page.locator("main p", has_text="data.json")
+    try:
+        msg.wait_for(state="attached", timeout=5000)
+        text = msg.inner_text()
+    except Exception:
+        text = None
+    page.close()
+    return text
+
+
+def test_history_fails_loudly(browser, base):
+    text = history_error(browser, base,
+        lambda r: r.fulfill(status=404, content_type="text/html", body="<html>Not found</html>"))
+    check("a missing data.json says it was a 404", text, "Could not load data.json. 404")
+    text = history_error(browser, base, lambda r: None, wait=31_000)
+    check("a data.json that never answers gives up and says so",
+          text is not None and "timed out" in text, True)
+
+
 def main():
     server, base = serve()
     try:
@@ -749,7 +781,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths):
+                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

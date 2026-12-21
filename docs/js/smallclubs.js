@@ -1,9 +1,9 @@
-import {$} from './dom.js?v=36b8cb34ae';
-import {coachMark, esc, coachCells} from './format.js?v=36b8cb34ae';
+import {$} from './dom.js?v=9885cd2735';
+import {coachMark, esc, coachCells} from './format.js?v=9885cd2735';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=36b8cb34ae';
-import {openDetail, openLiveDetail} from './detail.js?v=36b8cb34ae';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=36b8cb34ae';
+import {S} from './state.js?v=9885cd2735';
+import {openDetail, openLiveDetail} from './detail.js?v=9885cd2735';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=9885cd2735';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for

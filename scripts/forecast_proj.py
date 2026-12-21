@@ -99,7 +99,7 @@ def share_ok(s):
 
 
 def region_pay_share(D, region, train, month):
-    """{the region's median share of June payments collected by the month end}."""
+    """The region's median share of June payments already collected at the month end."""
     vals = [s for d in D.dy if D.region[d] == region for py in train
             if share_ok(s := pay_share(D, d, py, month))]
     return st.median(vals) if vals else None
@@ -114,7 +114,9 @@ def paid_other(D, d, py, month):
     return (j["paid"]["now"] - r["paid"]["now"] - after) / r["paid"]["base"]
 
 
-def project_payments(D, d, Y, month, train, cur, reg_share):
+def project_payments(D, d, month, train, cur, reg_share):
+    """Payments now over the usual share collected by this month end: half the
+    district's own, half its region's."""
     own = [s for py in train if share_ok(s := pay_share(D, d, py, month))]
     own_f = st.mean(own) if own else None
     share = (W_OWN * own_f + (1 - W_OWN) * reg_share) if (own_f and reg_share) else (own_f or reg_share)
@@ -149,6 +151,6 @@ def project(D, d, Y, month, chances, reg_share, train=None):
     if not cur:
         return None
     return {"cur": cur,
-            "pay_pred": project_payments(D, d, Y, month, train, cur, reg_share),
+            "pay_pred": project_payments(D, d, month, train, cur, reg_share),
             "paid_pred": project_paid(D, d, Y, month, train, cur),
             "dist_pred": project_dist(D, d, Y, month, chances)}

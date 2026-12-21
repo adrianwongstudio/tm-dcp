@@ -81,10 +81,9 @@ def accuracy(rows):
                                                   for r in rows if r["year"] == Y])) for Y in years}}
 
 
-def open_year_inputs(D, month):
+def open_year_inputs(D, train, month):
     """What the open year's forecast needs from its two finished years before it:
     each region's club chances and payment share at the month end."""
-    train = sorted(D.finished)[-2:]
     return {"chances": P.club_chances(D, train, month),
             "pay_share": {reg: P.region_pay_share(D, reg, train, month) for reg in set(D.region.values())}}
 
@@ -92,7 +91,8 @@ def open_year_inputs(D, month):
 def build(D):
     """The model document, and the backtest rows it came from."""
     years = D.test_years()
-    out = {"test_years": years, "cutoffs": {}}
+    history = sorted(D.finished)[-2:]
+    out = {"test_years": years, "history_years": history, "cutoffs": {}}
     all_rows = {}
     for month, label in CUTOFFS:
         rows = [r for Y in years for r in backtest(D, Y, month)]
@@ -101,7 +101,7 @@ def build(D):
         out["cutoffs"][str(month)] = {
             "label": label, "a": a, "b": b, "accuracy": accuracy(rows),
             "errors": [[round(x, 5) for x in F.ratios(r)] for r in rows],
-            **open_year_inputs(D, month)}
+            **open_year_inputs(D, history, month)}
         all_rows[month] = rows
     return out, all_rows
 

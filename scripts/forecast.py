@@ -7,7 +7,7 @@ gets no file, and the page keeps its TBD.
 
     uv run scripts/forecast.py
 """
-import os, sys, json
+import os, sys, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast_proj as P
@@ -39,10 +39,21 @@ def forecast_district(D, model, d, Y, month):
     return {"p": p, "goals": goals, "weakest": min(TIE_ORDER, key=lambda k: goals[k]["p_met"])}
 
 
+def expected_month_end(asof_iso):
+    """The last month end on or before the refresh date."""
+    day = datetime.date.fromisoformat(asof_iso)
+    if (day + datetime.timedelta(days=1)).month != day.month:
+        return day.isoformat()
+    return (day.replace(day=1) - datetime.timedelta(days=1)).isoformat()
+
+
 def latest_month_end(live):
-    """(month number, ISO date) of the newest month-end report the open year holds, or None."""
+    """(month number, ISO date) of the open year's newest month-end report, or
+    None where there is none, or where the last one is missing so the newest is stale."""
     ends = sorted(m["asof_iso"] for m in live.get("distmonths") or [])
-    return (int(ends[-1][5:7]), ends[-1]) if ends else None
+    if not ends or ends[-1] != expected_month_end(live["asof_iso"]):
+        return None
+    return int(ends[-1][5:7]), ends[-1]
 
 
 def too_early(month):
@@ -52,7 +63,7 @@ def too_early(month):
 def build(D, model, d, live):
     """One district's forecast.json document, or None for no file."""
     Y, latest = live["py"], latest_month_end(live)
-    if not latest or sorted(D.finished)[-1] != prev(Y):
+    if not latest or model["history_years"] != [prev(Y, 2), prev(Y)]:
         return None
     month, asof = latest
     doc = {"py": Y, "asof_iso": asof}

@@ -89,6 +89,8 @@ def stamp_districts():
             if h:
                 entry[key] = h
                 n += 1
+            else:
+                entry.pop(key, None)   # a file taken away must not be asked for
     json.dump(doc, open(path, "w", encoding="utf-8"), separators=(",", ":"))
     print(f"  stamped {n} district data files")
 

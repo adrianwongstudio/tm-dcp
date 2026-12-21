@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=2e8b573d08';
-import {LOC} from './lang.js?v=2e8b573d08';
+import {$, S, T, esc} from './core.js?v=675973e400';
+import {LOC} from './lang.js?v=675973e400';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -62,19 +62,20 @@ function drawForecast(fc){
   if(!ok) return;
   const num=n=>Math.round(n).toLocaleString(LOC()), g=fc.goals, names=goalNames(), words=bandWords();
   const keys=['paid','payments','dist'];
-  const short=keys.every(k=>g[k].proj>=g[k].goal);
+  // as rounded on the page, so the line never reads "175 projected against 175"
+  const onTrack=keys.every(k=>Math.round(g[k].proj)>=g[k].goal);
   const w=g[fc.weakest];
-  $('dgFc').textContent=short
+  $('dgFc').textContent=onTrack
     ?T('All three goals are on track for Distinguished.')
     :T('Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.',
       {goal:names[fc.weakest],proj:num(w.proj),need:num(w.goal)});
   const month=new Date(fc.asof_iso+'T00:00:00').toLocaleDateString(LOC(),{month:'long'});
   const yr=y=>y.slice(0,4)+'-'+y.slice(7);
-  $('dgHowBody').innerHTML=`<table class="dgfctable"><thead><tr><th>${esc(T('Goal'))}</th>
+  $('dgHowBody').innerHTML=`<div class="dgfcwrap"><table class="dgfctable"><thead><tr><th>${esc(T('Goal'))}</th>
     <th>${esc(T('Projected June 30'))}</th><th>${esc(T('Distinguished goal'))}</th>
     <th>${esc(T('Chance of meeting it'))}</th></tr></thead><tbody>${keys.map(k=>
     `<tr><th scope="row">${esc(names[k])}</th><td>${num(g[k].proj)}</td><td>${num(g[k].goal)}</td><td>${
-      esc(words[g[k].band])}</td></tr>`).join('')}</tbody></table>
+      esc(words[g[k].band])}</td></tr>`).join('')}</tbody></table></div>
     <p>${esc(T('Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.',
       {month,n:fc.accuracy_pct,from:yr(fc.accuracy_years[0]),to:yr(fc.accuracy_years[1])}))}</p>
     <p>${esc(T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before."))}</p>`;

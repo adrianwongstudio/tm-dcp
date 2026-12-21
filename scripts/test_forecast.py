@@ -50,6 +50,13 @@ def main():
     check("a district without two finished years has no history",
           FC.build(D, model, "201", live("201"))["status"], "no_history")
     check("no month-end report yet, no file", FC.build(D, model, "21", live("21", "2026-06-30")), None)
+    late = live("21")
+    late["asof_iso"] = "2027-01-10"
+    check("the latest month end missing, no file rather than a stale one",
+          FC.build(D, model, "21", late), None)
+    check("the refresh on a month end expects that month end",
+          (FC.expected_month_end("2026-12-31"), FC.expected_month_end("2027-01-03")),
+          ("2026-12-31", "2026-12-31"))
     old = live("21")
     old["py"] = "2027-2028"
     check("a year the model was not built for gets no file", FC.build(D, model, "21", old), None)

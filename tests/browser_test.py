@@ -657,6 +657,13 @@ def test_district_forecast(browser, base):
           page.locator("#dgFc").inner_text(), "All three goals are on track for Distinguished.")
     page.close()
 
+    page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast=FORECAST, viewport={"width": 375, "height": 812})
+    page.locator("#distGoals").wait_for(state="visible")
+    page.locator("#dgHow summary").click()
+    check("on a phone the working fits without scrolling sideways", page.locator(".dgfcwrap").evaluate(
+        "w=>w.scrollWidth<=w.clientWidth"), True)
+    page.close()
+
     page, text = level({"py": "2026-2027", "asof_iso": "2026-11-30", "status": "no_history"})
     check("a district with no history says so", text, "Distinguished Status\nNot enough history for a forecast")
     page.close()

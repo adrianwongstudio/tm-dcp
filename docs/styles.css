@@ -704,10 +704,11 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
 .dglevel[data-band="likely"] span::before,.dglevel[data-band="very_likely"] span::before{background:var(--green)}
 .dgfc{font-size:15px;color:var(--ink);margin:0 0 8px}
 #dgHow{margin-bottom:12px}
-.dgfctable{margin-bottom:10px}
-.dgfctable th{position:static;background:none;height:auto;padding:6px 10px 6px 0}
+.dgfcwrap{overflow-x:auto;margin-bottom:10px;break-inside:avoid}
+.dgfctable th{position:static;background:none;height:auto;padding:6px 10px 6px 0;white-space:normal}
 .dgfctable tbody th{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ink2)}
 .dgfctable td{padding:6px 10px 6px 0;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.dgfctable th,.dgfctable td{padding-inline-end:6px;font-size:13px}.dgfctable thead th{letter-spacing:0;text-transform:none;font-size:12px}}
 @media (max-width:1100px){.dgreqs{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.dgreqs{grid-template-columns:repeat(2,1fr)}}
 #dgYears{margin:10px 0}

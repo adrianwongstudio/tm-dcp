@@ -1,7 +1,7 @@
-import {$} from './dom.js?v=8bff9667c2';
-import {esc, shortYr} from './format.js?v=8bff9667c2';
+import {$} from './dom.js?v=5e9282604d';
+import {esc, shortYr} from './format.js?v=5e9282604d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {boardUrl} from './lang.js?v=8bff9667c2';
+import {boardUrl} from './lang.js?v=5e9282604d';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the

@@ -1,11 +1,10 @@
-import {TARGETS} from './charts.js?v=8bff9667c2';
-import {GOAL10} from './clubtable.js?v=8bff9667c2';
-import {shortYr, coachCells, visCells} from './format.js?v=8bff9667c2';
-import {S} from './state.js?v=8bff9667c2';
-import {GOALROWS, fetchAway} from './detail.js?v=8bff9667c2';
-import {clubYear, clubYears, districtClubs, districtName, tableYears} from './explorer.js?v=8bff9667c2';
-import {asofText, fmtDate, goneFromRoster} from './live.js?v=8bff9667c2';
-import {LIVE} from './year.js?v=8bff9667c2';
+import {shortYr, coachCells, visCells} from './format.js?v=5e9282604d';
+import {S} from './state.js?v=5e9282604d';
+import {fetchAway} from './detail.js?v=5e9282604d';
+import {districtName} from './explorer.js?v=5e9282604d';
+import {asofText, fmtDate, goneFromRoster} from './live.js?v=5e9282604d';
+import {LIVE} from './year.js?v=5e9282604d';
+import {GOAL10, GOALROWS, TARGETS, clubYear, clubYears, districtClubs, tableYears} from './model/clubs.js?v=5e9282604d';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -355,10 +354,10 @@ export function clubXlsx(ref,D,L,away){
    district's. The goal-detail sheet cannot follow it there \u2014 crosslink
    carries the club's score across a district line, not its twelve rows. */
 export function historyXlsx(){
-  const D=S.d, L=S.l, Y=tableYears(), CY=clubYears(), G12=D.goals;
+  const D=S.d, L=S.l, Y=tableYears(S.d,S.l), CY=clubYears(S.d), G12=D.goals;
   const yl=y=>y===LIVE?`${shortYr(L.py)} so far`:shortYr(y);
   const H=v=>({v,s:5}), B=v=>({v,s:1}), TTL=v=>({v,s:6});
-  const list=districtClubs().sort((a,b)=>
+  const list=districtClubs(S.d,S.l).sort((a,b)=>
     (a.d||'').localeCompare(b.d||'')||(a.a||'').localeCompare(b.a||'')||a.m.localeCompare(b.m));
   const sheets=[];
 
@@ -373,13 +372,13 @@ export function historyXlsx(){
            H('On the roster now'),H('Years brought from another district'),
            H('Club coach'),H('Coach began')]);
   list.forEach(c=>{
-    const latest=Y.slice().reverse().map(y=>clubYear(c,y).rec).find(Boolean)||{};
+    const latest=Y.slice().reverse().map(y=>clubYear(c,y,S.l).rec).find(Boolean)||{};
     const net=(latest.md!=null&&latest.mb!=null)?latest.md-latest.mb:null;
     const brought=CY.filter(y=>(c.ay||{})[y])
       .map(y=>`${shortYr(y)} ${districtName(c.ay[y][1])}`).join('; ');
     r1.push([c.d||'\u2014',c.a||'\u2014',Number(c.n),c.m,
       ...Y.map(y=>{
-        const {rec,away}=clubYear(c,y);
+        const {rec,away}=clubYear(c,y,S.l);
         if(!rec||rec.f==null) return '\u2014';
         // the open year is a partial score, so it is not shaded as a result
         return {v:rec.f,s:y===LIVE?0:(away?4:(rec.f>=5?2:0))};
@@ -402,7 +401,7 @@ export function historyXlsx(){
            H('Recognition'),H('Members'),H('Base'),H('Net growth'),
            ...G12.map((g,j)=>H(`${g} (need ${TARGETS[j]})`)),H('Club coach'),H('Coach began')]);
   list.forEach(c=>Y.forEach(y=>{
-    const {rec:d}=clubYear(c,y); if(!d) return;
+    const {rec:d}=clubYear(c,y,S.l); if(!d) return;
     const net=(d.md!=null&&d.mb!=null)?d.md-d.mb:null;
     r2.push([d.d||c.d||'\u2014',d.a||c.a||'\u2014',Number(c.n),c.m,
       y===LIVE?L.py:y, y===LIVE?'no':'yes',

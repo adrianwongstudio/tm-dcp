@@ -1,5 +1,5 @@
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=8bff9667c2';
+import {S} from './state.js?v=5e9282604d';
 
 /* Every signal colour is a pair, not a value. The fill stays vivid so the
    traffic-light reading holds; ink() is the same status set as type against the

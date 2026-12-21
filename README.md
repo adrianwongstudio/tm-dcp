@@ -217,6 +217,8 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_forecast_model.py
     uv run scripts/test_forecast.py
 
+    node --test tests/model_test.mjs     # club logic, no browser
+
     uv run playwright install chromium   # once per machine
     uv run tests/browser_test.py         # the site in a real browser
     uv run tests/brand_test.py           # brand colours, fonts, contrast

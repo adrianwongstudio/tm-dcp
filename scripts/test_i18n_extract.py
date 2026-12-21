@@ -35,7 +35,9 @@ def test_js_sources():
     check("the split modules are read too", "map.js" in names, True)
     check("every module is read, not just the one",
           {"charts.js", "clubtable.js", "masthead.js", "live.js"} <= set(names), True)
-    check("the list is sorted", names, sorted(names))
+    check("modules in subfolders are read", "clubs.js" in names, True)
+    paths = I.js_sources()
+    check("the list is sorted", paths, sorted(paths))
 
 
 def test_t_calls_in_a_module():

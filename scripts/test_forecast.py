@@ -47,6 +47,12 @@ def main():
     check("the chance never rises with the level", doc["p"], sorted(doc["p"], reverse=True))
     check("the accuracy is the backtest's for that month", doc["accuracy_pct"], 83)
 
+    clubs = D.cm["21"]["2026-2027"]
+    held = clubs.pop("2026-11")
+    check("the month's club list not archived yet, no file rather than a forecast without it",
+          FC.build(D, model, "21", live("21")), None)
+    clubs["2026-11"] = held
+
     check("a district without two finished years has no history",
           FC.build(D, model, "201", live("201"))["status"], "no_history")
     check("no month-end report yet, no file", FC.build(D, model, "21", live("21", "2026-06-30")), None)

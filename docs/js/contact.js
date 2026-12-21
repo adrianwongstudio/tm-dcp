@@ -1,12 +1,12 @@
-import {$} from './dom.js?v=36b8cb34ae';
+import {$} from './dom.js?v=9885cd2735';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=36b8cb34ae';
+import {S} from './state.js?v=9885cd2735';
 
 /* ---------- contact ---------- */
 /* This is a static site with no server of its own, so there are two ways to
    deliver a message. If site.contact_endpoint is set in config.json - a form
    service or a small Worker - the form POSTs there and the sender never leaves
-   the page. While it is blank the form hands the message to the sender's own
+   the page; its origin must also be in connect-src in index.html. While it is blank the form hands the message to the sender's own
    mail client instead, which needs no account and no key.
 
    The spam check is an arithmetic question plus a hidden field no person can

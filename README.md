@@ -216,6 +216,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_build_geo.py
     uv run scripts/test_check_empty.py
     uv run scripts/test_check_fresh.py
+    uv run scripts/test_contact_csp.py
     uv run scripts/test_coaches.py
     uv run scripts/test_standing.py
     uv run scripts/test_distyears.py
@@ -396,7 +397,9 @@ The site is static and cannot send mail itself, so delivery follows
 - **blank** (as now) — the message is handed to the sender's own mail client,
   pre-addressed with the tagged subject. No account or key needed.
 - **set** — the form POSTs `{name, email, subject, message}` to that URL and
-  the sender never leaves the page.
+  the sender never leaves the page. Add the URL's origin to `connect-src` in
+  `docs/index.html` too, or the browser blocks the POST;
+  `scripts/test_contact_csp.py` fails until it is there.
 
 The address is never published as text. The build encodes it into `data.json`
 and the form decodes it only when a message is sent, so nothing in `docs/`

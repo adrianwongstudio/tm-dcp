@@ -1,13 +1,13 @@
-import {$, getJSON} from './dom.js?v=36b8cb34ae';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=36b8cb34ae';
+import {$, getJSON} from './dom.js?v=9885cd2735';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=9885cd2735';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=36b8cb34ae';
-import {districtName} from './explorer.js?v=36b8cb34ae';
-import {dName} from './district.js?v=36b8cb34ae';
-import {LOC, boardUrl} from './lang.js?v=36b8cb34ae';
-import {asofText, cspMark} from './live.js?v=36b8cb34ae';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=36b8cb34ae';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=36b8cb34ae';
+import {S} from './state.js?v=9885cd2735';
+import {districtName} from './explorer.js?v=9885cd2735';
+import {dName} from './district.js?v=9885cd2735';
+import {LOC, boardUrl} from './lang.js?v=9885cd2735';
+import {asofText, cspMark} from './live.js?v=9885cd2735';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=9885cd2735';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=9885cd2735';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves

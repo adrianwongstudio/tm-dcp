@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=36b8cb34ae';
+import {$} from './dom.js?v=9885cd2735';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=36b8cb34ae';
-import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=36b8cb34ae';
-import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=36b8cb34ae';
+import {S} from './state.js?v=9885cd2735';
+import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=9885cd2735';
+import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=9885cd2735';
 
 /* ---------- explorer ---------- */
 export const districtName=did=>{

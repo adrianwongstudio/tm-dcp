@@ -9,11 +9,11 @@ Sheets:
 
 Run: uv run scripts/export_ml_data.py
 """
-import glob, gzip, json, os, re
+import glob, gzip, json, os
 from openpyxl import Workbook
 
 import common as C
-from dcp import TARGETS, GOAL_ROWS, ROW_NAMES
+from dcp import TARGETS, GOAL_ROWS
 
 OUT = C.p("data", "ml", "dcp_club_data.xlsx")
 ROWS = [f"r{i + 1}" for i in range(12)]

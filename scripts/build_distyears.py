@@ -4,7 +4,7 @@ the requirements it had met -> docs/d/<id>/distyears.json.
 Finished years do not change, so this runs with the history rebuild, not the
 weekly refresh. The years are the ones the district's data.json holds.
 """
-import os, sys, json, argparse, datetime
+import os, sys, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import dashboards

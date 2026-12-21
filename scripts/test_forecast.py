@@ -1,5 +1,5 @@
 """Tests for the weekly forecast file: what each district gets, and when it gets none."""
-import os, sys, json
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast as FC

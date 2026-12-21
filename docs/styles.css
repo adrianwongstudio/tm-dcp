@@ -797,9 +797,10 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
   flex-wrap:wrap;padding-top:16px}
 .lvcount{font:400 12px/1.4 "Source Sans 3","Segoe UI",Arial,sans-serif;color:var(--ink4);text-align:end}
 .nowg{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
-th[data-k]{cursor:pointer;user-select:none;white-space:nowrap}
+th[data-k]{user-select:none;white-space:nowrap}
 th[data-k]:hover{color:var(--maroon-ink)}
-th[data-k]:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:-2px}
+th[data-k] .sortb{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;display:block;width:100%;text-align:inherit}
+th[data-k] .sortb:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
 th[data-k] .ar{display:inline-block;margin-inline-start:5px;font-size:9px;opacity:0;transition:opacity .12s}
 th[data-k]:hover .ar{opacity:.45}
 /* the sorted column is the one carrying the ink, not a colour */

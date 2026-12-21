@@ -1,4 +1,4 @@
-import {LIVE} from '../year.js?v=c72309585a';
+import {LIVE} from '../year.js?v=4c9695d523';
 
 /* The club logic that needs no page: the DCP's rules, and reading a club's
    record out of the two documents. `D` is a district's data.json (its finished

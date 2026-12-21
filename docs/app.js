@@ -1,19 +1,19 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=c72309585a';
-import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=c72309585a';
-import {wireContact} from './js/contact.js?v=c72309585a';
-import {$, assetUrl, getJSON} from './js/dom.js?v=c72309585a';
-import {esc, shortYr, spanYr} from './js/format.js?v=c72309585a';
-import {T} from './js/i18n.js?v=c72309585a';
-import {S} from './js/state.js?v=c72309585a';
-import {openAskedClub} from './js/detail.js?v=c72309585a';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=c72309585a';
-import {wireHistory} from './js/explorer.js?v=c72309585a';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=c72309585a';
-import {drawLive} from './js/live.js?v=c72309585a';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=c72309585a';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=c72309585a';
-import {LIVE, onYear, setYear} from './js/year.js?v=c72309585a';
-import {TARGETS} from './js/model/clubs.js?v=c72309585a';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=4c9695d523';
+import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=4c9695d523';
+import {wireContact} from './js/contact.js?v=4c9695d523';
+import {$, assetUrl, getJSON} from './js/dom.js?v=4c9695d523';
+import {esc, shortYr, spanYr} from './js/format.js?v=4c9695d523';
+import {T} from './js/i18n.js?v=4c9695d523';
+import {S} from './js/state.js?v=4c9695d523';
+import {openAskedClub} from './js/detail.js?v=4c9695d523';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=4c9695d523';
+import {wireHistory} from './js/explorer.js?v=4c9695d523';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=4c9695d523';
+import {drawLive} from './js/live.js?v=4c9695d523';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=4c9695d523';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=4c9695d523';
+import {LIVE, onYear, setYear} from './js/year.js?v=4c9695d523';
+import {TARGETS} from './js/model/clubs.js?v=4c9695d523';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -113,7 +113,7 @@ function landHistory(d){
 function loadLive(req){
  return req.then(landLive).catch(e=>{
   console.error('in-year view failed',e);
-  $('inyear').innerHTML=`<p style="color:var(--muted);padding:20px 0">${
+  $('inyear').innerHTML=`<p role="alert" style="color:var(--muted);padding:20px 0">${
     esc(T('The in-year view could not load (live.json: {error}). The other sections are unaffected.',
           {error:e.message}))}</p>`;
  });
@@ -122,7 +122,7 @@ function loadLive(req){
 function loadHistory(req){
  return req.then(landHistory).catch(e=>{
   document.querySelector('main').insertAdjacentHTML('afterbegin',
-   `<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">${
+   `<div class="wrap"><p role="alert" style="color:var(--red-ink);padding:20px 0">${
      esc(T('Could not load data.json. {error}',{error:e.message}))}</p></div>`);
  });
 }
@@ -163,7 +163,7 @@ async function boot(){
     index=await getJSON(assetUrl('districts.json'));
   }catch(e){
     document.querySelector('main').insertAdjacentHTML('afterbegin',
-     `<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">${
+     `<div class="wrap"><p role="alert" style="color:var(--red-ink);padding:20px 0">${
        esc(T('Could not load the district list. {error}',{error:e.message}))}</p></div>`);
     return;
   }

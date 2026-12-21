@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=c72309585a';
-import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=c72309585a';
-import {T} from './i18n.js?v=c72309585a';
-import {S} from './state.js?v=c72309585a';
-import {openDetail, openLiveDetail} from './detail.js?v=c72309585a';
-import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=c72309585a';
-import {LIVE, setYear} from './year.js?v=c72309585a';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=c72309585a';
+import {$, sayCount} from './dom.js?v=4c9695d523';
+import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=4c9695d523';
+import {T} from './i18n.js?v=4c9695d523';
+import {S} from './state.js?v=4c9695d523';
+import {openDetail, openLiveDetail} from './detail.js?v=4c9695d523';
+import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=4c9695d523';
+import {LIVE, setYear} from './year.js?v=4c9695d523';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=4c9695d523';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -123,8 +123,9 @@ export function drawYearTable(){
      can show, whichever one the table is on */
   const Y=tableYears(S.d,S.l), byN=new Map(districtClubs(S.d,S.l).map(c=>[c.n,c]));
   sayCount(list.length);
-  const head=(key,lbl,cls)=>`<th${key?` data-k="${key}" tabindex="0"`:''}${
-    cls?` class="${cls}"`:''}>${esc(lbl)}${key?'<span class="ar">\u25b2</span>':''}</th>`;
+  // a sortable heading holds a button, so it is announced and pressed as one
+  const head=(key,lbl,cls)=>`<th${key?` data-k="${key}"`:''}${cls?` class="${cls}"`:''}>${
+    key?`<button type="button" class="sortb">${esc(lbl)}<span class="ar">\u25b2</span></button>`:esc(lbl)}</th>`;
   $('lvth').innerHTML='<tr>'+head('name',T('Club'))+head('div',T('Div'))+head('area',T('Area'))+head('met',T('Score'))
     +head('',T('Ten goals'))+head('mem',T('Members'))
     +(live?'':head('last',T('Recognition'),'lvrec'))+head('',T('Trace'),'lvtr')+'</tr>';
@@ -170,8 +171,7 @@ export function drawYearTable(){
     else th.removeAttribute('aria-sort');
     const ar=th.querySelector('.ar');
     if(ar) ar.textContent = (on && S.lvSort.dir===-1) ? '\u25bc' : '\u25b2';
-    th.onclick=()=>setLiveSort(th.dataset.k);
-    th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLiveSort(th.dataset.k);}};
+    th.querySelector('.sortb').onclick=()=>setLiveSort(th.dataset.k);
   });
   const rowOf=Object.fromEntries(list.map(c=>[c.n,c]));
   $('lvtb').querySelectorAll('.lvrow').forEach(tr=>{
@@ -203,10 +203,13 @@ export function drawYearTable(){
 
 /* The table's toolbar is static markup and outlives every redraw, so it is
    wired once here rather than from whichever document happened to land. */
-['lq','lfdiv','lfcsp'].forEach(id=>{
-  const el=$(id); if(!el) return;
-  el.oninput=drawYearTable; el.onchange=drawYearTable;
-});
+{
+  // the search redraws once typing pauses: a full table is a noticeable
+  // redraw on a phone, and each one tells a screen reader a new count
+  const q=$('lq'); let t=null;
+  if(q) q.oninput=()=>{clearTimeout(t);t=setTimeout(drawYearTable,180);};
+}
+['lfdiv','lfcsp'].forEach(id=>{const el=$(id); if(el) el.onchange=drawYearTable;});
 // the year is not a filter on the table, it is the board's year
 {
   const yp=$('lfyear');
@@ -219,4 +222,6 @@ export function setLiveSort(k){
   // a new column starts ascending; the active one reverses
   S.lvSort = (S.lvSort.k===k) ? {k,dir:-S.lvSort.dir} : {k,dir:1};
   drawYearTable();
+  // the redraw replaced the heading row, so focus goes back to the same button
+  $('lvth').querySelector(`th[data-k="${k}"] .sortb`).focus();
 }

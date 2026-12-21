@@ -400,8 +400,7 @@ publish reads *Not tracked*, or *Not published yet* for the open year.
 May 31). The Distinguished Status tab shows the chance of finishing
 Distinguished or better as a band with its range: *Very unlikely (under 10%)*,
 *Unlikely (10–30%)*, *Toss-up (30–70%)*, *Likely (70–90%)*, *Very likely (over
-90%)*, a boundary going to the higher band, with *Chance of Distinguished or
-better* in small type under it. Never a bare percentage and never a predicted
+90%)*, a boundary going to the higher band. Never a bare percentage and never a predicted
 level: the backtest gets the yes/no right but not the exact level. A pip tints
 the band (`--red` for the two low bands, `--amber` for toss-up, `--green` for
 the two high ones, with the `--fill-edge` ring) but the words carry it, in

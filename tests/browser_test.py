@@ -576,13 +576,21 @@ def test_language(browser, base):
 
 
 def test_district_goals(browser, base):
+    # the running month and its figure move with every refresh, so read them
+    # from the data the page is served rather than pinning one week's numbers
+    with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
+        now = json.load(f)["distgoals"]
+    asof = time.strptime(now["asof_iso"], "%Y-%m-%d")
+    paid = now["paid"]["now"]
+    move = paid - 158
+    change = "0" if move == 0 else f"{'+' if move > 0 else chr(0x2212)}{abs(move)}"
     page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast="off")
     card = page.locator("#distGoals")
     card.wait_for(state="visible")
     check("three district goals are drawn", card.locator(".dgrow").count(), 3)
     check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
-    check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
+    check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), str(paid))
     check("the goal ticks spread over the last 45% of the bar",
           card.locator(".dgrow").first.locator(".dgmark").evaluate_all("ms=>ms.map(m=>m.style.insetInlineStart)"),
           ["55%", "70%", "81.25%", "100%"])
@@ -598,14 +606,14 @@ def test_district_goals(browser, base):
           [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
     check("each month is headed by its last day, the running month by its refresh",
           table.locator("thead th[data-m]").all_inner_texts(),
-          ["JUL 31", "AUG 31", "SEP 30", "OCT 31", "NOV 30", "DEC 9",
+          ["JUL 31", "AUG 31", "SEP 30", "OCT 31", "NOV 30", f"DEC {asof.tm_mday}",
            "JAN 31", "FEB 28", "MAR 31", "APR 30", "MAY 31", "JUN 30"])
     check("paid clubs shows each month's total, months to come blank",
           table.locator("tr.dgtotal td").all_inner_texts(),
-          ["168", "169", "174", "154", "158", "158", "", "", "", "", "", ""])
+          ["168", "169", "174", "154", "158", str(paid), "", "", "", "", "", ""])
     check("and each month's change, July against the base",
           table.locator("tr.dgchange td").all_inner_texts(),
-          ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
+          ["\u22125", "+1", "+5", "\u221220", "+4", change, "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
           card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
     check("the open year's level waits for a prediction",

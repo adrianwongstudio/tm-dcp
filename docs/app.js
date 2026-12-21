@@ -1,16 +1,16 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=8de492334e';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=8de492334e';
-import {drawYearTable} from './js/clubtable.js?v=8de492334e';
-import {wireContact} from './js/contact.js?v=8de492334e';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=8de492334e';
-import {openAskedClub} from './js/detail.js?v=8de492334e';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=8de492334e';
-import {wireHistory} from './js/explorer.js?v=8de492334e';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=8de492334e';
-import {drawLive} from './js/live.js?v=8de492334e';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=8de492334e';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=8de492334e';
-import {LIVE, onYear, setYear} from './js/year.js?v=8de492334e';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=58efcf6eea';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=58efcf6eea';
+import {drawYearTable} from './js/clubtable.js?v=58efcf6eea';
+import {wireContact} from './js/contact.js?v=58efcf6eea';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=58efcf6eea';
+import {openAskedClub} from './js/detail.js?v=58efcf6eea';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=58efcf6eea';
+import {wireHistory} from './js/explorer.js?v=58efcf6eea';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=58efcf6eea';
+import {drawLive} from './js/live.js?v=58efcf6eea';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=58efcf6eea';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=58efcf6eea';
+import {LIVE, onYear, setYear} from './js/year.js?v=58efcf6eea';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -52,8 +52,12 @@ function loadLive(req){
 });
 }
 
+/* data.json is at most about 270 KB, so a request still open after this long
+   has stalled; giving up lets the page say so instead of staying blank. */
+const HISTORY_TIMEOUT=30000;
+
 function loadHistory(req){
- return req.then(r=>r.json()).then(d=>{
+ return req.then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(d=>{
   S.d=d;S.year=(S.l&&S.l.py)?LIVE:d.years[d.years.length-1];
   applySiteConfig(d);
   wireContact();
@@ -191,7 +195,7 @@ async function boot(){
       .catch(e=>{console.error(`${name} failed to load`,e);return fallback;})
     :Promise.resolve(fallback);
   const live=meta.gone?null:fetch(`d/${did}/live.json${v(meta.v)}`);
-  const hist=fetch(`d/${did}/data.json${v(meta.vd)}`);
+  const hist=fetch(`d/${did}/data.json${v(meta.vd)}`,{signal:AbortSignal.timeout(HISTORY_TIMEOUT)});
   const geo=meta.vg?fetch(`d/${did}/geo.json?v=${meta.vg}`):null;
   // the side files are read while drawing, so they land before either document draws
   [S.coaches,S.standing,S.distyears,S.forecast]=await Promise.all([

@@ -388,13 +388,33 @@ goals are too close to read. Year tabs at the top step back through the five
 finished years, each as at June 30 with that year's month table
 (`distyears.json`). Five requirement tabs sit above the bars, led by a
 **Distinguished Status** tab: the highest level all three goals had met on June 30
-(None if short of Distinguished or a requirement was missed), and *TBD* for the
-open year. The bar is `--ink`; the ticks are `--control-edge`,
+(None if short of Distinguished or a requirement was missed). For the open year
+it carries the forecast (below), or *TBD* until there is one. The bar is `--ink`; the ticks are `--control-edge`,
 `--amber`, `--maroon-ink` and `--green`, and the key under each bar names the
 level and its target, so colour never carries it alone. Figures and goals are
 Toastmasters' district page as published, with its own snapshot date. The
 requirement marks come from the dashboard's home page; one a year did not
 publish reads *Not tracked*, or *Not published yet* for the open year.
+
+**The forecast** (`forecast.json`, open year only, from the Dec 31 report to
+May 31). The Distinguished Status tab shows the chance of finishing
+Distinguished or better as a band with its range: *Very unlikely (under 10%)*,
+*Unlikely (10–30%)*, *Toss-up (30–70%)*, *Likely (70–90%)*, *Very likely (over
+90%)*, a boundary going to the higher band, with *Chance of Distinguished or
+better* in small type under it. Never a bare percentage and never a predicted
+level: the backtest gets the yes/no right but not the exact level. A pip tints
+the band (`--red` for the two low bands, `--amber` for toss-up, `--green` for
+the two high ones, with the `--fill-edge` ring) but the words carry it, in
+`--ink`. One line under the requirement row names the weakest link, *Weakest
+link: paid clubs, 158 projected by June 30 against 175 for Distinguished.*, or
+*All three goals are on track for Distinguished.* when every rounded projection
+meets its goal. *How this is worked out* is a closed `howto` disclosure: a table
+of each goal's projection, Distinguished goal and chance (band words), the
+backtest's accuracy at that month end, and *A forecast from this site, not an
+official Toastmasters status.* The table drops its uppercase headers under
+600px so it fits a phone. A district without two finished years reads *Not
+enough history for a forecast*; before the first forecast month, or when the
+latest month-end report is missing, the tab keeps *TBD*.
 
 ### The current-year table
 

@@ -1,15 +1,15 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=77fefe50b5';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=77fefe50b5';
-import {drawYearTable, setYear} from './js/clubtable.js?v=77fefe50b5';
-import {wireContact} from './js/contact.js?v=77fefe50b5';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=77fefe50b5';
-import {openAskedClub} from './js/detail.js?v=77fefe50b5';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=77fefe50b5';
-import {wireHistory} from './js/explorer.js?v=77fefe50b5';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=77fefe50b5';
-import {drawLive} from './js/live.js?v=77fefe50b5';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=77fefe50b5';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=77fefe50b5';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=2c937ebe85';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=2c937ebe85';
+import {drawYearTable, setYear} from './js/clubtable.js?v=2c937ebe85';
+import {wireContact} from './js/contact.js?v=2c937ebe85';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=2c937ebe85';
+import {openAskedClub} from './js/detail.js?v=2c937ebe85';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=2c937ebe85';
+import {wireHistory} from './js/explorer.js?v=2c937ebe85';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=2c937ebe85';
+import {drawLive} from './js/live.js?v=2c937ebe85';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=2c937ebe85';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=2c937ebe85';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands
@@ -185,6 +185,9 @@ async function boot(){
     .catch(e=>{console.error('standing failed to load',e);return null;});
   if(meta.vy&&!meta.gone) S.distyears=await fetch(`d/${did}/distyears.json?v=${meta.vy}`).then(r=>r.json())
     .catch(e=>{console.error('district years failed to load',e);return null;});
+  S.forecast=null;
+  if(meta.vf&&!meta.gone) S.forecast=await fetch(`d/${did}/forecast.json?v=${meta.vf}`).then(r=>r.json())
+    .catch(e=>{console.error('forecast failed to load',e);return null;});
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
   if(meta.gone) showGone(meta); else loadLive(`d/${did}/live.json${v(meta.v)}`);

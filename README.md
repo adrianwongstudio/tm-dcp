@@ -22,6 +22,7 @@ there, and the site remembers the last district you chose.
       d/<id>/live.json                 the open year, plus oct1: clubs under 8 members
                                        on October 1st (built by scripts/oct1.py)
       d/<id>/distyears.json            district goals at June 30, finished years
+      d/<id>/forecast.json             chance of finishing Distinguished, weekly
       d/<id>/inyear.xlsx               the area-director workbook
       d/<id>/geo.json                  where each club meets, monthly
       d/<id>/coaches.json              pending club coaches, weekly
@@ -91,6 +92,8 @@ pages hide the four retrospective sections and say why.
       gen_inyear_xlsx.py  one district's live.json -> inyear.xlsx
       build_all.py        every district, four threads
       build_distyears.py  each district's finished years: goals and requirements
+      forecast_model.py   back-test the forecast -> data/forecast_model.json, once a year
+      forecast.py         apply it to each district's open year -> forecast.json, weekly
       clublocs.py         the only thing that talks to the Find a Club API
       coaches.py          every current district -> coaches.json, weekly
       build_geo.py        every current district -> geo.json, monthly
@@ -134,6 +137,24 @@ reports** (`archive-monthly.yml`) runs it on the 4th of each month.
 `scripts/export_ml_data.py` writes the archive, the weekly snapshots and the
 finished years into one workbook, `data/ml/dcp_club_data.xlsx`.
 
+## Distinguished forecast
+
+The open year's **Distinguished Status** tab carries the chance the district
+finishes Distinguished or better, from the first month-end report on or after
+`FIRST_MONTH` (Dec 31, in `scripts/forecast.py`) to May 31.
+
+- `scripts/forecast_model.py` back-tests the forecast on every finished year
+  with two years before it, and saves the error rows, recalibration and
+  regional inputs to `data/forecast_model.json`. **Rebuild history** runs it
+  once a year, after the year just closed is saved.
+- `scripts/forecast.py` applies that model to each district's latest month-end
+  report and writes `docs/d/<id>/forecast.json`. **Refresh in-year data** runs
+  it weekly.
+
+`test_forecast_model.py` checks the port against the prototype's own backtest
+(`plans/forecast-reference/`, copied to `tests/fixtures/forecast/`). Once a new
+year finishes the data has moved past it and the test skips.
+
 ## Where the clubs are
 
 The club performance CSV carries no address, so the map is built from the
@@ -174,6 +195,8 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
     uv run scripts/build_distyears.py    # district goals, finished years
+    uv run scripts/forecast_model.py     # once per finished year, after build_distyears
+    uv run scripts/forecast.py           # after build_all
     uv run scripts/crosslink.py          # after a full build, before stamping
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
@@ -190,6 +213,8 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_coaches.py
     uv run scripts/test_standing.py
     uv run scripts/test_distyears.py
+    uv run scripts/test_forecast_model.py
+    uv run scripts/test_forecast.py
 
     uv run playwright install chromium   # once per machine
     uv run tests/browser_test.py         # the site in a real browser

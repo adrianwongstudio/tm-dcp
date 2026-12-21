@@ -1,15 +1,15 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=930f09faaf';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=930f09faaf';
-import {drawYearTable, setYear} from './js/clubtable.js?v=930f09faaf';
-import {wireContact} from './js/contact.js?v=930f09faaf';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=930f09faaf';
-import {openAskedClub} from './js/detail.js?v=930f09faaf';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=930f09faaf';
-import {wireHistory} from './js/explorer.js?v=930f09faaf';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=930f09faaf';
-import {drawLive} from './js/live.js?v=930f09faaf';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=930f09faaf';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=930f09faaf';
+import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=cc2cb3a90a';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=cc2cb3a90a';
+import {drawYearTable, setYear} from './js/clubtable.js?v=cc2cb3a90a';
+import {wireContact} from './js/contact.js?v=cc2cb3a90a';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=cc2cb3a90a';
+import {openAskedClub} from './js/detail.js?v=cc2cb3a90a';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=cc2cb3a90a';
+import {wireHistory} from './js/explorer.js?v=cc2cb3a90a';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=cc2cb3a90a';
+import {drawLive} from './js/live.js?v=cc2cb3a90a';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=cc2cb3a90a';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=cc2cb3a90a';
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands

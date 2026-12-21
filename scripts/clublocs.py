@@ -44,7 +44,7 @@ def fetch(district, timeout=60, attempts=3):
                 **C.UA, "Accept": "application/json"})
             raw = urllib.request.urlopen(req, timeout=timeout).read()
             return json.loads(raw.decode("utf-8", "replace")), url
-        except Exception:
+        except (*C.NET_ERRORS, ValueError):
             if attempt == attempts - 1:
                 return None, url
             time.sleep(2.0 * (attempt + 1))

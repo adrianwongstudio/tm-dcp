@@ -46,7 +46,7 @@ def existing(district):
         return {}
     try:
         doc = json.load(open(path, encoding="utf-8"))
-    except Exception:
+    except ValueError:
         return {}
     return {c["n"]: c for c in doc.get("clubs", []) if isinstance(c, dict) and c.get("n")}
 

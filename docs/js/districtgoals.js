@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=cc2cb3a90a';
-import {LOC} from './lang.js?v=cc2cb3a90a';
+import {$, S, T, esc} from './core.js?v=2e8b573d08';
+import {LOC} from './lang.js?v=2e8b573d08';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -18,7 +18,9 @@ export function drawDistrictGoals(){
   const old=year===S.l.py?null:past[year];
   const last=old&&old.months.find(g=>g.asof_iso===`${year.slice(5)}-06-30`);
   const reqs=old?old.reqs:S.l.distreqs;
-  drawReqs(reqs,!!old,old?levelOf(last,reqs):T('TBD'));
+  const fc=old?null:forecastOf();
+  drawReqs(reqs,!!old,old?levelOf(last,reqs):forecastLevel(fc),fc&&fc.status==='ok'?fc.band:'');
+  drawForecast(fc);
   $('dgAsOf').hidden=!old;
   if(old){
     const june=new Date(+year.slice(5),5,30);
@@ -29,6 +31,53 @@ export function drawDistrictGoals(){
     return;
   }
   $('dgRows').innerHTML=goalRows(figs[0],monthsOf(year,figs),true);
+}
+
+/* The open year's forecast, if its file is for this year. */
+function forecastOf(){
+  const fc=S.forecast;
+  return fc&&fc.py===S.l.py?fc:null;
+}
+
+/* The chance of a band, in words and its range, never a bare percentage. */
+const bandWords=()=>({
+  very_unlikely:T('Very unlikely (under 10%)'),unlikely:T('Unlikely (10–30%)'),
+  toss_up:T('Toss-up (30–70%)'),likely:T('Likely (70–90%)'),
+  very_likely:T('Very likely (over 90%)')});
+
+const goalNames=()=>({paid:T('paid clubs'),payments:T('membership payments'),dist:T('Distinguished clubs')});
+
+/* What the Distinguished Status tab says for the open year. */
+function forecastLevel(fc){
+  if(!fc) return T('TBD');
+  if(fc.status==='no_history') return T('Not enough history for a forecast');
+  return fc.status==='ok'?bandWords()[fc.band]:T('TBD');
+}
+
+/* Under the requirement row: the goal holding the forecast back, and how the
+   forecast was worked out. Only for a forecast that has a chance to show. */
+function drawForecast(fc){
+  const ok=!!fc&&fc.status==='ok';
+  $('dgFc').hidden=$('dgHow').hidden=!ok;
+  if(!ok) return;
+  const num=n=>Math.round(n).toLocaleString(LOC()), g=fc.goals, names=goalNames(), words=bandWords();
+  const keys=['paid','payments','dist'];
+  const short=keys.every(k=>g[k].proj>=g[k].goal);
+  const w=g[fc.weakest];
+  $('dgFc').textContent=short
+    ?T('All three goals are on track for Distinguished.')
+    :T('Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.',
+      {goal:names[fc.weakest],proj:num(w.proj),need:num(w.goal)});
+  const month=new Date(fc.asof_iso+'T00:00:00').toLocaleDateString(LOC(),{month:'long'});
+  const yr=y=>y.slice(0,4)+'-'+y.slice(7);
+  $('dgHowBody').innerHTML=`<table class="dgfctable"><thead><tr><th>${esc(T('Goal'))}</th>
+    <th>${esc(T('Projected June 30'))}</th><th>${esc(T('Distinguished goal'))}</th>
+    <th>${esc(T('Chance of meeting it'))}</th></tr></thead><tbody>${keys.map(k=>
+    `<tr><th scope="row">${esc(names[k])}</th><td>${num(g[k].proj)}</td><td>${num(g[k].goal)}</td><td>${
+      esc(words[g[k].band])}</td></tr>`).join('')}</tbody></table>
+    <p>${esc(T('Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.',
+      {month,n:fc.accuracy_pct,from:yr(fc.accuracy_years[0]),to:yr(fc.accuracy_years[1])}))}</p>
+    <p>${esc(T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before."))}</p>`;
 }
 
 /* July to June, each with the figure saved for it, if any. */
@@ -131,11 +180,11 @@ function goalRows(g,months,open){
 /* The district's level, then the recognition requirements the dashboard marks
    Y or N, in one row. A year did not publish every one of them; those say so
    rather than read as missed. */
-function drawReqs(r={},finished,level){
+function drawReqs(r={},finished,level,band=''){
   const state=k=>k in r?(r[k]?T('Complete'):finished?T('Not completed'):T('Not yet'))
     :finished?T('Not tracked'):T('Not published yet');
-  $('dgReqs').innerHTML=`<span class="dgreq dglevel"><b>${esc(T('Distinguished Status'))}</b><span>${
-    esc(level)}</span></span>`+[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
+  $('dgReqs').innerHTML=`<span class="dgreq dglevel"${band?` data-band="${band}"`:''}><b>${esc(T('Distinguished Status'))}</b><span>${
+    esc(level)}</span>${band?`<small>${esc(T('Chance of Distinguished or better'))}</small>`:''}</span>`+[['dsp',T('District Success Plan (DSP)')],['training',T('District Officer Training')],
     ['mkt',T('Marketing Plan')],['comm',T('Communication Plan')],['ra',T('Region Advisor Meetings')]]
     .map(([k,label])=>`<span class="dgreq${r[k]?' met':''}" data-r="${k}"><b>${esc(label)}</b><span>${
       esc(state(k))}</span></span>`).join('');

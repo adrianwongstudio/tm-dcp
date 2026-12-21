@@ -66,8 +66,10 @@ def build(D, model, d, live):
     goals = {k: {"proj": round(g["proj"], 1), "goal": g["goal"], "p_met": round(g["p_met"], 3),
                  "band": band(g["p_met"])} for k, g in f["goals"].items()}
     acc = model["cutoffs"][str(month)]["accuracy"]["yes_no_accuracy"]
+    years = model["test_years"]
     return {**doc, "status": "ok", "p": [round(x, 3) for x in f["p"]], "band": band(f["p"][0]),
-            "goals": goals, "weakest": f["weakest"], "accuracy_pct": round(acc * 100)}
+            "goals": goals, "weakest": f["weakest"], "accuracy_pct": round(acc * 100),
+            "accuracy_years": [years[0], years[-1]]}
 
 
 def main():

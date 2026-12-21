@@ -1,14 +1,14 @@
-import {drawDistrictGoals} from './districtgoals.js?v=9885cd2735';
-import {drawYearTable} from './clubtable.js?v=9885cd2735';
-import {$} from './dom.js?v=9885cd2735';
-import {band, esc, ink, shortYr} from './format.js?v=9885cd2735';
+import {drawDistrictGoals} from './districtgoals.js?v=56ef1a115d';
+import {drawYearTable} from './clubtable.js?v=56ef1a115d';
+import {$} from './dom.js?v=56ef1a115d';
+import {band, esc, ink, shortYr} from './format.js?v=56ef1a115d';
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=9885cd2735';
-import {LOC} from './lang.js?v=9885cd2735';
-import {drawStanding} from './standing.js?v=9885cd2735';
-import {drawSmall} from './smallclubs.js?v=9885cd2735';
-import {dprefix} from './workbooks.js?v=9885cd2735';
-import {cspRank} from './model/clubs.js?v=9885cd2735';
+import {S} from './state.js?v=56ef1a115d';
+import {LOC} from './lang.js?v=56ef1a115d';
+import {drawStanding} from './standing.js?v=56ef1a115d';
+import {drawSmall} from './smallclubs.js?v=56ef1a115d';
+import {dprefix} from './workbooks.js?v=56ef1a115d';
+import {cspRank} from './model/clubs.js?v=56ef1a115d';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];

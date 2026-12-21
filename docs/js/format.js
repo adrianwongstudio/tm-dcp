@@ -1,5 +1,5 @@
 import {T} from './i18n.js?v=4c3c02f080';
-import {S} from './state.js?v=9885cd2735';
+import {S} from './state.js?v=56ef1a115d';
 
 /* Every signal colour is a pair, not a value. The fill stays vivid so the
    traffic-light reading holds; ink() is the same status set as type against the
@@ -11,7 +11,7 @@ const PAIR={'var(--green)':['var(--green-ink)','var(--green-on)'],
 export const ink=v=>(PAIR[v]||[v])[0];
 export const on =v=>(PAIR[v]||[,'var(--ink)'])[1];
 
-export const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* The mark beside the name of a club that has a coach (coaches.json). */
 export const coachMark=n=>S.coaches[n]
   ?`<img class="coach" src="assets/coach.svg" alt="${esc(T('Has a club coach'))}" title="${esc(T('Has a club coach'))}">`:'';

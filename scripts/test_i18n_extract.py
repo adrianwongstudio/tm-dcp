@@ -9,7 +9,7 @@ see — those strings simply stopped being translatable and stayed English.
 These drive the two readers that take JavaScript, because a catalogue that
 silently shrinks is exactly the failure this script exists to catch.
 """
-import os, sys
+import os, re, sys, json, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n_extract as I
 import common as C
@@ -54,8 +54,19 @@ def test_data_arrays_in_modules():
     check("the counting words are found", "three" in found, True)
 
 
+def test_translations_keep_markup():
+    """A translation goes into the page as HTML, so it must carry the same tags
+    as its English key: a lost id breaks the script that fills it."""
+    tags = lambda s: sorted(re.findall(r"<[^>]+>", s))
+    for path in sorted(glob.glob(C.p("docs", "i18n", "[!_]*.json"))):
+        d = json.load(open(path, encoding="utf-8"))
+        bad = [k for k, v in d.items() if not k.startswith("_") and tags(k) != tags(v)]
+        check(f"{os.path.basename(path)} keeps every key's markup", bad, [])
+
+
 def main():
-    for t in (test_js_sources, test_t_calls_in_a_module, test_data_arrays_in_modules):
+    for t in (test_js_sources, test_t_calls_in_a_module, test_data_arrays_in_modules,
+              test_translations_keep_markup):
         print(t.__name__)
         t()
     print("FAILED" if FAILED else "all passed")

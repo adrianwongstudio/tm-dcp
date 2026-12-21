@@ -7,10 +7,10 @@ April dues is left out until the report for the coming April opens.
     uv run scripts/standing.py [--only 21 57]
 """
 import os, re, sys, json, html, argparse
-from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
+import pool
 
 URL = ("https://www.toastmasters.org/api/sitecore/DistrictReports/GetDistrictReport"
        "?tableID={table}&district={district}&year=&sortBy=")
@@ -84,11 +84,19 @@ def main():
     args = ap.parse_args()
     with open(C.p("docs", "districts.json"), encoding="utf-8") as fh:
         todo = args.only or [d for r in json.load(fh)["regions"] for d in r["d"]]
-    with ThreadPoolExecutor(4) as pool:
-        failed = [d for d, ok in zip(todo, pool.map(build, todo)) if not ok]
+    bad, crashed = set(), []
+    for d, ok, err in pool.run(todo, build):
+        if err:
+            crashed.append(d)
+            print(f"  {d:>3}  crashed\n{err}", flush=True)
+        if not ok:
+            bad.add(d)
+    failed = [d for d in todo if d in bad]
     print(f"standing: {len(todo) - len(failed)}/{len(todo)}; failed: {failed}")
     if len(failed) > max(1, len(todo) // 10):
         sys.exit("too many districts failed")
+    if crashed:
+        sys.exit(f"crashed: {crashed}")
 
 
 if __name__ == "__main__":

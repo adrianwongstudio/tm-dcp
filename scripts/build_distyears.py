@@ -10,8 +10,29 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import dashboards
 from build_district import month_ends
+import build_monthly
 
 THREADS = 4
+
+
+def club_list_dist(district, py):
+    """Clubs with a distinguished status in the year's June club list, or None."""
+    rows = build_monthly.load(py, district).get(f"{py[-4:]}-06")
+    return None if rows is None else sum(1 for r in rows if r[5])
+
+
+def use_club_list(district, py, months):
+    """Where June 30's district total disagrees with that June's club list, the
+    club list wins (the archived 2021-22 page undercounts). True if swapped."""
+    june = months[-1] if months else None
+    if not june or not june["asof_iso"].endswith("-06-30"):
+        return False
+    count = club_list_dist(district, py)
+    if count is None or count == june["dist"]["now"]:
+        return False
+    june["dist"]["now"] = count
+    june["dist_source"] = "club list"
+    return True
 
 
 def build(district, years, old):
@@ -24,8 +45,10 @@ def build(district, years, old):
         have = {g["asof_iso"]: g for g in was.get("months", [])}
         months = [have.get(day.isoformat()) or dashboards.district_goals_on(district, day, py)
                   for day in month_ends(py, today)]
+        months = [g for g in months if g]
+        use_club_list(district, py, months)
         out[py] = {
-            "months": [g for g in months if g],
+            "months": months,
             "reqs": dashboards.year_requirements(py).get(district) or was.get("reqs", {}),
         }
     return out

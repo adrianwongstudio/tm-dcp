@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=675973e400';
-import {LOC} from './lang.js?v=675973e400';
+import {$, S, T, esc} from './core.js?v=2c937ebe85';
+import {LOC} from './lang.js?v=2c937ebe85';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -27,6 +27,7 @@ export function drawDistrictGoals(){
     $('dgAsOf').textContent=last
       ?T('As at {date}',{date:june.toLocaleDateString(LOC(),{month:'long',day:'numeric',year:'numeric'})})
       :T('No June 30 report for this year.');
+    if(last&&last.dist_source) $('dgAsOf').textContent+=' '+T('Distinguished clubs counted from the club list.');
     $('dgRows').innerHTML=last?goalRows(last,monthsOf(year,old.months),false):'';
     return;
   }

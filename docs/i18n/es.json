@@ -402,5 +402,6 @@
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "Los pronósticos hechos a finales de {month} acertaron el {n} % de las veces en {from} a {to}.",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "Un pronóstico de este sitio, no un estatus oficial de Toastmasters. Se basa en los informes de fin de mes del distrito y en los dos años anteriores.",
  "Chance of Distinguished or better": "Probabilidad de Distinguido o superior",
- "How this is worked out": "Cómo se calcula"
+ "How this is worked out": "Cómo se calcula",
+ "Distinguished clubs counted from the club list.": "Los clubes distinguidos se cuentan a partir de la lista de clubes."
 }

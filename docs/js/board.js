@@ -1,8 +1,9 @@
-import {drawYearTable, setYear} from './clubtable.js?v=351989f99f';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=351989f99f';
-import {openDetail, openLiveDetail} from './detail.js?v=351989f99f';
-import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=351989f99f';
-import {scopeDownload} from './workbooks.js?v=351989f99f';
+import {drawYearTable} from './clubtable.js?v=8de492334e';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig} from './core.js?v=8de492334e';
+import {openDetail, openLiveDetail} from './detail.js?v=8de492334e';
+import {daysTo, goneFromRoster, memCell2, memWord, tallyClubs} from './live.js?v=8de492334e';
+import {scopeDownload} from './workbooks.js?v=8de492334e';
+import {LIVE, setYear} from './year.js?v=8de492334e';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -18,11 +19,6 @@ function visWords(vis){
 }
 
 /* ---------- board ---------- */
-/* The year still running is a year on this board too. An area director reads
-   the same grid for where their clubs are now, not only for where they ended
-   up, and the open year is the one they can still change. */
-export const LIVE = '__live';
-
 /* Divisions the reader has opened. Every division starts closed, and the
    choice survives a change of year. */
 const OPEN=new Set();

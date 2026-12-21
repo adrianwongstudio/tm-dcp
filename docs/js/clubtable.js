@@ -1,9 +1,9 @@
-import {LIVE, drawBoard, drawScrub} from './board.js?v=351989f99f';
-import {TARGETS, drawGoalGap} from './charts.js?v=351989f99f';
-import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=351989f99f';
-import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=351989f99f';
-import {clubScore, districtClubs, tableYears} from './explorer.js?v=351989f99f';
-import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=351989f99f';
+import {TARGETS} from './charts.js?v=8de492334e';
+import {$, S, T, badge, coachMark, esc, on, sayCount, shortYr, sig, spark} from './core.js?v=8de492334e';
+import {GOALROWS, openDetail, openLiveDetail} from './detail.js?v=8de492334e';
+import {clubScore, districtClubs, tableYears} from './explorer.js?v=8de492334e';
+import {asofText, cspRank, daysTo, fmtDate, goneFromRoster, memCell, setLiveSort} from './live.js?v=8de492334e';
+import {LIVE, setYear} from './year.js?v=8de492334e';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -78,13 +78,6 @@ export function fillYearSelect(sel){
     sel.innerHTML=opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
   }
   if(sel.value!==S.year) sel.value=S.year;
-}
-
-/* Every year-scoped section redraws together, from whichever control moved. */
-export function setYear(y){
-  S.yearPicked=true; S.year=y;
-  drawScrub(); drawBoard();
-  if(S.d&&S.d.years.length){drawGoalGap();}
 }
 
 function syncYearFilters(rows,live){
@@ -222,4 +215,18 @@ export function drawYearTable(){
         {shown:list.length,total:rows.length,date:asofText()})
     : T('{shown} of {total} clubs \u00b7 {year} as the archive closed it',
         {shown:list.length,total:rows.length,year:S.year});
+}
+
+/* The table's toolbar is static markup and outlives every redraw, so it is
+   wired once here rather than from whichever document happened to land. */
+['lq','lfdiv','lfcsp'].forEach(id=>{
+  const el=$(id); if(!el) return;
+  el.oninput=drawYearTable; el.onchange=drawYearTable;
+});
+// the year is not a filter on the table, it is the board's year
+{
+  const yp=$('lfyear');
+  if(yp) yp.onchange=()=>setYear(yp.value);
+  const sy=$('sgYear');
+  if(sy) sy.onchange=()=>setYear(sy.value);
 }

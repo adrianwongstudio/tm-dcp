@@ -1,15 +1,21 @@
-import {LIVE, drawBoard, drawMv, drawScrub} from './js/board.js?v=351989f99f';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=351989f99f';
-import {drawYearTable, setYear} from './js/clubtable.js?v=351989f99f';
-import {wireContact} from './js/contact.js?v=351989f99f';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=351989f99f';
-import {openAskedClub} from './js/detail.js?v=351989f99f';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=351989f99f';
-import {wireHistory} from './js/explorer.js?v=351989f99f';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=351989f99f';
-import {drawLive} from './js/live.js?v=351989f99f';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=351989f99f';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=351989f99f';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=8de492334e';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=8de492334e';
+import {drawYearTable} from './js/clubtable.js?v=8de492334e';
+import {wireContact} from './js/contact.js?v=8de492334e';
+import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=8de492334e';
+import {openAskedClub} from './js/detail.js?v=8de492334e';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=8de492334e';
+import {wireHistory} from './js/explorer.js?v=8de492334e';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=8de492334e';
+import {drawLive} from './js/live.js?v=8de492334e';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=8de492334e';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=8de492334e';
+import {LIVE, onYear, setYear} from './js/year.js?v=8de492334e';
+
+onYear(()=>{
+  drawScrub(); drawBoard();
+  if(S.d&&S.d.years.length) drawGoalGap();
+});
 
 /* ---------- boot ---------- */
 /* The two documents are fetched together and race on purpose: whichever lands

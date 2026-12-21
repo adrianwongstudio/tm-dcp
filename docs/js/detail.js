@@ -1,11 +1,10 @@
-import {TARGETS} from './charts.js?v=351989f99f';
-import {drawYearTable, setYear} from './clubtable.js?v=351989f99f';
-import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=351989f99f';
-import {clubScore, clubYears, districtName} from './explorer.js?v=351989f99f';
-import {dName} from './district.js?v=351989f99f';
-import {LOC, boardUrl} from './lang.js?v=351989f99f';
-import {asofText, cspMark} from './live.js?v=351989f99f';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=351989f99f';
+import {TARGETS} from './charts.js?v=8de492334e';
+import {$, S, T, badge, coachMark, esc, ink, shortYr, sig, spark} from './core.js?v=8de492334e';
+import {clubScore, clubYears, districtName} from './explorer.js?v=8de492334e';
+import {dName} from './district.js?v=8de492334e';
+import {LOC, boardUrl} from './lang.js?v=8de492334e';
+import {asofText, cspMark} from './live.js?v=8de492334e';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=8de492334e';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -286,19 +285,6 @@ function renderDetail(D,L,c,want,away){
       .finally(()=>{btn.disabled=false;});
   };
   openDrawer();
-}
-/* The table's toolbar is static markup and outlives every redraw, so it is
-   wired once here rather than from whichever document happened to land. */
-['lq','lfdiv','lfcsp'].forEach(id=>{
-  const el=$(id); if(!el) return;
-  el.oninput=drawYearTable; el.onchange=drawYearTable;
-});
-// the year is not a filter on the table, it is the board's year
-{
-  const yp=$('lfyear');
-  if(yp) yp.onchange=()=>setYear(yp.value);
-  const sy=$('sgYear');
-  if(sy) sy.onchange=()=>setYear(sy.value);
 }
 
 $('dclose').onclick=()=>{

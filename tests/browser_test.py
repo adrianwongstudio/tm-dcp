@@ -770,6 +770,58 @@ def test_history_fails_loudly(browser, base):
           text is not None and "timed out" in text, True)
 
 
+def stalled(browser, base, pattern, path="/?d=21"):
+    """A page whose request matching `pattern` never answers, 31 seconds on."""
+    page = browser.new_page()
+    for pat in ("**/cloudflareinsights.com/**", "**/static.cloudflareinsights.com/**",
+                "**/basemaps.cartocdn.com/**"):
+        page.route(pat, lambda r: r.abort())
+    seen, page.failed = [], []
+    page.route(pattern, lambda r: seen.append(r))
+    page.on("requestfailed", lambda r: page.failed.append(r.url))
+    page.clock.install()
+    page.goto(base + path)
+    while not seen:
+        page.wait_for_timeout(50)
+    page.clock.fast_forward(31_000)
+    return page
+
+
+def appears(page, selector):
+    """Whether `selector` is in the page within ten seconds."""
+    try:
+        page.wait_for_selector(selector, state="attached", timeout=10_000)
+        return True
+    except Exception:
+        return False
+
+
+def test_startup_stalls_give_up(browser, base):
+    page = stalled(browser, base, "**/i18n/de.json*", "/?d=21&lang=de")
+    check("a stalled catalogue falls back to English and draws",
+          appears(page, ".clubrow"), True)
+    page.close()
+    page = stalled(browser, base, "**/districts.json*")
+    check("a stalled district list says it could not load",
+          appears(page, "main p:has-text('Could not load the district list')"), True)
+    page.close()
+    page = stalled(browser, base, "**/d/21/coaches.json*")
+    check("a stalled side file still lets the board draw",
+          appears(page, ".clubrow"), True)
+    page.close()
+    page = stalled(browser, base, "**/d/21/live.json*")
+    check("a stalled live.json says the in-year view could not load",
+          appears(page, "#inyear p:has-text('in-year view could not load')"), True)
+    page.close()
+    # the map starts hidden, so the only sign is the request being given up
+    page = stalled(browser, base, "**/d/21/geo.json*")
+    page.wait_for_timeout(1000)
+    check("a stalled geo.json is given up",
+          any("geo.json" in u for u in page.failed), True)
+    check("and the map stays down", appears(page, "#map[hidden]"), True)
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -781,7 +833,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly):
+                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

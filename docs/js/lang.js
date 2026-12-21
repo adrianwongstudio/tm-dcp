@@ -1,4 +1,4 @@
-import {$, DICT, assetUrl, esc, setDict} from './core.js?v=58efcf6eea';
+import {$, DICT, assetUrl, esc, getJSON, setDict} from './core.js?v=4c3c02f080';
 
 /* ---------- language ---------- */
 /* The board is read worldwide, and Toastmasters publishes its own material in
@@ -78,7 +78,7 @@ export async function loadLang(){
   document.documentElement.dir=RTL[lang]?'rtl':'ltr';
   if(lang==='en') return;
   try{
-    setDict(await fetch(assetUrl(`i18n/${lang}.json`)).then(r=>r.ok?r.json():Promise.reject(new Error(r.status))));
+    setDict(await getJSON(assetUrl(`i18n/${lang}.json`)));
   }catch(e){ console.error('language catalogue failed, staying in English',e); setDict({}); }
   applyI18n();
 }

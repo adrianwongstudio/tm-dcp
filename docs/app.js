@@ -1,16 +1,16 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=58efcf6eea';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=58efcf6eea';
-import {drawYearTable} from './js/clubtable.js?v=58efcf6eea';
-import {wireContact} from './js/contact.js?v=58efcf6eea';
-import {$, S, T, assetUrl, esc, shortYr} from './js/core.js?v=58efcf6eea';
-import {openAskedClub} from './js/detail.js?v=58efcf6eea';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=58efcf6eea';
-import {wireHistory} from './js/explorer.js?v=58efcf6eea';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=58efcf6eea';
-import {drawLive} from './js/live.js?v=58efcf6eea';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=58efcf6eea';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=58efcf6eea';
-import {LIVE, onYear, setYear} from './js/year.js?v=58efcf6eea';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=4c3c02f080';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=4c3c02f080';
+import {drawYearTable} from './js/clubtable.js?v=4c3c02f080';
+import {wireContact} from './js/contact.js?v=4c3c02f080';
+import {$, S, T, assetUrl, esc, getJSON, shortYr} from './js/core.js?v=4c3c02f080';
+import {openAskedClub} from './js/detail.js?v=4c3c02f080';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=4c3c02f080';
+import {wireHistory} from './js/explorer.js?v=4c3c02f080';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=4c3c02f080';
+import {drawLive} from './js/live.js?v=4c3c02f080';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=4c3c02f080';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=4c3c02f080';
+import {LIVE, onYear, setYear} from './js/year.js?v=4c3c02f080';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -22,7 +22,7 @@ onYear(()=>{
    first draws its own sections. Both are versioned from districts.json, so a
    deploy cannot serve new markup beside stale data. */
 function loadLive(req){
- return req.then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(L=>{
+ return req.then(L=>{
   S.l=L;
   drawLive();
   const rd=$('rDays'); if(rd) rd.textContent=L.days;
@@ -52,12 +52,8 @@ function loadLive(req){
 });
 }
 
-/* data.json is at most about 270 KB, so a request still open after this long
-   has stalled; giving up lets the page say so instead of staying blank. */
-const HISTORY_TIMEOUT=30000;
-
 function loadHistory(req){
- return req.then(r=>r.ok?r.json():Promise.reject(new Error(r.status))).then(d=>{
+ return req.then(d=>{
   S.d=d;S.year=(S.l&&S.l.py)?LIVE:d.years[d.years.length-1];
   applySiteConfig(d);
   wireContact();
@@ -169,7 +165,7 @@ async function boot(){
   }
   let index;
   try{
-    index=await fetch(assetUrl('districts.json')).then(r=>r.json());
+    index=await getJSON(assetUrl('districts.json'));
   }catch(e){
     document.querySelector('main').insertAdjacentHTML('afterbegin',
      `<div class="wrap"><p style="color:var(--red-ink);padding:20px 0">${
@@ -191,12 +187,12 @@ async function boot(){
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
   const side=(name,hash,fallback)=>hash
-    ?fetch(`d/${did}/${name}?v=${hash}`).then(r=>r.json())
+    ?getJSON(`d/${did}/${name}?v=${hash}`)
       .catch(e=>{console.error(`${name} failed to load`,e);return fallback;})
     :Promise.resolve(fallback);
-  const live=meta.gone?null:fetch(`d/${did}/live.json${v(meta.v)}`);
-  const hist=fetch(`d/${did}/data.json${v(meta.vd)}`,{signal:AbortSignal.timeout(HISTORY_TIMEOUT)});
-  const geo=meta.vg?fetch(`d/${did}/geo.json?v=${meta.vg}`):null;
+  const live=meta.gone?null:getJSON(`d/${did}/live.json${v(meta.v)}`);
+  const hist=getJSON(`d/${did}/data.json${v(meta.vd)}`);
+  const geo=meta.vg?getJSON(`d/${did}/geo.json?v=${meta.vg}`):null;
   // the side files are read while drawing, so they land before either document draws
   [S.coaches,S.standing,S.distyears,S.forecast]=await Promise.all([
     side('coaches.json',meta.vc,{}),

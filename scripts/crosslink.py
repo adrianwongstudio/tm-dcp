@@ -30,7 +30,7 @@ files whose hashes that script takes.
 import os, sys, json, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
-import build_district as B
+import dcp
 
 
 def _districts():
@@ -213,7 +213,7 @@ def main():
         # the movement lists compare one year against the next, and read `y`
         shadow = [{"n": c["n"], "m": c["m"], "d": c["d"], "a": c["a"],
                    "y": {y: v for y, v in c["ay"].items()}} for c in clubs]
-        climbed, slipped = B.transitions(shadow, years)
+        climbed, slipped = dcp.transitions(shadow, years)
         hist["clubs"] = clubs
         hist["cyears"] = years
         hist["imp"] = climbed

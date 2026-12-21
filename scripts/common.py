@@ -7,7 +7,7 @@ Nothing here knows about a particular district. A district is an argument,
 never a setting — that is the whole difference between this repo and the
 single-district one it grew out of.
 """
-import os, sys, json, time, calendar, datetime, urllib.request
+import os, sys, json, gzip, time, calendar, datetime, urllib.request
 try:
     from zoneinfo import ZoneInfo
 except ImportError:                     # pragma: no cover - Python < 3.9
@@ -172,6 +172,12 @@ def months_of(program_year):
     return [(m, start) for m in range(7, 13)] + [(m, start + 1) for m in range(1, 7)]
 
 
+def month_ends(py, today):
+    """The last day of each month of the program year that is already over."""
+    days = [datetime.date(y, m, calendar.monthrange(y, m)[1]) for m, y in months_of(py)]
+    return [d for d in days if d < today]
+
+
 def last_day(month, year):
     """The dashboard wants M/D/YYYY, using the last day of the month."""
     return f"{month}/{calendar.monthrange(year, month)[1]}/{year}"
@@ -180,6 +186,29 @@ def last_day(month, year):
 def district_name(did):
     """The dashboard publishes no district names, only numbers."""
     return f"District {did}"
+
+
+# ------------------------------------------------------------ districts ----
+def districts_from_index():
+    """Every district on the board: the ones listed today, and the ones the
+    archive still holds five finished years for."""
+    path = p("docs", "districts.json")
+    if not os.path.exists(path):
+        sys.exit("run scripts/districts.py first — docs/districts.json is missing")
+    doc = json.load(open(path, encoding="utf-8"))
+    return doc, [d for r in doc["regions"] for d in r["d"]] + list(doc.get("retired", []))
+
+
+# ---------------------------------------------------- month-end archive ----
+def monthly_path(py, district):
+    """Where build_monthly.py keeps a district's month-end reports for a year."""
+    return p("data", "monthly", py, f"{district}.json.gz")
+
+
+def load_monthly(py, district):
+    """A district's archived month-end reports for a year, or {} if none."""
+    p = monthly_path(py, district)
+    return json.load(gzip.open(p, "rt", encoding="utf-8")) if os.path.exists(p) else {}
 
 
 # ------------------------------------------------------------- dashboard ----
@@ -209,6 +238,7 @@ __all__ = [
     "ROOT", "p", "CONFIG", "SITE", "UPDATES", "OUTPUT", "TIMEZONE", "tz", "now_local",
     "today_local", "stamp", "WEEKDAYS", "next_update",
     "program_years", "season_start",
-    "current_program_year", "months_of", "last_day", "district_name",
+    "current_program_year", "months_of", "month_ends", "last_day", "district_name",
+    "districts_from_index", "monthly_path", "load_monthly",
     "BASE", "UA", "get",
 ]

@@ -16,7 +16,6 @@ import argparse, calendar, datetime, gzip, json, os, queue, sys, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import csvmap
-from build_all import districts_from_index
 
 THREADS = 4
 MIN_AGE_DAYS = 3
@@ -43,17 +42,8 @@ def slim(rows):
     return [[r["n"], r["goals"], r["mb"], r["md"], r["csp"], r["st"], r["d"], r["a"], r["met"]] for r in rows]
 
 
-def path(py, district):
-    return C.p("data", "monthly", py, f"{district}.json.gz")
-
-
-def load(py, district):
-    p = path(py, district)
-    return json.load(gzip.open(p, "rt", encoding="utf-8")) if os.path.exists(p) else {}
-
-
 def save(py, district, doc):
-    p = path(py, district)
+    p = C.monthly_path(py, district)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with gzip.open(p, "wt", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"), sort_keys=True)
@@ -61,7 +51,7 @@ def save(py, district, doc):
 
 def build(district, py, today):
     """Fetch the months of one district-year not yet stored. Returns (new, failed)."""
-    doc = load(py, district)
+    doc = C.load_monthly(py, district)
     new = failed = 0
     for end in month_ends(py, today):
         key = end.strftime("%Y-%m")
@@ -85,7 +75,7 @@ def main():
     ap.add_argument("--years", nargs="*", help="program years, e.g. 2025-2026")
     args = ap.parse_args()
 
-    _, ids = districts_from_index()
+    _, ids = C.districts_from_index()
     years = args.years or C.program_years() + [C.current_program_year()]
     work = queue.Queue()
     for d in args.only or ids:

@@ -17,23 +17,13 @@ import oct1
 THREADS = 4
 
 
-def districts_from_index():
-    """Every district on the board: the ones listed today, and the ones the
-    archive still holds five finished years for."""
-    path = C.p("docs", "districts.json")
-    if not os.path.exists(path):
-        sys.exit("run scripts/districts.py first — docs/districts.json is missing")
-    doc = json.load(open(path, encoding="utf-8"))
-    return doc, [d for r in doc["regions"] for d in r["d"]] + list(doc.get("retired", []))
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="district ids; default is all of them")
     ap.add_argument("--skip-xlsx", action="store_true", help="JSON only, for a fast refresh")
     args = ap.parse_args()
 
-    doc, ids = districts_from_index()
+    doc, ids = C.districts_from_index()
     todo = args.only or ids
     y = C.current_program_year()
     oct1.fetch_year(f"{int(y[:4]) - 1}-{y[:4]}", ids)

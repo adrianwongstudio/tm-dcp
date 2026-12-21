@@ -84,11 +84,13 @@ pages hide the four retrospective sections and say why.
 
     config.json  history window, timezone, site wording; nothing district-specific
     scripts/
-      common.py           paths, config, program-year maths, dashboard access
+      common.py           paths, config, program-year maths, dashboard access,
+                          the district list and the month-end archive
       dashboards.py       the only thing that talks to dashboards.toastmasters.org
       districts.py        the dashboard's district list -> docs/districts.json
       csvmap.py           a club performance CSV -> typed rows, matched by heading
-      dcp.py              the DCP itself: twelve rows, ten goals, the calendar
+      dcp.py              the DCP itself: twelve rows, ten goals, the calendar,
+                          who climbed and who slipped
       build_district.py   one district -> data.json + live.json
       gen_inyear_xlsx.py  one district's live.json -> inyear.xlsx
       build_all.py        every district, four threads

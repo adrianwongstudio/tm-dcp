@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=d2b2a3eb9e';
-import {badge, coachMark, esc, on, shortYr, sig, spark} from './format.js?v=d2b2a3eb9e';
-import {T} from './i18n.js?v=d2b2a3eb9e';
-import {S} from './state.js?v=d2b2a3eb9e';
-import {openDetail, openLiveDetail} from './detail.js?v=d2b2a3eb9e';
-import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=d2b2a3eb9e';
-import {LIVE, setYear} from './year.js?v=d2b2a3eb9e';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=d2b2a3eb9e';
+import {$, sayCount} from './dom.js?v=d10ebd2412';
+import {badge, coachMark, esc, on, sig, spark} from './format.js?v=d10ebd2412';
+import {T} from './i18n.js?v=d10ebd2412';
+import {S} from './state.js?v=d10ebd2412';
+import {openDetail, openLiveDetail} from './detail.js?v=d10ebd2412';
+import {asofText, daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=d10ebd2412';
+import {LIVE, setYear} from './year.js?v=d10ebd2412';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=d10ebd2412';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -184,9 +184,7 @@ export function drawYearTable(){
     tr.onclick=go;
   });
 
-  const C=$('bdTblChip'), L=$('bdTblLede'), K=$('lvKey');
-  if(C) C.textContent=live?shortYr(S.l.py)+' \u00b7 '+T('in progress')
-    :shortYr(S.year)+' \u00b7 '+T('closed');
+  const L=$('bdTblLede'), K=$('lvKey');
   if(L) L.innerHTML=live
     ? T('Every club as of <b>{date}</b>. Sorted by score, lowest last.',{date:esc(asofText())})
     : T('Every club at the close of {year}. Sorted by score, lowest last.',{year:esc(S.year)});

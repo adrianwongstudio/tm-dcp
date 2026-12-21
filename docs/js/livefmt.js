@@ -1,8 +1,8 @@
-import {esc, ink} from './format.js?v=d2b2a3eb9e';
-import {T} from './i18n.js?v=d2b2a3eb9e';
-import {S} from './state.js?v=d2b2a3eb9e';
-import {LOC} from './lang.js?v=d2b2a3eb9e';
-import {cspRank} from './model/clubs.js?v=d2b2a3eb9e';
+import {esc, ink} from './format.js?v=d10ebd2412';
+import {T} from './i18n.js?v=d10ebd2412';
+import {S} from './state.js?v=d10ebd2412';
+import {LOC} from './lang.js?v=d10ebd2412';
+import {cspRank} from './model/clubs.js?v=d10ebd2412';
 
 /* ---------- in-year text and cells ----------
    The open year's dates, roster and membership cells, as every view that

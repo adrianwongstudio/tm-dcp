@@ -1,13 +1,13 @@
-import {drawYearTable} from './clubtable.js?v=d2b2a3eb9e';
-import {$} from './dom.js?v=d2b2a3eb9e';
-import {badge, band, coachMark, esc, ink, shortYr, sig} from './format.js?v=d2b2a3eb9e';
-import {T} from './i18n.js?v=d2b2a3eb9e';
-import {S} from './state.js?v=d2b2a3eb9e';
-import {openDetail, openLiveDetail} from './detail.js?v=d2b2a3eb9e';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=d2b2a3eb9e';
-import {tallyClubs} from './live.js?v=d2b2a3eb9e';
-import {scopeDownload} from './workbooks.js?v=d2b2a3eb9e';
-import {LIVE, setYear} from './year.js?v=d2b2a3eb9e';
+import {drawYearTable} from './clubtable.js?v=d10ebd2412';
+import {$} from './dom.js?v=d10ebd2412';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=d10ebd2412';
+import {T} from './i18n.js?v=d10ebd2412';
+import {S} from './state.js?v=d10ebd2412';
+import {openDetail, openLiveDetail} from './detail.js?v=d10ebd2412';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=d10ebd2412';
+import {tallyClubs} from './live.js?v=d10ebd2412';
+import {scopeDownload} from './workbooks.js?v=d10ebd2412';
+import {LIVE, setYear} from './year.js?v=d10ebd2412';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -115,9 +115,6 @@ function goalStrip(name,f){
 
 export function drawBoard(){
   const g=$('grid'), live=S.year===LIVE, rows=boardRows();
-  const chip=$('bdChip');
-  if(chip) chip.textContent=live?shortYr(S.l.py)+' \u00b7 '+T('in progress')
-    :shortYr(S.year)+' \u00b7 '+T('closed');
   setBoardLegend(live);
   g.setAttribute('aria-label',live
     ?T('Clubs by division and area, goals met so far this year')

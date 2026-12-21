@@ -1,12 +1,12 @@
-import {drawDistrictGoals} from './districtgoals.js?v=d2b2a3eb9e';
-import {$} from './dom.js?v=d2b2a3eb9e';
-import {band, esc, ink, shortYr} from './format.js?v=d2b2a3eb9e';
-import {T} from './i18n.js?v=d2b2a3eb9e';
-import {S} from './state.js?v=d2b2a3eb9e';
-import {drawStanding} from './standing.js?v=d2b2a3eb9e';
-import {drawSmall} from './smallclubs.js?v=d2b2a3eb9e';
-import {dprefix} from './workbooks.js?v=d2b2a3eb9e';
-import {asofText, fmtDate} from './livefmt.js?v=d2b2a3eb9e';
+import {drawDistrictGoals} from './districtgoals.js?v=d10ebd2412';
+import {$} from './dom.js?v=d10ebd2412';
+import {band, esc, ink} from './format.js?v=d10ebd2412';
+import {T} from './i18n.js?v=d10ebd2412';
+import {S} from './state.js?v=d10ebd2412';
+import {drawStanding} from './standing.js?v=d10ebd2412';
+import {drawSmall} from './smallclubs.js?v=d10ebd2412';
+import {dprefix} from './workbooks.js?v=d10ebd2412';
+import {asofText, fmtDate} from './livefmt.js?v=d10ebd2412';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];
@@ -20,11 +20,6 @@ export function tallyClubs(v){
 
 export function drawLive(){
   const L=S.l,a=L.agg;
-  $('lvPy').textContent=shortYr(L.py);
-  // the snapshot date leads both in-year headings: it is the first thing an
-  // area director needs before trusting a figure on either
-  const up=$('lvUpd'); if(up) up.textContent=asofText();
-
   $('lvTally').innerHTML=[
     [T('5+ DCP points'),tallyClubs(a.dist_now),a.dist_now?'var(--green)':'var(--muted)'],
     [T('On the way to 5+ DCP'),tallyClubs(a.dist_live),'var(--ink)'],

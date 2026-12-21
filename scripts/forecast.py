@@ -2,8 +2,9 @@
 docs/d/<id>/forecast.json. Weekly, after build_all.py.
 
 The chance the district finishes Distinguished or better, which goal holds it
-back, and the figures behind both. A district with no month-end report to go on
-gets no file, and the page keeps its TBD.
+back, and the figures behind both. A district with no month-end report to go on,
+or whose club list for that month is not archived yet, gets no file, and the
+page keeps its TBD.
 
     uv run scripts/forecast.py
 """
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast_proj as P
 import forecast_prob as F
-from forecast_data import Data, prev, read
+from forecast_data import Data, prev, mkey, read
 
 FIRST_MONTH = 12   # the first month end that gets a forecast: Dec 31
 BANDS = [(0.1, "very_unlikely"), (0.3, "unlikely"), (0.7, "toss_up"), (0.9, "likely")]
@@ -71,6 +72,10 @@ def build(D, model, d, live):
         return {**doc, "status": "no_history"}
     if too_early(month) or month == 6:
         return {**doc, "status": "too_early"}
+    # The club lists are archived on the 4th; until that month's is in, the
+    # Distinguished clubs projection would count no clubs at all.
+    if mkey(Y, month) not in D.clubs(d, Y):
+        return None
     f = forecast_district(D, model, d, Y, month)
     if not f:
         return None

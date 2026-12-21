@@ -75,3 +75,29 @@ def goal_states(vals, WIN, today, END):
                 nxt = min((WIN[i][0] for i in g['r'] if not rowmet[i]), default=END)
                 st.append('o'); why.append(nxt.isoformat())
     return st, why
+
+
+DISTINGUISHED = 5      # the threshold both movement lists pivot on
+
+
+def transitions(clubs, years):
+    """Clubs that climbed from under the threshold, and slipped from above it."""
+    climbed, slipped = [], []
+    for c in clubs:
+        for before, after in zip(years, years[1:]):
+            was = c["y"].get(before, {}).get("f")
+            now = c["y"].get(after, {}).get("f")
+            if was is None or now is None:
+                continue
+            end = c["y"][after]
+            rec = {"n": c["n"], "m": c["m"],
+                   "d": end.get("d") or c["d"], "a": end.get("a") or c["a"],
+                   "fy": before, "ty": after, "fd": was, "td": now,
+                   "ch": now - was, "st": end["st"]}
+            if was < DISTINGUISHED and now > was:
+                climbed.append(rec)
+            if was > DISTINGUISHED and now < was:
+                slipped.append(rec)
+    climbed.sort(key=lambda r: -r["ch"])
+    slipped.sort(key=lambda r: r["ch"])
+    return climbed, slipped

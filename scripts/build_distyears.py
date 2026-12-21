@@ -9,15 +9,13 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import dashboards
-from build_district import month_ends
-import build_monthly
 
 THREADS = 4
 
 
 def club_list_dist(district, py):
     """Clubs with a distinguished status in the year's June club list, or None."""
-    rows = build_monthly.load(py, district).get(f"{py[-4:]}-06")
+    rows = C.load_monthly(py, district).get(f"{py[-4:]}-06")
     return None if rows is None else sum(1 for r in rows if r[5])
 
 
@@ -44,7 +42,7 @@ def build(district, years, old):
         was = old.get(py, {})
         have = {g["asof_iso"]: g for g in was.get("months", [])}
         months = [have.get(day.isoformat()) or dashboards.district_goals_on(district, day, py)
-                  for day in month_ends(py, today)]
+                  for day in C.month_ends(py, today)]
         months = [g for g in months if g]
         use_club_list(district, py, months)
         out[py] = {

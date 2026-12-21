@@ -5,7 +5,7 @@ which clubs were in the district that year — a club report page carries a
 division and an area but no district, which is how the earlier scrape came to
 file clubs under a district they were not in.
 """
-import os, sys, json, base64, calendar, datetime
+import os, sys, json, base64, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import csvmap
@@ -13,7 +13,6 @@ import dashboards
 import dcp
 import oct1
 
-DISTINGUISHED = 5      # the threshold both movement lists pivot on
 
 
 def _site_for_publishing():
@@ -50,29 +49,6 @@ def _year_record(row):
             "g": row["goals"], "csp": row["csp"], "d": row["d"], "a": row["a"]}
 
 
-def transitions(clubs, years):
-    """Clubs that climbed from under the threshold, and slipped from above it."""
-    climbed, slipped = [], []
-    for c in clubs:
-        for before, after in zip(years, years[1:]):
-            was = c["y"].get(before, {}).get("f")
-            now = c["y"].get(after, {}).get("f")
-            if was is None or now is None:
-                continue
-            end = c["y"][after]
-            rec = {"n": c["n"], "m": c["m"],
-                   "d": end.get("d") or c["d"], "a": end.get("a") or c["a"],
-                   "fy": before, "ty": after, "fd": was, "td": now,
-                   "ch": now - was, "st": end["st"]}
-            if was < DISTINGUISHED and now > was:
-                climbed.append(rec)
-            if was > DISTINGUISHED and now < was:
-                slipped.append(rec)
-    climbed.sort(key=lambda r: -r["ch"])
-    slipped.sort(key=lambda r: r["ch"])
-    return climbed, slipped
-
-
 def build_history(district, fetch=dashboards.club_performance):
     """The data.json document for one district's finished years."""
     per_year, names, got_years = {}, {}, []
@@ -93,7 +69,7 @@ def build_history(district, fetch=dashboards.club_performance):
         clubs.append({"n": cid, "m": names[cid],
                       "d": latest["d"], "a": latest["a"], "y": ys})
 
-    climbed, slipped = transitions(clubs, got_years)
+    climbed, slipped = dcp.transitions(clubs, got_years)
     return {
         "years": got_years,
         "goals": dcp.ROW_NAMES,
@@ -170,10 +146,10 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
     # A club with no members is not running: it counts toward no average or tally.
     on = [c for c in out if c["md"]]
     agg = {"clubs": len(on),
-           "dist_now": sum(1 for c in on if c["met"] >= DISTINGUISHED),
-           "dist_live": sum(1 for c in on if c["met"] < DISTINGUISHED and c["ceil"] >= DISTINGUISHED),
-           "dist_out": sum(1 for c in on if c["ceil"] < DISTINGUISHED),
-           "at_risk": sum(1 for c in on if c["ceil"] < DISTINGUISHED),
+           "dist_now": sum(1 for c in on if c["met"] >= dcp.DISTINGUISHED),
+           "dist_live": sum(1 for c in on if c["met"] < dcp.DISTINGUISHED and c["ceil"] >= dcp.DISTINGUISHED),
+           "dist_out": sum(1 for c in on if c["ceil"] < dcp.DISTINGUISHED),
+           "at_risk": sum(1 for c in on if c["ceil"] < dcp.DISTINGUISHED),
            "train_dead": sum(1 for c in on if c["st"][8] == "d"),
            "train_open": sum(1 for c in on if c["st"][8] == "o"),
            "memok": sum(1 for c in on if c["memok"]),
@@ -197,17 +173,11 @@ def add_visits(clubs, visits):
             c["vis"] = visits[c["n"]]
 
 
-def month_ends(py, today):
-    """The last day of each month of the program year that is already over."""
-    days = [datetime.date(y, m, calendar.monthrange(y, m)[1]) for m, y in C.months_of(py)]
-    return [d for d in days if d < today]
-
-
 def district_months(district, py, today, old):
     """Month-end district goals, newest first. Dates already in old are kept."""
     have = {g["asof_iso"]: g for g in old}
     out = []
-    for day in reversed(month_ends(py, today)):
+    for day in reversed(C.month_ends(py, today)):
         g = have.get(day.isoformat()) or dashboards.district_goals_on(district, day)
         if g:
             out.append(g)

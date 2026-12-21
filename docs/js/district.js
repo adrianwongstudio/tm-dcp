@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=d10ebd2412';
-import {esc, shortYr} from './format.js?v=d10ebd2412';
-import {S} from './state.js?v=d10ebd2412';
-import {T} from './i18n.js?v=d10ebd2412';
-import {boardUrl} from './lang.js?v=d10ebd2412';
+import {$} from './dom.js?v=cd7916d38d';
+import {esc, shortYr} from './format.js?v=cd7916d38d';
+import {S} from './state.js?v=cd7916d38d';
+import {T} from './i18n.js?v=cd7916d38d';
+import {boardUrl} from './lang.js?v=cd7916d38d';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the

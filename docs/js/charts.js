@@ -1,11 +1,10 @@
-import {fillYearSelect} from './clubtable.js?v=d10ebd2412';
-import {$} from './dom.js?v=d10ebd2412';
-import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=d10ebd2412';
-import {T} from './i18n.js?v=d10ebd2412';
-import {S} from './state.js?v=d10ebd2412';
-import {asofText} from './livefmt.js?v=d10ebd2412';
-import {LIVE} from './year.js?v=d10ebd2412';
-import {TARGETS} from './model/clubs.js?v=d10ebd2412';
+import {fillYearSelect} from './clubtable.js?v=cd7916d38d';
+import {$} from './dom.js?v=cd7916d38d';
+import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=cd7916d38d';
+import {T} from './i18n.js?v=cd7916d38d';
+import {S} from './state.js?v=cd7916d38d';
+import {LIVE} from './year.js?v=cd7916d38d';
+import {TARGETS} from './model/clubs.js?v=cd7916d38d';
 
 /* ---------- charts ---------- */
 export const SHORT=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",
@@ -26,8 +25,8 @@ export function drawGoalGap(){
 
   const cap=$('ggCap');
   if(cap) cap.innerHTML=live
-    ? T('Share of clubs that have met each goal so far in <b>{year}</b>, as of {date}. Sorted worst first, so the top of this list is where district support buys the most goals before 30 June.',
-        {year:esc(S.l.py),date:esc(asofText())})
+    ? T('Share of clubs that have met each goal so far in <b>{year}</b>. Sorted worst first, so the top of this list is where district support buys the most goals before 30 June.',
+        {year:esc(S.l.py)})
     : T('Share of clubs that met each goal in <b>{year}</b>. Sorted worst first, so the top of this list is where district support buys the most goals.',
         {year:esc(S.year)});
 

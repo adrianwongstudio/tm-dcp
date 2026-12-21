@@ -1,13 +1,13 @@
-import {$} from './dom.js?v=d10ebd2412';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=d10ebd2412';
-import {T} from './i18n.js?v=d10ebd2412';
-import {S} from './state.js?v=d10ebd2412';
-import {dName, districtName} from './district.js?v=d10ebd2412';
-import {LOC, boardUrl} from './lang.js?v=d10ebd2412';
-import {asofText, cspMark} from './livefmt.js?v=d10ebd2412';
-import {fetchAway} from './away.js?v=d10ebd2412';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=d10ebd2412';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=d10ebd2412';
+import {$} from './dom.js?v=cd7916d38d';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=cd7916d38d';
+import {T} from './i18n.js?v=cd7916d38d';
+import {S} from './state.js?v=cd7916d38d';
+import {dName, districtName} from './district.js?v=cd7916d38d';
+import {LOC, boardUrl} from './lang.js?v=cd7916d38d';
+import {cspMark} from './livefmt.js?v=cd7916d38d';
+import {fetchAway} from './away.js?v=cd7916d38d';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=cd7916d38d';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=cd7916d38d';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -151,8 +151,7 @@ function renderLive(L,n,away,D){
   const net=c.ng, memcol=c.memok?'var(--green)':'var(--red)';
   drawName(c);
   $('dsub').innerHTML=`${esc(c.n)} · ${esc(T('Division {d} / Area {a}',{d:c.d,a:c.a}))} · `+
-    `<b style="color:var(--ink)">${esc(T('{year} in progress',{year:L.py}))}</b> · ${
-      esc(T('as of {date}',{date:asofText()}))}`+
+    `<b style="color:var(--ink)">${esc(T('{year} in progress',{year:L.py}))}</b>`+
     (away?` · <b style="color:var(--ink)">${esc(T('District {n}',{n:away}))}</b>`:'');
   const card=(k,v,col,extra)=>`<div class="dcard"><div class="k">${esc(k)}</div>`+
     (extra?`<div style="margin-top:9px">${v}</div>`:`<div class="v" style="color:${ink(col)||'var(--ink)'}">${v}</div>`)+`</div>`;

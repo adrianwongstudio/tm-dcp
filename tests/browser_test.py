@@ -712,7 +712,7 @@ def test_district_past_years(browser, base):
     card = page.locator("#distGoals")
     card.wait_for(state="visible")
     card.locator('.yr[data-y="2023-2024"]').click()
-    check("a finished year shows June 30", card.locator("#dgAsOf").inner_text(), "As at June 30, 2024")
+    check("a finished year shows no as-at date", "June 30" in (card.locator("#dgAsOf").text_content() or ""), False)
     check("with that day's figure", card.locator(".dgnow").first.inner_text(), "96")
     check("and its three goal bars", card.locator(".dgrow").count(), 3)
     check("a year short of a goal reaches no level",

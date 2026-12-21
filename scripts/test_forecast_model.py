@@ -1,7 +1,7 @@
 """The forecast model reproduces the backtest the reference prototype produced
 (tests/fixtures/forecast/backtest_expected.json, built against the repo data of
-2026-12-20). When a new year finishes the data moves on: regenerate that file
-from the reference on purpose, do not widen the tolerances."""
+2026-12-20). Once a new year finishes the data has moved past it and the test
+skips. If the numbers differ before then, find out why; do not widen the tolerances."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C

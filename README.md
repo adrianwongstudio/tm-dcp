@@ -15,7 +15,8 @@ there, and the site remembers the last district you chose.
     docs/
       index.html  styles.css           the page, one copy for every district
       app.js  js/*.js                  the script: app.js boots, js/ holds the
-                                       modules (core.js is the leaf they all use)
+                                       modules (state, i18n, format and dom.js are
+                                       the shared base the rest use)
       districts.json                   the region-grouped index, plus each
                                        district's content hashes
       d/<id>/data.json                 finished years

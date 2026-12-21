@@ -1,16 +1,19 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=4c3c02f080';
-import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=4c3c02f080';
-import {drawYearTable} from './js/clubtable.js?v=4c3c02f080';
-import {wireContact} from './js/contact.js?v=4c3c02f080';
-import {$, S, T, assetUrl, esc, getJSON, shortYr} from './js/core.js?v=4c3c02f080';
-import {openAskedClub} from './js/detail.js?v=4c3c02f080';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=4c3c02f080';
-import {wireHistory} from './js/explorer.js?v=4c3c02f080';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=4c3c02f080';
-import {drawLive} from './js/live.js?v=4c3c02f080';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=4c3c02f080';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=4c3c02f080';
-import {LIVE, onYear, setYear} from './js/year.js?v=4c3c02f080';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=8bff9667c2';
+import {SHORT, TARGETS, drawGoalGap, drawTrend} from './js/charts.js?v=8bff9667c2';
+import {drawYearTable} from './js/clubtable.js?v=8bff9667c2';
+import {wireContact} from './js/contact.js?v=8bff9667c2';
+import {$, assetUrl, getJSON} from './js/dom.js?v=8bff9667c2';
+import {esc, shortYr} from './js/format.js?v=8bff9667c2';
+import {T} from './js/i18n.js?v=4c3c02f080';
+import {S} from './js/state.js?v=8bff9667c2';
+import {openAskedClub} from './js/detail.js?v=8bff9667c2';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=8bff9667c2';
+import {wireHistory} from './js/explorer.js?v=8bff9667c2';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=8bff9667c2';
+import {drawLive} from './js/live.js?v=8bff9667c2';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=8bff9667c2';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase, spanYr} from './js/masthead.js?v=8bff9667c2';
+import {LIVE, onYear, setYear} from './js/year.js?v=8bff9667c2';
 
 onYear(()=>{
   drawScrub(); drawBoard();

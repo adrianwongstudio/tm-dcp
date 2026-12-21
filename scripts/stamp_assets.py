@@ -83,7 +83,8 @@ def stamp_districts():
         for key, name in (("vd", "data.json"), ("v", "live.json"),
                           ("vg", "geo.json"), ("vc", "coaches.json"),
                           ("vs", "standing.json"),
-                          ("vy", "distyears.json")):
+                          ("vy", "distyears.json"),
+                          ("vf", "forecast.json")):
             h = digest_path(C.p("docs", "d", did, name))
             if h:
                 entry[key] = h

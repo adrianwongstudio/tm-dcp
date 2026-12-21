@@ -1,0 +1,62 @@
+"""Tests for the weekly forecast file: what each district gets, and when it gets none."""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C
+import forecast as FC
+from forecast_data import Data, read
+
+FAILED = []
+
+
+def check(label, got, want):
+    if got == want:
+        print(f"  pass  {label}")
+    else:
+        FAILED.append(label)
+        print(f"  FAIL  {label}\n          got  {got}\n          want {want}")
+
+
+def live(d, upto="2026-11-30"):
+    """The district's open-year file, as it stood at a month end."""
+    doc = read(C.p("docs", "d", d, "live.json"))
+    doc["distmonths"] = [m for m in doc["distmonths"] if m["asof_iso"] <= upto]
+    return doc
+
+
+def main():
+    model = read(C.p("data", "forecast_model.json"))
+    D = Data()
+    if max(D.finished) != "2025-2026" or "2026-11" not in D.dy["21"].get("2026-2027", {}):
+        print("  skip  the data has moved past the Nov 30 2026-27 forecast")
+        return
+
+    for p, want in ((0.099, "very_unlikely"), (0.1, "unlikely"), (0.3, "toss_up"),
+                    (0.7, "likely"), (0.9, "very_likely"), (1.0, "very_likely")):
+        check(f"{p} is {want}", FC.band(p), want)
+
+    check("before the first month a district has no forecast yet",
+          FC.build(D, model, "21", live("21")),
+          {"py": "2026-2027", "asof_iso": "2026-11-30", "status": "too_early"})
+
+    FC.FIRST_MONTH = 11
+    doc = FC.build(D, model, "21", live("21"))
+    check("District 21 at Nov 30", (doc["status"], doc["band"], doc["weakest"], doc["p"][0]),
+          ("ok", "unlikely", "paid", 0.134))
+    check("its goals carry the figure, the goal and the chance",
+          doc["goals"]["paid"], {"proj": 158.0, "goal": 175, "p_met": 0.1, "band": "unlikely"})
+    check("the chance never rises with the level", doc["p"], sorted(doc["p"], reverse=True))
+    check("the accuracy is the backtest's for that month", doc["accuracy_pct"], 83)
+
+    check("a district without two finished years has no history",
+          FC.build(D, model, "201", live("201"))["status"], "no_history")
+    check("no month-end report yet, no file", FC.build(D, model, "21", live("21", "2026-06-30")), None)
+    old = live("21")
+    old["py"] = "2027-2028"
+    check("a year the model was not built for gets no file", FC.build(D, model, "21", old), None)
+
+    print("FAILED" if FAILED else "OK")
+    sys.exit(1 if FAILED else 0)
+
+
+if __name__ == "__main__":
+    main()

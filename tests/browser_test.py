@@ -637,8 +637,8 @@ def test_district_forecast(browser, base):
     page.locator("#dgHow summary").click()
     check("it lists each goal's chance in words", page.locator("#dgHowBody tbody tr").evaluate_all(
         "rs=>rs.map(r=>r.innerText.split('\\t').join(' | '))"), [
-        "paid clubs | 158 | 175 | Unlikely (10\u201330%)",
-        "membership payments | 6,940 | 6,471 | Likely (70\u201390%)",
+        "Paid clubs | 158 | 175 | Unlikely (10\u201330%)",
+        "Membership payments | 6,940 | 6,471 | Likely (70\u201390%)",
         "Distinguished clubs | 75 | 78 | Toss-up (30\u201370%)"])
     check("and the accuracy and the not-official line", page.locator("#dgHowBody p").all_inner_texts(), [
         "Forecasts made at the end of December were right 85% of the time in 2023-24 to 2025-26.",

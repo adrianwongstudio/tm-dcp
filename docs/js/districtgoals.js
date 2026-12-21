@@ -1,5 +1,5 @@
-import {$, S, T, esc} from './core.js?v=2c937ebe85';
-import {LOC} from './lang.js?v=2c937ebe85';
+import {$, S, T, esc} from './core.js?v=5ae9c28c08';
+import {LOC} from './lang.js?v=5ae9c28c08';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -27,7 +27,7 @@ export function drawDistrictGoals(){
     $('dgAsOf').textContent=last
       ?T('As at {date}',{date:june.toLocaleDateString(LOC(),{month:'long',day:'numeric',year:'numeric'})})
       :T('No June 30 report for this year.');
-    if(last&&last.dist_source) $('dgAsOf').textContent+=' '+T('Distinguished clubs counted from the club list.');
+    if(last&&last.dist_source) $('dgAsOf').textContent+=' \u00b7 '+T('Distinguished clubs counted from the club list.');
     $('dgRows').innerHTML=last?goalRows(last,monthsOf(year,old.months),false):'';
     return;
   }
@@ -47,6 +47,8 @@ const bandWords=()=>({
   very_likely:T('Very likely (over 90%)')});
 
 const goalNames=()=>({paid:T('paid clubs'),payments:T('membership payments'),dist:T('Distinguished clubs')});
+/* the same goals as a row label, capitalised as the bars name them */
+const goalLabels=()=>({paid:T('Paid clubs'),payments:T('Membership payments'),dist:T('Distinguished clubs')});
 
 /* What the Distinguished Status tab says for the open year. */
 function forecastLevel(fc){
@@ -61,7 +63,7 @@ function drawForecast(fc){
   const ok=!!fc&&fc.status==='ok';
   $('dgFc').hidden=$('dgHow').hidden=!ok;
   if(!ok) return;
-  const num=n=>Math.round(n).toLocaleString(LOC()), g=fc.goals, names=goalNames(), words=bandWords();
+  const num=n=>Math.round(n).toLocaleString(LOC()), g=fc.goals, names=goalNames(), labels=goalLabels(), words=bandWords();
   const keys=['paid','payments','dist'];
   // as rounded on the page, so the line never reads "175 projected against 175"
   const onTrack=keys.every(k=>Math.round(g[k].proj)>=g[k].goal);
@@ -75,7 +77,7 @@ function drawForecast(fc){
   $('dgHowBody').innerHTML=`<div class="dgfcwrap"><table class="dgfctable"><thead><tr><th>${esc(T('Goal'))}</th>
     <th>${esc(T('Projected June 30'))}</th><th>${esc(T('Distinguished goal'))}</th>
     <th>${esc(T('Chance of meeting it'))}</th></tr></thead><tbody>${keys.map(k=>
-    `<tr><th scope="row">${esc(names[k])}</th><td>${num(g[k].proj)}</td><td>${num(g[k].goal)}</td><td>${
+    `<tr><th scope="row">${esc(labels[k])}</th><td>${num(g[k].proj)}</td><td>${num(g[k].goal)}</td><td>${
       esc(words[g[k].band])}</td></tr>`).join('')}</tbody></table></div>
     <p>${esc(T('Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.',
       {month,n:fc.accuracy_pct,from:yr(fc.accuracy_years[0]),to:yr(fc.accuracy_years[1])}))}</p>

@@ -105,6 +105,16 @@ def test_disclaimer(browser, base):
     check("every catalogue translates it", missing, [])
 
 
+def test_logo_size(browser, base):
+    """The logo is at least 72 pixels wide on screen at every width (manual p.8)."""
+    for width in (320, 375, 767, 768, 1440):
+        page = open_page(browser, f"{base}/?d=21&lang=en", [],
+                         viewport={"width": width, "height": 900})
+        shown = page.eval_on_selector(".tmlogo", "e => e.getBoundingClientRect().width")
+        check(f"the logo is at least 72px wide at {width}px", shown >= 72, True)
+        page.close()
+
+
 # Every visible text node: its colour against what is painted behind it.
 AUDIT = """() => {
   const parse = c => {
@@ -183,6 +193,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             test_disclaimer(browser, base)
+            test_logo_size(browser, base)
             for theme in ("light", "dark"):
                 test_theme(browser, base, theme)
             browser.close()

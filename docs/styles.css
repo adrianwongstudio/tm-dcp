@@ -931,9 +931,13 @@ th[data-k][aria-sort]{color:var(--ink)}
   .sechead.sub h2{font-size:25px}
   .instruct{font-size:18px}
   .hero h1{font-size:30px;line-height:1.1}
-  /* the wordmark holds one line at 375px only a size down */
-  .brandname{font-size:16px}
-  .tmlogo{height:40px}
+  /* 60px tall is 72px wide: the brand manual's web minimum (p.8). Holding the
+     bar to one row at 360 and 375px then takes a smaller wordmark, tighter
+     gaps and 4px less side padding. */
+  .tmlogo{height:60px}
+  .mast .wrap{padding-inline:16px;gap:4px}
+  .brandmark{gap:6px}
+  .brandname{font-size:14px}
   .lede{font-size:17px}
   .stick table{table-layout:auto}
   .stick th:first-child,.stick td:first-child{width:150px;min-width:150px;

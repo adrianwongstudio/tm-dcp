@@ -360,7 +360,7 @@
  "The in-year view could not load (live.json: {error}). The other sections are unaffected.",
  "The map could not load in this browser. Every club on it is also in the club table above.",
  "Dashboard to visualized clubs, areas, divisions, and districts who strive to be distinguished",
- "District Distinguished Progress <span class=\"updated\">(data as of <b id=\"lvUpd\">—</b>)</span>",
+ "District Distinguished Progress",
  "From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.",
  "The archive's goal rows account for {shown} of the {total} goals the dashboard credited this club",
  "{n} of the district’s {all} clubs have published an address. The rest meet online or have not filled one in.",

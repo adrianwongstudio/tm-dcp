@@ -1,11 +1,11 @@
-import {fillYearSelect} from './clubtable.js?v=d2b2a3eb9e';
-import {$} from './dom.js?v=d2b2a3eb9e';
-import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=d2b2a3eb9e';
-import {T} from './i18n.js?v=d2b2a3eb9e';
-import {S} from './state.js?v=d2b2a3eb9e';
-import {asofText} from './livefmt.js?v=d2b2a3eb9e';
-import {LIVE} from './year.js?v=d2b2a3eb9e';
-import {TARGETS} from './model/clubs.js?v=d2b2a3eb9e';
+import {fillYearSelect} from './clubtable.js?v=d10ebd2412';
+import {$} from './dom.js?v=d10ebd2412';
+import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=d10ebd2412';
+import {T} from './i18n.js?v=d10ebd2412';
+import {S} from './state.js?v=d10ebd2412';
+import {asofText} from './livefmt.js?v=d10ebd2412';
+import {LIVE} from './year.js?v=d10ebd2412';
+import {TARGETS} from './model/clubs.js?v=d10ebd2412';
 
 /* ---------- charts ---------- */
 export const SHORT=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",
@@ -15,9 +15,6 @@ export function drawGoalGap(){
   const live=S.year===LIVE;
   if(live?!S.l:!S.d) return;
   fillYearSelect($('sgYear'));
-  const chip=$('sgChip');
-  if(chip) chip.textContent=live?shortYr(S.l.py)+' \u00b7 '+T('in progress')
-    :shortYr(S.year)+' \u00b7 '+T('closed');
 
   // the twelve report rows, from whichever document holds the year on screen
   const rows=live?S.l.clubs.filter(c=>c.md).map(c=>c.v).filter(Boolean)

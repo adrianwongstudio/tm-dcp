@@ -634,7 +634,7 @@ def test_district_goals(browser, base):
 
 
 FORECAST = {"py": "2026-2027", "asof_iso": "2026-12-31", "status": "ok", "p": [0.134, 0.09, 0.04, 0.02],
-            "band": "unlikely", "weakest": "paid", "accuracy_pct": 85,
+            "band": "unlikely", "weakest": "paid", "accuracy_pct": 85, "own_history": True,
             "accuracy_years": ["2023-2024", "2025-2026"],
             "goals": {"paid": {"proj": 158.0, "goal": 175, "p_met": 0.1, "band": "unlikely"},
                       "payments": {"proj": 6939.8, "goal": 6471, "p_met": 0.73, "band": "likely"},
@@ -685,10 +685,15 @@ def test_district_forecast(browser, base):
         "w=>w.scrollWidth<=w.clientWidth"), True)
     page.close()
 
-    page, text = level({"py": "2026-2027", "asof_iso": "2026-11-30", "status": "no_history"})
-    check("a district with no history says so", text, "Distinguished Status\nNot enough history for a forecast")
+    page, text = level({**FORECAST, "own_history": False})
+    page.locator("#dgHow summary").click()
+    check("a district with no history of its own is forecast too, and says from what",
+          (text, page.locator("#dgHowBody p").last.inner_text()),
+          ("Distinguished Status\nUnlikely (10\u201330%)",
+           "A forecast from this site, not an official Toastmasters status. Based on the district's "
+           "month-end reports, its clubs' past results and its region's last two years."))
     page.close()
-    page, text = level({"py": "2026-2027", "asof_iso": "2026-11-30", "status": "too_early"})
+    page, text = level({"py": "2026-2027", "asof_iso": "2026-08-31", "status": "too_early"})
     check("before the first month end it stays TBD", text, "Distinguished Status\nTBD")
     page.close()
     page, text = level({**FORECAST, "py": "2025-2026"})

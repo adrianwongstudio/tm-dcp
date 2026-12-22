@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=cd7916d38d';
-import {esc} from './format.js?v=cd7916d38d';
-import {T} from './i18n.js?v=cd7916d38d';
-import {S} from './state.js?v=cd7916d38d';
-import {LOC} from './lang.js?v=cd7916d38d';
+import {$} from './dom.js?v=2ae1f1c36e';
+import {esc} from './format.js?v=2ae1f1c36e';
+import {T} from './i18n.js?v=2ae1f1c36e';
+import {S} from './state.js?v=2ae1f1c36e';
+import {LOC} from './lang.js?v=2ae1f1c36e';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -55,7 +55,6 @@ const goalLabels=()=>({paid:T('Paid clubs'),payments:T('Membership payments'),di
 /* What the Distinguished Status tab says for the open year. */
 function forecastLevel(fc){
   if(!fc) return T('TBD');
-  if(fc.status==='no_history') return T('Not enough history for a forecast');
   return fc.status==='ok'?bandWords()[fc.band]:T('TBD');
 }
 
@@ -83,7 +82,9 @@ function drawForecast(fc){
       esc(words[g[k].band])}</td></tr>`).join('')}</tbody></table></div>
     <p>${esc(T('Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.',
       {month,n:fc.accuracy_pct,from:yr(fc.accuracy_years[0]),to:yr(fc.accuracy_years[1])}))}</p>
-    <p>${esc(T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before."))}</p>`;
+    <p>${esc(fc.own_history
+      ?T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.")
+      :T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years."))}</p>`;
 }
 
 /* July to June, each with the figure saved for it, if any. */

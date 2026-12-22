@@ -396,7 +396,7 @@ Toastmasters' district page as published, with its own snapshot date. The
 requirement marks come from the dashboard's home page; one a year did not
 publish reads *Not tracked*, or *Not published yet* for the open year.
 
-**The forecast** (`forecast.json`, open year only, from the Dec 31 report to
+**The forecast** (`forecast.json`, open year only, from the Sep 30 report to
 May 31). The Distinguished Status tab shows the chance of finishing
 Distinguished or better as a band with its range: *Very unlikely (under 10%)*,
 *Unlikely (10–30%)*, *Toss-up (30–70%)*, *Likely (70–90%)*, *Very likely (over
@@ -411,9 +411,10 @@ meets its goal. *How this is worked out* is a closed `howto` disclosure: a table
 of each goal's projection, Distinguished goal and chance (band words), the
 backtest's accuracy at that month end, and *A forecast from this site, not an
 official Toastmasters status.* The table drops its uppercase headers under
-600px so it fits a phone. A district without two finished years reads *Not
-enough history for a forecast*; before the first forecast month, or when the
-latest month-end report is missing, the tab keeps *TBD*.
+600px so it fits a phone. A district without two finished years is
+forecast from its region's history and its clubs' results in their old
+districts, and the disclosure says so. Before the first forecast month, or when
+the last two month-end reports are missing, the tab keeps *TBD*.
 
 ### The current-year table
 

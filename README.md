@@ -146,7 +146,13 @@ finished years into one workbook, `data/ml/dcp_club_data.xlsx`.
 
 The open year's **Distinguished Status** tab carries the chance the district
 finishes Distinguished or better, from the first month-end report on or after
-`FIRST_MONTH` (Dec 31, in `scripts/forecast.py`) to May 31.
+`FIRST_MONTH` (Sep 30, in `scripts/forecast.py`) to May 31. Until a month's club
+list is archived on the 4th, the month before stands.
+
+A district created this year has no finished years, so its payments and paid
+clubs are projected from its region, and each club's recognition is looked up
+in whatever district held it. The back-test measures that case separately
+(`accuracy_new_district`) by hiding each district's own history.
 
 - `scripts/forecast_model.py` back-tests the forecast on every finished year
   with two years before it, and saves the error rows, recalibration and

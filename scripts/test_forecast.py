@@ -3,7 +3,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast as FC
-from forecast_data import Data, read
+import forecast_proj as P
+from forecast_data import Data, WithoutHistory, read
 
 FAILED = []
 
@@ -34,11 +35,12 @@ def main():
                     (0.7, "likely"), (0.9, "very_likely"), (1.0, "very_likely")):
         check(f"{p} is {want}", FC.band(p), want)
 
+    early = live("21", "2026-08-31")
+    early["asof_iso"] = "2026-09-06"
     check("before the first month a district has no forecast yet",
-          FC.build(D, model, "21", live("21")),
-          {"py": "2026-2027", "asof_iso": "2026-11-30", "status": "too_early"})
+          FC.build(D, model, "21", early),
+          {"py": "2026-2027", "asof_iso": "2026-08-31", "status": "too_early"})
 
-    FC.FIRST_MONTH = 11
     doc = FC.build(D, model, "21", live("21"))
     check("District 21 at Nov 30", (doc["status"], doc["band"], doc["weakest"], doc["p"][0]),
           ("ok", "unlikely", "paid", 0.134))
@@ -49,16 +51,27 @@ def main():
 
     clubs = D.cm["21"]["2026-2027"]
     held = clubs.pop("2026-11")
-    check("the month's club list not archived yet, no file rather than a forecast without it",
-          FC.build(D, model, "21", live("21")), None)
+    check("the month's club list not archived yet, the month before stands",
+          FC.build(D, model, "21", live("21"))["asof_iso"], "2026-10-31")
     clubs["2026-11"] = held
 
-    check("a district without two finished years has no history",
-          FC.build(D, model, "201", live("201"))["status"], "no_history")
+    new = FC.build(D, model, "227", live("227"))
+    check("a district without two finished years is forecast too, and says so",
+          (new["status"], new["own_history"], doc["own_history"]), ("ok", False, True))
+    check("with the accuracy measured on districts whose history was hidden", new["accuracy_pct"],
+          round(100 * model["cutoffs"]["11"]["accuracy_new_district"]["yes_no_accuracy"]))
+    moved = [f for f in P.club_features(WithoutHistory(D, "227", "2026-2027"), "227", "2026-2027", 11) if f[3]]
+    check("its clubs' recognition follows them from their old district", len(moved) > 0, True)
+    check("every open district gets a forecast",
+          [d for d in D.region if os.path.exists(C.p("docs", "d", d, "live.json"))
+           and (FC.build(D, model, d, live(d)) or {}).get("status") != "ok"], [])
     check("no month-end report yet, no file", FC.build(D, model, "21", live("21", "2026-06-30")), None)
     late = live("21")
     late["asof_iso"] = "2027-01-10"
-    check("the latest month end missing, no file rather than a stale one",
+    check("the latest month end missing, the month before stands",
+          FC.build(D, model, "21", late)["asof_iso"], "2026-11-30")
+    late["asof_iso"] = "2027-02-07"
+    check("two month ends missing, no file rather than a stale one",
           FC.build(D, model, "21", late), None)
     check("the refresh on a month end expects that month end",
           (FC.expected_month_end("2026-12-31"), FC.expected_month_end("2027-01-03")),

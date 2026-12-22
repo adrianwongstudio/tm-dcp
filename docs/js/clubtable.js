@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=cd7916d38d';
-import {badge, coachMark, esc, on, sig, spark} from './format.js?v=cd7916d38d';
-import {T} from './i18n.js?v=cd7916d38d';
-import {S} from './state.js?v=cd7916d38d';
-import {openDetail, openLiveDetail} from './detail.js?v=cd7916d38d';
-import {daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=cd7916d38d';
-import {LIVE, setYear} from './year.js?v=cd7916d38d';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=cd7916d38d';
+import {$, sayCount} from './dom.js?v=2ae1f1c36e';
+import {badge, coachMark, esc, on, sig, spark} from './format.js?v=2ae1f1c36e';
+import {T} from './i18n.js?v=2ae1f1c36e';
+import {S} from './state.js?v=2ae1f1c36e';
+import {openDetail, openLiveDetail} from './detail.js?v=2ae1f1c36e';
+import {daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=2ae1f1c36e';
+import {LIVE, setYear} from './year.js?v=2ae1f1c36e';
+import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=2ae1f1c36e';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a

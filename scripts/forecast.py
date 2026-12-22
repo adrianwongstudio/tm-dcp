@@ -2,9 +2,9 @@
 docs/d/<id>/forecast.json. Weekly, after build_all.py.
 
 The chance the district finishes Distinguished or better, which goal holds it
-back, and the figures behind both. A district with no month-end report to go on,
-or whose club list for that month is not archived yet, gets no file, and the
-page keeps its TBD.
+back, and the figures behind both. A month end counts once its club list is
+archived (the 4th); until then the month before stands. A district with neither
+gets no file, and the page keeps its TBD.
 
     uv run scripts/forecast.py
 """
@@ -13,9 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast_proj as P
 import forecast_prob as F
-from forecast_data import Data, prev, mkey, read
+from forecast_data import Data, WithoutHistory, prev, read
 
-FIRST_MONTH = 12   # the first month end that gets a forecast: Dec 31
+FIRST_MONTH = 9   # the first month end that gets a forecast, and the first back-tested: Sep 30
 BANDS = [(0.1, "very_unlikely"), (0.3, "unlikely"), (0.7, "toss_up"), (0.9, "likely")]
 TIE_ORDER = ("dist", "payments", "paid")   # the reference's order when two goals are equally likely
 
@@ -48,13 +48,16 @@ def expected_month_end(asof_iso):
     return (day.replace(day=1) - datetime.timedelta(days=1)).isoformat()
 
 
-def latest_month_end(live):
-    """(month number, ISO date) of the open year's newest month-end report, or
-    None where there is none, or where the last one is missing so the newest is stale."""
-    ends = sorted(m["asof_iso"] for m in live.get("distmonths") or [])
-    if not ends or ends[-1] != expected_month_end(live["asof_iso"]):
-        return None
-    return int(ends[-1][5:7]), ends[-1]
+def latest_month_end(D, d, live):
+    """(month number, ISO date) of the last month end, or the one before it, that has
+    both the district's figures and its club list; None where neither does."""
+    last = expected_month_end(live["asof_iso"])
+    before = (datetime.date.fromisoformat(last).replace(day=1) - datetime.timedelta(days=1)).isoformat()
+    reported = {m["asof_iso"] for m in live.get("distmonths") or []}
+    for end in (last, before):
+        if end in reported and end[:7] in D.clubs(d, live["py"]):
+            return int(end[5:7]), end
+    return None
 
 
 def too_early(month):
@@ -63,28 +66,22 @@ def too_early(month):
 
 def build(D, model, d, live):
     """One district's forecast.json document, or None for no file."""
-    Y, latest = live["py"], latest_month_end(live)
+    Y, latest = live["py"], latest_month_end(D, d, live)
     if not latest or model["history_years"] != [prev(Y, 2), prev(Y)]:
         return None
     month, asof = latest
     doc = {"py": Y, "asof_iso": asof}
-    if not (D.jun(d, prev(Y)) and D.jun(d, prev(Y, 2))):
-        return {**doc, "status": "no_history"}
     if too_early(month) or month == 6:
         return {**doc, "status": "too_early"}
-    # The club lists are archived on the 4th; until that month's is in, the
-    # Distinguished clubs projection would count no clubs at all.
-    if mkey(Y, month) not in D.clubs(d, Y):
-        return None
-    f = forecast_district(D, model, d, Y, month)
-    if not f:
-        return None
+    own = bool(D.jun(d, prev(Y)) and D.jun(d, prev(Y, 2)))
+    f = forecast_district(D if own else WithoutHistory(D, d, Y), model, d, Y, month)
     goals = {k: {"proj": round(g["proj"], 1), "goal": g["goal"], "p_met": round(g["p_met"], 3),
                  "band": band(g["p_met"])} for k, g in f["goals"].items()}
-    acc = model["cutoffs"][str(month)]["accuracy"]["yes_no_accuracy"]
+    backtest = "accuracy" if own else "accuracy_new_district"
+    acc = model["cutoffs"][str(month)][backtest]["yes_no_accuracy"]
     years = model["test_years"]
     return {**doc, "status": "ok", "p": [round(x, 3) for x in f["p"]], "band": band(f["p"][0]),
-            "goals": goals, "weakest": f["weakest"], "accuracy_pct": round(acc * 100),
+            "goals": goals, "weakest": f["weakest"], "own_history": own, "accuracy_pct": round(acc * 100),
             "accuracy_years": [years[0], years[-1]]}
 
 

@@ -390,7 +390,6 @@
  "Very likely (over 90%)": "極有可能（高於 90%）",
  "paid clubs": "已繳費分會",
  "membership payments": "會費繳納數",
- "Not enough history for a forecast": "歷史資料不足，無法預測",
  "All three goals are on track for Distinguished.": "三項目標均有望達到優秀。",
  "Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.": "最薄弱環節：{goal}，預計 6 月 30 日為 {proj}，優秀要求 {need}。",
  "Goal": "目標",
@@ -399,6 +398,7 @@
  "Chance of meeting it": "達成的可能性",
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "{month}底作出的預測在 {from} 至 {to} 期間準確率為 {n}%。",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "本網站的預測，並非 Toastmasters 官方狀態。依據地區的月末報告及之前兩年的資料。",
+ "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years.": "本網站的預測，並非 Toastmasters 官方狀態。依據地區的月末報告、所屬分會的過往成績及所在大區最近兩年的資料。",
  "How this is worked out": "計算方式",
  "Distinguished clubs counted from the club list.": "優秀分會數量按分會名單統計。"
 }

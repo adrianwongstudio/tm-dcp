@@ -1,9 +1,9 @@
-import {$} from './dom.js?v=2ae1f1c36e';
-import {coachMark, esc, coachCells} from './format.js?v=2ae1f1c36e';
-import {T} from './i18n.js?v=2ae1f1c36e';
-import {S} from './state.js?v=2ae1f1c36e';
-import {openDetail, openLiveDetail} from './detail.js?v=2ae1f1c36e';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=2ae1f1c36e';
+import {$} from './dom.js?v=549ac73a61';
+import {coachMark, esc, coachCells} from './format.js?v=549ac73a61';
+import {T} from './i18n.js?v=549ac73a61';
+import {S} from './state.js?v=549ac73a61';
+import {openDetail, openLiveDetail} from './detail.js?v=549ac73a61';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=549ac73a61';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -55,18 +55,14 @@ export function drawSmall(){
 
 function smallXlsx(o){
   const [y0,y1]=o.years, H=t=>({v:t,s:5});
-  const rows=[[{v:T('Clubs Below Eight Members'),s:6}],[],
+  const rows=[[{v:T('At-Risk Clubs'),s:6}],[],
     [H(T('Club')),H(T('Club number')),H(T('Division')),H(T('Area')),H(T('Base')),
      H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1})),H(T('Club coach')),H(T('Coach began'))],
     ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,xcell(base(c.n),o.limit),
       ...c.c.map(n=>xcell(n,o.limit)),...coachCells(c.n)])];
-  /* The sheet name is translated like the rest of the workbook, which is what
-     standing.js already does with its table titles. It is a short form rather
-     than the section heading: "Clubs Below Eight Members" runs to 38 characters
-     in German and 34 in Arabic, over the 31 Excel allows, so reusing that key
-     would have cost the end of the name in two languages. sheetName() in
-     workbooks.js caps and cleans whatever arrives here, and
-     scripts/i18n_extract.py --check fails on a translation over the limit. */
+  /* The sheet name is translated like the rest of the workbook. It says what the
+     sheet counts, so it keeps its own key rather than the section heading.
+     scripts/i18n_extract.py --check fails on a translation over Excel's 31. */
   return buildXlsx([{name:T('Below Eight on Oct 1'),rows,
     widths:[44,14,10,8,16,16,16,34,22]}]);
 }

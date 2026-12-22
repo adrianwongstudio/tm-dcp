@@ -291,7 +291,7 @@ downloaded workbook carries the coach and begin date, so `coaches.py` runs befor
 
 ## Clubs to chase
 
-Three tables sit above *Clubs Below Eight Members*: October dues (renewals not
+Three tables sit above *At-Risk Clubs*: October dues (renewals not
 here, new club, low), July and January officer lists not here, and Club Success
 Plans not submitted. `standing.py` saves them from the Toastmasters daily
 reports in the Sunday refresh. April dues is left out until the April 2027
@@ -317,13 +317,11 @@ margin is thin: French is already at 31 and 30 characters on the table titles.
 `sheetName()` in `docs/js/workbooks.js` is the backstop, capping every sheet
 name at a word boundary and keeping the names unique so the file still opens.
 
-`smallclubs.js` uses a short sheet-name key rather than its section heading,
-because *Clubs Below Eight Members* is 38 characters in German and 34 in Arabic.
 The workbooks from `workbooks.js` keep English sheet names deliberately; see
 DESIGN.md.
 
-*Clubs Below Eight Members* was called *Clubs Not in Good Standing* until
-December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol
+*At-Risk Clubs* was called *Clubs Not in Good Standing*, then *Clubs Below Eight
+Members*, until December 2026. Policy 2.0, section 4 of Toastmasters' Policy and Protocol
 settles good standing on dues, not on a head count: a club is "considered paid
 and in good standing when its dues have been received by World Headquarters for
 the current dues period for a minimum of eight (8) members—at least three (3) of

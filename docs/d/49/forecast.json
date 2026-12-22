@@ -1,1 +1,1 @@
-{"py":"2026-2027","asof_iso":"2026-11-30","status":"too_early"}
+{"py":"2026-2027","asof_iso":"2026-11-30","status":"ok","p":[0.171,0.061,0.061,0.024],"band":"unlikely","goals":{"paid":{"proj":68.3,"goal":66,"p_met":0.821,"band":"likely"},"payments":{"proj":2421.9,"goal":2186,"p_met":0.868,"band":"likely"},"dist":{"proj":22.3,"goal":30,"p_met":0.063,"band":"very_unlikely"}},"weakest":"dist","own_history":true,"accuracy_pct":83,"accuracy_years":["2023-2024","2025-2026"]}

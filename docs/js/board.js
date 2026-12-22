@@ -1,13 +1,13 @@
-import {drawYearTable} from './clubtable.js?v=cd7916d38d';
-import {$} from './dom.js?v=cd7916d38d';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=cd7916d38d';
-import {T} from './i18n.js?v=cd7916d38d';
-import {S} from './state.js?v=cd7916d38d';
-import {openDetail, openLiveDetail} from './detail.js?v=cd7916d38d';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=cd7916d38d';
-import {tallyClubs} from './live.js?v=cd7916d38d';
-import {scopeDownload} from './workbooks.js?v=cd7916d38d';
-import {LIVE, setYear} from './year.js?v=cd7916d38d';
+import {drawYearTable} from './clubtable.js?v=2ae1f1c36e';
+import {$} from './dom.js?v=2ae1f1c36e';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=2ae1f1c36e';
+import {T} from './i18n.js?v=2ae1f1c36e';
+import {S} from './state.js?v=2ae1f1c36e';
+import {openDetail, openLiveDetail} from './detail.js?v=2ae1f1c36e';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=2ae1f1c36e';
+import {tallyClubs} from './live.js?v=2ae1f1c36e';
+import {scopeDownload} from './workbooks.js?v=2ae1f1c36e';
+import {LIVE, setYear} from './year.js?v=2ae1f1c36e';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];

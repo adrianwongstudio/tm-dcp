@@ -390,7 +390,6 @@
  "Very likely (over 90%)": "مرجّح جدًا (أكثر من 90%)",
  "paid clubs": "الأندية المسددة",
  "membership payments": "مدفوعات العضوية",
- "Not enough history for a forecast": "لا يوجد سجل كافٍ للتوقع",
  "All three goals are on track for Distinguished.": "الأهداف الثلاثة كلها على المسار نحو التميّز.",
  "Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.": "أضعف حلقة: {goal}، المتوقع {proj} بحلول 30 يونيو مقابل {need} للتميّز.",
  "Goal": "الهدف",
@@ -399,6 +398,7 @@
  "Chance of meeting it": "احتمال تحقيقه",
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "كانت التوقعات المعدّة في نهاية {month} صحيحة في {n}% من الحالات من {from} إلى {to}.",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "توقع من هذا الموقع وليس حالة رسمية من Toastmasters. يستند إلى تقارير نهاية الشهر للمنطقة والسنتين السابقتين.",
+ "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years.": "توقع من هذا الموقع وليس حالة رسمية من Toastmasters. يستند إلى تقارير نهاية الشهر للمنطقة والنتائج السابقة لأنديتها وآخر سنتين في إقليمها.",
  "How this is worked out": "كيف يُحسب هذا",
  "Distinguished clubs counted from the club list.": "تم احتساب الأندية المتميزة من قائمة الأندية."
 }

@@ -390,7 +390,6 @@
  "Very likely (over 90%)": "极有可能（高于 90%）",
  "paid clubs": "已缴费分会",
  "membership payments": "会费缴纳数",
- "Not enough history for a forecast": "历史数据不足，无法预测",
  "All three goals are on track for Distinguished.": "三项目标均有望达到优秀。",
  "Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.": "最薄弱环节：{goal}，预计 6 月 30 日为 {proj}，优秀要求 {need}。",
  "Goal": "目标",
@@ -399,6 +398,7 @@
  "Chance of meeting it": "达成的可能性",
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "{month}底作出的预测在 {from} 至 {to} 期间准确率为 {n}%。",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "本网站的预测，并非 Toastmasters 官方状态。依据地区的月末报告及之前两年的数据。",
+ "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years.": "本网站的预测，并非 Toastmasters 官方状态。依据地区的月末报告、所属分会的过往成绩及所在大区最近两年的数据。",
  "How this is worked out": "计算方式",
  "Distinguished clubs counted from the club list.": "优秀分会数量按分会名单统计。"
 }

@@ -390,7 +390,6 @@
  "Very likely (over 90%)": "Sehr wahrscheinlich (über 90 %)",
  "paid clubs": "bezahlte Clubs",
  "membership payments": "Mitgliedsbeitragszahlungen",
- "Not enough history for a forecast": "Zu wenig Verlauf für eine Prognose",
  "All three goals are on track for Distinguished.": "Alle drei Ziele sind auf Kurs für Distinguished.",
  "Weakest link: {goal}, {proj} projected by June 30 against {need} for Distinguished.": "Schwächstes Glied: {goal}, bis 30. Juni prognostiziert {proj}, für Distinguished nötig {need}.",
  "Goal": "Ziel",
@@ -399,6 +398,7 @@
  "Chance of meeting it": "Chance, es zu erreichen",
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "Prognosen vom Ende {month} lagen von {from} bis {to} in {n} % der Fälle richtig.",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "Eine Prognose dieser Website, kein offizieller Toastmasters-Status. Sie beruht auf den Monatsberichten des Districts und den beiden Jahren davor.",
+ "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years.": "Eine Prognose dieser Website, kein offizieller Toastmasters-Status. Sie beruht auf den Monatsberichten des Districts, den früheren Ergebnissen seiner Clubs und den letzten beiden Jahren seiner Region.",
  "How this is worked out": "So wird es berechnet",
  "Distinguished clubs counted from the club list.": "Die Zahl der Distinguished Clubs stammt aus der Clubliste."
 }

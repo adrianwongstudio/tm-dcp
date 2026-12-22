@@ -35,21 +35,15 @@ def charters(D, d, py, upto_month=None):
     return n
 
 
-def recognised_june(D, d, py):
-    """Clubs with a Distinguished status in py's June list, or None if it is missing."""
-    rows = D.clubs(d, py).get(mkey(py, 6))
-    return None if rows is None else {r[0] for r in rows if r[5]}
-
-
 def club_features(D, d, py, month):
     """(club, F1, F2, F3, recognised by June or None, has history) per club at the month end."""
     rows = D.clubs(d, py).get(mkey(py, month))
     if rows is None:
         return None
-    hist = [recognised_june(D, d, prev(py, k)) for k in (1, 2)]
+    hist = [D.recognised(d, prev(py, k)) for k in (1, 2)]
     known = [h for h in hist if h is not None]
     past = set().union(*known)
-    final = recognised_june(D, d, py)
+    final = D.recognised(d, py)
     out = []
     for r in rows:
         n, met, mb, md, status = r[0], r[8] or 0, r[2] or 0, r[3] or 0, r[5]

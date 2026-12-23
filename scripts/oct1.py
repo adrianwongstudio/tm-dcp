@@ -11,15 +11,11 @@ not running and is left out, as everywhere else on the site.
 import datetime, glob, gzip, json, os
 import common as C
 import csvmap
+import dashboards
 import pool
 
 LIMIT = 8
 DAY = 20
-
-
-def _url(py, district):
-    stem = f"{C.BASE}/export.aspx" if py == C.current_program_year() else f"{C.BASE}/{py}/export.aspx"
-    return f"{stem}?type=CSV&report=clubperformance~{district}~10/{DAY}/{py[:4]}~10/{DAY}/{py[:4]}~{py}"
 
 
 def _snap(py, district):
@@ -27,9 +23,10 @@ def _snap(py, district):
     p = C.p("data", "oct20", py, f"{district}.json.gz")
     if os.path.exists(p):
         return {n: tuple(v) for n, v in json.load(gzip.open(p, "rt", encoding="utf-8")).items()}
-    if C.today_local() < datetime.date(int(py[:4]), 10, DAY + 1):
+    day = datetime.date(int(py[:4]), 10, DAY)
+    if C.today_local() <= day:
         return {}
-    text = C.get(_url(py, district))
+    text = C.get(dashboards.export_url(district, py, day=day))
     if text is None:
         return {}
     rows, _, _ = csvmap.read(text)

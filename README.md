@@ -93,7 +93,8 @@ works, from the years their clubs spent in other districts.
     scripts/
       common.py           paths, config, program-year maths, dashboard access,
                           the district list and the month-end archive
-      dashboards.py       the only thing that talks to dashboards.toastmasters.org
+      schedule.py         when the data is next due, for the page's update note
+      dashboards.py       every dashboards.toastmasters.org address, and its parsing
       districts.py        the dashboard's district list -> docs/districts.json
       csvmap.py           a club performance CSV -> typed rows, matched by heading
       dcp.py              the DCP itself: twelve rows, ten goals, the calendar,
@@ -260,6 +261,8 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_pool.py
     uv run scripts/test_program_years.py
     uv run scripts/test_failed_fetches.py
+    uv run scripts/test_schedule.py
+    uv run scripts/test_crosslink.py
 
     node --test tests/model_test.mjs     # club logic, no browser
 

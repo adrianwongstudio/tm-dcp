@@ -1,4 +1,4 @@
-"""The only thing that talks to dashboards.toastmasters.org.
+"""Every dashboards.toastmasters.org address, and how to read what comes back.
 
 Two endpoints carry this whole site: the home page, which lists the districts
 grouped by region, and the club performance CSV export, which carries a
@@ -78,18 +78,25 @@ class FetchError(RuntimeError):
     no clubs, which the dashboard answers with a header-only CSV."""
 
 
+def export_url(district, program_year, report="clubperformance", day=None):
+    """The CSV export's address for one district-year, as of `day` or the latest.
+
+    A closed year is served from its own archive path; the open year is only
+    served from the unprefixed one.
+    """
+    archive = "" if program_year == C.current_program_year() else f"/{program_year}"
+    on = f"{day:%m/%d/%Y}" if day else ""
+    return (f"{C.BASE}{archive}/export.aspx?type=CSV"
+            f"&report={report}~{district}~{on}~{on}~{program_year}")
+
+
 def club_performance(district, program_year):
     """(csv text, source url) for one district-year.
 
     Raises FetchError if the dashboard never answered, so a network failure
     cannot be mistaken for a district too young to have that year.
-
-    A closed year is served from its own archive path; the open year is only
-    served from the unprefixed one.
     """
-    stem = (f"{C.BASE}/export.aspx" if program_year == C.current_program_year()
-            else f"{C.BASE}/{program_year}/export.aspx")
-    url = f"{stem}?type=CSV&report=clubperformance~{district}~~~{program_year}"
+    url = export_url(district, program_year)
     text = C.get(url)
     if text is None:
         raise FetchError(f"{district} {program_year}: no answer from {url}")
@@ -198,6 +205,5 @@ def parse_club_visits(text):
 
 def club_visits(district, program_year):
     """Area director visits for the open year. None if the export never answered."""
-    text = C.get(f"{C.BASE}/export.aspx?type=CSV"
-                 f"&report=divisionperformance~{district}~~~{program_year}")
+    text = C.get(export_url(district, program_year, "divisionperformance"))
     return parse_club_visits(text) if text else None

@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=0fe8ef5a1a';
-import {T} from './i18n.js?v=0fe8ef5a1a';
-import {S} from './state.js?v=0fe8ef5a1a';
-import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=0fe8ef5a1a';
-import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=0fe8ef5a1a';
+import {$} from './dom.js?v=a7ea2c8fed';
+import {T} from './i18n.js?v=a7ea2c8fed';
+import {S} from './state.js?v=a7ea2c8fed';
+import {dprefix, historyXlsx, saveBlob} from './workbooks.js?v=a7ea2c8fed';
+import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=a7ea2c8fed';
 
 /* ---------- explorer ---------- */
 

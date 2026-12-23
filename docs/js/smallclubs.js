@@ -1,9 +1,9 @@
-import {$} from './dom.js?v=0fe8ef5a1a';
-import {coachMark, esc, coachCells} from './format.js?v=0fe8ef5a1a';
-import {T} from './i18n.js?v=0fe8ef5a1a';
-import {S} from './state.js?v=0fe8ef5a1a';
-import {openDetail, openLiveDetail} from './detail.js?v=0fe8ef5a1a';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=0fe8ef5a1a';
+import {$} from './dom.js?v=a7ea2c8fed';
+import {coachMark, esc, coachCells} from './format.js?v=a7ea2c8fed';
+import {T} from './i18n.js?v=a7ea2c8fed';
+import {S} from './state.js?v=a7ea2c8fed';
+import {openDetail, openLiveDetail} from './detail.js?v=a7ea2c8fed';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=a7ea2c8fed';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -50,7 +50,7 @@ export function drawSmall(){
   $('s8Table').innerHTML=`<thead><tr><th>${esc(T('Club'))}</th><th>${esc(T('Division'))}</th><th>${esc(T('Area'))}</th>
     <th class="num">${esc(T('Base'))}</th>
     <th class="num">${esc(T('Oct 1st {y}',{y:y0}))}</th><th class="num">${esc(T('Oct 1st {y}',{y:y1}))}</th></tr></thead>
-    <tbody>${clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td>${esc(c.m)}${coachMark(c.n)}</td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
+    <tbody>${clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td><button class="rowbtn" type="button" translate="no">${esc(c.m)}${coachMark(c.n)}</button></td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
       ${cell(base(c.n),o.limit)}${cell(c.c[0],o.limit)}${cell(c.c[1],o.limit)}</tr>`).join('')}</tbody>`;
   $('s8Table').querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>openClub(tr.dataset.n);});
   $('s8Xlsx').onclick=()=>saveBlob(smallXlsx(o),`${dprefix()}_BelowEight_Oct1_${y0}.xlsx`,

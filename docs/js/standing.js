@@ -1,10 +1,10 @@
-import {$} from './dom.js?v=0fe8ef5a1a';
-import {coachMark, esc, coachCells} from './format.js?v=0fe8ef5a1a';
-import {T} from './i18n.js?v=0fe8ef5a1a';
-import {S} from './state.js?v=0fe8ef5a1a';
-import {LOC} from './lang.js?v=0fe8ef5a1a';
-import {openClub} from './smallclubs.js?v=0fe8ef5a1a';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=0fe8ef5a1a';
+import {$} from './dom.js?v=a7ea2c8fed';
+import {coachMark, esc, coachCells} from './format.js?v=a7ea2c8fed';
+import {T} from './i18n.js?v=a7ea2c8fed';
+import {S} from './state.js?v=a7ea2c8fed';
+import {LOC} from './lang.js?v=a7ea2c8fed';
+import {openClub} from './smallclubs.js?v=a7ea2c8fed';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=a7ea2c8fed';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */
@@ -58,7 +58,7 @@ function draw(t,rows){
   $(`${t.id}Chip`).textContent=T('{n} clubs',{n:new Set(rows.map(r=>r.n)).size});
   const table=$(`${t.id}Table`);
   table.innerHTML=`<thead><tr>${[T('Club'),...heads(t)].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r=>`<tr data-n="${esc(r.n)}" style="cursor:pointer"><td>${esc(r.m)}${coachMark(r.n)}</td>
+    <tbody>${rows.map(r=>`<tr data-n="${esc(r.n)}" style="cursor:pointer"><td><button class="rowbtn" type="button" translate="no">${esc(r.m)}${coachMark(r.n)}</button></td>
       ${values(t,r).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   table.querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>openClub(tr.dataset.n);});
   $(`${t.id}Xlsx`).onclick=()=>saveBlob(xlsx(t,rows),`${dprefix()}_${t.file}.xlsx`,

@@ -49,11 +49,17 @@ def _year_record(row):
             "g": row["goals"], "csp": row["csp"], "d": row["d"], "a": row["a"]}
 
 
-def build_history(district, fetch=dashboards.club_performance):
+def build_history(district, fetch=dashboards.club_performance, today=None):
     """The data.json document for one district's finished years."""
     per_year, names, got_years = {}, {}, []
-    for py in C.program_years():
-        text, _ = fetch(district, py)
+    for py in C.program_years(today):
+        try:
+            text, _ = fetch(district, py)
+        except dashboards.FetchError:
+            if not C.archive_may_lag(py, today):
+                raise
+            print(f"  {district:>3}  {py} is not in the archive yet", flush=True)
+            continue
         rows, _asof, _iso = csvmap.read(text)
         if not rows:
             continue                       # a district younger than this year

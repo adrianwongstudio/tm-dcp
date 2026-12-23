@@ -135,10 +135,16 @@ def next_update(now=None):
 
 # ---------------------------------------------------------------- years ----
 def program_years(today=None):
-    """Finished program years, oldest first. The open year is not among them."""
-    h = CONFIG["history"]
-    start = int(h["start_year"])
-    return [f"{y}-{y+1}" for y in range(start, start + int(h["years"]))]
+    """The last few finished program years, oldest first. The open year is not among them."""
+    end = season_start(today)
+    return [f"{y}-{y+1}" for y in range(end - int(CONFIG["history"]["years"]), end)]
+
+
+def archive_may_lag(program_year, today=None):
+    """True from 1 July to 14 August for the year just closed, which the dashboard
+    may not have archived yet. rebuild-history.yml runs on the 15th."""
+    today = today or today_local()
+    return program_year == program_years(today)[-1] and (7, 1) <= (today.month, today.day) < (8, 15)
 
 
 def season_start(today=None):
@@ -227,7 +233,7 @@ def get(url, timeout=45, attempts=3):
 __all__ = [
     "ROOT", "p", "CONFIG", "SITE", "UPDATES", "OUTPUT", "TIMEZONE", "tz", "now_local",
     "today_local", "stamp", "WEEKDAYS", "next_update",
-    "program_years", "season_start",
+    "program_years", "archive_may_lag", "season_start",
     "current_program_year", "months_of", "month_ends", "last_day", "district_name",
     "districts_from_index", "monthly_path", "load_monthly",
     "NET_ERRORS", "BASE", "UA", "get",

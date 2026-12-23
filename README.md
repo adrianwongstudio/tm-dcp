@@ -129,6 +129,10 @@ comes from a different system, so it has its own schedule.
 **Rebuild history** runs on demand, plus once a year on 15 August, when the
 year just closed has settled in the dashboard's archive.
 
+The board keeps the last five finished years (`history.years` in `config.json`) and
+moves on by itself on 1 July. Until 15 August the year just closed may be missing
+from the archive; a build then leaves it out rather than failing.
+
 All of these, and the month-end archive below, can be run by hand from the repo's Actions tab.
 
 ## Month-end archive
@@ -249,6 +253,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_forecast.py
     uv run scripts/test_forecast_log.py
     uv run scripts/test_pool.py
+    uv run scripts/test_program_years.py
 
     node --test tests/model_test.mjs     # club logic, no browser
 

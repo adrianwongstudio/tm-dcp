@@ -6,7 +6,7 @@ name: Refresh in-year data
 # still catches the month just gone once it has settled.
 on:
   schedule:
-    - cron: "0 16 * * 0"      # 16:00 UTC Sunday = 09:00 Pacific
+    - cron: "0 16 * * 0"      # asked for; GitHub starts it hours later
   workflow_dispatch:          # and on demand, from the Actions tab
 
 concurrency:

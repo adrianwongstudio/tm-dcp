@@ -107,6 +107,9 @@ works, from the years their clubs spent in other districts.
       build_distyears.py  each district's finished years: goals and requirements
       forecast_model.py   back-test the forecast -> data/forecast_model.json, once a year
       forecast.py         apply it to each district's open year -> forecast.json, weekly
+      forecast_data.py    the month-end goals and club lists the forecast reads
+      forecast_proj.py    the three June 30 projections
+      forecast_prob.py    from projections to the chance of each level
       forecast_log.py     keep each month end's first forecast -> data/forecast_log/<py>.json
       forecast_report.py  the logged forecasts against June 30 -> data/forecast_log/<py>-report.md
       clublocs.py         the only thing that talks to the Find a Club API
@@ -116,18 +119,24 @@ works, from the years their clubs spent in other districts.
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
       crosslink.py        each club's other districts, and the scores it brought
+      oct1.py             clubs under 8 members on October 1st, for live.json
+      i18n_extract.py     every English string on the page, checked against docs/i18n/
       stamp_assets.py     content hashes onto the URLs index.html loads
       check_empty.py      refuses a run where too many districts came back empty
       check_fresh.py      fails a run if any district was not rebuilt by it
       test_*.py           plain scripts; run them directly, no pytest
-    tests/fixtures/       a saved home page and both CSV shapes
+    tests/                the browser, brand and club-rule tests
+    tests/fixtures/       saved dashboard pages, both CSV shapes, the forecast backtest,
+                          and District 21's goals for the browser tests
     docs/                 the published site
 
 ## It keeps itself current
 
-**Refresh in-year data** runs every Sunday at 09:00 Pacific: it re-reads the
-district list, rebuilds all 94 districts and commits `docs/` and the forecast log. It refuses to
-commit if more than a tenth of districts come back with no clubs. Finished years do
+**Refresh in-year data** runs every Sunday. It asks for 16:00 UTC and GitHub starts it
+two to seven hours later, so the page promises 23:00 (`updates.time` in `config.json`).
+It re-reads the district list, rebuilds every district and commits `docs/` and the
+forecast log. It refuses to commit if the browser tests fail or more than a tenth of
+districts come back with no clubs. Finished years do
 not change, so it keeps the ones on file (`build_all.py --keep-history`) and fetches
 them only for a district whose file is older than 15 August of this program year.
 
@@ -138,6 +147,7 @@ comes from a different system, so it has its own schedule.
 **Rebuild history** runs on demand, plus once a year on 15 August, when the
 year just closed has settled in the dashboard's archive. Run it by hand after changing
 how finished years are read, or `history.years`: the weekly run will not pick that up.
+It too refuses to commit if the browser tests fail.
 
 The board keeps the last five finished years (`history.years` in `config.json`) and
 moves on by itself on 1 July. Until 15 August the year just closed may be missing
@@ -207,7 +217,8 @@ district in one request and gives each club a latitude and longitude outright:
     https://www.toastmasters.org/api/sitecore/FindAClub/Search?advanced=1&latitude=1&longitude=1&district={district}
 
 Nothing geocodes. The only third-party request a reader's page makes for the
-map is the basemap, CARTO's Positron, which needs no key or account. It is
+map is the basemap, CARTO's Positron. CARTO requires a free key, which sits in
+`docs/js/map/canvas.js` in the open because every reader's browser sends it. It is
 credited beside OpenStreetMap in the corner because the licence requires it. Leaflet and its cluster layer are served from
 `docs/vendor/`, for the same reason the fonts are.
 
@@ -269,6 +280,9 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_schedule.py
     uv run scripts/test_crosslink.py
     uv run scripts/test_keep_history.py
+    uv run scripts/test_i18n_extract.py
+    uv run scripts/test_inyear_xlsx.py
+    uv run scripts/i18n_extract.py --check   # translations complete
 
     node --test tests/model_test.mjs     # club logic, no browser
 
@@ -401,7 +415,7 @@ is suspension from active status, not loss of charter.
 
 ## A club that changed district
 
-A club number survives a realignment; a district does not. **6,823 of 20,868
+A club number survives a realignment; a district does not. **6,827 of 21,038
 clubs** changed district for 2026-27, so a club's five finished years can sit
 under one district and its year in progress under another. Mecon Communication
 Club (00009639) has 2021-22 to 2025-26 in District 121 and 2026-27 in District
@@ -423,7 +437,7 @@ four dashes and a number, and a club's own workbook carries five years of goal
 detail whoever held it at the time. That table also carries the year still
 running as its last column, so a club's run reads to today rather than to last
 June. Those figures print lighter and underlined and name the district that
-recorded them. **3,496 club-years, about 414 KB
+recorded them. **3,496 club-years, about 412 KB
 across the board.**
 
 For a district created this program year there is no archive to write onto, so

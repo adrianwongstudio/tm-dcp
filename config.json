@@ -11,7 +11,7 @@
   "updates": {
     "cadence": "New data every {day}",
     "weekday": "Sunday",
-    "time": "21:00",
+    "time": "23:00",
     "timezone": "UTC",
     "next": ""
   },

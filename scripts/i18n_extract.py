@@ -70,7 +70,7 @@ def from_js(path):
 # through standing.json rather than the markup, so it is invisible to from_js.
 ARRAYS = ("SHORT", "GOAL10", "NUM", "STATUS")
 # Every workbook sheet name that arrives translated, and Excel stops a sheet
-# name at 31 characters. docs/js/workbooks.js cuts an over-long one at a word
+# name at 31 characters. docs/js/workbooks/xlsx.js cuts an over-long one at a word
 # boundary so the file still opens, but a name that has to be cut is a name the
 # reader never sees, so it is caught here instead. French leaves no room on the
 # three table titles: two are already 30 and 31 characters, so the next

@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=dfb8d82796';
-import {esc, shortYr} from './format.js?v=dfb8d82796';
-import {S} from './state.js?v=dfb8d82796';
-import {T} from './i18n.js?v=dfb8d82796';
-import {boardUrl} from './lang.js?v=dfb8d82796';
+import {$} from './dom.js?v=da94e33ca0';
+import {esc, shortYr} from './format.js?v=da94e33ca0';
+import {S} from './state.js?v=da94e33ca0';
+import {T} from './i18n.js?v=da94e33ca0';
+import {boardUrl} from './lang.js?v=da94e33ca0';
 
 /* ---------- which district ---------- */
 /* Which district this page is showing. The URL wins, then the last one the
@@ -63,3 +63,7 @@ export const districtName=did=>{
   const e=S.index&&S.index.districts&&S.index.districts[did];
   return (e&&e.name)||`District ${did}`;
 };
+
+/* Every file a reader saves is named for the district it came from, so two
+   districts' workbooks do not collide in one downloads folder. */
+export const dprefix=()=>`District${S.did}`;

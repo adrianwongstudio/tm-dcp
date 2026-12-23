@@ -90,7 +90,7 @@ def test_fonts():
 
 def test_workbook_headers():
     check("browser workbooks head in Loyal Blue",
-          'fgColor rgb="FF004165"' in (DOCS / "js" / "workbooks.js").read_text(), True)
+          'fgColor rgb="FF004165"' in (DOCS / "js" / "workbooks" / "xlsx.js").read_text(), True)
     check("built workbooks head in Loyal Blue",
           'fgColor="004165"' in (ROOT / "scripts" / "gen_inyear_xlsx.py").read_text(), True)
 

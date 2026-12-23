@@ -247,13 +247,15 @@ and then cropped to its ink, so the asset is 160×133 rather than square. On the
 carry it; it needs no reversed variant and no white plate. It ships at 160 and
 320 wide, chosen by `srcset`.
 
-Right: **five destinations, named for the task and in page order** (*This
-year*, *Trends*, *Areas*, *Clubs*, *Map*), then a utility cluster (Contact,
+Right: **five destinations, named for what they show and in page
+order** (*Progress*, *Trends*, *Divisions*, *Club list*, *Map*), then a utility cluster (Contact,
 Switch district, language, theme toggle) behind a `padding-left: 28px` rule. Nav items are
-15px/600 at `7px 14px`; the active one is 700 `--ink` on `--maroon-wash`, set by
+15px/600 at `7px 11px`; the active one is 700 `--ink` on `--maroon-wash`, set by
 an `IntersectionObserver` that maps every section to one of the anchors.
 *Who Climbed, and Who Slipped* is read against the charts beside it, so the two
-share *Trends*. Utilities are 13px `--muted`.
+share *Trends*. Utilities are 13px `--muted`. Labels stay short because the bar is
+full: the links fold into the *Sections* pill at 1340px, and at 1435px in German,
+Spanish and French.
 
 The bar is sticky at `z-masthead`, so the destinations, the district and the
 theme stay in reach down a board that runs to several screens.

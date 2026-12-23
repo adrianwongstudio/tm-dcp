@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=da94e33ca0';
-import {coachCells, shortYr, visCells} from '../format.js?v=da94e33ca0';
-import {asofText, goneFromRoster} from '../livefmt.js?v=da94e33ca0';
-import {TARGETS, clubYear, clubYears, districtClubs, tableYears} from '../model/clubs.js?v=da94e33ca0';
-import {S} from '../state.js?v=da94e33ca0';
-import {LIVE} from '../year.js?v=da94e33ca0';
-import {H, TTL, buildXlsx} from './xlsx.js?v=da94e33ca0';
+import {districtName} from '../district.js?v=4492589d0e';
+import {coachCells, shortYr, visCells} from '../format.js?v=4492589d0e';
+import {asofText, goneFromRoster} from '../livefmt.js?v=4492589d0e';
+import {TARGETS, clubYear, clubYears, districtClubs, findClub, tableYears} from '../model/clubs.js?v=4492589d0e';
+import {S} from '../state.js?v=4492589d0e';
+import {LIVE} from '../year.js?v=4492589d0e';
+import {H, TTL, buildXlsx} from './xlsx.js?v=4492589d0e';
 
 /* ---------- every finished year, as a workbook ----------
    The counterpart to the in-year workbook: that one is the open year across
@@ -43,7 +43,7 @@ export function historyXlsx(){
         return {v:rec.f,s:y===LIVE?0:(away?4:(rec.f>=5?2:0))};
       }),
       latest.st||'\u2014',
-      ...visCells(L&&(L.clubs.find(x=>x.n===c.n)||{}).vis),
+      ...visCells(L&&(findClub(L,c.n)||{}).vis),
       latest.md==null?'\u2014':latest.md, latest.mb==null?'\u2014':latest.mb,
       net==null?'\u2014':net,
       goneFromRoster(c.n)?'no':'yes', brought, ...coachCells(c.n)]);

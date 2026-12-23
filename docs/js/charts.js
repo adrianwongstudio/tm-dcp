@@ -1,10 +1,10 @@
-import {fillYearSelect} from './clubtable.js?v=da94e33ca0';
-import {$} from './dom.js?v=da94e33ca0';
-import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {LIVE} from './year.js?v=da94e33ca0';
-import {TARGETS} from './model/clubs.js?v=da94e33ca0';
+import {fillYearSelect} from './clubtable.js?v=4492589d0e';
+import {$} from './dom.js?v=4492589d0e';
+import {esc, ink, on, shortYr, sig, spanYr} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {LIVE} from './year.js?v=4492589d0e';
+import {goalRows, goalShares} from './model/clubs.js?v=4492589d0e';
 
 /* ---------- charts ---------- */
 export const SHORT=["Level 1 awards","Level 2 awards","More Level 2 awards","Level 3 awards",
@@ -16,11 +16,7 @@ export function drawGoalGap(){
   fillYearSelect($('sgYear'));
 
   // the twelve report rows, from whichever document holds the year on screen
-  const rows=live?S.l.clubs.filter(c=>c.md).map(c=>c.v).filter(Boolean)
-    :S.d.clubs.map(c=>c.y[S.year]).filter(v=>v&&v.g&&v.md).map(v=>v.g);
-  const pct=SHORT.map((_,j)=>{
-    const met=rows.filter(g=>g[j]!=null&&g[j]>=TARGETS[j]).length;
-    return {j,p:rows.length?met/rows.length*100:0};});
+  const pct=goalShares(goalRows(S.d,S.l,S.year)).map((p,j)=>({j,p}));
   pct.sort((a,b)=>a.p-b.p);
 
   const cap=$('ggCap');

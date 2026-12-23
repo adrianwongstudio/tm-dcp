@@ -1,9 +1,9 @@
-import {dprefix} from '../district.js?v=da94e33ca0';
-import {coachCells, shortYr, visCells} from '../format.js?v=da94e33ca0';
-import {asofText, fmtDate} from '../livefmt.js?v=da94e33ca0';
-import {TARGETS, clubYear, clubYears} from '../model/clubs.js?v=da94e33ca0';
-import {S} from '../state.js?v=da94e33ca0';
-import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=da94e33ca0';
+import {dprefix} from '../district.js?v=4492589d0e';
+import {coachCells, shortYr, visCells} from '../format.js?v=4492589d0e';
+import {asofText, fmtDate} from '../livefmt.js?v=4492589d0e';
+import {ROWGOAL, TARGETS, clubYear, clubYears, findClub} from '../model/clubs.js?v=4492589d0e';
+import {S} from '../state.js?v=4492589d0e';
+import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=4492589d0e';
 
 /* ---------- an area or a division, as a workbook ----------
    The district file is too wide for one conversation and a single club is too
@@ -11,7 +11,7 @@ import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=da94e33ca0';
    responsible for, and the windows about to shut on them. */
 function scopeXlsx(kind,label,clubs){
   const L=S.l, Y=clubYears(S.d), G12=S.d.goals, TG=(L&&L.targets)||TARGETS;
-  const live=c=>L?L.clubs.find(x=>x.n===c.n):null;
+  const live=c=>findClub(L,c.n);
   const inScope=clubs.slice().sort((a,b)=>
     (a.a||'').localeCompare(b.a||'')||a.m.localeCompare(b.m));
   const lv=inScope.map(live).filter(Boolean);
@@ -52,14 +52,13 @@ function scopeXlsx(kind,label,clubs){
   inScope.forEach(c=>{
     const l=live(c);
     if(!l){ r1.push([c.a,Number(c.n),c.m,'no current data']); return; }
-    const OWNER=[0,1,2,3,4,5,6,7,8,8,9,9];
     r1.push([l.a||c.a,Number(c.n),c.m,{v:l.met,s:1},10,
       {v:l.ceil,s:l.ceil<5?3:0},l.best||'none',...visCells(l.vis),l.md,l.mb,l.ng,
       {v:l.memok?'yes':'no',s:l.memok?0:3},
       l.nd?fmtDate(l.nd):'',l.ndl||'',
       ...G12.map((g,j)=>{
         const v=l.v[j],need=TG[j],met=v!=null&&v>=need;
-        const st=l.st[OWNER[j]];
+        const st=l.st[ROWGOAL[j]];
         return {v:v==null?'—':v,s:met?2:(st==='d'?4:3)};
       }),...coachCells(c.n)]);
   });

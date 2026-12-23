@@ -1,14 +1,14 @@
-import {drawYearTable} from './clubtable.js?v=da94e33ca0';
-import {$} from './dom.js?v=da94e33ca0';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {openDetail, openLiveDetail} from './detail.js?v=da94e33ca0';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=da94e33ca0';
-import {tallyClubs} from './live.js?v=da94e33ca0';
-import {scopeDownload} from './workbooks/scope.js?v=da94e33ca0';
-import {districtClubs} from './model/clubs.js?v=da94e33ca0';
-import {LIVE, setYear} from './year.js?v=da94e33ca0';
+import {drawYearTable} from './clubtable.js?v=4492589d0e';
+import {$} from './dom.js?v=4492589d0e';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {openDetail, openLiveDetail} from './detail.js?v=4492589d0e';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=4492589d0e';
+import {tallyClubs} from './live.js?v=4492589d0e';
+import {scopeDownload} from './workbooks/scope.js?v=4492589d0e';
+import {districtClubs} from './model/clubs.js?v=4492589d0e';
+import {LIVE, setYear} from './year.js?v=4492589d0e';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -203,8 +203,7 @@ export function drawBoard(){
   g.querySelectorAll('.clubrow').forEach(b=>b.onclick=()=>{
     const num=b.dataset.n;
     if(live) return openLiveDetail(num);
-    const i=S.d.clubs.findIndex(c=>c.n===num);
-    if(i>=0) openDetail(i);
+    openDetail(num);
   });
   g.querySelectorAll('.scopedl').forEach(b=>b.onclick=e=>{
     e.stopPropagation();
@@ -251,11 +250,7 @@ export function drawMv(){
   $('deccnt').textContent=T('{n} clubs',{n:dec.length});
   // open the club on the year it slipped or climbed into
   document.querySelectorAll('#imptb .mvrow,#dectb .mvrow').forEach(tr=>{
-    const go=()=>{
-      const i=S.d.clubs.findIndex(c=>c.n===tr.dataset.n);
-      if(i>=0) openDetail(i,tr.dataset.y);
-    };
     // the button carries Enter and Space itself, so the row only needs the click
-    tr.onclick=go;
+    tr.onclick=()=>openDetail(tr.dataset.n,tr.dataset.y);
   });
 }

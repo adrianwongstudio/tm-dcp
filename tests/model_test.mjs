@@ -1,9 +1,10 @@
-// Unit tests for docs/js/model/clubs.js, without a browser:  node --test tests/model_test.mjs
+// Unit tests for docs/js/model/, without a browser:  node --test tests/model_test.mjs
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {LIVE} from '../docs/js/year.js';
 import * as M from '../docs/js/model/clubs.js';
+import {placedClubs, unplacedClubs} from '../docs/js/model/places.js';
 
 const doc=p=>JSON.parse(readFileSync(new URL(`../docs/d/${p}`,import.meta.url)));
 
@@ -125,4 +126,31 @@ test("a finished year's table reads that year's record", ()=>{
   assert.equal(rest.length,0);
   assert.deepEqual([row.d,row.a,row.met,row.ng,row.short,row.gone],['C','3',10,2,1,true]);
   assert.equal(M.tableRows(D,null,'a')[0].gone,false);   // unknown until the roster lands
+});
+
+const pick=over=>({div:'',q:'',restrict:'',online:false,...over});
+const GEO={clubs:[{n:'0012',m:'Alpha',d:'A',r:1,v:1},{n:'0034',m:'Beta',d:'B'}]};
+const nos=list=>list.map(c=>c.n);
+
+test('each map filter narrows the pins, and they stack', ()=>{
+  const shown=over=>nos(placedClubs(GEO,pick(over)));
+  assert.deepEqual(shown(),['0012','0034']);
+  assert.deepEqual(shown({div:'B'}),['0034']);
+  assert.deepEqual(shown({q:' ALPHA '}),['0012']);
+  assert.deepEqual(shown({q:'34'}),['0034']);
+  assert.deepEqual(shown({restrict:'restricted'}),['0012']);
+  assert.deepEqual(shown({restrict:'open'}),['0034']);
+  assert.deepEqual(shown({restrict:'open',online:true}),[]);
+  assert.deepEqual(placedClubs(null,pick()),[]);
+});
+
+test('active clubs with no pin are listed, unless a membership filter is on', ()=>{
+  const live={clubs:[{n:'0012',m:'Alpha',status:'Active'},{n:'0056',m:'Gamma',d:'A',status:'Active'},
+                     {n:'0078',m:'Delta',d:'A',status:'Suspended'}]};
+  const shown=over=>nos(unplacedClubs(GEO,live,pick(over)));
+  assert.deepEqual(shown(),['0056']);
+  assert.deepEqual(shown({online:true}),['0056']);
+  assert.deepEqual(shown({div:'B'}),[]);
+  assert.deepEqual(shown({restrict:'open'}),[]);
+  assert.deepEqual(unplacedClubs(GEO,null,pick()),[]);
 });

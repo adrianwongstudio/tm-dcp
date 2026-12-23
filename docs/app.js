@@ -1,22 +1,23 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=4492589d0e';
-import {drawGoalGap, drawTrend} from './js/charts.js?v=4492589d0e';
-import {wireContact} from './js/contact.js?v=4492589d0e';
-import {$, assetUrl, getJSON} from './js/dom.js?v=4492589d0e';
-import {esc, shortYr, spanYr} from './js/format.js?v=4492589d0e';
-import {T} from './js/i18n.js?v=4492589d0e';
-import {S} from './js/state.js?v=4492589d0e';
-import {drawCoach, openAskedClub} from './js/detail.js?v=4492589d0e';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=4492589d0e';
-import {wireHistory} from './js/explorer.js?v=4492589d0e';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=4492589d0e';
-import {drawDistrictGoals} from './js/districtgoals.js?v=4492589d0e';
-import {drawLive} from './js/live.js?v=4492589d0e';
-import {drawMap, drawMapNames, loadGeo, standDownMap} from './js/map.js?v=4492589d0e';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=4492589d0e';
-import {drawSmall} from './js/smallclubs.js?v=4492589d0e';
-import {drawStanding} from './js/standing.js?v=4492589d0e';
-import {LIVE, onYear, setYear} from './js/year.js?v=4492589d0e';
-import {goalShares} from './js/model/clubs.js?v=4492589d0e';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=cbc1ea7d81';
+import {drawGoalGap, drawTrend} from './js/charts.js?v=cbc1ea7d81';
+import {wireContact} from './js/contact.js?v=cbc1ea7d81';
+import {$, assetUrl, getJSON} from './js/dom.js?v=cbc1ea7d81';
+import {esc, shortYr, spanYr} from './js/format.js?v=cbc1ea7d81';
+import {T} from './js/i18n.js?v=cbc1ea7d81';
+import {S} from './js/state.js?v=cbc1ea7d81';
+import {drawCoach, openAskedClub} from './js/detail.js?v=cbc1ea7d81';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=cbc1ea7d81';
+import {wireHistory} from './js/explorer.js?v=cbc1ea7d81';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=cbc1ea7d81';
+import {drawDistrictGoals} from './js/districtgoals.js?v=cbc1ea7d81';
+import {drawLive} from './js/live.js?v=cbc1ea7d81';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=cbc1ea7d81';
+import {drawMapNames} from './js/map/list.js?v=cbc1ea7d81';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=cbc1ea7d81';
+import {drawSmall} from './js/smallclubs.js?v=cbc1ea7d81';
+import {drawStanding} from './js/standing.js?v=cbc1ea7d81';
+import {LIVE, onYear, setYear} from './js/year.js?v=cbc1ea7d81';
+import {goalShares} from './js/model/clubs.js?v=cbc1ea7d81';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -55,7 +56,6 @@ function landLive(L){
   drawLive();
   const rd=$('rDays'); if(rd) rd.textContent=L.days;
   // the map may have drawn before any club had a score; it has them now
-  S.livebyno=null;
   if(S.geo||S.geoNone) drawMap();
   render();
 }

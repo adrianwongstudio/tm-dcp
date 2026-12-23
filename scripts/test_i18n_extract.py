@@ -41,8 +41,8 @@ def test_js_sources():
 
 
 def test_t_calls_in_a_module():
-    keys = I.from_js(C.p("docs", "js", "map.js"))
-    check("a T() string in map.js is found", "Also meets online" in keys, True)
+    keys = I.from_js(C.p("docs", "js", "map", "popups.js"))
+    check("a T() string in a subfolder is found", "Also meets online" in keys, True)
     check("and another", "No score this year" in keys, True)
 
 

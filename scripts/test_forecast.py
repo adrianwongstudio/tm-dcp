@@ -45,7 +45,7 @@ def main():
     check("District 21 at Nov 30", (doc["status"], doc["band"], doc["weakest"], doc["p"][0]),
           ("ok", "unlikely", "paid", 0.134))
     check("its goals carry the figure, the goal and the chance",
-          doc["goals"]["paid"], {"proj": 158.0, "goal": 175, "p_met": 0.1, "band": "unlikely"})
+          doc["goals"]["paid"], {"proj": 158.0, "goal": 175, "p_met": 0.134, "band": "unlikely"})
     check("the chance never rises with the level", doc["p"], sorted(doc["p"], reverse=True))
     check("the accuracy is the backtest's for that month", doc["accuracy_pct"], 83)
 
@@ -65,6 +65,11 @@ def main():
     check("every open district gets a forecast",
           [d for d in D.region if os.path.exists(C.p("docs", "d", d, "live.json"))
            and (FC.build(D, model, d, live(d)) or {}).get("status") != "ok"], [])
+    made = {d: FC.build(D, model, d, live(d)) for d in ("21", "227", "46", "89")}
+    check("no goal has a lower chance than all three together",
+          [d for d, f in made.items() if min(g["p_met"] for g in f["goals"].values()) < f["p"][0]], [])
+    check("the weakest link is still the goal least often met", (made["227"]["weakest"], made["46"]["weakest"]),
+          ("paid", "dist"))
     check("no month-end report yet, no file", FC.build(D, model, "21", live("21", "2026-06-30")), None)
     late = live("21")
     late["asof_iso"] = "2027-01-10"

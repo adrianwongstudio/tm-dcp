@@ -1,5 +1,5 @@
 """Apply the saved forecast model to every district's open year ->
-docs/d/<id>/forecast.json. Weekly, after build_all.py.
+docs/d/<id>/forecast.json, and log it (forecast_log.py). Weekly, after build_all.py.
 
 The chance the district finishes Distinguished or better, which goal holds it
 back, and the figures behind both. A month end counts once its club list is
@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import forecast_proj as P
 import forecast_prob as F
+import forecast_log
 from forecast_data import Data, WithoutHistory, prev, read
 
 FIRST_MONTH = 9   # the first month end that gets a forecast, and the first back-tested: Sep 30
@@ -35,9 +36,10 @@ def forecast_district(D, model, d, Y, month):
     preds = [proj[F.PRED[k]] for k in F.KEYS]
     p = F.apply_platt(c["a"], c["b"], F.raw_probs(proj["cur"], preds, c["errors"]))
     met = F.goal_chances(proj["cur"], preds, c["errors"])
-    goals = {k: {"proj": preds[i], "goal": proj["cur"][k]["goals"][0], "p_met": met[i]}
+    # all three goals are needed, so none can be less likely than the whole
+    goals = {k: {"proj": preds[i], "goal": proj["cur"][k]["goals"][0], "p_met": max(met[i], p[0])}
              for i, k in enumerate(F.KEYS)}
-    return {"p": p, "goals": goals, "weakest": min(TIE_ORDER, key=lambda k: goals[k]["p_met"])}
+    return {"p": p, "goals": goals, "weakest": min(TIE_ORDER, key=lambda k: met[F.KEYS.index(k)])}
 
 
 def expected_month_end(asof_iso):
@@ -89,7 +91,7 @@ def main():
     with open(C.p("data", "forecast_model.json"), encoding="utf-8") as fh:
         model = json.load(fh)
     D = Data()
-    counts = {}
+    counts, docs = {}, {}
     for d in sorted(D.region):
         folder, live_path = C.p("docs", "d", d), C.p("docs", "d", d, "live.json")
         if not os.path.exists(live_path):
@@ -99,10 +101,12 @@ def main():
         if doc is None and os.path.exists(path):
             os.remove(path)
         elif doc:
+            docs[d] = doc
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(doc, fh, separators=(",", ":"))
         status = doc["status"] if doc else "none"
         counts[status] = counts.get(status, 0) + 1
+    forecast_log.save(docs)
     print("forecasts:", ", ".join(f"{n} {s}" for s, n in sorted(counts.items())))
 
 

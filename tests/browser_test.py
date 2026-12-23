@@ -662,8 +662,11 @@ def test_district_forecast(browser, base):
         return page, page.locator("#dgReqs .dglevel").inner_text()
 
     page, text = level(FORECAST)
-    check("the open year shows a band and its range, not a percentage or a level",
-          text, "Distinguished Status\nUnlikely (10\u201330%)")
+    check("the open year shows a band and its chance, not a level",
+          text, "Distinguished Status\nUnlikely \u00b7\u00a013%")
+    check("each goal shows its own chance without opening anything",
+          page.locator("#dgRows .dgchance").all_inner_texts(),
+          [f"Chance of meeting the Distinguished goal: {n}%" for n in (10, 73, 35)])
     line = page.locator("#dgFc").inner_text()
     check("one line names the weakest link", line,
           "Weakest link: paid clubs, 158 projected by June 30 against 175 for Distinguished.")
@@ -678,18 +681,24 @@ def test_district_forecast(browser, base):
     check("and the accuracy and the not-official line", page.locator("#dgHowBody p").all_inner_texts(), [
         "Forecasts made at the end of December were right 85% of the time in 2023-24 to 2025-26.",
         "A forecast from this site, not an official Toastmasters status. "
-        "Based on the district's month-end reports and the two years before."])
+        "Based on the district's month-end reports and the two years before.",
+        "Distinguished needs all three goals, so no goal is shown with a lower chance than the overall one."])
     page.locator("#dgYears .yr").first.click()
+    check("nor any goal's chance", page.locator("#dgRows .dgchance").count(), 0)
     check("a finished year keeps its own level and shows no forecast",
           (page.locator("#dgReqs .dglevel").inner_text(), page.locator("#dgFc").is_hidden(),
            page.locator("#dgHow").is_hidden()), ("Distinguished Status\nNone", True, True))
     page.close()
 
     on_track = {**FORECAST, "band": "very_likely", "p": [0.95] * 4}
-    on_track["goals"] = {k: {**g, "proj": g["goal"] + 1} for k, g in FORECAST["goals"].items()}
+    on_track["goals"] = {k: {**g, "proj": g["goal"] + 1, "p_met": p}
+                         for (k, g), p in zip(FORECAST["goals"].items(), (1.0, 0.995, 0.0))}
     page, text = level(on_track)
     check("every goal projected above its goal is on track",
           page.locator("#dgFc").inner_text(), "All three goals are on track for Distinguished.")
+    check("no chance reads as certain or impossible",
+          [t.split(": ")[1] for t in page.locator("#dgRows .dgchance").all_inner_texts()],
+          [">99%", ">99%", "<1%"])
     page.close()
 
     page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast=FORECAST, viewport={"width": 375, "height": 812})
@@ -702,13 +711,14 @@ def test_district_forecast(browser, base):
     page, text = level({**FORECAST, "own_history": False})
     page.locator("#dgHow summary").click()
     check("a district with no history of its own is forecast too, and says from what",
-          (text, page.locator("#dgHowBody p").last.inner_text()),
-          ("Distinguished Status\nUnlikely (10\u201330%)",
+          (text, page.locator("#dgHowBody p").nth(1).inner_text()),
+          ("Distinguished Status\nUnlikely \u00b7\u00a013% (estimate)",
            "A forecast from this site, not an official Toastmasters status. Based on the district's "
            "month-end reports, its clubs' past results and its region's last two years."))
     page.close()
     page, text = level({"py": "2026-2027", "asof_iso": "2026-08-31", "status": "too_early"})
     check("before the first month end it stays TBD", text, "Distinguished Status\nTBD")
+    check("and no goal has a chance yet", page.locator("#dgRows .dgchance").count(), 0)
     page.close()
     page, text = level({**FORECAST, "py": "2025-2026"})
     check("a forecast for last year is not shown", (text, page.locator("#dgFc").is_hidden()),

@@ -59,7 +59,8 @@ jobs:
         run: uv run python scripts/crosslink.py
 
       - name: Forecast each district's open year
-        # From the saved model; rebuild-history builds it.
+        # From the saved model; rebuild-history builds it. Each month end's first
+        # forecast is also kept in data/forecast_log.
         run: uv run python scripts/forecast.py
 
       - name: Re-stamp the asset versions
@@ -79,7 +80,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/
+          git add docs/ data/forecast_log
           if git diff --cached --quiet; then
             echo "dashboard has not moved since the last run; nothing to commit"
             exit 0

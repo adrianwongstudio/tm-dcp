@@ -130,6 +130,18 @@ def test_club_drawer(browser, base):
     page.close()
 
 
+def test_explanations_run_full_width(browser, base):
+    page = open_page(browser, f"{base}/?d=21", [])
+    narrow = page.evaluate("""() => {
+        document.querySelectorAll('.howto').forEach(d => { d.open = true; });
+        return [...document.querySelectorAll('.sechead .howtobody')]
+            .filter(b => b.offsetWidth && b.offsetWidth < b.closest('.sechead').clientWidth - 1)
+            .map(b => b.closest('section').id);
+    }""")
+    check("every open explanation runs the width of its section", narrow, [])
+    page.close()
+
+
 def test_year_scrub(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
     open_year = page.locator(".clubrow").count()
@@ -915,7 +927,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for t in (test_loads_clean, test_live_region, test_contact_dialog,
-                      test_club_drawer, test_year_scrub, test_area_visits, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
+                      test_club_drawer, test_explanations_run_full_width, test_year_scrub, test_area_visits, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,
                       test_nav_collapses_before_phone_width,

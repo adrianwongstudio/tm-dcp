@@ -133,12 +133,16 @@ def test_club_drawer(browser, base):
 def test_year_scrub(browser, base):
     page = open_page(browser, f"{base}/?d=21", [])
     open_year = page.locator(".clubrow").count()
+    check("the open year's totals are shown once, above, not again under the grid",
+          (page.locator("#lvTally .tallyitem").count(), page.locator("#tally .tallyitem").count()), (5, 0))
     page.locator("#scrub button", has_text="2023-2024").click()
     check("the chosen year is marked pressed",
           page.locator("#scrub button[aria-pressed=true]").inner_text(), "2023-2024")
     wait_until(lambda: page.locator(".clubrow").count() != open_year)
     closed_year = page.locator(".clubrow").count()
     check("a finished year draws its own roster", 0 < closed_year < open_year, True)
+    check("and its own totals, which appear nowhere else", page.locator("#tally .tallyl").all_inner_texts(),
+          ["Distinguished or better", "Stalled at 3\u20134", "Under 3 goals", "Perfect 10"])
     page.close()
 
 

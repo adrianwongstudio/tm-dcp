@@ -1,13 +1,13 @@
-import {drawYearTable} from './clubtable.js?v=c0e278ff5a';
-import {$} from './dom.js?v=c0e278ff5a';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=c0e278ff5a';
-import {T} from './i18n.js?v=c0e278ff5a';
-import {S} from './state.js?v=c0e278ff5a';
-import {openDetail, openLiveDetail} from './detail.js?v=c0e278ff5a';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=c0e278ff5a';
-import {tallyClubs} from './live.js?v=c0e278ff5a';
-import {scopeDownload} from './workbooks.js?v=c0e278ff5a';
-import {LIVE, setYear} from './year.js?v=c0e278ff5a';
+import {drawYearTable} from './clubtable.js?v=0fe8ef5a1a';
+import {$} from './dom.js?v=0fe8ef5a1a';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=0fe8ef5a1a';
+import {T} from './i18n.js?v=0fe8ef5a1a';
+import {S} from './state.js?v=0fe8ef5a1a';
+import {openDetail, openLiveDetail} from './detail.js?v=0fe8ef5a1a';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=0fe8ef5a1a';
+import {tallyClubs} from './live.js?v=0fe8ef5a1a';
+import {scopeDownload} from './workbooks.js?v=0fe8ef5a1a';
+import {LIVE, setYear} from './year.js?v=0fe8ef5a1a';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -221,15 +221,11 @@ export function drawBoard(){
 
   drawYearTable();
 
-  const a=(S.l&&S.l.agg)||{};
-  $('tally').innerHTML=(live
-    ? [[T('5+ DCP points'),tallyClubs(a.dist_now??0),a.dist_now?'var(--green)':'var(--muted)'],
-       [T('On the way to 5+ DCP'),tallyClubs(a.dist_live??0),'var(--ink)'],
-       [T('Cannot reach Distinguished'),tallyClubs(a.dist_out??0),a.dist_out?'var(--red)':'var(--muted)'],
-       [T('Average goals so far'),(a.avg_met??0).toFixed(2),'var(--ink)']]
-    : [[T('Distinguished or better'),tallyClubs(n.g),'var(--green)'],[T('Stalled at 3\u20134'),tallyClubs(n.a),'var(--amber)'],
-       [T('Under 3 goals'),tallyClubs(n.r),'var(--red)'],[T('Perfect 10'),tallyClubs(n.ten),'var(--ink)']]
-  ).map(([l,v,c])=>`<div class="tallyitem"><div class="tallyn" style="color:${ink(c)}">${v}</div>
+  // the open year's totals already stand under District Distinguished Progress
+  $('tally').innerHTML=live?'':[
+    [T('Distinguished or better'),tallyClubs(n.g),'var(--green)'],[T('Stalled at 3\u20134'),tallyClubs(n.a),'var(--amber)'],
+    [T('Under 3 goals'),tallyClubs(n.r),'var(--red)'],[T('Perfect 10'),tallyClubs(n.ten),'var(--ink)']
+  ].map(([l,v,c])=>`<div class="tallyitem"><div class="tallyn" style="color:${ink(c)}">${v}</div>
      <div class="tallyl">${esc(l)}</div></div>`).join('');
 }
 

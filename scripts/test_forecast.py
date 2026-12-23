@@ -21,6 +21,7 @@ def live(d, upto="2026-11-30"):
     """The district's open-year file, as it stood at a month end."""
     doc = read(C.p("docs", "d", d, "live.json"))
     doc["distmonths"] = [m for m in doc["distmonths"] if m["asof_iso"] <= upto]
+    doc["distgoals"] = max(doc["distmonths"], key=lambda m: m["asof_iso"], default=None)
     return doc
 
 
@@ -65,6 +66,12 @@ def main():
     check("every open district gets a forecast",
           [d for d in D.region if os.path.exists(C.p("docs", "d", d, "live.json"))
            and (FC.build(D, model, d, live(d)) or {}).get("status") != "ok"], [])
+    raised = live("21")
+    raised["distgoals"] = {**raised["distgoals"], "paid": {**raised["distgoals"]["paid"], "goals": [150, 160, 170, 180]}}
+    moved_goal = FC.build(D, model, "21", raised)
+    check("a goal Toastmasters revised since the month end is the one forecast against",
+          (moved_goal["goals"]["paid"]["goal"], moved_goal["goals"]["paid"]["proj"], moved_goal["p"][0] > doc["p"][0]),
+          (150, 158.0, True))
     made = {d: FC.build(D, model, d, live(d)) for d in ("21", "227", "46", "89")}
     check("no goal has a lower chance than all three together",
           [d for d, f in made.items() if min(g["p_met"] for g in f["goals"].values()) < f["p"][0]], [])

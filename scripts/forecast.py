@@ -26,18 +26,20 @@ def band(p):
     return next((name for edge, name in BANDS if p < edge), "very_likely")
 
 
-def forecast_district(D, model, d, Y, month):
+def forecast_district(D, model, d, Y, month, latest=None):
     """{"p": [P(>=D), P(>=S), P(>=P), P(>=Smedley)], "goals", "weakest"} or None
-    where the district has no month-end figures for that month."""
+    where the district has no month-end figures for that month. Measured against the
+    goals in latest where given: Toastmasters revises them during the year."""
     c = model["cutoffs"][str(month)]
     proj = P.project(D, d, Y, month, c["chances"], c["pay_share"][D.region[d]])
     if not proj:
         return None
+    cur = latest or proj["cur"]
     preds = [proj[F.PRED[k]] for k in F.KEYS]
-    p = F.apply_platt(c["a"], c["b"], F.raw_probs(proj["cur"], preds, c["errors"]))
-    met = F.goal_chances(proj["cur"], preds, c["errors"])
+    p = F.apply_platt(c["a"], c["b"], F.raw_probs(cur, preds, c["errors"]))
+    met = F.goal_chances(cur, preds, c["errors"])
     # all three goals are needed, so none can be less likely than the whole
-    goals = {k: {"proj": preds[i], "goal": proj["cur"][k]["goals"][0], "p_met": max(met[i], p[0])}
+    goals = {k: {"proj": preds[i], "goal": cur[k]["goals"][0], "p_met": max(met[i], p[0])}
              for i, k in enumerate(F.KEYS)}
     return {"p": p, "goals": goals, "weakest": min(TIE_ORDER, key=lambda k: met[F.KEYS.index(k)])}
 
@@ -76,7 +78,7 @@ def build(D, model, d, live):
     if too_early(month) or month == 6:
         return {**doc, "status": "too_early"}
     own = bool(D.jun(d, prev(Y)) and D.jun(d, prev(Y, 2)))
-    f = forecast_district(D if own else WithoutHistory(D, d, Y), model, d, Y, month)
+    f = forecast_district(D if own else WithoutHistory(D, d, Y), model, d, Y, month, live.get("distgoals"))
     goals = {k: {"proj": round(g["proj"], 1), "goal": g["goal"], "p_met": round(g["p_met"], 3),
                  "band": band(g["p_met"])} for k, g in f["goals"].items()}
     backtest = "accuracy" if own else "accuracy_new_district"

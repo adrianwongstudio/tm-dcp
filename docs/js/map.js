@@ -1,9 +1,9 @@
-import {$, sayCount} from './dom.js?v=a7ea2c8fed';
-import {coachMark, esc, sig} from './format.js?v=a7ea2c8fed';
-import {T} from './i18n.js?v=a7ea2c8fed';
-import {S} from './state.js?v=a7ea2c8fed';
-import {drawSite, openLiveDetail} from './detail.js?v=a7ea2c8fed';
-import {LOC} from './lang.js?v=a7ea2c8fed';
+import {$, sayCount} from './dom.js?v=dfb8d82796';
+import {coachMark, esc, sig} from './format.js?v=dfb8d82796';
+import {T} from './i18n.js?v=dfb8d82796';
+import {S} from './state.js?v=dfb8d82796';
+import {drawSite, openLiveDetail} from './detail.js?v=dfb8d82796';
+import {LOC} from './lang.js?v=dfb8d82796';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -308,6 +308,9 @@ function drawMapPins(fit){
   drawMapList();
 }
 
+/* The lists beside and below the map, redrawn without moving the view. */
+export function drawMapNames(){ drawMapList(); drawUnplaced(); }
+
 export function standDownMap(why){
   const sec=$('map'); if(!sec) return;
   // A district with no locations gets no section at all; a browser that could
@@ -438,9 +441,9 @@ export function loadGeo(req){
   // map on arrival, which reads as a broken section rather than a filter.
   S.mapRestrict='';S.mapOnline=false;
   drawMap();
- }).catch(()=>{
-  // A district with no geo.json is the normal case for a district that has
-  // not been through a monthly pass yet. It is not a failure to report.
+ }).catch(e=>{
+  // The section goes, which is all a reader needs; the console says why.
+  console.error('map failed',e);
   standDownMap('');
  });
 }

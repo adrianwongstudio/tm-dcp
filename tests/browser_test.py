@@ -1011,6 +1011,67 @@ def test_follow_up_tables_by_keyboard(browser, base):
     page.close()
 
 
+def held(browser, base, pattern):
+    """A District 21 page whose requests matching `pattern` wait to be let go."""
+    page = browser.new_page()
+    for pat in ("**/cloudflareinsights.com/**", "**/static.cloudflareinsights.com/**",
+                "**/basemaps.cartocdn.com/**"):
+        page.route(pat, lambda r: r.abort())
+    page.waiting = []
+    page.route(pattern, lambda r: page.waiting.append(r))
+    page.goto(f"{base}/?d=21&lang=en")
+    return page
+
+
+def test_side_files_never_hold_the_page(browser, base):
+    """The page draws without its side files, and takes each one in when it lands."""
+    coach = next(iter(district_doc("21", "coaches.json")))
+    for name, shown in (("coaches", f'.clubrow[data-n="{coach}"] .coach'),
+                        ("standing", "#duesTable tbody"),
+                        ("distyears", "#dgYears .yr:nth-child(2)"),
+                        ("forecast", "#dgHowBody table")):
+        page = held(browser, base, f"**/d/21/{name}.json*")
+        check(f"the page draws while {name}.json is still coming",
+              appears(page, ".clubrow") and appears(page, "#lvTally .tallyitem"), True)
+        check(f"without what {name}.json holds", page.locator(shown).count(), 0)
+        for route in page.waiting:
+            route.continue_()
+        check(f"{name}.json is drawn when it lands", appears(page, shown), True)
+        page.close()
+
+    page = held(browser, base, "**/d/21/coaches.json*")
+    page.wait_for_selector(f'.clubrow[data-n="{coach}"]', state="attached")
+    page.locator(f'.clubrow[data-n="{coach}"]').evaluate("row => row.click()")
+    for route in page.waiting:
+        route.continue_()
+    check("a club already open gains its coach", appears(page, "#dcoach .coach"), True)
+    page.close()
+
+
+def test_missing_requirements(browser, base):
+    """A district whose requirements could not be read keeps the rest of its year."""
+    live = {**district_doc("21", "live.json"), "distreqs": None}
+    page = browser.new_page()
+    page.route("**/d/21/live.json*", lambda r: r.fulfill(json=live))
+    page.goto(f"{base}/?d=21&lang=en")
+    check("the year in progress still draws", appears(page, "#lvBars .barrow"), True)
+    check("and the requirements say they are not published",
+          page.locator("#dgReqs .dgreq[data-r=dsp] span").all_inner_texts(), ["Not published yet"])
+    page.close()
+
+
+def test_map_error_is_logged(browser, base):
+    logged = []
+    page = browser.new_page()
+    page.on("console", lambda m: m.type == "error" and logged.append(m.text))
+    page.route("**/d/21/geo.json*", lambda r: r.fulfill(json={"clubs": [None]}))
+    page.goto(f"{base}/?d=21&lang=en")
+    page.wait_for_selector(".clubrow", state="attached")
+    page.wait_for_timeout(500)
+    check("a map that cannot draw says why in the console", any("map failed" in t for t in logged), True)
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -1023,7 +1084,8 @@ def main():
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
                       test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
-                      test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
+                      test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
+                      test_missing_requirements, test_map_error_is_logged, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

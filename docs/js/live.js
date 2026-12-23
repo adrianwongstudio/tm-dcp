@@ -1,12 +1,12 @@
-import {drawDistrictGoals} from './districtgoals.js?v=a7ea2c8fed';
-import {$} from './dom.js?v=a7ea2c8fed';
-import {band, esc, ink} from './format.js?v=a7ea2c8fed';
-import {T} from './i18n.js?v=a7ea2c8fed';
-import {S} from './state.js?v=a7ea2c8fed';
-import {drawStanding} from './standing.js?v=a7ea2c8fed';
-import {drawSmall} from './smallclubs.js?v=a7ea2c8fed';
-import {dprefix} from './workbooks.js?v=a7ea2c8fed';
-import {fmtDate} from './livefmt.js?v=a7ea2c8fed';
+import {drawDistrictGoals} from './districtgoals.js?v=dfb8d82796';
+import {$} from './dom.js?v=dfb8d82796';
+import {band, esc, ink} from './format.js?v=dfb8d82796';
+import {T} from './i18n.js?v=dfb8d82796';
+import {S} from './state.js?v=dfb8d82796';
+import {drawStanding} from './standing.js?v=dfb8d82796';
+import {drawSmall} from './smallclubs.js?v=dfb8d82796';
+import {dprefix} from './workbooks.js?v=dfb8d82796';
+import {fmtDate} from './livefmt.js?v=dfb8d82796';
 
 /* ---------- in-year / live ---------- */
 const LVL=[[10,"Smedley"],[9,"President's"],[7,"Select"],[5,"Distinguished"]];

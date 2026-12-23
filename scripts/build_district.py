@@ -200,6 +200,9 @@ def write(district):
     Its live.json is removed rather than written empty, so the page can tell
     "no longer a district" from "the in-year fetch failed" — which look the
     same to a reader and mean opposite things.
+
+    A page beside the club list that fails to answer keeps the figures this
+    year's last build had for it.
     """
     out_dir = C.p("docs", "d", district)
     os.makedirs(out_dir, exist_ok=True)
@@ -220,9 +223,13 @@ def write(district):
         live["divgoals"] = dashboards.division_goals(district)
         live["distgoals"] = dashboards.district_goals(district)
         live["distreqs"] = dashboards.district_requirements().get(district)
-        kept = old.get("distmonths", []) if old.get("py") == live["py"] else []
-        live["distmonths"] = district_months(district, live["py"], C.today_local(), kept)
-        add_visits(live["clubs"], dashboards.club_visits(district, live["py"]))
+        same_year = old if old.get("py") == live["py"] else {}
+        for key in ("oct1", "divgoals", "distgoals", "distreqs"):
+            live[key] = live[key] or same_year.get(key)
+        live["distmonths"] = district_months(district, live["py"], C.today_local(),
+                                             same_year.get("distmonths", []))
+        add_visits(live["clubs"], dashboards.club_visits(district, live["py"])
+                   or {c["n"]: c["vis"] for c in same_year.get("clubs", []) if "vis" in c})
         with open(live_path, "w", encoding="utf-8") as fh:
             json.dump(live, fh, separators=(",", ":"))
     else:

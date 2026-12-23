@@ -1,6 +1,6 @@
-import {$} from './dom.js?v=a7ea2c8fed';
-import {T} from './i18n.js?v=a7ea2c8fed';
-import {S} from './state.js?v=a7ea2c8fed';
+import {$} from './dom.js?v=dfb8d82796';
+import {T} from './i18n.js?v=dfb8d82796';
+import {S} from './state.js?v=dfb8d82796';
 
 /* ---------- contact ---------- */
 /* This is a static site with no server of its own, so there are two ways to

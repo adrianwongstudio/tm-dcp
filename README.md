@@ -254,6 +254,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_forecast_log.py
     uv run scripts/test_pool.py
     uv run scripts/test_program_years.py
+    uv run scripts/test_failed_fetches.py
 
     node --test tests/model_test.mjs     # club logic, no browser
 

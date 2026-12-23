@@ -1,19 +1,22 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=a7ea2c8fed';
-import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=a7ea2c8fed';
-import {wireContact} from './js/contact.js?v=a7ea2c8fed';
-import {$, assetUrl, getJSON} from './js/dom.js?v=a7ea2c8fed';
-import {esc, shortYr, spanYr} from './js/format.js?v=a7ea2c8fed';
-import {T} from './js/i18n.js?v=a7ea2c8fed';
-import {S} from './js/state.js?v=a7ea2c8fed';
-import {openAskedClub} from './js/detail.js?v=a7ea2c8fed';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=a7ea2c8fed';
-import {wireHistory} from './js/explorer.js?v=a7ea2c8fed';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=a7ea2c8fed';
-import {drawLive} from './js/live.js?v=a7ea2c8fed';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=a7ea2c8fed';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=a7ea2c8fed';
-import {LIVE, onYear, setYear} from './js/year.js?v=a7ea2c8fed';
-import {TARGETS} from './js/model/clubs.js?v=a7ea2c8fed';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=dfb8d82796';
+import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=dfb8d82796';
+import {wireContact} from './js/contact.js?v=dfb8d82796';
+import {$, assetUrl, getJSON} from './js/dom.js?v=dfb8d82796';
+import {esc, shortYr, spanYr} from './js/format.js?v=dfb8d82796';
+import {T} from './js/i18n.js?v=dfb8d82796';
+import {S} from './js/state.js?v=dfb8d82796';
+import {drawCoach, openAskedClub} from './js/detail.js?v=dfb8d82796';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=dfb8d82796';
+import {wireHistory} from './js/explorer.js?v=dfb8d82796';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=dfb8d82796';
+import {drawDistrictGoals} from './js/districtgoals.js?v=dfb8d82796';
+import {drawLive} from './js/live.js?v=dfb8d82796';
+import {drawMap, drawMapNames, loadGeo, standDownMap} from './js/map.js?v=dfb8d82796';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=dfb8d82796';
+import {drawSmall} from './js/smallclubs.js?v=dfb8d82796';
+import {drawStanding} from './js/standing.js?v=dfb8d82796';
+import {LIVE, onYear, setYear} from './js/year.js?v=dfb8d82796';
+import {TARGETS} from './js/model/clubs.js?v=dfb8d82796';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -110,6 +113,24 @@ function landHistory(d){
   render();
 }
 
+/* The small files that add to what the two documents draw. Nothing waits for
+   them: each is drawn in when it lands, and one that fails leaves only its own
+   part out. */
+function loadSide(name,hash,redraw){
+  if(!hash) return;
+  getJSON(`d/${S.did}/${name}.json?v=${hash}`).then(v=>{S[name]=v; redraw();})
+    .catch(e=>console.error(`${name}.json failed`,e));
+}
+
+/* A coach's mark sits beside the club's name wherever clubs are listed. */
+function landCoaches(){
+  drawCoach();
+  if(S.l){drawSmall(); drawStanding();}
+  if(S.year) drawBoard();
+  if(S.mv) drawMv();
+  if(S.geo||S.geoNone) drawMapNames();
+}
+
 function loadLive(req){
  return req.then(landLive).catch(e=>{
   console.error('in-year view failed',e);
@@ -121,6 +142,7 @@ function loadLive(req){
 
 function loadHistory(req){
  return req.then(landHistory).catch(e=>{
+  console.error('finished years failed',e);
   document.querySelector('main').insertAdjacentHTML('afterbegin',
    `<div class="wrap"><p role="alert" style="color:var(--red-ink);padding:20px 0">${
      esc(T('Could not load data.json. {error}',{error:e.message}))}</p></div>`);
@@ -181,19 +203,16 @@ async function boot(){
   const meta=index.districts[did]||{};
   // versioned from the index, so a deploy cannot serve new markup with stale data
   const v=h=>h?`?v=${h}`:'';
-  const side=(name,hash,fallback)=>hash
-    ?getJSON(`d/${did}/${name}?v=${hash}`)
-      .catch(e=>{console.error(`${name} failed to load`,e);return fallback;})
-    :Promise.resolve(fallback);
   const live=meta.gone?null:getJSON(`d/${did}/live.json${v(meta.v)}`);
   const hist=getJSON(`d/${did}/data.json${v(meta.vd)}`);
   const geo=meta.vg?getJSON(`d/${did}/geo.json?v=${meta.vg}`):null;
-  // the side files are read while drawing, so they land before either document draws
-  [S.coaches,S.standing,S.distyears,S.forecast]=await Promise.all([
-    side('coaches.json',meta.vc,{}),
-    side('standing.json',!meta.gone&&meta.vs,null),
-    side('distyears.json',!meta.gone&&meta.vy,null),
-    side('forecast.json',!meta.gone&&meta.vf,null)]);
+  const drawGoals=()=>{if(S.l) drawDistrictGoals();};
+  loadSide('coaches',meta.vc,landCoaches);
+  if(!meta.gone){
+    loadSide('standing',meta.vs,()=>{if(S.l) drawStanding();});
+    loadSide('distyears',meta.vy,drawGoals);
+    loadSide('forecast',meta.vf,drawGoals);
+  }
   if(meta.gone) showGone(meta); else loadLive(live);
   loadHistory(hist);
   // A third document on its own monthly schedule. Only fetched when the

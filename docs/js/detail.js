@@ -1,13 +1,13 @@
-import {$} from './dom.js?v=a7ea2c8fed';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=a7ea2c8fed';
-import {T} from './i18n.js?v=a7ea2c8fed';
-import {S} from './state.js?v=a7ea2c8fed';
-import {dName, districtName} from './district.js?v=a7ea2c8fed';
-import {LOC, boardUrl} from './lang.js?v=a7ea2c8fed';
-import {cspMark} from './livefmt.js?v=a7ea2c8fed';
-import {fetchAway} from './away.js?v=a7ea2c8fed';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=a7ea2c8fed';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=a7ea2c8fed';
+import {$} from './dom.js?v=dfb8d82796';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=dfb8d82796';
+import {T} from './i18n.js?v=dfb8d82796';
+import {S} from './state.js?v=dfb8d82796';
+import {dName, districtName} from './district.js?v=dfb8d82796';
+import {LOC, boardUrl} from './lang.js?v=dfb8d82796';
+import {cspMark} from './livefmt.js?v=dfb8d82796';
+import {fetchAway} from './away.js?v=dfb8d82796';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=dfb8d82796';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=dfb8d82796';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -52,7 +52,13 @@ function drawName(c){
   $('dname').dataset.club=c.n;
   $('dname').dataset.name=c.m;
   drawSite();
-  $('dcoach').innerHTML=(S.coaches[c.n]||[]).map(([name,began])=>`<div>${coachMark(c.n)}${
+  drawCoach();
+}
+
+/* The coach file may land after the drawer opens, so app.js calls this again. */
+export function drawCoach(){
+  const n=$('dname').dataset.club;
+  $('dcoach').innerHTML=(S.coaches[n]||[]).map(([name,began])=>`<div>${coachMark(n)}${
     esc(T('Club coach: {name}, began {date}',{name,date:fmtDay(began)}))}</div>`).join('');
 }
 

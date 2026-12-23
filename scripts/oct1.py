@@ -33,6 +33,8 @@ def _snap(py, district):
     if text is None:
         return {}
     rows, _, _ = csvmap.read(text)
+    if not rows:
+        return {}          # not kept, so an outage's empty report is asked for again
     out = {r["n"]: (r["md"], r["d"], r["a"]) for r in rows}
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with gzip.open(p, "wt", encoding="utf-8") as fh:
@@ -68,11 +70,14 @@ def _members_by_club(py):
 def build(district, py, names):
     """The oct1 block: clubs short of LIMIT this year, with [this year, last year] counts.
 
-    Last year's count is found by club number in whichever district held the
-    club then. `names` maps club number to club name.
+    None if this year's report could not be read, or is not out yet. Last
+    year's count is found by club number in whichever district held the club
+    then. `names` maps club number to club name.
     """
     y = int(py[:4])
     cur = _snap(py, district)
+    if not cur:
+        return None
     prev = _members_by_club(f"{y - 1}-{y}")
     clubs = []
     for n, (members, d, a) in cur.items():

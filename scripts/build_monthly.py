@@ -49,8 +49,14 @@ def save(py, district, doc):
         json.dump(doc, fh, separators=(",", ":"), sort_keys=True)
 
 
-def build(district, py, today):
-    """Fetch the months of one district-year not yet stored. Returns (new, failed)."""
+def build(district, py, today, current):
+    """Fetch the months of one district-year not yet stored. Returns (new, failed).
+
+    `current` is the districts that exist today. An empty report counts as failed,
+    and is asked for again, where the district should have clubs: it exists in the
+    open year, or has them in another month of a closed one. Anywhere else empty
+    is the answer.
+    """
     doc = C.load_monthly(py, district)
     new = failed = 0
     for end in month_ends(py, today):
@@ -62,6 +68,10 @@ def build(district, py, today):
             failed += 1
             continue
         rows, _, _ = csvmap.read(text)
+        exists = py == C.current_program_year(today) and district in current
+        if not rows and (exists or any(doc.values())):
+            failed += 1
+            continue
         doc[key] = slim(rows)
         new += 1
     if new:
@@ -75,11 +85,12 @@ def main():
     ap.add_argument("--years", nargs="*", help="program years, e.g. 2025-2026")
     args = ap.parse_args()
 
-    _, ids = C.districts_from_index()
+    index, ids = C.districts_from_index()
+    current = {d for r in index["regions"] for d in r["d"]}
     years = args.years or C.program_years() + [C.current_program_year()]
     work = [(d, py) for d in args.only or ids for py in years]
     today, tally = C.today_local(), {"new": 0, "failed": 0}
-    for (d, py), out, err in pool.run(work, lambda w: build(*w, today)):
+    for (d, py), out, err in pool.run(work, lambda w: build(*w, today, current)):
         if err:
             # a crash used to end its thread quietly and leave the run green
             print(f"  {d:>3} {py}: crashed\n{err}", flush=True)

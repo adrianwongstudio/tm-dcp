@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=a7ea2c8fed';
-import {esc} from './format.js?v=a7ea2c8fed';
-import {T} from './i18n.js?v=a7ea2c8fed';
-import {S} from './state.js?v=a7ea2c8fed';
-import {LOC} from './lang.js?v=a7ea2c8fed';
+import {$} from './dom.js?v=dfb8d82796';
+import {esc} from './format.js?v=dfb8d82796';
+import {T} from './i18n.js?v=dfb8d82796';
+import {S} from './state.js?v=dfb8d82796';
+import {LOC} from './lang.js?v=dfb8d82796';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -202,7 +202,8 @@ function goalRows(g,months,open,goals){
 /* The district's level, then the recognition requirements the dashboard marks
    Y or N, in one row. A year did not publish every one of them; those say so
    rather than read as missed. */
-function drawReqs(r={},finished,level,band=''){
+function drawReqs(reqs,finished,level,band=''){
+  const r=reqs||{};   // null where the build could not read them
   const state=k=>k in r?(r[k]?T('Complete'):finished?T('Not completed'):T('Not yet'))
     :finished?T('Not tracked'):T('Not published yet');
   $('dgReqs').innerHTML=`<span class="dgreq dglevel"${band?` data-band="${band}"`:''}><b>${esc(T('Distinguished Status'))}</b><span>${

@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=1ea418864a">
+<link rel="stylesheet" href="styles.css?v=27b710072f">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
-<link rel="preload" href="districts.json?v=a1826a1bed" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=1ea418864a","app.js":"app.js?v=b9175e9821","districts.json":"districts.json?v=a1826a1bed","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=71960fea6d","i18n/de.json":"i18n/de.json?v=a30a24f8d2","i18n/es.json":"i18n/es.json?v=f85bc7fc64","i18n/fr.json":"i18n/fr.json?v=4f6598314d","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=2270d21265","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=dcac6c53de"}</script>
+<link rel="preload" href="districts.json?v=63492c9822" as="fetch" type="application/json" crossorigin>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=27b710072f","app.js":"app.js?v=3e531d248d","districts.json":"districts.json?v=63492c9822","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=ea136ebd8f","i18n/de.json":"i18n/de.json?v=ddef2e5bd5","i18n/es.json":"i18n/es.json?v=711788ebf9","i18n/fr.json":"i18n/fr.json?v=f322935bc7","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=85607c7bb6","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=9334445718"}</script>
 </head>
 <body>
 
@@ -66,7 +66,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     <!-- Four destinations, named for the task and in page order. Movement is
          read against the charts beside it, so the two share Trends. -->
     <nav class="mastnav" id="mastnav" aria-label="Sections" data-i18n-label>
-      <a href="#inyear" data-i18n>This year</a><a href="#board" data-i18n>Areas</a><a href="#signals" data-i18n>Trends</a><a href="#clubtable" data-i18n>Clubs</a><a href="#map" data-i18n>Map</a>
+      <a href="#inyear" data-i18n>This year</a><a href="#signals" data-i18n>Trends</a><a href="#board" data-i18n>Areas</a><a href="#clubtable" data-i18n>Clubs</a><a href="#map" data-i18n>Map</a>
     </nav>
     <!-- Below the width the five links need to breathe, they fold into one
          pill rather than wrap the bar onto a second line. Same mechanism as
@@ -81,8 +81,8 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
           stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <select id="navsel" class="navsel" aria-label="Sections" data-i18n-label>
         <option value="#inyear" data-i18n>This year</option>
-        <option value="#board" data-i18n>Areas</option>
         <option value="#signals" data-i18n>Trends</option>
+        <option value="#board" data-i18n>Areas</option>
         <option value="#clubtable" data-i18n>Clubs</option>
         <option value="#map" data-i18n>Map</option>
       </select>
@@ -145,12 +145,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     <a class="route" href="#inyear">
       <span class="routen" id="rDays">&mdash;</span>
       <span class="routet" data-i18n><b>Help a club this year</b>days left to change the outcome</span></a>
-    <a class="route" href="#board">
-      <span class="routen" id="rRed">&mdash;</span>
-      <span class="routet" data-i18n><b>Find who is struggling</b>clubs under three goals last year</span></a>
     <a class="route" href="#signals">
       <span class="routen" id="rGap">&mdash;</span>
       <span class="routet" data-i18n><b>Fix the district-wide gap</b>completion on the weakest goal</span></a>
+    <a class="route" href="#board">
+      <span class="routen" id="rRed">&mdash;</span>
+      <span class="routet" data-i18n><b>Find who is struggling</b>clubs under three goals last year</span></a>
     <a class="route" href="#clubtable">
       <span class="routen" id="rYears">&mdash;<u>yr</u></span>
       <span class="routet" data-i18n><b>Look up one club</b>full history, goal by goal</span></a>
@@ -319,36 +319,6 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 </section>
 </div>
 
-<section class="wrap board" id="board">
-  <div class="sechead">
-    <div class="secheadrow"><h2 data-i18n>Distinguished Progress by Division, Area, Club</h2></div>
-    <p class="instruct" data-i18n>Pick any year, then open a division to see its areas and clubs.</p>
-    <details class="howto"><summary data-i18n>How to read this section</summary>
-      <div class="howtobody">
-        <p data-i18n>Every club's score for the chosen year, nested under the division and area that
-        supported it <em>in that year</em> and ranked most goals to fewest within each area.</p>
-        <p data-i18n>The last pill is the year still running, so a division or area leader can read the same
-        grid for where their clubs stand now. That score is partial, so it is not banded the way a
-        finished year is. Colour marks only what the year has already settled: recognition
-        banked, Distinguished put out of reach, or a deadline inside 30 days. Everything else is a
-        rank, worst at the foot of each area, which is where to start.</p>
-        <p data-i18n>Toastmasters realigns divisions and areas each July, so a club may sit somewhere else on
-        today's dashboard; open any club to see where it is now.</p>
-        <p data-i18n>A <s>struck-through name</s> is a club the district no longer has, because it
-        closed, merged or moved out. Its score for that year still stands and is still
-        counted here.</p>
-      </div></details>
-  </div>
-  <div class="boardhead">
-    <div class="scrub" id="scrub" role="group" aria-label="Program year" data-i18n-label></div>
-    <div class="legend" id="bdLegend"></div>
-  </div>
-  <div class="boardbar"><button type="button" class="expall" id="bdAll"></button></div>
-  <div class="grid" id="grid" aria-label="Clubs by division and area, year-end DCP score" data-i18n-label></div>
-  <div class="tally" id="tally"></div>
-  <p class="note" data-i18n>Ranked most goals to fewest, so the clubs needing help sit at the bottom of each area. Select any club for its full record.</p>
-</section>
-
 <section class="wrap sec" id="signals">
   <div class="sechead withctl">
     <div>
@@ -385,6 +355,36 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       </div>
     </div>
   </div>
+</section>
+
+<section class="wrap board" id="board">
+  <div class="sechead">
+    <div class="secheadrow"><h2 data-i18n>Distinguished Progress by Division, Area, Club</h2></div>
+    <p class="instruct" data-i18n>Pick any year, then open a division to see its areas and clubs.</p>
+    <details class="howto"><summary data-i18n>How to read this section</summary>
+      <div class="howtobody">
+        <p data-i18n>Every club's score for the chosen year, nested under the division and area that
+        supported it <em>in that year</em> and ranked most goals to fewest within each area.</p>
+        <p data-i18n>The last pill is the year still running, so a division or area leader can read the same
+        grid for where their clubs stand now. That score is partial, so it is not banded the way a
+        finished year is. Colour marks only what the year has already settled: recognition
+        banked, Distinguished put out of reach, or a deadline inside 30 days. Everything else is a
+        rank, worst at the foot of each area, which is where to start.</p>
+        <p data-i18n>Toastmasters realigns divisions and areas each July, so a club may sit somewhere else on
+        today's dashboard; open any club to see where it is now.</p>
+        <p data-i18n>A <s>struck-through name</s> is a club the district no longer has, because it
+        closed, merged or moved out. Its score for that year still stands and is still
+        counted here.</p>
+      </div></details>
+  </div>
+  <div class="boardhead">
+    <div class="scrub" id="scrub" role="group" aria-label="Program year" data-i18n-label></div>
+    <div class="legend" id="bdLegend"></div>
+  </div>
+  <div class="boardbar"><button type="button" class="expall" id="bdAll"></button></div>
+  <div class="grid" id="grid" aria-label="Clubs by division and area, year-end DCP score" data-i18n-label></div>
+  <div class="tally" id="tally"></div>
+  <p class="note" data-i18n>Ranked most goals to fewest, so the clubs needing help sit at the bottom of each area. Select any club for its full record.</p>
 </section>
 
 <section class="wrap board" id="clubs">
@@ -613,7 +613,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=b9175e9821"></script>
+<script type="module" src="app.js?v=3e531d248d"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

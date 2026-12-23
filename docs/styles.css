@@ -628,6 +628,9 @@ input[type=search]:focus,select:focus{outline:2px solid var(--maroon-ink);outlin
    row is always full, never one card trailing. */
 @media (min-width:700px){.dgrid{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1500px){.dgrid{grid-template-columns:repeat(8,1fr)}}
+/* the open year carries a ninth card, retention: three by three, then one row */
+.dgrid:has(>:nth-child(9)){grid-template-columns:repeat(3,1fr)}
+@media (min-width:1500px){.dgrid:has(>:nth-child(9)){grid-template-columns:repeat(9,1fr)}}
 .dcard{background:var(--sunk);border-radius:11px;padding:6px 10px}
 .dcard .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .dcard .v{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:24px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}

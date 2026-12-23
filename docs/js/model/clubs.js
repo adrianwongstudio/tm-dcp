@@ -1,4 +1,4 @@
-import {LIVE} from '../year.js?v=b9175e9821';
+import {LIVE} from '../year.js?v=3e531d248d';
 
 /* The club logic that needs no page: the DCP's rules, and reading a club's
    record out of the two documents. `D` is a district's data.json (its finished
@@ -34,6 +34,14 @@ export function cspRank(v){
   if(c==='Y') return 0;
   if(c==='N') return 1;
   return 2;
+}
+
+/* YTD member retention as LEO Board figures it: the base as a share of the base
+   plus every new member added this year (report rows 7 and 8). Null when the
+   club has no base to measure against. */
+export function retention(c){
+  if(!c.mb) return null;
+  return Math.floor(100*c.mb/(c.mb+(c.v[6]||0)+(c.v[7]||0)));
 }
 
 /* The finished years the club-level views span: the district's own archive,

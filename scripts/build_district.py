@@ -113,13 +113,16 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
         if ng is None and r["mb"] is not None and r["md"] is not None:
             ng = r["md"] - r["mb"]
         memok = bool(r["md"] is not None and (r["md"] >= 20 or (ng is not None and ng >= 5)))
+        # no Success Plan, no recognition, however many goals are open
+        blocked = ceil < dcp.DISTINGUISHED or r["csp"] == "N"
         out.append({
             "n": r["n"], "m": r["m"], "d": r["d"], "a": r["a"],
             "met": met, "ceil": ceil, "st": st, "why": why, "v": vals,
             "mb": r["mb"], "md": r["md"], "ng": ng, "memok": memok,
-            "best": next((n for t, n in dcp.LEVELS if ceil >= t), None),
+            "best": None if blocked else next(n for t, n in dcp.LEVELS if ceil >= t),
             "now": next((n for t, n in dcp.LEVELS if met >= t), None),
             "asof": asof, "csp": r["csp"], "status": r["status"],
+            "out": blocked,
         })
     out.sort(key=lambda c: (c["ceil"], c["met"], -len(c["m"])))
 
@@ -147,9 +150,9 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
     on = [c for c in out if c["md"]]
     agg = {"clubs": len(on),
            "dist_now": sum(1 for c in on if c["met"] >= dcp.DISTINGUISHED),
-           "dist_live": sum(1 for c in on if c["met"] < dcp.DISTINGUISHED and c["ceil"] >= dcp.DISTINGUISHED),
-           "dist_out": sum(1 for c in on if c["ceil"] < dcp.DISTINGUISHED),
-           "at_risk": sum(1 for c in on if c["ceil"] < dcp.DISTINGUISHED),
+           "dist_live": sum(1 for c in on if c["met"] < dcp.DISTINGUISHED and not c["out"]),
+           "dist_out": sum(1 for c in on if c["out"]),
+           "at_risk": sum(1 for c in on if c["out"]),
            "train_dead": sum(1 for c in on if c["st"][8] == "d"),
            "train_open": sum(1 for c in on if c["st"][8] == "o"),
            "memok": sum(1 for c in on if c["memok"]),

@@ -1,13 +1,13 @@
-import {$} from './dom.js?v=b9175e9821';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=b9175e9821';
-import {T} from './i18n.js?v=b9175e9821';
-import {S} from './state.js?v=b9175e9821';
-import {dName, districtName} from './district.js?v=b9175e9821';
-import {LOC, boardUrl} from './lang.js?v=b9175e9821';
-import {cspMark} from './livefmt.js?v=b9175e9821';
-import {fetchAway} from './away.js?v=b9175e9821';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=b9175e9821';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears} from './model/clubs.js?v=b9175e9821';
+import {$} from './dom.js?v=3e531d248d';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=3e531d248d';
+import {T} from './i18n.js?v=3e531d248d';
+import {S} from './state.js?v=3e531d248d';
+import {dName, districtName} from './district.js?v=3e531d248d';
+import {LOC, boardUrl} from './lang.js?v=3e531d248d';
+import {cspMark} from './livefmt.js?v=3e531d248d';
+import {fetchAway} from './away.js?v=3e531d248d';
+import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=3e531d248d';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=3e531d248d';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -148,7 +148,7 @@ export function openLiveDetail(n){ renderLive(S.l,n,null); }
 function renderLive(L,n,away,D){
   D=D||S.d;
   const c=L.clubs.find(x=>x.n===n); if(!c) return;
-  const net=c.ng, memcol=c.memok?'var(--green)':'var(--red)';
+  const net=c.ng, kept=retention(c), memcol=c.memok?'var(--green)':'var(--red)';
   drawName(c);
   $('dsub').innerHTML=`${esc(c.n)} · ${esc(T('Division {d} / Area {a}',{d:c.d,a:c.a}))} · `+
     `<b style="color:var(--ink)">${esc(T('{year} in progress',{year:L.py}))}</b>`+
@@ -162,6 +162,7 @@ function renderLive(L,n,away,D){
    + card(T('Membership base'),c.mb??'—')
    + card(T('Net growth'),net==null?'—':(net>0?'+':'')+net,
           net==null?'var(--muted)':net>0?'var(--green)':net<0?'var(--red)':'var(--ink)')
+   + card(T('YTD member retention'),kept==null?'—':kept+'%')
    + card(T('Where it stands'),c.now?badge(c.now+' Distinguished')
        :`<span class="badge">${esc(T('Not yet Distinguished'))}</span>`,null,true)
    + card(T('Best still possible'),c.best?badge(c.best+' Distinguished')

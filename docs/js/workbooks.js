@@ -1,10 +1,10 @@
-import {shortYr, coachCells, visCells} from './format.js?v=b9175e9821';
-import {S} from './state.js?v=b9175e9821';
-import {fetchAway} from './away.js?v=b9175e9821';
-import {districtName} from './district.js?v=b9175e9821';
-import {asofText, fmtDate, goneFromRoster} from './livefmt.js?v=b9175e9821';
-import {LIVE} from './year.js?v=b9175e9821';
-import {GOAL10, GOALROWS, TARGETS, clubYear, clubYears, districtClubs, tableYears} from './model/clubs.js?v=b9175e9821';
+import {shortYr, coachCells, visCells} from './format.js?v=3e531d248d';
+import {S} from './state.js?v=3e531d248d';
+import {fetchAway} from './away.js?v=3e531d248d';
+import {districtName} from './district.js?v=3e531d248d';
+import {asofText, fmtDate, goneFromRoster} from './livefmt.js?v=3e531d248d';
+import {LIVE} from './year.js?v=3e531d248d';
+import {GOAL10, GOALROWS, TARGETS, clubYear, clubYears, districtClubs, tableYears} from './model/clubs.js?v=3e531d248d';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -455,8 +455,8 @@ function scopeXlsx(kind,label,clubs){
     const avg=(lv.reduce((n,c)=>n+c.met,0)/lv.length).toFixed(2);
     r1.push([`Average goals met ${avg}`,
       `5+ DCP points ${lv.filter(c=>c.met>=5).length}`,
-      `On the way to 5+ DCP ${lv.filter(c=>c.met<5&&c.ceil>=5).length}`,
-      `No longer able to ${lv.filter(c=>c.ceil<5).length}`]);
+      `On the way to 5+ DCP ${lv.filter(c=>c.met<5&&!c.out).length}`,
+      `No longer able to ${lv.filter(c=>c.out).length}`]);
   }
   r1.push([]);
   r1.push([H('Area'),H('Club No'),H('Club'),H('Goals met'),H('Of'),H('Ceiling'),

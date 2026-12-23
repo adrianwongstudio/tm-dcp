@@ -498,10 +498,10 @@ body,body *{font-variant-numeric:tabular-nums!important}
    does not read at 1100px — that is about 130 characters a line, and the eye
    loses the next one — so it sets in columns instead: one on a phone, two on a
    desktop, each at a measure you can actually track. */
-.howtobody{margin-top:10px;padding:12px 14px;background:var(--card);border-radius:5px;
-  border-inline-start:2px solid var(--maroon-rule);font-size:15px;line-height:1.6;color:var(--ink2);
-  columns:46ch;column-gap:34px}
-.howtobody p{margin:0 0 10px;break-inside:avoid}
+.howtobody{margin-top:6px;padding:8px 12px;background:var(--card);border-radius:5px;
+  border-inline-start:2px solid var(--maroon-rule);font-size:15px;line-height:1.45;color:var(--ink2);
+  columns:46ch;column-gap:28px}
+.howtobody p{margin:0 0 6px}
 .howtobody p:last-child{margin-bottom:0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:860px){.pair{grid-template-columns:1fr}}
@@ -566,6 +566,9 @@ select{flex:none;padding-inline-end:34px}
   gap:10px 20px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:0}
 .sechead.withctl .instruct{font-size:16px;color:var(--ink2);max-width:56ch;margin-bottom:0}
 .sechead.withctl .toolbar{margin-bottom:0;flex-wrap:nowrap;justify-content:flex-end}
+/* An open explanation takes the whole row. Left to size itself beside the
+   controls, Chrome gives its columns the width of one. */
+.sechead.withctl>div:has(>.howto[open]){flex:1 0 100%}
 /* Three controls do not fit beside the heading on a narrow screen, and the
    search would otherwise be crushed to nothing rather than moving down. */
 .sechead.withctl input[type=search]{min-width:170px}

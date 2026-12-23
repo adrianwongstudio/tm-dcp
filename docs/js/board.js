@@ -1,13 +1,14 @@
-import {drawYearTable} from './clubtable.js?v=0fe8ef5a1a';
-import {$} from './dom.js?v=0fe8ef5a1a';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=0fe8ef5a1a';
-import {T} from './i18n.js?v=0fe8ef5a1a';
-import {S} from './state.js?v=0fe8ef5a1a';
-import {openDetail, openLiveDetail} from './detail.js?v=0fe8ef5a1a';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=0fe8ef5a1a';
-import {tallyClubs} from './live.js?v=0fe8ef5a1a';
-import {scopeDownload} from './workbooks.js?v=0fe8ef5a1a';
-import {LIVE, setYear} from './year.js?v=0fe8ef5a1a';
+import {drawYearTable} from './clubtable.js?v=a7ea2c8fed';
+import {$} from './dom.js?v=a7ea2c8fed';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=a7ea2c8fed';
+import {T} from './i18n.js?v=a7ea2c8fed';
+import {S} from './state.js?v=a7ea2c8fed';
+import {openDetail, openLiveDetail} from './detail.js?v=a7ea2c8fed';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=a7ea2c8fed';
+import {tallyClubs} from './live.js?v=a7ea2c8fed';
+import {scopeDownload} from './workbooks.js?v=a7ea2c8fed';
+import {districtClubs} from './model/clubs.js?v=a7ea2c8fed';
+import {LIVE, setYear} from './year.js?v=a7ea2c8fed';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -213,9 +214,11 @@ export function drawBoard(){
     // so the roster comes from the live feed when we have it.
     const match=(d,a)=>kind==='Division'?d===label:(d===div&&a===label);
     const cur=S.l?new Set(S.l.clubs.filter(c=>match(c.d||'\u2014',c.a||'\u2014')).map(c=>c.n)):null;
+    // districtClubs, because a club new this year is not in the archive
+    const all=districtClubs(S.d,S.l);
     const list=cur&&cur.size
-      ? S.d.clubs.filter(c=>cur.has(c.n))
-      : S.d.clubs.filter(c=>match(c.d||'\u2014',c.a||'\u2014'));
+      ? all.filter(c=>cur.has(c.n))
+      : all.filter(c=>match(c.d||'\u2014',c.a||'\u2014'));
     scopeDownload(kind,kind==='Area'?`${div}${label}`:label,list);
   });
 

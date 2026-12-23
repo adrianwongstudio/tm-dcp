@@ -7,8 +7,9 @@ behaviour work. Run with:  uv run tests/browser_test.py
 
 First time on a machine: uv run playwright install chromium
 """
-import os, re, sys, time, math, json, glob, threading, functools, http.server
-from playwright.sync_api import sync_playwright
+import io, os, re, sys, time, math, json, glob, threading, functools, http.server
+from openpyxl import load_workbook
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 FAILED = []
@@ -924,6 +925,92 @@ def test_away_chip_stall_gives_up(browser, base):
     page.close()
 
 
+def district_doc(did, name):
+    with open(os.path.join(DOCS, "d", did, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def download(page, selector):
+    """{sheet name: rows} of the workbook a button saves, or None if it saves nothing."""
+    try:
+        with page.expect_download(timeout=10000) as got:
+            page.locator(selector).first.evaluate("button => button.click()")
+    except PlaywrightTimeout:
+        return None
+    with open(got.value.path(), "rb") as f:
+        book = load_workbook(io.BytesIO(f.read()))
+    return {ws.title: [list(r) for r in ws.iter_rows(values_only=True)] for ws in book}
+
+
+def test_new_district_downloads(browser, base):
+    """A district created this year has no finished years of its own."""
+    did = next(d for d in sorted(os.listdir(os.path.join(DOCS, "d")))
+               if not district_doc(d, "data.json")["years"])
+    problems = []
+    page = open_page(browser, f"{base}/?d={did}&lang=en", problems)
+    for kind in ("Division", "Area"):
+        book = download(page, f'.scopedl[data-kind="{kind}"]')
+        check(f"new district {did}: the {kind} download has its club sheet", "Clubs" in (book or {}), True)
+        rows = (book or {}).get("Five years", [])
+        check(f"new district {did}: the {kind} download shows the years its clubs bring",
+              any(isinstance(v, int) for r in rows[3:] for v in r[2:]), True)
+    check(f"new district {did}: nothing went wrong", problems, [])
+    page.close()
+
+
+def test_scope_download_has_newcomers(browser, base):
+    """A club on today's roster and in no finished year still belongs in the file."""
+    live, hist = district_doc("21", "live.json"), district_doc("21", "data.json")
+    new = next(c for c in live["clubs"] if c["d"] and c["a"])
+    hist["clubs"] = [c for c in hist["clubs"] if c["n"] != new["n"]]
+    page = browser.new_page()
+    page.route("**/d/21/data.json*", lambda r: r.fulfill(json=hist))
+    page.goto(f"{base}/?d=21&lang=en")
+    page.wait_for_selector(".clubrow", state="attached")
+    for kind, at in (("Division", f'[data-label="{new["d"]}"]'),
+                     ("Area", f'[data-label="{new["a"]}"][data-div="{new["d"]}"]')):
+        book = download(page, f'.scopedl[data-kind="{kind}"]{at}')
+        want = sorted(int(c["n"]) for c in live["clubs"]
+                      if c["d"] == new["d"] and (kind == "Division" or c["a"] == new["a"]))
+        got = sorted(r[1] for r in (book or {}).get("Clubs", []) if isinstance(r[1], int))
+        check(f"the {kind} download holds every club on today's roster", got, want)
+    page.close()
+
+
+def test_history_names_other_districts(browser, base):
+    """The year-by-year workbook names the district each brought year came from."""
+    did, club = next((d, c) for d in sorted(os.listdir(os.path.join(DOCS, "d")))
+                     if district_doc(d, "data.json")["years"]
+                     for c in district_doc(d, "data.json")["clubs"] if c.get("ay"))
+    page = open_page(browser, f"{base}/?d={did}&lang=en", [])
+    rows = (download(page, "#histXlsx") or {}).get("Year by year", [])
+    col = next(r for r in rows if "Club No" in r).index("Years brought from another district")
+    got = next(r[col] for r in rows if r[2] == int(club["n"]))
+    want = "; ".join(f"{y[2:4]}\u2013{y[7:9]} District {club['ay'][y]['x']}" for y in sorted(club["ay"]))
+    check(f"district {did}: brought years name their district", got, want)
+    page.close()
+
+
+def test_follow_up_tables_by_keyboard(browser, base):
+    """Every row that opens a club can be reached and opened without a mouse."""
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    for table in ("duesTable", "oflTable", "planTable", "s8Table"):
+        rows = page.locator(f"#{table} tbody tr")
+        buttons = page.locator(f"#{table} tbody tr .rowbtn")
+        check(f"#{table}: each row has one button", buttons.count(), rows.count())
+        if not buttons.count():
+            continue
+        name = buttons.first.inner_text()
+        buttons.first.focus()
+        page.keyboard.press("Enter")
+        check(f"#{table}: Enter opens that club", page.locator("#detail.open #dname").evaluate(
+            "h => h.dataset.name"), name)
+        page.keyboard.press("Escape")
+        check(f"#{table}: focus returns to the row", page.evaluate(
+            "document.activeElement.classList.contains('rowbtn')"), True)
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -935,7 +1022,8 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_at_risk, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
+                      test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
+                      test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

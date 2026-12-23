@@ -1,10 +1,10 @@
-import {shortYr, coachCells, visCells} from './format.js?v=0fe8ef5a1a';
-import {S} from './state.js?v=0fe8ef5a1a';
-import {fetchAway} from './away.js?v=0fe8ef5a1a';
-import {districtName} from './district.js?v=0fe8ef5a1a';
-import {asofText, fmtDate, goneFromRoster} from './livefmt.js?v=0fe8ef5a1a';
-import {LIVE} from './year.js?v=0fe8ef5a1a';
-import {GOAL10, GOALROWS, TARGETS, clubYear, clubYears, districtClubs, tableYears} from './model/clubs.js?v=0fe8ef5a1a';
+import {shortYr, coachCells, visCells} from './format.js?v=a7ea2c8fed';
+import {S} from './state.js?v=a7ea2c8fed';
+import {fetchAway} from './away.js?v=a7ea2c8fed';
+import {districtName} from './district.js?v=a7ea2c8fed';
+import {asofText, fmtDate, goneFromRoster} from './livefmt.js?v=a7ea2c8fed';
+import {LIVE} from './year.js?v=a7ea2c8fed';
+import {GOAL10, GOALROWS, TARGETS, clubYear, clubYears, districtClubs, tableYears} from './model/clubs.js?v=a7ea2c8fed';
 
 /* ---------- a very small .xlsx writer ----------
    Enough of the OOXML package to emit a genuine workbook from the browser
@@ -375,7 +375,7 @@ export function historyXlsx(){
     const latest=Y.slice().reverse().map(y=>clubYear(c,y,S.l).rec).find(Boolean)||{};
     const net=(latest.md!=null&&latest.mb!=null)?latest.md-latest.mb:null;
     const brought=CY.filter(y=>(c.ay||{})[y])
-      .map(y=>`${shortYr(y)} ${districtName(c.ay[y][1])}`).join('; ');
+      .map(y=>`${shortYr(y)} ${districtName(c.ay[y].x)}`).join('; ');
     r1.push([c.d||'\u2014',c.a||'\u2014',Number(c.n),c.m,
       ...Y.map(y=>{
         const {rec,away}=clubYear(c,y,S.l);
@@ -423,7 +423,7 @@ export function historyXlsx(){
    narrow for a director's patch. This is the middle: every club they are
    responsible for, and the windows about to shut on them. */
 function scopeXlsx(kind,label,clubs){
-  const L=S.l, Y=S.d.years, G12=S.d.goals, TG=(L&&L.targets)||TARGETS;
+  const L=S.l, Y=clubYears(S.d), G12=S.d.goals, TG=(L&&L.targets)||TARGETS;
   const H=v=>({v,s:5}), B=v=>({v,s:1}), TTL=v=>({v,s:6});
   const live=c=>L?L.clubs.find(x=>x.n===c.n):null;
   const inScope=clubs.slice().sort((a,b)=>
@@ -506,16 +506,17 @@ function scopeXlsx(kind,label,clubs){
   }
 
   /* --- the closed years behind them --- */
-  const r3=[];
+  if(!Y.length) return buildXlsx(sheets);
+  const r3=[], last=Y[Y.length-1];
   r3.push([TTL('Year-end goals met')]);
-  r3.push([]);
-  r3.push([H('Area'),H('Club'),...Y.map(y=>H(shortYr(y))),H(`Status ${shortYr(Y[Y.length-1])}`),H('Club coach'),H('Coach began')]);
+  r3.push(['A grey score was earned in another district.']);
+  r3.push([H('Area'),H('Club'),...Y.map(y=>H(shortYr(y))),H(`Status ${shortYr(last)}`),H('Club coach'),H('Coach began')]);
   inScope.forEach(c=>{
     const l=live(c);
     r3.push([(l&&l.a)||c.a,c.m,...Y.map(y=>{
-      const f=(c.y[y]||{}).f;
-      return f==null?'—':{v:f,s:f>=5?2:3};
-    }),(c.y[Y[Y.length-1]]||{}).st||'—',...coachCells(c.n)]);
+      const {rec,away}=clubYear(c,y,L);
+      return !rec||rec.f==null?'—':{v:rec.f,s:away?4:rec.f>=5?2:3};
+    }),(clubYear(c,last,L).rec||{}).st||'—',...coachCells(c.n)]);
   });
   sheets.push({name:'Five years',rows:r3,widths:[8,38,...Y.map(()=>9),26,34,22]});
 

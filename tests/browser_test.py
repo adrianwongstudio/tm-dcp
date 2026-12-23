@@ -139,6 +139,9 @@ def test_explanations_run_full_width(browser, base):
             .map(b => b.closest('section').id);
     }""")
     check("every open explanation runs the width of its section", narrow, [])
+    split = page.evaluate("""() => [...document.querySelectorAll('.howtobody')]
+        .filter(b => getComputedStyle(b).columnWidth !== 'auto' || getComputedStyle(b).columnCount !== 'auto').length""")
+    check("no explanation is split into columns", split, 0)
     page.close()
 
 

@@ -336,7 +336,8 @@ The table now names what it counts, and carries the 30 June membership base
 (headed *Base*, defined above the table)
 beside the two October counts, read from the live club record so the figure
 needs no rebuild. A base under eight means the club was already short when the
-year began. Note that eight is not a charter threshold — Policy 2.0, section 2
+year began. A club whose current membership is above eight is left off the
+table and its workbook. Note that eight is not a charter threshold — Policy 2.0, section 2
 requires 20 members to charter a club, and the stated consequence of unpaid dues
 is suspension from active status, not loss of charter.
 

@@ -279,6 +279,7 @@
  "Division {d}, Area {a}": "{d} 中区 {a} 小区",
  "Download the spreadsheet for this club": "下载该俱乐部的电子表格",
  "Every club the district holds that has published an address, lit by the same score as the grid above: five goals or more is Distinguished, three or four is partway, under three needs help.": "本大区所有公布了地址的俱乐部，均以与上方表格相同的得分着色：五项或以上目标为优秀，三或四项为中途，不足三项则需要帮助。",
+ "A club that now has more than eight members is taken off this list.": "现有会员超过八人的俱乐部会从此名单中移除。",
  "Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.": "本年度 10 月 1 日会员人数不足八人的所有俱乐部，并列出其基数与上一年度的人数。选择一个俱乐部查看其完整记录。",
  "Filter by division to see one division's own geography, and whether its areas are drawn around how far members actually travel.": "按中区筛选，可以查看某一中区自身的地理范围，以及它的小区划分是否真的贴合会员实际的出行距离。",
  "Find the clubs that need help, and the nearest ones that could give it.": "找出需要帮助的俱乐部，以及最近能够提供帮助的俱乐部。",

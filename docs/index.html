@@ -36,7 +36,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=a1826a1bed" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=1ea418864a","app.js":"app.js?v=549ac73a61","districts.json":"districts.json?v=a1826a1bed","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=7506e1a51b","i18n/de.json":"i18n/de.json?v=9436dc9298","i18n/es.json":"i18n/es.json?v=4857706afd","i18n/fr.json":"i18n/fr.json?v=a0eba20cbd","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=2f28ab77e0","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=5bf52537f4"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=1ea418864a","app.js":"app.js?v=b9175e9821","districts.json":"districts.json?v=a1826a1bed","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=71960fea6d","i18n/de.json":"i18n/de.json?v=a30a24f8d2","i18n/es.json":"i18n/es.json?v=f85bc7fc64","i18n/fr.json":"i18n/fr.json?v=4f6598314d","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=2270d21265","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=dcac6c53de"}</script>
 </head>
 <body>
 
@@ -305,6 +305,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <span class="secchip" id="s8Chip"></span></div>
     <p class="instruct" data-i18n>Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.</p>
     <p class="s8key" data-i18n><strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.</p>
+    <p class="s8key" data-i18n>A club that now has more than eight members is taken off this list.</p>
   </div>
   <div class="s8wrap"><table class="s8" id="s8Table"></table></div>
   <div class="dlbar">
@@ -612,7 +613,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=549ac73a61"></script>
+<script type="module" src="app.js?v=b9175e9821"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

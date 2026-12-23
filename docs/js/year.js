@@ -1,4 +1,4 @@
-import {S} from './state.js?v=549ac73a61';
+import {S} from './state.js?v=b9175e9821';
 
 /* The year on screen. LIVE stands for the year still running. This module
    imports no view, so any view can use it without importing another. */

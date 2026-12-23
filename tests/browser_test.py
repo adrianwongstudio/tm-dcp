@@ -575,6 +575,18 @@ def test_language(browser, base):
     page.close()
 
 
+def test_at_risk(browser, base):
+    with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
+        live = json.load(f)
+    now = {c["n"]: c["md"] for c in live["clubs"]}
+    want = [c["n"] for c in live["oct1"]["clubs"] if now.get(c["n"], 0) <= 8]
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    check("a club now above eight members is off the At-Risk list",
+          page.locator("#s8Table tbody tr").evaluate_all("rows => rows.map(r => r.dataset.n)"), want)
+    check("the count matches the rows", page.locator("#s8Chip").inner_text(), f"{len(want)} clubs")
+    page.close()
+
+
 def test_district_goals(browser, base):
     # the running month and its figure move with every refresh, so read them
     # from the data the page is served rather than pinning one week's numbers
@@ -891,7 +903,7 @@ def main():
                       test_map_layering,
                       test_nav_collapses_before_phone_width,
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
+                      test_language, test_at_risk, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

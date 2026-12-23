@@ -1,9 +1,9 @@
-import {$} from './dom.js?v=549ac73a61';
-import {coachMark, esc, coachCells} from './format.js?v=549ac73a61';
-import {T} from './i18n.js?v=549ac73a61';
-import {S} from './state.js?v=549ac73a61';
-import {openDetail, openLiveDetail} from './detail.js?v=549ac73a61';
-import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=549ac73a61';
+import {$} from './dom.js?v=b9175e9821';
+import {coachMark, esc, coachCells} from './format.js?v=b9175e9821';
+import {T} from './i18n.js?v=b9175e9821';
+import {S} from './state.js?v=b9175e9821';
+import {openDetail, openLiveDetail} from './detail.js?v=b9175e9821';
+import {buildXlsx, dprefix, saveBlob} from './workbooks.js?v=b9175e9821';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -29,6 +29,10 @@ const xcell=(n,limit)=>n==null?'':{v:n,s:n<limit?3:0};
    distinction the house reports draw across two separate lists. */
 const base=n=>(S.l.clubs.find(c=>c.n===n)||{}).mb;
 
+/* The October count picks the list; a club that has since grown past the limit
+   comes off it. One no longer on the live roster has no current count and stays. */
+const stillAtRisk=(o)=>o.clubs.filter(c=>!((S.l.clubs.find(l=>l.n===c.n)||{}).md>o.limit));
+
 /* The open year first, as the club search does; a club that has left the live
    roster has only its finished years to open. */
 export function openClub(n){
@@ -41,12 +45,12 @@ export function drawSmall(){
   const o=S.l.oct1, sec=$('small8');
   if(!o){sec.hidden=true;return;}
   sec.hidden=false;
-  const [y0,y1]=o.years;
-  $('s8Chip').textContent=T('{n} clubs',{n:o.clubs.length});
+  const [y0,y1]=o.years, clubs=stillAtRisk(o);
+  $('s8Chip').textContent=T('{n} clubs',{n:clubs.length});
   $('s8Table').innerHTML=`<thead><tr><th>${esc(T('Club'))}</th><th>${esc(T('Division'))}</th><th>${esc(T('Area'))}</th>
     <th class="num">${esc(T('Base'))}</th>
     <th class="num">${esc(T('Oct 1st {y}',{y:y0}))}</th><th class="num">${esc(T('Oct 1st {y}',{y:y1}))}</th></tr></thead>
-    <tbody>${o.clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td>${esc(c.m)}${coachMark(c.n)}</td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
+    <tbody>${clubs.map(c=>`<tr data-n="${esc(c.n)}" style="cursor:pointer"><td>${esc(c.m)}${coachMark(c.n)}</td><td>${esc(c.d)}</td><td>${esc(c.a)}</td>
       ${cell(base(c.n),o.limit)}${cell(c.c[0],o.limit)}${cell(c.c[1],o.limit)}</tr>`).join('')}</tbody>`;
   $('s8Table').querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>openClub(tr.dataset.n);});
   $('s8Xlsx').onclick=()=>saveBlob(smallXlsx(o),`${dprefix()}_BelowEight_Oct1_${y0}.xlsx`,
@@ -58,7 +62,7 @@ function smallXlsx(o){
   const rows=[[{v:T('At-Risk Clubs'),s:6}],[],
     [H(T('Club')),H(T('Club number')),H(T('Division')),H(T('Area')),H(T('Base')),
      H(T('Oct 1st {y}',{y:y0})),H(T('Oct 1st {y}',{y:y1})),H(T('Club coach')),H(T('Coach began'))],
-    ...o.clubs.map(c=>[c.m,c.n,c.d,c.a,xcell(base(c.n),o.limit),
+    ...stillAtRisk(o).map(c=>[c.m,c.n,c.d,c.a,xcell(base(c.n),o.limit),
       ...c.c.map(n=>xcell(n,o.limit)),...coachCells(c.n)])];
   /* The sheet name is translated like the rest of the workbook. It says what the
      sheet counts, so it keeps its own key rather than the section heading.

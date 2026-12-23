@@ -279,6 +279,7 @@
  "Division {d}, Area {a}": "القسم {d}، المنطقة {a}",
  "Download the spreadsheet for this club": "تنزيل جدول بيانات هذا النادي",
  "Every club the district holds that has published an address, lit by the same score as the grid above: five goals or more is Distinguished, three or four is partway, under three needs help.": "كل نادٍ في القطاع نشر عنوانًا، مضاءً بالنتيجة نفسها التي تظهر في الشبكة أعلاه: خمسة أهداف أو أكثر يعني متميزًا، وثلاثة أو أربعة يعني في منتصف الطريق، وأقل من ثلاثة يحتاج إلى مساعدة.",
+ "A club that now has more than eight members is taken off this list.": "يُحذف من هذه القائمة كل نادٍ أصبح عدد أعضائه الآن أكثر من ثمانية.",
  "Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.": "كل نادٍ يقل أعضاؤه عن ثمانية في 1 أكتوبر من هذه السنة، مع قاعدته وعدد السنة الماضية بجانبه. اختر ناديًا لعرض سجله الكامل.",
  "Filter by division to see one division's own geography, and whether its areas are drawn around how far members actually travel.": "صفِّ حسب القسم لترى الجغرافيا الخاصة بقسم واحدة، وما إذا كانت مناطقها مرسومة بحسب المسافة التي يقطعها الأعضاء فعلًا.",
  "Find the clubs that need help, and the nearest ones that could give it.": "اعثر على الأندية التي تحتاج إلى مساعدة، وأقرب الأندية التي يمكنها تقديمها.",

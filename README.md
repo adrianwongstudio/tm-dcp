@@ -30,8 +30,8 @@ there, and the site remembers the last district you chose.
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
       vendor/                          Leaflet and its cluster layer
 
-162 districts is about 29 MB in the repo, of which a visitor downloads one —
-roughly 250 KB.
+162 districts is about 35 MB in the repo, of which a visitor downloads one:
+about 50 KB compressed for District 21.
 
 ## Built from the district's own export
 
@@ -78,7 +78,9 @@ district*, labelled with the last year they were listed. Their pages hide the
 year in progress and say why.
 
 Districts 201-231 have the opposite problem: an open year and no archive. Their
-pages hide the four retrospective sections and say why.
+pages keep every section but show the open year alone, without the *Five-Year
+Trajectory* or the finished-year tabs. *Who Climbed, and Who Slipped* still
+works, from the years their clubs spent in other districts.
 
 ## Layout
 
@@ -117,7 +119,7 @@ pages hide the four retrospective sections and say why.
 ## It keeps itself current
 
 **Refresh in-year data** runs every Sunday at 09:00 Pacific: it re-reads the
-district list, rebuilds all 94 districts and commits `docs/`. It refuses to
+district list, rebuilds all 94 districts and commits `docs/` and the forecast log. It refuses to
 commit if more than a tenth of districts come back with no clubs.
 
 **Refresh club locations** runs on the 1st of each month. Where a club meets
@@ -127,7 +129,7 @@ comes from a different system, so it has its own schedule.
 **Rebuild history** runs on demand, plus once a year on 15 August, when the
 year just closed has settled in the dashboard's archive.
 
-Both can be run by hand from the repo's Actions tab.
+All of these, and the month-end archive below, can be run by hand from the repo's Actions tab.
 
 ## Month-end archive
 
@@ -146,12 +148,15 @@ finished years into one workbook, `data/ml/dcp_club_data.xlsx`.
 
 ## Distinguished forecast
 
-The open year's **Distinguished Status** tab carries the chance the district
-finishes Distinguished or better, from the first month-end report on or after
-`FIRST_MONTH` (Sep 30, in `scripts/forecast.py`) to May 31. Until a month's club
-list is archived on the 4th, the month before stands.
+The open year's **Distinguished Status** tab shows the chance the district
+finishes Distinguished or better, as a band and a percentage: *Toss-up · 64%*.
+Each goal's bar shows its own chance, one line names the weakest goal, and *How
+Distinguished prediction works* opens the figures behind it. The forecast runs
+from the first month-end report on or after `FIRST_MONTH` (Sep 30, in
+`scripts/forecast.py`) to May 31; outside that the tab reads *TBD*. Until a
+month's club list is archived on the 4th, the month before stands.
 
-A district created this year has no finished years, so its payments and paid
+A district created this year is marked *(estimate)*. It has no finished years, so its payments and paid
 clubs are projected from its region, and each club's recognition is looked up
 in whatever district held it. The back-test measures that case separately
 (`accuracy_new_district`) by hiding each district's own history.
@@ -163,9 +168,10 @@ in whatever district held it. The back-test measures that case separately
 - `scripts/forecast.py` applies that model to each district's latest month-end
   report and writes `docs/d/<id>/forecast.json`. **Refresh in-year data** runs
   it weekly. The projections start from the month end, but are measured against
-  the latest published goals, which Toastmasters revises during the year. A goal's chance is the share of past forecasts that met it, raised
-  to the overall chance where that is higher. On the back-tested years this beat
-  a separate recalibration of each goal (mean Brier 0.141 against 0.143 to 0.151).
+  the latest published goals, which Toastmasters revises during the year. A
+  goal's chance is the share of past forecasts that met it, raised to the
+  overall chance where that is higher. On the back-tested years this beat a
+  separate recalibration of each goal (mean Brier 0.141 against 0.143 to 0.151).
 - `scripts/forecast_log.py`, called by `forecast.py`, saves the first forecast
   made from each month end to `data/forecast_log/<py>.json` and never rewrites
   it, since `forecast.json` is replaced weekly. The log starts at Nov 30 2026.
@@ -258,42 +264,58 @@ after anything that rewrites `docs/`.
 
 ## What the site shows
 
-The masthead carries five destinations: **This year**, **Areas**, **Trends**,
-**Clubs** and **Map**. Contact, the district picker, the language picker and
-the theme toggle sit in a utility cluster behind a rule. On a phone the
-destinations, Contact and the district picker fold into a menu opened by a
-button, while the language and theme controls stay beside it.
+The masthead carries five destinations: **This year**, **Trends**, **Areas**,
+**Clubs** and **Map**. On narrower screens they fold into one *Sections* button.
+Contact, *Switch district*, the language picker and the theme toggle sit beside
+them. On a phone the destinations and Contact fold into a menu, while the
+district, language and theme controls stay on the bar.
 
-Every section opens with one imperative line, at most twenty words, set to hold
-a single line. The caveats, definitions and provenance notes sit behind a **How
-to read this section** disclosure: a native `<details>`, so it works without JS.
+The page opens with four shortcuts under *What do you need?*. Most sections
+open with a short instruction and keep their caveats and definitions behind
+**How to read this section**, a native `<details>` that works without JS.
 
-**The Year in Progress** — the district's progress to Distinguished, Select,
-President's and Smedley (paid clubs, membership payments and Distinguished
-clubs, read from the dashboard's district page: the Sunday refresh for the month
-still running, then a select to step back through each month-end), goals achieved so far, days to 30 June, and which
-goals are still mathematically reachable. Year tabs on the district goals step
-back through the five finished years: Distinguished Status (TBD for the open year),
-requirements, June 30 standing and the month-by-month totals. A goal is unreachable once its window
-has shut. The two officer-training windows and the two administrative deadlines
-all close mid-year, so a club's ceiling can fall below Distinguished long
-before June. The Club Success Plan rides on the club line as a `No Club Success
-Plan` flag, with a filter for the clubs missing one. A plan is a prerequisite
-for every recognition level, so a club without one counts as unable to reach
-Distinguished. A club's panel also shows YTD member retention, figured as LEO
-Board does: base over base plus new members added this year.
+In page order:
 
-**The Finished Years** — every club at the close of a chosen year, grouped by
-the division and area that supported it *in that year*, ranked worst-last
-within each area.
+**District Distinguished Progress**: the year still running.
 
-**Where the Goals Are Going Missing** — goal completion district-wide, the
-five-year trajectory, and division standings against the prior year.
+- *District Recognition Goals*: year tabs for the five finished years and the
+  open one; the **Distinguished Status** tab (the forecast for the open year, the
+  level reached for a finished one) beside the five other requirements; then a
+  bar each for paid clubs, membership payments and Distinguished clubs, with the
+  Distinguished, Select, President's and Smedley goals marked and a July to June
+  table of totals and changes.
+- *What Shuts Next*: the goal windows about to close, and how many clubs have
+  not met each. A goal is unreachable once its window has shut. The officer
+  training and administrative windows close mid-year, so a club can lose its
+  chance at Distinguished long before June.
+- *Where the District Stands*: how many goals clubs have achieved so far.
 
-**Who Climbed, and Who Slipped** — clubs that were under five goals and
-improved, and clubs that were above five and fell back.
+**Dues Renewals**, **Club Officer Lists**, **Club Success Plan** and **At-Risk
+Clubs**: the clubs to follow up with, each table with its own spreadsheet. See
+*Clubs to chase* below.
 
-**Every Club, This Year** — searchable by name or number, with division, area, the ten goals, membership and a five-year trace; the year picker switches it to any finished year, and a workbook carries every club's whole run.
+**Where the Goals Are Going Missing**: goal completion across the district for
+any year, and the *Five-Year Trajectory*.
+
+**Distinguished Progress by Division, Area, Club**: pick a year, then open a
+division for its areas and clubs, grouped as they were *in that year* and ranked
+most goals to fewest.
+
+**Clubs in the District**: every club for the chosen year, searchable, with its
+ten goals, membership and five-year trace. *No Success Plan* filters to clubs
+without a Club Success Plan. A plan is a prerequisite for every recognition
+level, so a club without one counts as unable to reach Distinguished. Selecting a
+club opens its full record, including YTD member retention, figured as LEO Board
+does: base over base plus new members added this year.
+
+**Who Climbed, and Who Slipped**: clubs that were under five goals and improved,
+and clubs that were above five and fell back.
+
+**Where the Clubs Are**: the map, with filters for division, membership and
+online meetings, and a list of the clubs in view.
+
+A dissolved district shows **No Longer a District** in place of the open-year
+sections, and has no map.
 
 ## Club coaches
 
@@ -307,9 +329,9 @@ downloaded workbook carries the coach and begin date, so `coaches.py` runs befor
 
 ## Clubs to chase
 
-Three tables sit above *At-Risk Clubs*: October dues (renewals not
-here, new club, low), July and January officer lists not here, and Club Success
-Plans not submitted. `standing.py` saves them from the Toastmasters daily
+Three tables sit above *At-Risk Clubs*. *Dues Renewals* is October dues (renewals not
+here, new club, low), *Club Officer Lists* is the July and January lists not here,
+and *Club Success Plan* is the plans not submitted. `standing.py` saves them from the Toastmasters daily
 reports in the Sunday refresh. April dues is left out until the April 2027
 report opens; add its tableID to `REPORTS` then.
 

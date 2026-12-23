@@ -672,6 +672,7 @@ def test_district_forecast(browser, base):
           "Weakest link: paid clubs, 158 projected by June 30 against 175 for Distinguished.")
     check("and is at most twenty words", len(line.split()) <= 20, True)
     check("the working is closed until asked for", page.locator("#dgHow").get_attribute("open"), None)
+    check("its heading says what it explains", page.locator("#dgHow summary").inner_text(), "How Distinguished prediction works")
     page.locator("#dgHow summary").click()
     check("it lists each goal's chance in words", page.locator("#dgHowBody tbody tr").evaluate_all(
         "rs=>rs.map(r=>r.innerText.split('\\t').join(' | '))"), [

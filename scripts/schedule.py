@@ -1,8 +1,9 @@
 """When the board's data is next due.
 
-The schedule the refresh workflow actually keeps, said once so the page can
-repeat it. It is a weekly instant, not a date: readers are spread across the
-world, and 16:00 UTC Sunday is Monday morning in Sydney. The build resolves
+The promise the page makes, set in config.json. It is later than the refresh
+workflow's cron, because GitHub starts a scheduled job hours after it is asked
+to. It is a weekly instant, not a date: readers are spread across the world,
+and Sunday evening UTC is Monday morning in Sydney. The build resolves
 it to a UTC instant and the page turns that into the reader's own day and
 clock, so neither end has to reason about the other's offset.
 """
@@ -15,12 +16,12 @@ WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 
 
 def _schedule_zone():
-    """The timezone the schedule is written in — the workflow's cron, so UTC."""
+    """The timezone the promise is written in."""
     return ZoneInfo(C.UPDATES.get("timezone") or "UTC")
 
 
 def _schedule_time():
-    """(hour, minute) the refresh runs at. Midnight if it is not named."""
+    """(hour, minute) the data is promised by. Midnight if it is not named."""
     raw = str(C.UPDATES.get("time") or "00:00")
     try:
         hh, _, mm = raw.partition(":")

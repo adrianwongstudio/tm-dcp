@@ -327,15 +327,16 @@ passed, so a forgotten override cannot leave the page promising a moment that
 has gone.
 
 **`time` is the promise, not the cron.** `refresh-inyear.yml` asks for 16:00
-UTC Sunday and GitHub has run it at 19:22 and 19:40, because a scheduled
-workflow is best-effort and queues behind everyone else's. The promise is set
-late enough to cover that, and the build publishes `update_every: 7` beside the
+UTC Sunday, but a scheduled workflow is best-effort and queues behind everyone
+else's. From 11 October to 20 December 2026 GitHub started it between 18:32 and
+22:42, and once at 06:14 on Monday. The promise is 23:00, which covers all but
+that one, and the build publishes `update_every: 7` beside the
 instant so the page can carry it forward on its own. Without that repeat the
 line emptied every week between the hour it named and the run that re-dated it,
 and it stayed empty for a week the first Sunday it shipped.
 
-**The reader is not where the schedule is.** 16:00 UTC Sunday is Sunday morning
-in Vancouver and Monday before dawn in Sydney, so a page that says "Sunday" to
+**The reader is not where the schedule is.** 23:00 UTC Sunday is Sunday afternoon
+in Vancouver and Monday morning in Sydney, so a page that says "Sunday" to
 everyone gives some readers the wrong day. `next_update` therefore
 travels as **one UTC instant**, and `setUpdateNote()` does every local thing
 itself, from `Intl` and the browser's own zone: `{day}` becomes the reader's
@@ -822,7 +823,7 @@ spent in other districts.
 
 Run `scripts/stamp_assets.py` **last** after any change under `docs/`. It
 stamps `styles.css`, `app.js` and `districts.json` onto `index.html`, and writes
-one hash over `app.js` and `docs/js/*.js` onto every module import. Each
+one hash over `app.js` and every module under `docs/js/` onto every module import. Each
 district's `data.json` and `live.json` hash goes into `districts.json`, because
 the data files are too many to name in the markup, so `app.js` reads their
 versions from the index it has already loaded.

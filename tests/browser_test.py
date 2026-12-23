@@ -12,6 +12,7 @@ from openpyxl import load_workbook
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+GOALS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "goals")
 FAILED = []
 
 
@@ -63,6 +64,25 @@ def open_page(browser, url, problems, forecast=None, **opts):
     # row is on screen" are no longer the same thing. Tests that need one
     # open check for that themselves.
     page.wait_for_selector(".clubrow", state="attached")
+    return page
+
+
+def serve_saved(name, route):
+    route.fulfill(path=os.path.join(GOALS, name))
+
+
+def open_goals(browser, base, distyears="distyears.json", forecast=None, **opts):
+    """District 21 as it stood on 21 December 2026, its goals card drawn.
+
+    These figures move with every refresh and the years roll every July, so a
+    test of exact numbers reads saved files. Otherwise it would fail on good
+    data, and the refresh would not publish."""
+    context = browser.new_context(**opts)
+    for name, saved in (("live.json", "live.json"), ("data.json", "data.json"),
+                        ("distyears.json", distyears)):
+        context.route(f"**/d/21/{name}*", functools.partial(serve_saved, saved))
+    page = open_page(context, f"{base}/?d=21&lang=en", [], forecast=forecast)
+    page.locator("#distGoals").wait_for(state="visible")
     return page
 
 
@@ -607,22 +627,24 @@ def test_at_risk(browser, base):
     page.close()
 
 
-def test_district_goals(browser, base):
-    # the running month and its figure move with every refresh, so read them
-    # from the data the page is served rather than pinning one week's numbers
+def test_goals_on_rebuilt_data(browser, base):
+    """The committed files, whatever this week's figures are."""
     with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
-        now = json.load(f)["distgoals"]
-    asof = time.strptime(now["asof_iso"], "%Y-%m-%d")
-    paid = now["paid"]["now"]
-    move = paid - 158
-    change = "0" if move == 0 else f"{'+' if move > 0 else chr(0x2212)}{abs(move)}"
-    page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast="off")
+        goals = json.load(f)["distgoals"]
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    want = [f"{goals[k]['now']:,}" for k in ("paid", "payments", "dist")] if goals else []
+    check("the three goals show the figures in live.json",
+          page.locator("#distGoals .dgnow").all_inner_texts(), want)
+    page.close()
+
+
+def test_district_goals(browser, base):
+    page = open_goals(browser, base, forecast="off")
     card = page.locator("#distGoals")
-    card.wait_for(state="visible")
     check("three district goals are drawn", card.locator(".dgrow").count(), 3)
     check("paid clubs lists its four targets", card.locator(".dgrow").first.locator(".dgkey").inner_text().split(),
           "Distinguished 175 Select 179 President's 182 Smedley 187".split())
-    check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), str(paid))
+    check("paid clubs shows its latest figure in the bar", card.locator(".dgnow").first.inner_text(), "158")
     check("the goal ticks spread over the last 45% of the bar",
           card.locator(".dgrow").first.locator(".dgmark").evaluate_all("ms=>ms.map(m=>m.style.insetInlineStart)"),
           ["55%", "70%", "81.25%", "100%"])
@@ -638,14 +660,14 @@ def test_district_goals(browser, base):
           [f"2026-{m:02d}" for m in range(7, 13)] + [f"2027-{m:02d}" for m in range(1, 7)])
     check("each month is headed by its last day, the running month by its refresh",
           table.locator("thead th[data-m]").all_inner_texts(),
-          ["JUL 31", "AUG 31", "SEP 30", "OCT 31", "NOV 30", f"DEC {asof.tm_mday}",
+          ["JUL 31", "AUG 31", "SEP 30", "OCT 31", "NOV 30", "DEC 20",
            "JAN 31", "FEB 28", "MAR 31", "APR 30", "MAY 31", "JUN 30"])
     check("paid clubs shows each month's total, months to come blank",
           table.locator("tr.dgtotal td").all_inner_texts(),
-          ["168", "169", "174", "154", "158", str(paid), "", "", "", "", "", ""])
+          ["168", "169", "174", "154", "158", "158", "", "", "", "", "", ""])
     check("and each month's change, July against the base",
           table.locator("tr.dgchange td").all_inner_texts(),
-          ["\u22125", "+1", "+5", "\u221220", "+4", change, "", "", "", "", "", ""])
+          ["\u22125", "+1", "+5", "\u221220", "+4", "0", "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
           card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
     dist = card.locator(".dgrow").nth(2).locator(".dgmonths td").all_inner_texts()
@@ -676,9 +698,8 @@ FORECAST = {"py": "2026-2027", "asof_iso": "2026-12-31", "status": "ok", "p": [0
 
 
 def test_district_forecast(browser, base):
-    def level(forecast, url=f"{base}/?d=21&lang=en"):
-        page = open_page(browser, url, [], forecast=forecast)
-        page.locator("#distGoals").wait_for(state="visible")
+    def level(forecast):
+        page = open_goals(browser, base, forecast=forecast)
         return page, page.locator("#dgReqs .dglevel").inner_text()
 
     page, text = level(FORECAST)
@@ -722,8 +743,7 @@ def test_district_forecast(browser, base):
           [">99%", ">99%", "<1%"])
     page.close()
 
-    page = open_page(browser, f"{base}/?d=21&lang=en", [], forecast=FORECAST, viewport={"width": 375, "height": 812})
-    page.locator("#distGoals").wait_for(state="visible")
+    page = open_goals(browser, base, forecast=FORECAST, viewport={"width": 375, "height": 812})
     page.locator("#dgHow summary").click()
     check("on a phone the working fits without scrolling sideways", page.locator(".dgfcwrap").evaluate(
         "w=>w.scrollWidth<=w.clientWidth"), True)
@@ -748,9 +768,9 @@ def test_district_forecast(browser, base):
 
 
 def test_district_level(browser, base):
-    page = open_page(browser, f"{base}/?d=102&lang=en", [])
+    # District 102's finished years, the ones with a Smedley district among them
+    page = open_goals(browser, base, distyears="distyears-102.json")
     card = page.locator("#distGoals")
-    card.wait_for(state="visible")
     card.locator('.yr[data-y="2024-2025"]').click()
     check("all three goals at the top tier make the district Smedley",
           card.locator("#dgReqs .dglevel").inner_text(), "Distinguished Status\nSmedley")
@@ -758,9 +778,8 @@ def test_district_level(browser, base):
 
 
 def test_district_past_years(browser, base):
-    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    page = open_goals(browser, base)
     card = page.locator("#distGoals")
-    card.wait_for(state="visible")
     card.locator('.yr[data-y="2023-2024"]').click()
     check("a finished year shows no as-at date", "June 30" in (card.locator("#dgAsOf").text_content() or ""), False)
     check("with that day's figure", card.locator(".dgnow").first.inner_text(), "96")
@@ -1085,7 +1104,7 @@ def main():
                       test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
                       test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
                       test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
-                      test_missing_requirements, test_map_error_is_logged, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
+                      test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

@@ -339,6 +339,7 @@
  "Every club at the close of {year}. Sorted by score, lowest last.",
  "The same list as an Excel workbook, for the club growth director.",
  "Excel workbook · {clubs} clubs · {pairs} club-years · {years} year",
+ "A club that now has more than eight members is taken off this list.",
  "Call the clubs on the right; ask the ones on the left what changed.",
  "Excel workbook · {clubs} clubs · {pairs} club-years · {years} years",
  "Follow up with every club whose renewals are missing, short or new.",

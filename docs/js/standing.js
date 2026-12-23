@@ -1,11 +1,12 @@
-import {$} from './dom.js?v=da94e33ca0';
-import {coachMark, esc, coachCells} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {LOC} from './lang.js?v=da94e33ca0';
-import {openClub} from './smallclubs.js?v=da94e33ca0';
-import {dprefix} from './district.js?v=da94e33ca0';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=da94e33ca0';
+import {$} from './dom.js?v=4492589d0e';
+import {coachMark, esc, coachCells} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {LOC} from './lang.js?v=4492589d0e';
+import {openClub} from './smallclubs.js?v=4492589d0e';
+import {dprefix} from './district.js?v=4492589d0e';
+import {findClub} from './model/clubs.js?v=4492589d0e';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=4492589d0e';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */
@@ -45,7 +46,7 @@ function statusText(s){
 /* Division and area as the board writes them; the report's own for a club the
    board does not have. */
 function values(t,r,raw){
-  const c=S.l.clubs.find(c=>c.n===r.n)||r;
+  const c=findClub(S.l,r.n)||r;
   return [c.d,c.a,...(t.month?[monthName(r)]:[]),raw?r.s:statusText(r.s)];
 }
 

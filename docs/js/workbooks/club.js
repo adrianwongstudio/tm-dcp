@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=da94e33ca0';
-import {fetchAway} from '../away.js?v=da94e33ca0';
-import {shortYr, visCells} from '../format.js?v=da94e33ca0';
-import {asofText, fmtDate} from '../livefmt.js?v=da94e33ca0';
-import {GOAL10, GOALROWS, TARGETS} from '../model/clubs.js?v=da94e33ca0';
-import {S} from '../state.js?v=da94e33ca0';
-import {B, H, TTL, buildXlsx} from './xlsx.js?v=da94e33ca0';
+import {districtName} from '../district.js?v=4492589d0e';
+import {fetchAway} from '../away.js?v=4492589d0e';
+import {shortYr, visCells} from '../format.js?v=4492589d0e';
+import {asofText, fmtDate} from '../livefmt.js?v=4492589d0e';
+import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=4492589d0e';
+import {S} from '../state.js?v=4492589d0e';
+import {B, H, TTL, buildXlsx} from './xlsx.js?v=4492589d0e';
 
 /* ---------- one club, as a workbook ----------
    What an area director opens next to a club officer: where the club stands
@@ -22,9 +22,9 @@ import {B, H, TTL, buildXlsx} from './xlsx.js?v=da94e33ca0';
    drawer has been showing those years as chips the whole time. A workbook that
    said "no finished years" was contradicting the screen it came from. */
 function clubHistory(ref,D,away){
-  const hist=(D&&D.clubs)?D.clubs.find(x=>x.n===ref.n):null;
+  const hist=findClub(D,ref.n);
   const out={};
-  (((D&&D.years&&D.years.length)?D.years:(D&&D.cyears)||[])).forEach(y=>{
+  clubYears(D).forEach(y=>{
     const r=hist&&(hist.y||{})[y];
     if(r&&r.f!=null) out[y]={rec:r,from:null};
   });
@@ -33,7 +33,7 @@ function clubHistory(ref,D,away){
   });
   Object.keys(away||{}).forEach(src=>{
     const doc=away[src];
-    const rec=doc&&(doc.clubs||[]).find(x=>x.n===ref.n);
+    const rec=findClub(doc,ref.n);
     if(!rec) return;
     Object.keys(rec.y||{}).forEach(y=>{
       const r=rec.y[y];
@@ -47,7 +47,7 @@ function clubHistory(ref,D,away){
    the district's own archive has nothing for the club, which is the only case
    that needs them; everywhere else crosslink has already carried the records. */
 export function clubAwayDocs(ref,D){
-  const hist=(D&&D.clubs)?D.clubs.find(x=>x.n===ref.n):null;
+  const hist=findClub(D,ref.n);
   const own=hist&&((D.years||[]).some(y=>(hist.y||{})[y])||Object.keys(hist.ay||{}).length);
   const o=(hist&&hist.o)||ref.o||[];
   if(own||!o.length) return Promise.resolve(null);
@@ -62,8 +62,8 @@ export function clubAwayDocs(ref,D){
    a district that has no finished years at all. */
 export function clubXlsx(ref,D,L,away){
   D=D||S.d; L=L===undefined?S.l:L;
-  const live=L?L.clubs.find(x=>x.n===ref.n):null;
-  const hist=(D&&D.clubs)?D.clubs.find(x=>x.n===ref.n):null;
+  const live=findClub(L,ref.n);
+  const hist=findClub(D,ref.n);
   const c=hist||ref;
   const Y=hist?(D.years||[]):[];
   const G12=(D&&D.goals)||(L&&L.rows)||[];
@@ -129,9 +129,8 @@ export function clubXlsx(ref,D,L,away){
     rows.push([B(`Every goal, ${L.py}`)]);
     rows.push([H('Goal'),H('Needs'),H('To date'),H('Status'),H('Act by')]);
     // the twelve printed rows, mapped onto the ten goals they earn
-    const OWNER=[0,1,2,3,4,5,6,7,8,8,9,9];
     (r12||[]).forEach((g,j)=>{
-      const need=TG[j], v=live.v[j], st=live.st[OWNER[j]];
+      const need=TG[j], v=live.v[j], st=live.st[ROWGOAL[j]];
       const met=v!=null&&v>=need;
       const style=met?2:(st==='d'?4:3);
       rows.push([{v:g,s:style},{v:need,s:style},{v:v==null?'\u2014':v,s:style},

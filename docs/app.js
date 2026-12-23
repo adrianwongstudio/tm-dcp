@@ -1,22 +1,22 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=da94e33ca0';
-import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=da94e33ca0';
-import {wireContact} from './js/contact.js?v=da94e33ca0';
-import {$, assetUrl, getJSON} from './js/dom.js?v=da94e33ca0';
-import {esc, shortYr, spanYr} from './js/format.js?v=da94e33ca0';
-import {T} from './js/i18n.js?v=da94e33ca0';
-import {S} from './js/state.js?v=da94e33ca0';
-import {drawCoach, openAskedClub} from './js/detail.js?v=da94e33ca0';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=da94e33ca0';
-import {wireHistory} from './js/explorer.js?v=da94e33ca0';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=da94e33ca0';
-import {drawDistrictGoals} from './js/districtgoals.js?v=da94e33ca0';
-import {drawLive} from './js/live.js?v=da94e33ca0';
-import {drawMap, drawMapNames, loadGeo, standDownMap} from './js/map.js?v=da94e33ca0';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=da94e33ca0';
-import {drawSmall} from './js/smallclubs.js?v=da94e33ca0';
-import {drawStanding} from './js/standing.js?v=da94e33ca0';
-import {LIVE, onYear, setYear} from './js/year.js?v=da94e33ca0';
-import {TARGETS} from './js/model/clubs.js?v=da94e33ca0';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=4492589d0e';
+import {drawGoalGap, drawTrend} from './js/charts.js?v=4492589d0e';
+import {wireContact} from './js/contact.js?v=4492589d0e';
+import {$, assetUrl, getJSON} from './js/dom.js?v=4492589d0e';
+import {esc, shortYr, spanYr} from './js/format.js?v=4492589d0e';
+import {T} from './js/i18n.js?v=4492589d0e';
+import {S} from './js/state.js?v=4492589d0e';
+import {drawCoach, openAskedClub} from './js/detail.js?v=4492589d0e';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=4492589d0e';
+import {wireHistory} from './js/explorer.js?v=4492589d0e';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=4492589d0e';
+import {drawDistrictGoals} from './js/districtgoals.js?v=4492589d0e';
+import {drawLive} from './js/live.js?v=4492589d0e';
+import {drawMap, drawMapNames, loadGeo, standDownMap} from './js/map.js?v=4492589d0e';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=4492589d0e';
+import {drawSmall} from './js/smallclubs.js?v=4492589d0e';
+import {drawStanding} from './js/standing.js?v=4492589d0e';
+import {LIVE, onYear, setYear} from './js/year.js?v=4492589d0e';
+import {goalShares} from './js/model/clubs.js?v=4492589d0e';
 
 onYear(()=>{
   drawScrub(); drawBoard();
@@ -95,10 +95,9 @@ function setRouter(d){
   const fin=d.clubs.map(c=>(c.y[ly]||{}).f).filter(v=>v!=null);
   const ry=$('rYears'); if(ry) ry.innerHTML=`${d.years.length}<u>${esc(T('yr'))}</u>`;
   const rr=$('rRed'); if(rr) rr.textContent=fin.filter(v=>v<3).length;
-  const gr=d.clubs.map(c=>c.y[ly]).filter(v=>v&&v.g);
+  const gr=d.clubs.map(c=>c.y[ly]).filter(v=>v&&v.g).map(v=>v.g);
   if(gr.length){
-    const worst=Math.min(...SHORT.map((_,j)=>
-      gr.filter(r=>r.g[j]!=null&&r.g[j]>=TARGETS[j]).length/gr.length*100));
+    const worst=Math.min(...goalShares(gr));
     const rg=$('rGap'); if(rg) rg.innerHTML=Math.round(worst)+'<u>%</u>';
   }
 }

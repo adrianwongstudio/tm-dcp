@@ -81,3 +81,48 @@ test('retention is the base over everyone on the roster this year, rounded down'
   assert.equal(M.retention(club(0,3,0)),null);
   assert.equal(M.retention(club(null,0,0)),null);
 });
+
+test('a club is found by number in either document, or not at all', ()=>{
+  const doc={clubs:[{n:'1'},{n:'2',m:'B'}]};
+  assert.equal(M.findClub(doc,'2').m,'B');
+  assert.equal(M.findClub(doc,'3'),undefined);
+  assert.equal(M.findClub(null,'2'),undefined);
+  assert.equal(M.findClub({},'2'),undefined);
+});
+
+test('each report row knows the goal it helps earn', ()=>{
+  assert.deepEqual(M.ROWGOAL,[0,1,2,3,4,5,6,7,8,8,9,9]);
+});
+
+test('goal shares count the clubs that met each row', ()=>{
+  const all=[4,2,2,2,1,1,4,4,4,4,1,1], none=Array(12).fill(null);
+  assert.deepEqual(M.goalShares([all,none]),Array(12).fill(50));
+  assert.equal(M.goalShares([all,[...all.slice(0,11),0]])[11],50);
+  assert.deepEqual(M.goalShares([]),Array(12).fill(0));
+});
+
+test('goal rows leave out clubs with no members', ()=>{
+  const D={clubs:[{n:'1',y:{a:{g:[1],md:20}}},{n:'2',y:{a:{g:[2],md:0}}},{n:'3',y:{}}]};
+  const L={clubs:[{n:'1',md:9,v:[3]},{n:'2',md:0,v:[4]}]};
+  assert.deepEqual(M.goalRows(D,L,'a'),[[1]]);
+  assert.deepEqual(M.goalRows(D,L,LIVE),[[3]]);
+});
+
+test("the open year's table keeps a club the district has lost", ()=>{
+  const D={clubs:[{n:'1',m:'A',y:{}},{n:'2',m:'B',d:'C',a:'3',y:{}}]};
+  const L={clubs:[{n:'1',m:'A',met:4,st:['m'],md:20}]};
+  const rows=M.tableRows(D,L,LIVE);
+  assert.deepEqual(rows.map(r=>[r.n,r.met,r.gone]),[['1',4,false],['2',null,true]]);
+  assert.equal(rows[0].goals,M.GOAL10);
+  assert.deepEqual(M.tableRows(null,L,LIVE).map(r=>r.n),['1']);
+});
+
+test("a finished year's table reads that year's record", ()=>{
+  const g=[4,2,2,2,1,1,4,4,null,4,1,1];
+  const D={clubs:[{n:'1',m:'A',d:'Z',a:'9',y:{a:{f:10,g,md:22,mb:20,st:'Distinguished',d:'C',a:'3'}}},
+                  {n:'2',m:'B',y:{a:{f:null}}}]};
+  const [row,...rest]=M.tableRows(D,{clubs:[]},'a');
+  assert.equal(rest.length,0);
+  assert.deepEqual([row.d,row.a,row.met,row.ng,row.short,row.gone],['C','3',10,2,1,true]);
+  assert.equal(M.tableRows(D,null,'a')[0].gone,false);   // unknown until the roster lands
+});

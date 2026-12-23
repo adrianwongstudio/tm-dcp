@@ -1,12 +1,12 @@
-import {SHORT} from './charts.js?v=da94e33ca0';
-import {$} from './dom.js?v=da94e33ca0';
-import {esc, spanYr} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {dName} from './district.js?v=da94e33ca0';
-import {LOC} from './lang.js?v=da94e33ca0';
-import {retileMap} from './map.js?v=da94e33ca0';
-import {TARGETS} from './model/clubs.js?v=da94e33ca0';
+import {$} from './dom.js?v=4492589d0e';
+import {esc, spanYr} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {dName} from './district.js?v=4492589d0e';
+import {LOC} from './lang.js?v=4492589d0e';
+import {LIVE} from './year.js?v=4492589d0e';
+import {retileMap} from './map.js?v=4492589d0e';
+import {goalRows, goalShares} from './model/clubs.js?v=4492589d0e';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -165,10 +165,9 @@ function yearPhrase(d,l){
    documents lands second is the first moment both figures are knowable. */
 export function setOpenYearRouter(){
   if(!S.l||!S.d||(S.d.years||[]).length) return;
-  const rows=S.l.clubs.filter(c=>c.md).map(c=>c.v).filter(Boolean);
+  const rows=goalRows(S.d,S.l,LIVE);
   if(rows.length){
-    const worst=Math.min(...SHORT.map((_,j)=>
-      rows.filter(g=>g[j]!=null&&g[j]>=TARGETS[j]).length/rows.length*100));
+    const worst=Math.min(...goalShares(rows));
     const rg=$('rGap'); if(rg) rg.innerHTML=Math.round(worst)+'<u>%</u>';
   }
   const ry=$('rYears'); if(ry) ry.innerHTML=`1<u>${esc(T('yr'))}</u>`;

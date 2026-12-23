@@ -1,14 +1,14 @@
-import {$} from './dom.js?v=da94e33ca0';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {dName, districtName} from './district.js?v=da94e33ca0';
-import {LOC, boardUrl} from './lang.js?v=da94e33ca0';
-import {cspMark} from './livefmt.js?v=da94e33ca0';
-import {fetchAway} from './away.js?v=da94e33ca0';
-import {clubAwayDocs, clubXlsx} from './workbooks/club.js?v=da94e33ca0';
-import {saveBlob} from './workbooks/xlsx.js?v=da94e33ca0';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=da94e33ca0';
+import {$} from './dom.js?v=4492589d0e';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {dName, districtName} from './district.js?v=4492589d0e';
+import {LOC, boardUrl} from './lang.js?v=4492589d0e';
+import {cspMark} from './livefmt.js?v=4492589d0e';
+import {fetchAway} from './away.js?v=4492589d0e';
+import {clubAwayDocs, clubXlsx} from './workbooks/club.js?v=4492589d0e';
+import {saveBlob} from './workbooks/xlsx.js?v=4492589d0e';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYear, clubYears, findClub, retention} from './model/clubs.js?v=4492589d0e';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves
@@ -70,8 +70,7 @@ export function drawCoach(){
    club, and the whole reason a reader opened it is to follow its record. */
 function renderYearPicker(clubNo, active){
   const box=$('dyears'); if(!box) return;
-  const club=S.d?S.d.clubs.find(c=>c.n===clubNo):null;
-  const live=S.l?S.l.clubs.find(c=>c.n===clubNo):null;
+  const club=findClub(S.d,clubNo), live=findClub(S.l,clubNo);
   const years=club?clubYears(S.d).filter(y=>(club.y||{})[y]||(club.ay||{})[y]):[];
 
   const items=years.map(y=>({y,key:y,label:shortYr(y)}));
@@ -101,8 +100,7 @@ function renderYearPicker(clubNo, active){
       const cut=k.indexOf('|');
       return openAway(k.slice(1,cut),k.slice(cut+1),clubNo,b);
     }
-    const i=S.d.clubs.findIndex(c=>c.n===clubNo);
-    if(i>=0) openDetail(i,k);
+    openDetail(clubNo,k);
   });
 }
 
@@ -116,8 +114,8 @@ function openAway(did,year,clubNo,btn){
   btn.classList.add('wait');
   return fetchAway(did).then(({d,l})=>{
     btn.classList.remove('wait');
-    if(l&&l.py===year&&l.clubs.some(c=>c.n===clubNo)) return renderLive(l,clubNo,did,d);
-    const c=d&&d.clubs.find(x=>x.n===clubNo);
+    if(l&&l.py===year&&findClub(l,clubNo)) return renderLive(l,clubNo,did,d);
+    const c=findClub(d,clubNo);
     if(c&&c.y[year]) return renderDetail(d,l,c,year,did);
     give();
   }).catch(()=>{btn.classList.remove('wait');give();});
@@ -142,11 +140,8 @@ function wireClubDownload(c,D,L){
 export function openAskedClub(){
   if(!S.askedClub) return;
   const n=S.askedClub;
-  if(S.l&&S.l.clubs.some(c=>c.n===n)){S.askedClub=null;return openLiveDetail(n);}
-  if(S.d){
-    const i=S.d.clubs.findIndex(c=>c.n===n);
-    if(i>=0){S.askedClub=null;return openDetail(i);}
-  }
+  if(findClub(S.l,n)){S.askedClub=null;return openLiveDetail(n);}
+  if(findClub(S.d,n)){S.askedClub=null;return openDetail(n);}
 }
 
 export function openLiveDetail(n){ renderLive(S.l,n,null); }
@@ -154,7 +149,7 @@ export function openLiveDetail(n){ renderLive(S.l,n,null); }
 /* The open year, from this district's live document or another district's. */
 function renderLive(L,n,away,D){
   D=D||S.d;
-  const c=L.clubs.find(x=>x.n===n); if(!c) return;
+  const c=findClub(L,n); if(!c) return;
   const net=c.ng, kept=retention(c), memcol=c.memok?'var(--green)':'var(--red)';
   drawName(c);
   $('dsub').innerHTML=`${esc(c.n)} · ${esc(T('Division {d} / Area {a}',{d:c.d,a:c.a}))} · `+
@@ -201,7 +196,10 @@ function renderLive(L,n,away,D){
   openDrawer();
 }
 
-export function openDetail(i,want){ renderDetail(S.d,S.l,S.d.clubs[i],want,null); }
+export function openDetail(n,want){
+  const c=findClub(S.d,n);
+  if(c) renderDetail(S.d,S.l,c,want,null);
+}
 
 /* One club's finished year. `D` and `L` are the documents it is read from —
    this district's, or another district's when the reader opened a year the
@@ -211,18 +209,12 @@ function renderDetail(D,L,c,want,away){
      created this program year keeps none of its own, so every record is one
      another district wrote and `y` is empty; reading the year off `D.years`
      there produced a drawer headed "in undefined". */
-  const Y=(D.years&&D.years.length)?D.years:(D.cyears||[]);
-  const at=k=>{
-    const own=(c.y||{})[k];
-    if(own&&own.f!=null) return {rec:own,from:null};
-    const a=(c.ay||{})[k];
-    return a?{rec:a,from:a.x}:{rec:null,from:null};
-  };
-  const has=k=>!!at(k).rec;
+  const Y=clubYears(D);
+  const has=k=>!!clubYear(c,k).rec;
   const yr=(want&&has(want))?want:(has(S.year)?S.year:(Y.filter(has).pop()||Y[Y.length-1]));
-  const got=at(yr), y=got.rec||{};
+  const got=clubYear(c,yr), y=got.rec||{};
   drawName(c);
-  const now=L?L.clubs.find(x=>x.n===c.n):null;
+  const now=findClub(L,c.n);
   const yd=y.d||c.d, ya=y.a||c.a;
   const moved=now&&(now.d!==yd||now.a!==ya)
     ?' · '+T('now Division {d} / Area {a}',{d:now.d,a:now.a}):'';
@@ -230,8 +222,8 @@ function renderDetail(D,L,c,want,away){
     (moved?`<span style="color:var(--ink)">${esc(moved)}</span>`:'')+
     (!now&&L?' · '+esc(T('no longer in the district')):'')+
     (away?` · <b style="color:var(--ink)">${esc(T('District {n}',{n:away}))}</b>`
-        :got.from?' · '+T('earned in <b style="color:var(--ink)">{district}</b>',
-            {district:esc(dName(districtName(got.from)))}):'');
+        :got.away?' · '+T('earned in <b style="color:var(--ink)">{district}</b>',
+            {district:esc(dName(districtName(got.away)))}):'');
   const net=(y.md!=null&&y.mb!=null)?y.md-y.mb:null;
   $('dgrid').innerHTML=[
     [T('Goals met'),y.f??'—',y.f==null?'var(--muted)':band(y.f)],

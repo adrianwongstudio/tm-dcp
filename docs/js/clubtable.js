@@ -1,11 +1,11 @@
-import {$, sayCount} from './dom.js?v=da94e33ca0';
-import {badge, coachMark, esc, on, sig, spark} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {openDetail, openLiveDetail} from './detail.js?v=da94e33ca0';
-import {daysTo, fmtDate, goneFromRoster, goneNote, memCell} from './livefmt.js?v=da94e33ca0';
-import {LIVE, setYear} from './year.js?v=da94e33ca0';
-import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYears} from './model/clubs.js?v=da94e33ca0';
+import {$, sayCount} from './dom.js?v=4492589d0e';
+import {badge, coachMark, esc, on, sig, spark} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {openDetail, openLiveDetail} from './detail.js?v=4492589d0e';
+import {daysTo, fmtDate, goneNote, memCell} from './livefmt.js?v=4492589d0e';
+import {LIVE, setYear} from './year.js?v=4492589d0e';
+import {clubScore, cspRank, districtClubs, stRank, tableRows, tableYears} from './model/clubs.js?v=4492589d0e';
 
 /* ---------- the club table, for whichever year the board is showing ----------
    This was "The Current Year", a second club table in a second section with a
@@ -14,37 +14,6 @@ import {GOAL10, closedStates, clubScore, cspRank, districtClubs, stRank, tableYe
    are different documents and want different last columns \u2014 a deadline means
    something only while it can still be met, a recognition badge only once the
    year has stopped moving \u2014 so the head is drawn here rather than in markup. */
-/* One row per club in the year on screen, from whichever document holds it. */
-function yearTableRows(){
-  if(S.year===LIVE){
-    const now=(S.l?S.l.clubs:[]).map(c=>({n:c.n,m:c.m,d:c.d,a:c.a,met:c.met,st:c.st,
-      md:c.md,mb:c.mb,ng:c.ng,memok:c.memok,csp:c.csp,ceil:c.ceil,nd:c.nd,ndl:c.ndl,
-      goals:(S.l.goals||GOAL10),short:0,gone:false,live:true}));
-    /* a club the district has lost has no open year, but it is still part of
-       the district's record, so it stays in the table marked off roster */
-    const here=new Set(now.map(c=>c.n));
-    const lost=(S.d?S.d.clubs:[]).filter(c=>!here.has(c.n)).map(c=>({n:c.n,m:c.m,d:c.d,a:c.a,
-      met:null,st:null,goals:GOAL10,short:0,gone:true,live:true}));
-    return now.concat(lost);
-  }
-  const out=[];
-  (S.d?S.d.clubs:[]).forEach(c=>{
-    const y=c.y[S.year];
-    if(!y||y.f==null) return;
-    const st=y.g?closedStates(y.g):null;
-    out.push({n:c.n,m:c.m,d:y.d||c.d,a:y.a||c.a,met:y.f,st,goals:GOAL10,
-      md:y.md,mb:y.mb,ng:(y.md!=null&&y.mb!=null)?y.md-y.mb:null,memok:null,
-      csp:y.csp,recog:y.st,
-      /* 1,457 of 100,272 archived club-years record fewer met rows than the
-         score the dashboard gave the club, almost always a blank Jun-Aug
-         training row. The score is the dashboard's own and stands; the squares
-         cannot account for it, and saying so beats quietly contradicting it. */
-      short:st?Math.max(0,y.f-st.filter(s=>s==='m').length):0,
-      gone:goneFromRoster(c.n),live:false});
-  });
-  return out;
-}
-
 /* The division list belongs to the year on screen: a club sat where the
    alignment of that year put it, and 75 of them moved this July alone. A
    division the reader had picked survives the switch when the new year has
@@ -90,7 +59,7 @@ export function drawYearTable(){
   if(!$('lvtb')||!S.d) return;
   const live=S.year===LIVE;
   if(live&&!S.l) return;
-  const rows=yearTableRows();
+  const rows=tableRows(S.d,S.l,S.year);
   fillYearSelect($('lfyear'));
   syncYearFilters(rows,live);
 
@@ -178,8 +147,7 @@ export function drawYearTable(){
     const go=()=>{
       const num=tr.dataset.n;
       if(live&&!rowOf[num].gone) return openLiveDetail(num);
-      const i=S.d.clubs.findIndex(c=>c.n===num);
-      if(i>=0) openDetail(i,live?undefined:S.year);
+      openDetail(num,live?undefined:S.year);
     };
     tr.onclick=go;
   });

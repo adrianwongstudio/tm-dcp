@@ -1,10 +1,11 @@
-import {$} from './dom.js?v=da94e33ca0';
-import {coachMark, esc, coachCells} from './format.js?v=da94e33ca0';
-import {T} from './i18n.js?v=da94e33ca0';
-import {S} from './state.js?v=da94e33ca0';
-import {openDetail, openLiveDetail} from './detail.js?v=da94e33ca0';
-import {dprefix} from './district.js?v=da94e33ca0';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=da94e33ca0';
+import {$} from './dom.js?v=4492589d0e';
+import {coachMark, esc, coachCells} from './format.js?v=4492589d0e';
+import {T} from './i18n.js?v=4492589d0e';
+import {S} from './state.js?v=4492589d0e';
+import {openDetail, openLiveDetail} from './detail.js?v=4492589d0e';
+import {dprefix} from './district.js?v=4492589d0e';
+import {findClub} from './model/clubs.js?v=4492589d0e';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=4492589d0e';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for
@@ -28,18 +29,17 @@ const xcell=(n,limit)=>n==null?'':{v:n,s:n<limit?3:0};
    in every district without rebuilding a single live.json. A base under the
    limit says the club was already short when the year began, which is the
    distinction the house reports draw across two separate lists. */
-const base=n=>(S.l.clubs.find(c=>c.n===n)||{}).mb;
+const base=n=>(findClub(S.l,n)||{}).mb;
 
 /* The October count picks the list; a club that has since grown past the limit
    comes off it. One no longer on the live roster has no current count and stays. */
-const stillAtRisk=(o)=>o.clubs.filter(c=>!((S.l.clubs.find(l=>l.n===c.n)||{}).md>o.limit));
+const stillAtRisk=(o)=>o.clubs.filter(c=>!((findClub(S.l,c.n)||{}).md>o.limit));
 
 /* The open year first, as the club search does; a club that has left the live
    roster has only its finished years to open. */
 export function openClub(n){
-  if(S.l.clubs.some(c=>c.n===n)) return openLiveDetail(n);
-  const i=(S.d.clubs||[]).findIndex(c=>c.n===n);
-  if(i>=0) openDetail(i);
+  if(findClub(S.l,n)) return openLiveDetail(n);
+  openDetail(n);
 }
 
 export function drawSmall(){

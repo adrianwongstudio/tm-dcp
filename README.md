@@ -18,7 +18,10 @@ there, and the site remembers the last district you chose.
                                        modules (state, i18n, format and dom.js are
                                        the shared base the rest use;
                                        workbooks/ is the downloads: xlsx.js
-                                       writes the file, the rest fill it)
+                                       writes the file, the rest fill it;
+                                       map/ is the map: canvas.js is the only
+                                       one that talks to Leaflet; model/ is the
+                                       club rules, tested without a browser)
       districts.json                   the region-grouped index, plus each
                                        district's content hashes
       d/<id>/data.json                 finished years

@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=4492589d0e';
-import {fetchAway} from '../away.js?v=4492589d0e';
-import {shortYr, visCells} from '../format.js?v=4492589d0e';
-import {asofText, fmtDate} from '../livefmt.js?v=4492589d0e';
-import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=4492589d0e';
-import {S} from '../state.js?v=4492589d0e';
-import {B, H, TTL, buildXlsx} from './xlsx.js?v=4492589d0e';
+import {districtName} from '../district.js?v=cbc1ea7d81';
+import {fetchAway} from '../away.js?v=cbc1ea7d81';
+import {shortYr, visCells} from '../format.js?v=cbc1ea7d81';
+import {asofText, fmtDate} from '../livefmt.js?v=cbc1ea7d81';
+import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=cbc1ea7d81';
+import {S} from '../state.js?v=cbc1ea7d81';
+import {B, H, TTL, buildXlsx} from './xlsx.js?v=cbc1ea7d81';
 
 /* ---------- one club, as a workbook ----------
    What an area director opens next to a club officer: where the club stands

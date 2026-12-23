@@ -162,7 +162,8 @@ in whatever district held it. The back-test measures that case separately
   once a year, after the year just closed is saved.
 - `scripts/forecast.py` applies that model to each district's latest month-end
   report and writes `docs/d/<id>/forecast.json`. **Refresh in-year data** runs
-  it weekly. A goal's chance is the share of past forecasts that met it, raised
+  it weekly. The projections start from the month end, but are measured against
+  the latest published goals, which Toastmasters revises during the year. A goal's chance is the share of past forecasts that met it, raised
   to the overall chance where that is higher. On the back-tested years this beat
   a separate recalibration of each goal (mean Brier 0.141 against 0.143 to 0.151).
 - `scripts/forecast_log.py`, called by `forecast.py`, saves the first forecast

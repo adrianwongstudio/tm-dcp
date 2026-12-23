@@ -1,13 +1,14 @@
-import {$} from './dom.js?v=dfb8d82796';
-import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=dfb8d82796';
-import {T} from './i18n.js?v=dfb8d82796';
-import {S} from './state.js?v=dfb8d82796';
-import {dName, districtName} from './district.js?v=dfb8d82796';
-import {LOC, boardUrl} from './lang.js?v=dfb8d82796';
-import {cspMark} from './livefmt.js?v=dfb8d82796';
-import {fetchAway} from './away.js?v=dfb8d82796';
-import {clubAwayDocs, clubXlsx, saveBlob} from './workbooks.js?v=dfb8d82796';
-import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=dfb8d82796';
+import {$} from './dom.js?v=da94e33ca0';
+import {badge, band, coachMark, esc, ink, shortYr, spark} from './format.js?v=da94e33ca0';
+import {T} from './i18n.js?v=da94e33ca0';
+import {S} from './state.js?v=da94e33ca0';
+import {dName, districtName} from './district.js?v=da94e33ca0';
+import {LOC, boardUrl} from './lang.js?v=da94e33ca0';
+import {cspMark} from './livefmt.js?v=da94e33ca0';
+import {fetchAway} from './away.js?v=da94e33ca0';
+import {clubAwayDocs, clubXlsx} from './workbooks/club.js?v=da94e33ca0';
+import {saveBlob} from './workbooks/xlsx.js?v=da94e33ca0';
+import {GOALROWS, TARGETS, awayYears, clubScore, clubYears, retention} from './model/clubs.js?v=da94e33ca0';
 
 /* ---------- drawer open and close ---------- */
 /* Closed, the drawer is off the screen, hidden and inert. Opening it moves

@@ -16,7 +16,9 @@ there, and the site remembers the last district you chose.
       index.html  styles.css           the page, one copy for every district
       app.js  js/*.js                  the script: app.js boots, js/ holds the
                                        modules (state, i18n, format and dom.js are
-                                       the shared base the rest use)
+                                       the shared base the rest use;
+                                       workbooks/ is the downloads: xlsx.js
+                                       writes the file, the rest fill it)
       districts.json                   the region-grouped index, plus each
                                        district's content hashes
       d/<id>/data.json                 finished years
@@ -358,10 +360,10 @@ characters. `i18n_extract.py --check` fails when a translation of one goes over,
 listed in its `SHEET_KEYS` — keep that in step with `TABLES` in
 `docs/js/standing.js` and the `buildXlsx` call in `docs/js/smallclubs.js`. The
 margin is thin: French is already at 31 and 30 characters on the table titles.
-`sheetName()` in `docs/js/workbooks.js` is the backstop, capping every sheet
+`sheetName()` in `docs/js/workbooks/xlsx.js` is the backstop, capping every sheet
 name at a word boundary and keeping the names unique so the file still opens.
 
-The workbooks from `workbooks.js` keep English sheet names deliberately; see
+The workbooks in `docs/js/workbooks/` keep English sheet names deliberately; see
 DESIGN.md.
 
 *At-Risk Clubs* was called *Clubs Not in Good Standing*, then *Clubs Below Eight

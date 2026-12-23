@@ -673,18 +673,18 @@ inside an otherwise translated page. A missing key fails quietly by design, so
 nothing but this check reports it: run it after any English edit, and fix what
 it names in the same change rather than leaving it for later.
 
-**The workbooks are English in one module and translated in two**, which is a
+**The workbooks are English in one folder and translated in two modules**, which is a
 split, not a policy. It is recorded here because the line that used to stand in
 this spot said they were all English, and that stopped being true without
 anyone noticing.
 
 | Module | Sheet names | Headers and labels | Data values |
 |---|---|---|---|
-| `workbooks.js` | English | English (73 bare `H('…')`, no `T()` at all) | as exported |
+| `workbooks/` | English | English (bare `H('…')`, no `T()` at all) | as exported |
 | `standing.js` | **translated** (`T(t.title)`) | translated | month via `LOC()`, status English |
 | `smallclubs.js` | **translated** (`T('…')`) | **translated** (`H(T('…'))`) | numbers only |
 
-The original reasoning still holds for `workbooks.js`, and it is the one a
+The original reasoning still holds for `workbooks/`, and it is the one a
 district officer passes around: Toastmasters' own dashboard exports are in
 English, a workbook gets pasted into other spreadsheets, and a sheet name is
 limited to 31 characters. The two newer modules were written with `T()` because
@@ -694,7 +694,7 @@ section.
 The sheet-name difference between `standing.js` and `smallclubs.js` was not
 intentional — one translated and the other did not, for no reason beyond which
 was written first. **`smallclubs.js` now translates its sheet name too**, so the
-two tables that are read in the reader's own language agree, and `workbooks.js`
+two tables that are read in the reader's own language agree, and `workbooks/`
 stays English for the reason above: it is the file a district officer passes
 around beside Toastmasters' own English exports.
 
@@ -709,7 +709,7 @@ whose sheet names collide.
 
 Both ends of that are now guarded.
 
-- `sheetName()` in `workbooks.js` is the single chokepoint every sheet name
+- `sheetName()` in `workbooks/xlsx.js` is the single chokepoint every sheet name
   passes through. It strips the rejected characters, caps the name at 31 — at a
   word boundary where the cap lands inside a word, so a cut name reads as a
   clipped phrase rather than a misspelling — and makes the names unique. The
@@ -731,7 +731,7 @@ Separately, in `standing.js` the **status column stays in the report's own
 English** even though its headers are translated, so that a downloaded sheet can
 be read beside the report it came from; the on-screen table translates it.
 
-If `workbooks.js` is ever brought in line too, the same two rules apply: register
+If `workbooks/` is ever brought in line too, the same two rules apply: register
 its sheet names in `SHEET_KEYS` and keep them short enough that no language has
 to be cut. Update this table with it.
 

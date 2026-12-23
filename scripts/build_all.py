@@ -20,6 +20,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="district ids; default is all of them")
     ap.add_argument("--skip-xlsx", action="store_true", help="JSON only, for a fast refresh")
+    ap.add_argument("--keep-history", action="store_true",
+                    help="reuse finished years already on file; the weekly refresh does")
     args = ap.parse_args()
 
     doc, ids = C.districts_from_index()
@@ -27,7 +29,7 @@ def main():
     y = C.current_program_year()
     oct1.fetch_year(f"{int(y[:4]) - 1}-{y[:4]}", ids)
     def build_one(did):
-        clubs, live, years = build_district.write(did)
+        clubs, live, years = build_district.write(did, keep_history=args.keep_history)
         # No open year, no workbook: the workbook is this year's
         # conversation with a club officer, and there is none to have.
         if live and not args.skip_xlsx:

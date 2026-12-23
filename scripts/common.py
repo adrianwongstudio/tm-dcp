@@ -56,11 +56,17 @@ def program_years(today=None):
     return [f"{y}-{y+1}" for y in range(end - int(CONFIG["history"]["years"]), end)]
 
 
+def archive_settled(today=None):
+    """15 August of the program year: by then the dashboard has archived the year
+    that closed on 30 June. rebuild-history.yml runs that day."""
+    return datetime.date(season_start(today), 8, 15)
+
+
 def archive_may_lag(program_year, today=None):
     """True from 1 July to 14 August for the year just closed, which the dashboard
-    may not have archived yet. rebuild-history.yml runs on the 15th."""
+    may not have archived yet."""
     today = today or today_local()
-    return program_year == program_years(today)[-1] and (7, 1) <= (today.month, today.day) < (8, 15)
+    return program_year == program_years(today)[-1] and today < archive_settled(today)
 
 
 def season_start(today=None):
@@ -149,7 +155,7 @@ def get(url, timeout=45, attempts=3):
 __all__ = [
     "ROOT", "p", "CONFIG", "SITE", "UPDATES", "OUTPUT", "TIMEZONE", "tz", "now_local",
     "today_local", "stamp",
-    "program_years", "archive_may_lag", "season_start",
+    "program_years", "archive_settled", "archive_may_lag", "season_start",
     "current_program_year", "months_of", "month_ends", "last_day", "district_name",
     "districts_from_index", "monthly_path", "load_monthly",
     "NET_ERRORS", "BASE", "UA", "get",

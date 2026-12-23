@@ -46,7 +46,8 @@ The whole site comes from **one CSV per district-year**:
     https://dashboards.toastmasters.org/export.aspx?type=CSV&report=clubperformance~{district}~~~{py}   ← open year
 
 A full historical build is `162 × 6 = 972` fetches and finishes in well under a
-minute. The single-district site this grew out of scraped one club-report page
+minute. The weekly one reuses the finished years on file and fetches only the
+open year. The single-district site this grew out of scraped one club-report page
 per club per month per year — 13,560 fetches for one district.
 
 ### Why the finished-year club counts moved
@@ -126,14 +127,17 @@ works, from the years their clubs spent in other districts.
 
 **Refresh in-year data** runs every Sunday at 09:00 Pacific: it re-reads the
 district list, rebuilds all 94 districts and commits `docs/` and the forecast log. It refuses to
-commit if more than a tenth of districts come back with no clubs.
+commit if more than a tenth of districts come back with no clubs. Finished years do
+not change, so it keeps the ones on file (`build_all.py --keep-history`) and fetches
+them only for a district whose file is older than 15 August of this program year.
 
 **Refresh club locations** runs on the 1st of each month. Where a club meets
 changes on its own clock (a club charters, changes hall or closes) and the data
 comes from a different system, so it has its own schedule.
 
 **Rebuild history** runs on demand, plus once a year on 15 August, when the
-year just closed has settled in the dashboard's archive.
+year just closed has settled in the dashboard's archive. Run it by hand after changing
+how finished years are read, or `history.years`: the weekly run will not pick that up.
 
 The board keeps the last five finished years (`history.years` in `config.json`) and
 moves on by itself on 1 July. Until 15 August the year just closed may be missing
@@ -233,6 +237,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/standing.py           # dues, officer lists, success plan
     uv run scripts/build_all.py          # all 162, about a minute
     uv run scripts/build_all.py --only 21 57   # or just these
+    uv run scripts/build_all.py --keep-history # the open year only, as the weekly run does
     uv run scripts/build_distyears.py    # district goals, finished years
     uv run scripts/forecast_model.py     # once per finished year, after build_distyears
     uv run scripts/forecast.py           # after build_all
@@ -263,6 +268,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_failed_fetches.py
     uv run scripts/test_schedule.py
     uv run scripts/test_crosslink.py
+    uv run scripts/test_keep_history.py
 
     node --test tests/model_test.mjs     # club logic, no browser
 

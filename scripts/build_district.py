@@ -194,8 +194,48 @@ def district_months(district, py, today, old):
     return out
 
 
-def write(district):
+def _read(path):
+    """A JSON file, or {} if there is none yet."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def keep_years(old):
+    """Last week's data.json, ready to publish again.
+
+    A district created this year gets its clubs from crosslink.py, which fills
+    them afresh, so last week's are cleared.
+    """
+    hist = dict(old, site=_site_for_publishing())
+    if not hist["years"]:
+        hist.update(clubs=[], imp=[], dec=[])
+        hist.pop("cyears", None)
+    return hist
+
+
+def finished_years(district, old, keep_history):
+    """The data.json document, from `old` where that is allowed and still good.
+
+    Finished years do not change, so a file fetched since the archive settled
+    has them all. A year already on file cannot vanish: an outage answers with
+    an empty report, which would otherwise read as a district too young for it.
+    """
+    if (keep_history and old
+            and datetime.date.fromisoformat(old["generated"]) >= C.archive_settled()):
+        return keep_years(old)
+    hist = build_history(district)
+    lost = set(old.get("years", [])) & set(C.program_years()) - set(hist["years"])
+    if lost:
+        raise dashboards.FetchError(f"{district}: no clubs in {sorted(lost)}, which are on file")
+    return hist
+
+
+def write(district, keep_history=False):
     """Both files for one district. Returns (history clubs, live clubs, years).
+
+    With keep_history, finished years already on file are not fetched again.
 
     A district dissolved in a realignment has finished years and no open one.
     Its live.json is removed rather than written empty, so the page can tell
@@ -207,16 +247,14 @@ def write(district):
     """
     out_dir = C.p("docs", "d", district)
     os.makedirs(out_dir, exist_ok=True)
-    hist = build_history(district)
+    hist_path = os.path.join(out_dir, "data.json")
+    hist = finished_years(district, _read(hist_path), keep_history)
     live = build_live(district)
-    with open(os.path.join(out_dir, "data.json"), "w", encoding="utf-8") as fh:
+    with open(hist_path, "w", encoding="utf-8") as fh:
         json.dump(hist, fh, separators=(",", ":"))
 
     live_path = os.path.join(out_dir, "live.json")
-    old = {}
-    if os.path.exists(live_path):
-        with open(live_path, encoding="utf-8") as fh:
-            old = json.load(fh)
+    old = _read(live_path)
     if live["clubs"]:
         names = {c["n"]: c["m"] for c in hist["clubs"]}
         names.update({c["n"]: c["m"] for c in live["clubs"]})

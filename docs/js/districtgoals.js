@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=3e531d248d';
-import {esc} from './format.js?v=3e531d248d';
-import {T} from './i18n.js?v=3e531d248d';
-import {S} from './state.js?v=3e531d248d';
-import {LOC} from './lang.js?v=3e531d248d';
+import {$} from './dom.js?v=b99b703879';
+import {esc} from './format.js?v=b99b703879';
+import {T} from './i18n.js?v=b99b703879';
+import {S} from './state.js?v=b99b703879';
+import {LOC} from './lang.js?v=b99b703879';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -118,15 +118,17 @@ function monthTable(k,months,at30,open){
   const num=n=>n.toLocaleString(LOC());
   const sign=n=>n>0?'+'+num(n):n<0?'\u2212'+num(-n):'0';
   const latest=open?at30:null;
+  // no club is Distinguished for most of the year, so leave those cells blank
+  const show=(n,text)=>k==='dist'&&n===0?'':text(n);
   const cls=g=>g&&g===latest?' class="last"':'';
   const th=months.map(({key,g,day})=>`<th data-m="${key}"${cls(g)}>${
     esc(day.toLocaleDateString(LOC(),{month:'short',day:'numeric'}))}</th>`).join('');
   let prev=k==='paid'?at30[k].base:0;
-  const total=months.map(({g})=>`<td${cls(g)}>${g?num(g[k].now):''}</td>`).join('');
+  const total=months.map(({g})=>`<td${cls(g)}>${g?show(g[k].now,num):''}</td>`).join('');
   const change=months.map(({g})=>{
     // after a month with no report there is nothing to count the change from
     const was=prev; prev=g?g[k].now:null;
-    return `<td${cls(g)}>${g&&was!=null?sign(g[k].now-was):''}</td>`;
+    return `<td${cls(g)}>${g&&was!=null?show(g[k].now-was,sign):''}</td>`;
   }).join('');
   return `<div class="dgmonths"><table><thead><tr><th></th>${th}</tr></thead><tbody>
     <tr class="dgtotal"><th scope="row">${esc(T('Total'))}</th>${total}</tr>

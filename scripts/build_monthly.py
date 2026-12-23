@@ -2,7 +2,7 @@
 
 The dashboard serves a stored report per month-end when asked with that date:
 
-    .../export.aspx?type=CSV&report=clubperformance~{district}~{MM/DD/YYYY}~{MM/DD/YYYY}~{py}
+    dashboards.export_url(district, py, day=month_end)
 
 Writes data/monthly/<py>/<district>.json.gz as {"YYYY-MM": [[club, [12 rows],
 member_base, members, csp, status, division, area, goals_met], ...]}. Resumable: a month
@@ -16,6 +16,7 @@ import argparse, calendar, datetime, gzip, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import csvmap
+import dashboards
 import pool
 
 MIN_AGE_DAYS = 3
@@ -29,13 +30,6 @@ def month_ends(py, today):
         if (today - end).days >= MIN_AGE_DAYS:
             out.append(end)
     return out
-
-
-def url(district, py, end):
-    stem = (f"{C.BASE}/export.aspx" if py == C.current_program_year()
-            else f"{C.BASE}/{py}/export.aspx")
-    d = end.strftime("%m/%d/%Y")
-    return f"{stem}?type=CSV&report=clubperformance~{district}~{d}~{d}~{py}"
 
 
 def slim(rows):
@@ -63,7 +57,7 @@ def build(district, py, today, current):
         key = end.strftime("%Y-%m")
         if key in doc:
             continue
-        text = C.get(url(district, py, end))
+        text = C.get(dashboards.export_url(district, py, day=end))
         if text is None:
             failed += 1
             continue

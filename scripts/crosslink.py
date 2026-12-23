@@ -64,58 +64,85 @@ def survey(dids):
     return where
 
 
-def main():
-    dids = _districts()
-    where = survey(dids)
-    moved = {n: d for n, d in where.items() if len(d) > 1}
-    print(f"  {len(where)} clubs, {len(moved)} in more than one district")
+def _save(doc, path):
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, separators=(",", ":"))
 
-    def elsewhere(club, did):
-        """[[district, [years, newest first]]] for every OTHER district, the
-        district holding the club most recently first."""
-        other = moved.get(club)
-        if not other:
-            return None
-        out = [[d, sorted(ys, reverse=True)] for d, ys in other.items() if d != did]
-        out.sort(key=lambda r: r[1][0], reverse=True)
-        return out or None
 
-    # Which (club, year) each other district has to supply, worked out before
-    # anything is read back: that keeps the fetch to the 3,496 records actually
-    # wanted rather than every club-year on the board.
+def elsewhere(where, club, did):
+    """[[district, [years, newest first]]] for every OTHER district, the
+    district holding the club most recently first. Empty if it never moved."""
+    out = [[d, sorted(ys, reverse=True)] for d, ys in where[club].items() if d != did]
+    return sorted(out, key=lambda r: r[1][0], reverse=True)
+
+
+def missing_years(hist, where, did):
+    """{club: {year: the district holding it}} for the years this one has no row for."""
+    want = {}
+    for c in hist["clubs"]:
+        o = elsewhere(where, c["n"], did)
+        for y in hist["years"]:
+            # newest district first, so the one that held the club most
+            # recently owns a year more than one of them has
+            src = next((d for d, ys in o if y in ys), None)
+            if src and y not in c["y"]:
+                want.setdefault(c["n"], {})[y] = src
+    return want
+
+
+def newcomer_years(live, finished):
+    """The same for a district with no archive: every finished year its clubs
+    have anywhere."""
+    want = {}
+    for c in live["clubs"]:
+        for src, ys in c.get("o") or []:
+            for y in ys:
+                if y in finished and y not in want.get(c["n"], {}):
+                    want.setdefault(c["n"], {})[y] = src
+    return want
+
+
+def fetch_records(plan):
+    """{(source, club, year): record} for everything `plan` ({district: want}) asks for,
+    each marked with the district it came from. Reads each source file once, and
+    only what is wanted is kept."""
     needs = collections.defaultdict(set)
+    for want in plan.values():
+        for n, years in want.items():
+            for y, src in years.items():
+                needs[src].add((n, y))
+    out = {}
+    for src, pairs in needs.items():
+        doc, _ = _load(src, "data.json")
+        years_of = {c["n"]: c["y"] for c in doc["clubs"]}
+        for n, y in pairs:
+            rec = years_of.get(n, {}).get(y)
+            if rec:
+                out[src, n, y] = dict(rec, x=src)
+    return out
+
+
+def brought(want, records, club):
+    """{year: record} a club carries from other districts."""
+    return {y: records[src, club, y] for y, src in want.get(club, {}).items()
+            if (src, club, y) in records}
+
+
+def _set(club, key, value):
+    if value:
+        club[key] = value
+    else:
+        club.pop(key, None)
+
+
+def link(dids, where):
+    """Write `o` and `ay` onto the clubs of every district."""
     plan = {}
     for did in dids:
         hist, _ = _load(did, "data.json")
-        if not hist:
-            continue
-        want = {}
-        for c in hist["clubs"]:
-            o = elsewhere(c["n"], did)
-            if not o:
-                continue
-            for y in hist["years"]:
-                if y in c["y"]:
-                    continue
-                # `o` runs newest district first, so the district that held the
-                # club most recently owns a year more than one of them has
-                for src, ys in o:
-                    if y in ys:
-                        want.setdefault(c["n"], {})[y] = src
-                        needs[src].add((c["n"], y))
-                        break
-        plan[did] = want
-
-    supply = collections.defaultdict(dict)
-    for src, pairs in needs.items():
-        doc, _ = _load(src, "data.json")
-        if not doc:
-            continue
-        by_number = {c["n"]: c for c in doc["clubs"]}
-        for n, y in pairs:
-            rec = by_number.get(n, {}).get("y", {}).get(y)
-            if rec:
-                supply[src][(n, y)] = rec
+        if hist:
+            plan[did] = missing_years(hist, where, did)
+    records = fetch_records(plan)
 
     touched = carried = 0
     for did in dids:
@@ -124,106 +151,80 @@ def main():
             if not doc:
                 continue
             want = plan.get(did, {}) if name == "data.json" else {}
-            n = 0
             for c in doc["clubs"]:
-                o = elsewhere(c["n"], did)
-                if o:
-                    c["o"] = o
-                    n += 1
-                else:
-                    c.pop("o", None)
-                away = {}
-                for y, src in want.get(c["n"], {}).items():
-                    rec = supply.get(src, {}).get((c["n"], y))
-                    if rec:
-                        away[y] = dict(rec, x=src)
-                if away:
-                    c["ay"] = away
-                    carried += len(away)
-                else:
-                    c.pop("ay", None)
-            with open(path, "w", encoding="utf-8") as fh:
-                json.dump(doc, fh, separators=(",", ":"))
-            touched += n
+                _set(c, "o", elsewhere(where, c["n"], did))
+                _set(c, "ay", brought(want, records, c["n"]))
+                touched += "o" in c
+                carried += len(c.get("ay", {}))
+            _save(doc, path)
     print(f"  wrote {touched} cross-district club links "
           f"and {carried} year records a club brought with it")
 
-    # ---- districts created this program year ------------------------------
-    # These have no archive of their own, so `clubs` is empty and every section
-    # built on a club's record came up blank. Their clubs are not new, though:
-    # 147 of District 227's 154 have a record under whichever district held
-    # them. Those records go in, under `ay` so each one prints as another
-    # district's, and `cyears` says which years they span.
-    #
-    # `years` stays empty, and that is the whole point. It is what the board,
-    # its pills, the division averages, the goal gap and the trajectory read,
-    # so all of them stay on the single year this district has actually run.
-    # `cyears` is read only by the two views that are about clubs rather than
-    # about a district: the club table and the movement lists.
-    FINISHED = set(C.program_years())
-    want_new, need_new = {}, collections.defaultdict(set)
+
+def newcomer_clubs(live, want, records):
+    """The archive rows of a district with no archive: its clubs, each holding
+    only the years other districts recorded."""
+    clubs = []
+    for c in sorted(live["clubs"], key=lambda c: c["m"].lower()):
+        away = brought(want, records, c["n"])
+        if not away:
+            continue
+        rec = {"n": c["n"], "m": c["m"], "d": c.get("d") or "\u2014",
+               "a": c.get("a") or "\u2014", "y": {}, "ay": away}
+        _set(rec, "o", c.get("o"))
+        clubs.append(rec)
+    return clubs
+
+
+def fill_new_districts(dids):
+    """Give the districts created this program year their clubs' records.
+
+    These have no archive of their own, so `clubs` is empty and every section
+    built on a club's record came up blank. Their clubs are not new, though:
+    147 of District 227's 154 have a record under whichever district held
+    them. Those records go in, under `ay` so each one prints as another
+    district's, and `cyears` says which years they span.
+
+    `years` stays empty, and that is the whole point. It is what the board,
+    its pills, the division averages, the goal gap and the trajectory read,
+    so all of them stay on the single year this district has actually run.
+    `cyears` is read only by the two views that are about clubs rather than
+    about a district: the club table and the movement lists.
+    """
+    finished = set(C.program_years())
+    plan = {}
     for did in dids:
         hist, _ = _load(did, "data.json")
         live, _ = _load(did, "live.json")
-        if hist is None or hist.get("years") or not live:
-            continue
-        want = {}
-        for c in live["clubs"]:
-            for src, ys in (c.get("o") or []):
-                for y in ys:
-                    if y not in FINISHED or y in want.get(c["n"], {}):
-                        continue
-                    want.setdefault(c["n"], {})[y] = src
-                    need_new[src].add((c["n"], y))
-        want_new[did] = want
-
-    stock = collections.defaultdict(dict)
-    for src, pairs in need_new.items():
-        doc, _ = _load(src, "data.json")
-        if not doc:
-            continue
-        by_number = {c["n"]: c for c in doc["clubs"]}
-        for n, y in pairs:
-            rec = by_number.get(n, {}).get("y", {}).get(y)
-            if rec:
-                stock[src][(n, y)] = rec
+        if hist and not hist.get("years") and live:
+            plan[did] = newcomer_years(live, finished)
+    records = fetch_records(plan)
 
     built = 0
-    for did, want in want_new.items():
+    for did, want in plan.items():
         hist, path = _load(did, "data.json")
         live, _ = _load(did, "live.json")
-        clubs, years = [], set()
-        for c in sorted(live["clubs"], key=lambda c: c["m"].lower()):
-            away = {}
-            for y, src in want.get(c["n"], {}).items():
-                rec = stock.get(src, {}).get((c["n"], y))
-                if rec:
-                    away[y] = dict(rec, x=src)
-            if not away:
-                continue
-            years.update(away)
-            rec = {"n": c["n"], "m": c["m"], "d": c.get("d") or "\u2014",
-                   "a": c.get("a") or "\u2014", "y": {}, "ay": away}
-            if c.get("o"):
-                rec["o"] = c["o"]
-            clubs.append(rec)
+        clubs = newcomer_clubs(live, want, records)
         if not clubs:
             continue
-        years = sorted(years)
+        years = sorted({y for c in clubs for y in c["ay"]})
         # the movement lists compare one year against the next, and read `y`
-        shadow = [{"n": c["n"], "m": c["m"], "d": c["d"], "a": c["a"],
-                   "y": {y: v for y, v in c["ay"].items()}} for c in clubs]
-        climbed, slipped = dcp.transitions(shadow, years)
-        hist["clubs"] = clubs
-        hist["cyears"] = years
-        hist["imp"] = climbed
-        hist["dec"] = slipped
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(hist, fh, separators=(",", ":"))
+        climbed, slipped = dcp.transitions([dict(c, y=c["ay"]) for c in clubs], years)
+        hist.update(clubs=clubs, cyears=years, imp=climbed, dec=slipped)
+        _save(hist, path)
         built += 1
         print(f"  {did:>3}  {len(clubs)} clubs, {len(years)} years their clubs bring, "
               f"{len(climbed)} climbed / {len(slipped)} slipped")
     print(f"  filled {built} districts created this program year")
+
+
+def main():
+    dids = _districts()
+    where = survey(dids)
+    moved = sum(len(d) > 1 for d in where.values())
+    print(f"  {len(where)} clubs, {moved} in more than one district")
+    link(dids, where)
+    fill_new_districts(dids)
 
 
 if __name__ == "__main__":

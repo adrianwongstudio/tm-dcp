@@ -98,6 +98,17 @@ def main():
     check("visit rounds by club, footer ignored",
           D.parse_club_visits(csv_text), {"00000396": [1, 0]})
 
+    # A closed year lives under its own path, the open year only at the root.
+    import datetime
+    closed, now = "2023-2024", D.C.current_program_year()
+    site = "https://dashboards.toastmasters.org"
+    check("a closed year's address", D.export_url("21", closed),
+          f"{site}/{closed}/export.aspx?type=CSV&report=clubperformance~21~~~{closed}")
+    check("the open year's address", D.export_url("F", now, "divisionperformance"),
+          f"{site}/export.aspx?type=CSV&report=divisionperformance~F~~~{now}")
+    check("a dated report's address", D.export_url("21", closed, day=datetime.date(2023, 10, 5)),
+          f"{site}/{closed}/export.aspx?type=CSV&report=clubperformance~21~10/05/2023~10/05/2023~{closed}")
+
     # A fetch that never lands must raise, not read as a district with no clubs.
     import common as C
     real_get = C.get

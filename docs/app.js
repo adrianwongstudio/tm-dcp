@@ -1,19 +1,19 @@
-import {drawBoard, drawMv, drawScrub} from './js/board.js?v=3e531d248d';
-import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=3e531d248d';
-import {wireContact} from './js/contact.js?v=3e531d248d';
-import {$, assetUrl, getJSON} from './js/dom.js?v=3e531d248d';
-import {esc, shortYr, spanYr} from './js/format.js?v=3e531d248d';
-import {T} from './js/i18n.js?v=3e531d248d';
-import {S} from './js/state.js?v=3e531d248d';
-import {openAskedClub} from './js/detail.js?v=3e531d248d';
-import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=3e531d248d';
-import {wireHistory} from './js/explorer.js?v=3e531d248d';
-import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=3e531d248d';
-import {drawLive} from './js/live.js?v=3e531d248d';
-import {drawMap, loadGeo, standDownMap} from './js/map.js?v=3e531d248d';
-import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=3e531d248d';
-import {LIVE, onYear, setYear} from './js/year.js?v=3e531d248d';
-import {TARGETS} from './js/model/clubs.js?v=3e531d248d';
+import {drawBoard, drawMv, drawScrub} from './js/board.js?v=b99b703879';
+import {SHORT, drawGoalGap, drawTrend} from './js/charts.js?v=b99b703879';
+import {wireContact} from './js/contact.js?v=b99b703879';
+import {$, assetUrl, getJSON} from './js/dom.js?v=b99b703879';
+import {esc, shortYr, spanYr} from './js/format.js?v=b99b703879';
+import {T} from './js/i18n.js?v=b99b703879';
+import {S} from './js/state.js?v=b99b703879';
+import {openAskedClub} from './js/detail.js?v=b99b703879';
+import {DKEY, buildDistrictNav, dName, pickDistrict} from './js/district.js?v=b99b703879';
+import {wireHistory} from './js/explorer.js?v=b99b703879';
+import {boardUrl, buildLangNav, langPicked, loadLang} from './js/lang.js?v=b99b703879';
+import {drawLive} from './js/live.js?v=b99b703879';
+import {drawMap, loadGeo, standDownMap} from './js/map.js?v=b99b703879';
+import {applySiteConfig, setEyebrow, setOpenYearRouter, setYearPhrase} from './js/masthead.js?v=b99b703879';
+import {LIVE, onYear, setYear} from './js/year.js?v=b99b703879';
+import {TARGETS} from './js/model/clubs.js?v=b99b703879';
 
 onYear(()=>{
   drawScrub(); drawBoard();

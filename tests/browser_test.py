@@ -628,6 +628,8 @@ def test_district_goals(browser, base):
           ["\u22125", "+1", "+5", "\u221220", "+4", change, "", "", "", "", "", ""])
     check("payments count July from nothing, not the base",
           card.locator(".dgrow").nth(1).locator("tr.dgchange td").first.inner_text(), "+1,252")
+    dist = card.locator(".dgrow").nth(2).locator(".dgmonths td").all_inner_texts()
+    check("distinguished clubs leave a zero blank, total and change", "0" in dist, False)
     check("the open year's level waits for a prediction",
           card.locator("#dgReqs .dglevel").inner_text(), "Distinguished Status\nTBD")
     check("the five requirements sit in one row with the level", card.locator("#dgReqs .dgreq:not(.dglevel)").count(), 5)

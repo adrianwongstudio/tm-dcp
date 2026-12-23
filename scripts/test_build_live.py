@@ -41,6 +41,15 @@ def main():
           any(c["st"][8] == "d" for c in clubs), True)
     check("the success plan came through as Y or N",
           {c["csp"] for c in clubs} <= {"Y", "N", ""}, True)
+    noplan = [c for c in clubs if c["md"] and c["csp"] == "N"]
+    check("the fixture has clubs without a success plan", bool(noplan), True)
+    check("a club without a success plan cannot reach Distinguished",
+          doc["agg"]["dist_out"],
+          sum(1 for c in clubs if c["md"] and (c["ceil"] < 5 or c["csp"] == "N")))
+    check("and is not counted as on the way",
+          doc["agg"]["dist_live"],
+          sum(1 for c in clubs if c["md"] and c["met"] < 5 and c["ceil"] >= 5
+              and c["csp"] != "N"))
     check("every club has a next deadline or none at all",
           all(("nd" in c and "ndl" in c) for c in clubs), True)
     check("aggregate club count leaves out clubs with no members", doc["agg"]["clubs"],

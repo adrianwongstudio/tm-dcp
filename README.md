@@ -265,7 +265,9 @@ has shut. The two officer-training windows and the two administrative deadlines
 all close mid-year, so a club's ceiling can fall below Distinguished long
 before June. The Club Success Plan rides on the club line as a `No Club Success
 Plan` flag, with a filter for the clubs missing one. A plan is a prerequisite
-for every recognition level.
+for every recognition level, so a club without one counts as unable to reach
+Distinguished. A club's panel also shows YTD member retention, figured as LEO
+Board does: base over base plus new members added this year.
 
 **The Finished Years** — every club at the close of a chosen year, grouped by
 the division and area that supported it *in that year*, ranked worst-last

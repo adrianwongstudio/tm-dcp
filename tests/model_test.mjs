@@ -73,3 +73,11 @@ test("District 21's archive: goal rows never claim more than the dashboard score
   }
   assert.ok(years>400,`only ${years} club-years read`);
 });
+
+test('retention is the base over everyone on the roster this year, rounded down', ()=>{
+  const club=(mb,a,b)=>({mb,v:[0,0,0,0,0,0,a,b,0,0,0,0]});
+  assert.equal(M.retention(club(37,4,6)),78);
+  assert.equal(M.retention(club(20,null,null)),100);
+  assert.equal(M.retention(club(0,3,0)),null);
+  assert.equal(M.retention(club(null,0,0)),null);
+});

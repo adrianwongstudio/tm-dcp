@@ -134,8 +134,8 @@ def build(district):
         soon=sum(1 for c in g if c['nd']==nxt.get('date'))
         a2.append([d,a,len(g),round(sum(c['met'] for c in g)/len(g),2),
                    sum(1 for c in g if c['met']>=5),
-                   sum(1 for c in g if c['met']<5 and c['ceil']>=5),
-                   sum(1 for c in g if c['ceil']<5),soon,
+                   sum(1 for c in g if c['met']<5 and not c['out']),
+                   sum(1 for c in g if c['out']),soon,
                    sum(1 for c in g if c['memok'])])
     for i,w in enumerate([9,7,8,14,17,18,16,20,20],1): a2.column_dimensions[get_column_letter(i)].width=w
     a2.freeze_panes="C2"; a2.auto_filter.ref=a2.dimensions
@@ -155,6 +155,7 @@ def build(district):
       ("Ceiling",True),
       ("Goals already met plus those whose window is still open. It can only fall. A club whose",False),
       ("ceiling is below five can no longer be Distinguished this year, however well it finishes.",False),
+      ("A club without a Club Success Plan is also counted as unable to reach Distinguished.",False),
       ("",False),
       ("Which windows close, and when",True)]
     for c in (L['agg'].get('close') or []):

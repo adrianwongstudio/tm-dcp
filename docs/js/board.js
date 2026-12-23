@@ -1,13 +1,13 @@
-import {drawYearTable} from './clubtable.js?v=b9175e9821';
-import {$} from './dom.js?v=b9175e9821';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=b9175e9821';
-import {T} from './i18n.js?v=b9175e9821';
-import {S} from './state.js?v=b9175e9821';
-import {openDetail, openLiveDetail} from './detail.js?v=b9175e9821';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=b9175e9821';
-import {tallyClubs} from './live.js?v=b9175e9821';
-import {scopeDownload} from './workbooks.js?v=b9175e9821';
-import {LIVE, setYear} from './year.js?v=b9175e9821';
+import {drawYearTable} from './clubtable.js?v=3e531d248d';
+import {$} from './dom.js?v=3e531d248d';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=3e531d248d';
+import {T} from './i18n.js?v=3e531d248d';
+import {S} from './state.js?v=3e531d248d';
+import {openDetail, openLiveDetail} from './detail.js?v=3e531d248d';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=3e531d248d';
+import {tallyClubs} from './live.js?v=3e531d248d';
+import {scopeDownload} from './workbooks.js?v=3e531d248d';
+import {LIVE, setYear} from './year.js?v=3e531d248d';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -49,7 +49,7 @@ export function drawScrub(){
 function boardRows(){
   if(S.year===LIVE){
     return (S.l?S.l.clubs:[]).map(c=>{
-      const d=daysTo(c.nd), out=c.ceil<5, soon=!out&&d!=null&&d<=30;
+      const d=daysTo(c.nd), out=c.out, soon=!out&&d!=null&&d<=30;
       /* Colour appears only where the year has decided something. A club on
          two goals in October is not in trouble, it is in October: banding a
          partial score the way a final one is banded would paint most of a

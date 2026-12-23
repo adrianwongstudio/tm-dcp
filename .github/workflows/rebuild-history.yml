@@ -2,8 +2,8 @@ name: Rebuild history
 
 # Finished years do not change, so this is on demand plus one run a year, in
 # mid-August, once the year just closed has settled in the dashboard's archive.
-# build_all.py rebuilds both documents anyway, so this is a superset of the
-# weekly refresh rather than a different job.
+# The weekly refresh reuses the finished years this job fetches, so run it by
+# hand after a change to how they are read or to history.years.
 on:
   workflow_dispatch:
   schedule:

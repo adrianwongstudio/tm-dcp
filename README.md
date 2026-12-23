@@ -98,6 +98,8 @@ pages hide the four retrospective sections and say why.
       build_distyears.py  each district's finished years: goals and requirements
       forecast_model.py   back-test the forecast -> data/forecast_model.json, once a year
       forecast.py         apply it to each district's open year -> forecast.json, weekly
+      forecast_log.py     keep each month end's first forecast -> data/forecast_log/<py>.json
+      forecast_report.py  the logged forecasts against June 30 -> data/forecast_log/<py>-report.md
       clublocs.py         the only thing that talks to the Find a Club API
       coaches.py          every current district -> coaches.json, weekly
       build_geo.py        every current district -> geo.json, monthly
@@ -160,7 +162,16 @@ in whatever district held it. The back-test measures that case separately
   once a year, after the year just closed is saved.
 - `scripts/forecast.py` applies that model to each district's latest month-end
   report and writes `docs/d/<id>/forecast.json`. **Refresh in-year data** runs
-  it weekly.
+  it weekly. A goal's chance is the share of past forecasts that met it, raised
+  to the overall chance where that is higher. On the back-tested years this beat
+  a separate recalibration of each goal (mean Brier 0.141 against 0.143 to 0.151).
+- `scripts/forecast_log.py`, called by `forecast.py`, saves the first forecast
+  made from each month end to `data/forecast_log/<py>.json` and never rewrites
+  it, since `forecast.json` is replaced weekly. The log starts at Nov 30 2026.
+- `scripts/forecast_report.py` compares that log with the June 30 results and
+  writes `data/forecast_log/<py>-report.md`. **Rebuild history** runs it on
+  15 August. It judges the three goals, not the other requirements, and lists
+  districts that met the goals but missed one.
 
 `test_forecast_model.py` checks the port against the prototype's own backtest
 (`plans/forecast-reference/`, copied to `tests/fixtures/forecast/`). Once a new
@@ -208,6 +219,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/build_distyears.py    # district goals, finished years
     uv run scripts/forecast_model.py     # once per finished year, after build_distyears
     uv run scripts/forecast.py           # after build_all
+    uv run scripts/forecast_report.py    # once per finished year, after build_distyears
     uv run scripts/crosslink.py          # after a full build, before stamping
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
@@ -228,6 +240,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_distyears.py
     uv run scripts/test_forecast_model.py
     uv run scripts/test_forecast.py
+    uv run scripts/test_forecast_log.py
     uv run scripts/test_pool.py
 
     node --test tests/model_test.mjs     # club logic, no browser

@@ -398,16 +398,20 @@ publish reads *Not tracked*, or *Not published yet* for the open year.
 
 **The forecast** (`forecast.json`, open year only, from the Sep 30 report to
 May 31). The Distinguished Status tab shows the chance of finishing
-Distinguished or better as a band with its range: *Very unlikely (under 10%)*,
-*Unlikely (10–30%)*, *Toss-up (30–70%)*, *Likely (70–90%)*, *Very likely (over
-90%)*, a boundary going to the higher band. Never a bare percentage and never a predicted
-level: the backtest gets the yes/no right but not the exact level. A pip tints
+Distinguished or better as a band and its percentage, *Toss-up · 68%*. The bands
+are *Very unlikely (under 10%)*, *Unlikely (10–30%)*, *Toss-up (30–70%)*, *Likely
+(70–90%)*, *Very likely (over 90%)*, a boundary going to the higher band. A
+district without two finished years adds *(estimate)*. Never a bare percentage
+here, never 0% or 100% (*<1%*, *>99%*), and never a predicted level: the backtest
+gets the yes/no right but not the exact level. A pip tints
 the band (`--red` for the two low bands, `--amber` for toss-up, `--green` for
 the two high ones, with the `--fill-edge` ring) but the words carry it, in
 `--ink`. One line under the requirement row names the weakest link, *Weakest
 link: paid clubs, 158 projected by June 30 against 175 for Distinguished.*, or
 *All three goals are on track for Distinguished.* when every rounded projection
-meets its goal. *How this is worked out* is a closed `howto` disclosure: a table
+meets its goal. Each goal's heading carries its own chance, *Chance of meeting the
+Distinguished goal: 55%*. Never lower than the
+overall chance, since all three goals are needed; the disclosure says so. *How this is worked out* is a closed `howto` disclosure: a table
 of each goal's projection, Distinguished goal and chance (band words), the
 backtest's accuracy at that month end, and *A forecast from this site, not an
 official Toastmasters status.* The table drops its uppercase headers under

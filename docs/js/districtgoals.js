@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=b99b703879';
-import {esc} from './format.js?v=b99b703879';
-import {T} from './i18n.js?v=b99b703879';
-import {S} from './state.js?v=b99b703879';
-import {LOC} from './lang.js?v=b99b703879';
+import {$} from './dom.js?v=c0e278ff5a';
+import {esc} from './format.js?v=c0e278ff5a';
+import {T} from './i18n.js?v=c0e278ff5a';
+import {S} from './state.js?v=c0e278ff5a';
+import {LOC} from './lang.js?v=c0e278ff5a';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year
@@ -33,7 +33,7 @@ export function drawDistrictGoals(){
     $('dgRows').innerHTML=last?goalRows(last,monthsOf(year,old.months),false):'';
     return;
   }
-  $('dgRows').innerHTML=goalRows(figs[0],monthsOf(year,figs),true);
+  $('dgRows').innerHTML=goalRows(figs[0],monthsOf(year,figs),true,fc&&fc.goals);
 }
 
 /* The open year's forecast, if its file is for this year. */
@@ -42,7 +42,16 @@ function forecastOf(){
   return fc&&fc.py===S.l.py?fc:null;
 }
 
-/* The chance of a band, in words and its range, never a bare percentage. */
+/* A chance as a whole percentage, never 0% or 100%: a forecast is not a certainty. */
+function chance(p){
+  const pct=n=>n.toLocaleString(LOC(),{style:'percent'});
+  return p<.005?'<'+pct(.01):p>=.995?'>'+pct(.99):pct(p);
+}
+
+/* A band in one or two words, to stand beside its percentage. */
+const bandNames=()=>({very_unlikely:T('Very unlikely'),unlikely:T('Unlikely'),
+  toss_up:T('Toss-up'),likely:T('Likely'),very_likely:T('Very likely')});
+/* The same bands with the range each covers. */
 const bandWords=()=>({
   very_unlikely:T('Very unlikely (under 10%)'),unlikely:T('Unlikely (10–30%)'),
   toss_up:T('Toss-up (30–70%)'),likely:T('Likely (70–90%)'),
@@ -52,10 +61,12 @@ const goalNames=()=>({paid:T('paid clubs'),payments:T('membership payments'),dis
 /* the same goals as a row label, capitalised as the bars name them */
 const goalLabels=()=>({paid:T('Paid clubs'),payments:T('Membership payments'),dist:T('Distinguished clubs')});
 
-/* What the Distinguished Status tab says for the open year. */
+/* What the Distinguished Status tab says for the open year. A district with no
+   history of its own has a rougher number, marked as an estimate. */
 function forecastLevel(fc){
-  if(!fc) return T('TBD');
-  return fc.status==='ok'?bandWords()[fc.band]:T('TBD');
+  if(!fc||fc.status!=='ok') return T('TBD');
+  const text=`${bandNames()[fc.band]} \u00b7\u00a0${chance(fc.p[0])}`;
+  return fc.own_history?text:`${text} ${T('(estimate)')}`;
 }
 
 /* Under the requirement row: the goal holding the forecast back, and how the
@@ -84,7 +95,8 @@ function drawForecast(fc){
       {month,n:fc.accuracy_pct,from:yr(fc.accuracy_years[0]),to:yr(fc.accuracy_years[1])}))}</p>
     <p>${esc(fc.own_history
       ?T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.")
-      :T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years."))}</p>`;
+      :T("A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years."))}</p>
+    <p>${esc(T('Distinguished needs all three goals, so no goal is shown with a lower chance than the overall one.'))}</p>`;
 }
 
 /* July to June, each with the figure saved for it, if any. */
@@ -165,7 +177,7 @@ function levelOf(g,reqs){
   return met&&!missed?levelNames()[met-1]:T('None');
 }
 
-function goalRows(g,months,open){
+function goalRows(g,months,open,goals){
   const num=n=>n.toLocaleString(LOC());
   const levels=levelNames();
   return [
@@ -176,7 +188,8 @@ function goalRows(g,months,open){
     const labs=apart(m.goals.map(pos));
     const inside=pos(m.now)>=.12, now=`<b class="dgnow">${num(m.now)}</b>`;
     return `<div class="dgrow">
-      <div class="dghead"><span>${esc(label)} <small>${esc(T('base {n}',{n:num(m.base)}))}</small></span></div>
+      <div class="dghead"><span>${esc(label)} <small>${esc(T('base {n}',{n:num(m.base)}))}</small></span>${
+        goals?`<span class="dgchance">${esc(T('Chance of meeting the Distinguished goal: {p}',{p:chance(goals[k].p_met)}))}</span>`:''}</div>
       <div class="dgtrack"><i class="dgfill" style="width:${pct(m.now)}">${inside?now:''}</i>${
         m.goals.map((n,i)=>`<i class="dgmark" data-l="${i}" style="inset-inline-start:${pct(n)}" aria-hidden="true"></i>
           <span class="dglab" data-g="${i}" style="inset-inline-start:${share(labs[i])}">${num(n)}</span>`).join('')}

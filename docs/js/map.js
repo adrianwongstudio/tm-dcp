@@ -1,9 +1,9 @@
-import {$, sayCount} from './dom.js?v=b99b703879';
-import {coachMark, esc, sig} from './format.js?v=b99b703879';
-import {T} from './i18n.js?v=b99b703879';
-import {S} from './state.js?v=b99b703879';
-import {drawSite, openLiveDetail} from './detail.js?v=b99b703879';
-import {LOC} from './lang.js?v=b99b703879';
+import {$, sayCount} from './dom.js?v=c0e278ff5a';
+import {coachMark, esc, sig} from './format.js?v=c0e278ff5a';
+import {T} from './i18n.js?v=c0e278ff5a';
+import {S} from './state.js?v=c0e278ff5a';
+import {drawSite, openLiveDetail} from './detail.js?v=c0e278ff5a';
+import {LOC} from './lang.js?v=c0e278ff5a';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third

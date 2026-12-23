@@ -408,6 +408,6 @@
  "Forecasts made at the end of {month} were right {n}% of the time in {from} to {to}.": "Les prévisions faites à la fin de {month} étaient justes dans {n} % des cas de {from} à {to}.",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports and the two years before.": "Une prévision de ce site, pas un statut officiel de Toastmasters. Elle repose sur les rapports de fin de mois du district et les deux années précédentes.",
  "A forecast from this site, not an official Toastmasters status. Based on the district's month-end reports, its clubs' past results and its region's last two years.": "Une prévision de ce site, pas un statut officiel de Toastmasters. Elle repose sur les rapports de fin de mois du district, les résultats passés de ses clubs et les deux dernières années de sa région.",
- "How this is worked out": "Comment elle est calculée",
+ "How Distinguished prediction works": "Comment fonctionne la prévision Distingué",
  "Distinguished clubs counted from the club list.": "Les clubs distingués sont comptés d’après la liste des clubs."
 }

@@ -227,12 +227,12 @@ pre-zoom.
 
 Full-bleed, 88px, `--card` ground, hairline under. Left: the Toastmasters
 International mark at 56px tall (40px under 768px) plus a one-line wordmark,
-the district and *Club Health*, in Montserrat 21px/700.
+the district, in Montserrat 21px/700.
 
 **The mark carries the organisation's name, so the wordmark does not.**
 It used to end with TOASTMASTERS at 12px/700 uppercase beside a gavel of the
 board's own drawing, which said the name twice once the real logo went in. What
-is left names the district and the board, which the mark cannot.
+is left names the district, which the mark cannot.
 
 **The bar grew to hold it.** At 64px the words inside the roundel were
 texture rather than type. At 88px (110px on screen, since the desktop view is
@@ -248,8 +248,8 @@ carry it; it needs no reversed variant and no white plate. It ships at 160 and
 320 wide, chosen by `srcset`.
 
 Right: **five destinations, named for the task and in page order** (*This
-year*, *Areas*, *Trends*, *Clubs*, *Map*), then a utility cluster (Contact,
-Change district, language, theme toggle) behind a `padding-left: 28px` rule. Nav items are
+year*, *Trends*, *Areas*, *Clubs*, *Map*), then a utility cluster (Contact,
+Switch district, language, theme toggle) behind a `padding-left: 28px` rule. Nav items are
 15px/600 at `7px 14px`; the active one is 700 `--ink` on `--maroon-wash`, set by
 an `IntersectionObserver` that maps every section to one of the anchors.
 *Who Climbed, and Who Slipped* is read against the charts beside it, so the two
@@ -270,11 +270,11 @@ every control is a flex item of the bar and `order` places it.
 
 **One district control.** The wordmark names the district and the utilities
 switch it. For a while the district word in the wordmark was itself a
-`<select>` with a chevron, and *Change district* beside the utilities operated
+`<select>` with a chevron, and *Switch district* beside the utilities operated
 the same select. Two controls for one choice read as two choices, so the
 wordmark went back to being type.
 
-What is left is `.distpick`: a pill that says *Change district* in words, with
+What is left is `.distpick`: a pill that says *Switch district* in words, with
 a native `<select>` lying over it at `opacity: 0`, full size. The select is a
 flat list in numeric order, with the lettered districts (F, U) last, and
 retired districts sit in a `<optgroup>` of their own.
@@ -363,25 +363,12 @@ it follows the year in view. The disclosure is a native `<details>`, so it works
 with JS off, and a `beforeprint` handler opens every one for a print, closing
 afterwards only the ones it opened.
 
-The two live sections carry the snapshot date **in the heading** rather than
-only in a footnote: `<span class="updated">(data as of <b>date</b>)</span>` at
-17px, the date itself in `--ink`. It says *data as of* because the
-date is Toastmasters', not ours. The dashboard's export carries its own `As of`
-line and publishes about a day behind, so a board built on the 11th reads
-`Oct 10, 2026`, which looked like a stale build under *updated*. The hero's
-update note says when the page itself next moves, and the two must not be
-confused. `asofText()` formats the date from `asof_iso` in the reader's
-locale, like every other date on the page. It sits in the heading because the
-first question about a live board is how old it is. The Current Year repeats
-the same date inside its instruction line (`#cyAsof`, sized to the
-sentence around it) so the sentence stays true on its own.
-
 `.sechead.withctl` is the variant that puts controls on the heading row: the
 heading block left, a `flex-wrap: nowrap` toolbar right (wrapping under 1080px).
 
 ### District recognition goals
 
-First thing under *The Year in Progress*: one card, three bars (paid clubs,
+First thing under *District Distinguished Progress*: one card, three bars (paid clubs,
 membership payments, Distinguished clubs), each running to the Smedley goal
 with a tick per level and its number above the bar, spread apart where the
 goals are too close to read. Year tabs at the top step back through the five
@@ -410,9 +397,9 @@ the two high ones, with the `--fill-edge` ring) but the words carry it, in
 link: paid clubs, 158 projected by June 30 against 175 for Distinguished.*, or
 *All three goals are on track for Distinguished.* when every rounded projection
 meets its goal. Each goal's heading carries its own chance, *Chance of meeting the
-Distinguished goal: 55%*. Never lower than the
-overall chance, since all three goals are needed; the disclosure says so. *How this is worked out* is a closed `howto` disclosure: a table
-of each goal's projection, Distinguished goal and chance (band words), the
+Distinguished goal: 64%*, never lower than the overall chance, since all three
+goals are needed; the disclosure says so. *How Distinguished prediction works*
+is a closed `howto` disclosure: a table of each goal's projection, Distinguished goal and chance (band words), the
 backtest's accuracy at that month end, and *A forecast from this site, not an
 official Toastmasters status.* The table drops its uppercase headers under
 600px so it fits a phone. A district without two finished years is
@@ -557,7 +544,7 @@ caption is generated from the data. The same page serves every district, so a
 fixed sentence about what the data shows cannot be true on all of them.
 
 **Said in words.** A chevron on the wordmark was too quiet for a first-time
-reader, so *Change district* sits beside the utilities in words. The
+reader, so *Switch district* sits beside the utilities in words. The
 membership figures down an area card are labelled *Members*. The snapshot date
 is a fact, not a warning, so it is `--ink`, not red.
 
@@ -828,17 +815,10 @@ failed to load, which is false. The board and everything below it are
 unchanged.
 
 **A district may have no finished years.** Thirty of the ninety-four were
-created for 2026-2027 and their archives are empty. The retrospective
-sections (`#board`, `#signals`, `#movement`) and the masthead and
-router links into them are hidden rather than drawn empty, and the deck's year
-phrase comes from `yearPhrase()`, never from the markup. The in-year table is
-still searchable and filterable.
-
-**Hiding them silently is not enough.** Four sections vanishing without a word
-read as a broken page, and a reader reported it as one. `#nohistory` takes their
-place on those districts, using the same section pattern. It names the four
-missing sections, says why the archive is empty and gives the date the first
-finished year arrives. The nav's `IntersectionObserver` does not observe it.
+created for 2026-2027 and their archives are empty. Every section stays and
+shows the open year alone: the *Five-Year Trajectory* card and the finished-year
+tabs are hidden, and *Who Climbed, and Who Slipped* reads the years its clubs
+spent in other districts.
 
 Run `scripts/stamp_assets.py` **last** after any change under `docs/`. It
 stamps `styles.css`, `app.js` and `districts.json` onto `index.html`, and writes
@@ -853,15 +833,3 @@ The trace (`spark()` in `format.js`) is the line of goals met per year, a dotted
 rule at the 5-goal mark, labelled with a bold `5` in full ink on the leading edge (muted, regular figures are the data; the bold one is the reference), and the goal count above each year's
 point, so a reader sees where the club stood without hovering. The last point
 takes the status colour; the numbers are muted type.
-
-## Division standings drill-down
-
-Each division bar is a native `<details>`: open it for the division's areas and
-their average goals, open an area for its clubs and their goal counts. Native
-disclosure gives keyboard and screen-reader behaviour for free; the default
-marker is replaced by a bold chevron drawn with CSS borders (the text glyph read
-too small to signal a control; mirrored in RTL) so the bar
-columns stay aligned at every level. Clubs are placed by the division and area
-they held in the year shown, not today's, so a club that moved appears where it
-was counted. Averages at every level use the same colour bands as the division
-bar, muted for the open year. The previous-year marker stays on divisions only.

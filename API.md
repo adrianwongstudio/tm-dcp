@@ -1,8 +1,9 @@
 # Toastmasters club progress API, v1
 
 Distinguished Club Program progress for every Toastmasters club, this year and the
-five before it, with where clubs meet and each district's forecast, as JSON files. No
-key and no sign-up, and web pages on other sites can fetch them directly.
+five before it, with month-end figures, district, division and area goals, clubs to
+follow up with, coaches, meeting places and forecasts, as JSON files. No key and no
+sign-up, and web pages on other sites can fetch them directly.
 
 This is an independent project, not an official Toastmasters International API.
 The figures come from [dashboards.toastmasters.org](https://dashboards.toastmasters.org).
@@ -15,14 +16,21 @@ All start with `https://adrianwongstudio.github.io/tm-dcp/api/v1/`.
 |---|---|---|
 | `districts.json` | Every district, with the address of each file it has | Weekly |
 | `districts/{id}/clubs.json` | This year's progress, club by club | Weekly |
-| `districts/{id}/history.json` | Finished years, club by club | Yearly, in August |
-| `districts/{id}/meetings.json` | Where and when clubs meet | Monthly |
+| `districts/{id}/goals.json` | This year's district, division and area goals | Weekly |
+| `districts/{id}/follow-up.json` | Clubs behind on dues, officer lists or plans, and small clubs | Weekly |
+| `districts/{id}/coaches.json` | Club coaches | Weekly |
 | `districts/{id}/forecast.json` | The district's chance of finishing Distinguished | Weekly, from the last month end |
+| `districts/{id}/meetings.json` | Where and when clubs meet | Monthly |
+| `districts/{id}/months/{year}.json` | Every club at each month end, such as `months/2025-2026.json` | Monthly |
+| `districts/{id}/history.json` | Finished years, club by club | Yearly, in August |
+| `districts/{id}/goals-history.json` | Finished years' district goals, month by month | Yearly, in August |
 
 Start from `districts.json`. Its `districts` list has the current districts: `url` is
-the clubs file, and `history_url`, `meetings_url` and `forecast_url` are the others, or
-`null` where a district has no such file. A district created this year has no history.
-`dissolved_districts` lists the ones that no longer exist, which have history only.
+the clubs file, and each other file has its own, such as `goals_url`, or `null` where a
+district has no such file. `months_urls` is an object of addresses keyed by program
+year. A district created this year has no finished years. `dissolved_districts` lists
+the ones that no longer exist, which keep only `history.json`, `goals-history.json` and
+the month-end files.
 
 District ids are text: `21`, `02` and `F` are all valid, and `2` is not.
 
@@ -66,6 +74,7 @@ Each club:
 | `goals_reachable` | Goals met plus goals still open |
 | `highest_level_reachable` | `Distinguished`, `Select`, `President's` or `Smedley`, from goals alone. `null` if fewer than five goals are reachable or there is no Club Success Plan |
 | `next_deadline` | The next `date` something unmet is due, and one `item` due then (a name from `counts`). `null` if nothing is left |
+| `area_director_visits` | Whether the `november` and `may` visits are reported. `null` if Toastmasters does not say |
 | `goals` | The ten goals, each `met`, `open` or `closed` (can no longer be met this year) |
 | `counts` | The twelve figures behind the goals |
 
@@ -112,8 +121,58 @@ recorded as `President's Distinguished`.
 | `membership_restricted` | `true` if the club limits who can join |
 
 Any of `address`, `city`, `country`, `day`, `time` and `website` is `null` if the club
-left it out, or if it appeared to hold an email, a phone number or an online meeting
-login. A club with no physical location is often missing from this file altogether.
+left it out. These are published as the club typed them, so an `address` may hold a
+contact or an online meeting login instead of a place. A club with no physical location is often missing from this file altogether.
+
+## months/{year}.json
+
+Every club at each month end of a program year, from July 2021. To keep the files small,
+clubs are rows rather than objects: `columns` names the values, in order, and `months`
+is an object of rows keyed by month, such as `2025-10`. The columns mean what they do in
+`history.json`. There are no club names; match on `number`.
+
+```js
+const { columns, months } = await (await fetch(url)).json();
+const october = months['2025-10'].map(row =>
+  Object.fromEntries(columns.map((name, i) => [name, row[i]])));
+```
+
+## goals.json
+
+| Field | Meaning |
+|---|---|
+| `requirements` | Whether the district has met each other requirement for recognition, such as `district_success_plan` |
+| `goals` | `paid_clubs`, `membership_payments` and `distinguished_clubs` for the district |
+| `divisions` | Each `division` with its `paid_clubs`, `distinguished_clubs` and `areas`; each `area` has the same two goals |
+| `months` | The district's `goals` at each month end so far, oldest first, dated by `as_of` |
+
+Each goal has its `base` at the start of the year, the `current` figure and the figure
+`needed` for each level. Divisions and areas have no `smedley` level, and their `base` is
+the number of clubs for both goals. `requirements`, `goals` or `divisions` is `null` if
+Toastmasters did not give it.
+
+## goals-history.json
+
+`years` is an object keyed by program year. Each has its `requirements` and `months`, as
+in `goals.json`. The last month is where the year finished. Toastmasters published fewer
+requirements in earlier years, and a month it no longer holds is missing.
+
+## follow-up.json
+
+| Field | Meaning |
+|---|---|
+| `dues_renewals` | Clubs whose October dues are missing or short, or that are new |
+| `officer_lists` | Clubs whose July or January officer list is missing |
+| `success_plans` | Clubs with no Club Success Plan |
+| `under_eight_on_october_1` | Clubs with fewer than eight members, with `members` and `members_last_year` (`null` if the club was not found then). Read from the 20 October report, which is when October renewals show. The whole field is `null` until then |
+
+The first three give each club's `number`, `name`, `division`, `area`, the report's own
+`status` and the `period` it is for, such as `2026-10`. `division` or `area` may be `null`.
+
+## coaches.json
+
+Each club with a coach has a `number`, a `name` and `coaches`, each with a `name` and the
+date they began, `since`. The club's `name` is `null` if the district no longer lists it.
 
 ## forecast.json
 
@@ -135,6 +194,6 @@ An estimate made by this project, not by Toastmasters.
 - If a district could not be read, its file keeps the earlier figures. Check `as_of` or
   `updated`.
 - On 1 July a new program year begins and `clubs.json` starts over.
-- A district that is dissolved keeps only `history.json`.
+- A district that is dissolved keeps only its finished years and month ends.
 - Within v1, fields may be added but not renamed or removed. A change that would
   break your tool gets a new version.

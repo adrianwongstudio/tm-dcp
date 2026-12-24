@@ -119,8 +119,11 @@ works, from the years their clubs spent in other districts.
       standing.py         every current district -> standing.json, weekly
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
-      build_api.py        the published files under full field names -> docs/api/v1/
+      build_api.py        the built files under full field names -> docs/api/v1/
+      api_clubs.py        the shape of each club file in the API
+      api_district.py     the shape of each district file in the API
       hubspot.py          District 21's club results -> its HubSpot account, weekly
+      goals_picture.py    District 21's goals card as a picture, shown in HubSpot, weekly
       crosslink.py        each club's other districts, and the scores it brought
       oct1.py             clubs under 8 members on October 1st, for live.json
       i18n_extract.py     every English string on the page, checked against docs/i18n/
@@ -147,6 +150,9 @@ The same run then copies District 21's club results into the district's HubSpot
 account (`scripts/hubspot.py`), using the repository secret `HUBSPOT_SERVICE_KEY`.
 It fills only the TI fields on Chartered Clubs, matched by club number, and leaves
 out the clubs in `SKIP`. Run it without `--apply` to see how much would change.
+
+HubSpot's District Trio dashboard shows `docs/d/21/goals.png` from the live site. The run
+redraws it (`scripts/goals_picture.py`), so that needs no key.
 
 **Refresh club locations** runs on the 1st of each month. Where a club meets
 changes on its own clock (a club charters, changes hall or closes) and the data
@@ -249,15 +255,17 @@ they have no clubs to put on a map.
 
 ## The public API
 
-`scripts/build_api.py` republishes this year's clubs, the finished years, meeting
-places and the forecast under `docs/api/v1/` with full field names, as plain files
-with no server. All three refresh jobs run it. [API.md](API.md) is its documentation.
-Other people's tools read these files, so within v1 add fields but never rename or
-remove one.
+`scripts/build_api.py` republishes the site's data under `docs/api/v1/` with full
+field names, as plain files with no server. `api_clubs.py` and `api_district.py` hold
+the shape of each file, and [API.md](API.md) is the documentation. All four data jobs
+run it. Other people's tools read these files, so within v1 add fields but never
+rename or remove one.
 
-Clubs type their meeting details freely, and some include an email, a phone number or
-an online meeting's passcode. `public_text` publishes null in place of those.
-`coaches.json` is left out because it names people.
+The month-end archive is about 1 million club-months, so its files are rows under one
+list of columns rather than an object per club.
+
+Coach names, and the emails, phone numbers and online meeting logins some clubs type
+into their meeting details, are published as Toastmasters publishes them.
 
 ## Running it locally
 

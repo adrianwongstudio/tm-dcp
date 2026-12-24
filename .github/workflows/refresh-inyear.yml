@@ -65,6 +65,9 @@ jobs:
         # forecast is also kept in data/forecast_log.
         run: uv run python scripts/forecast.py
 
+      - name: Publish the API files
+        run: uv run python scripts/build_api.py
+
       - name: Re-stamp the asset versions
         # last, so the hashes match what is about to be committed
         run: uv run python scripts/stamp_assets.py

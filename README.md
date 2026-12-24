@@ -120,6 +120,7 @@ works, from the years their clubs spent in other districts.
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
       build_api.py        each live.json under full field names -> docs/api/v1/, weekly
+      hubspot.py          District 21's club results -> its HubSpot account, weekly
       crosslink.py        each club's other districts, and the scores it brought
       oct1.py             clubs under 8 members on October 1st, for live.json
       i18n_extract.py     every English string on the page, checked against docs/i18n/
@@ -141,6 +142,11 @@ forecast log. It refuses to commit if the browser tests fail or more than a tent
 districts come back with no clubs. Finished years do
 not change, so it keeps the ones on file (`build_all.py --keep-history`) and fetches
 them only for a district whose file is older than 15 August of this program year.
+
+The same run then copies District 21's club results into the district's HubSpot
+account (`scripts/hubspot.py`), using the repository secret `HUBSPOT_SERVICE_KEY`.
+It fills only the TI fields on Chartered Clubs, matched by club number, and leaves
+out the clubs in `SKIP`. Run it without `--apply` to see how much would change.
 
 **Refresh club locations** runs on the 1st of each month. Where a club meets
 changes on its own clock (a club charters, changes hall or closes) and the data

@@ -61,6 +61,9 @@ jobs:
       - name: Link clubs across districts
         run: uv run python scripts/crosslink.py
 
+      - name: Publish the API files
+        run: uv run python scripts/build_api.py
+
       - name: Re-stamp the asset versions
         run: uv run python scripts/stamp_assets.py
 

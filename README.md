@@ -33,6 +33,7 @@ there, and the site remembers the last district you chose.
       d/<id>/geo.json                  where each club meets, monthly
       d/<id>/coaches.json              pending club coaches, weekly
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
+      api/v1/                          this year's clubs for other people's tools; see API.md
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 35 MB in the repo, of which a visitor downloads one:
@@ -118,6 +119,7 @@ works, from the years their clubs spent in other districts.
       standing.py         every current district -> standing.json, weekly
       build_monthly.py    every district's month-end report -> data/monthly, resumable
       export_ml_data.py   weekly, yearly and month-end club data -> one Excel workbook
+      build_api.py        each live.json under full field names -> docs/api/v1/, weekly
       crosslink.py        each club's other districts, and the scores it brought
       oct1.py             clubs under 8 members on October 1st, for live.json
       i18n_extract.py     every English string on the page, checked against docs/i18n/
@@ -239,6 +241,13 @@ find the district short.
 Dissolved districts are not fetched: they keep their five finished years, but
 they have no clubs to put on a map.
 
+## The public API
+
+`scripts/build_api.py` republishes each current district's `live.json` under
+`docs/api/v1/` with full field names, as plain files with no server. [API.md](API.md)
+is its documentation. Other people's tools read these files, so within v1 add
+fields but never rename or remove one.
+
 ## Running it locally
 
 Scripts resolve paths from this folder, so the working directory is free.
@@ -254,6 +263,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/forecast.py           # after build_all
     uv run scripts/forecast_report.py    # once per finished year, after build_distyears
     uv run scripts/crosslink.py          # after a full build, before stamping
+    uv run scripts/build_api.py          # the public API files, after build_all
     uv run scripts/build_geo.py          # where the clubs are; monthly, not weekly
     uv run scripts/build_geo.py --only 21
     uv run scripts/stamp_assets.py       # always last
@@ -263,6 +273,7 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run scripts/test_reachability.py
     uv run scripts/test_build_district.py
     uv run scripts/test_build_live.py
+    uv run scripts/test_build_api.py
     uv run scripts/test_clublocs.py
     uv run scripts/test_build_geo.py
     uv run scripts/test_check_empty.py

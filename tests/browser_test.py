@@ -335,6 +335,14 @@ def test_map_filters(browser, base):
     check("online stacks with membership rather than replacing it",
           page.locator("#mpRestrict button[aria-pressed=true]").inner_text(), "Open to anyone")
     check("and narrows it further", map_count(page) <= opened, True)
+    narrowed = map_count(page)
+
+    page.select_option("#mpDay", "thu")
+    check("picking a day narrows the map", map_count(page) < narrowed, True)
+    page.select_option("#mpDay", "")
+    check("any day puts the clubs back", map_count(page), narrowed)
+    page.select_option("#mpTime", "evening")
+    check("picking a time narrows the map", map_count(page) < narrowed, True)
     page.close()
 
 

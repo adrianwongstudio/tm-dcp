@@ -1,10 +1,10 @@
-import {$, sayCount} from '../dom.js?v=af6b1c5adb';
-import {esc} from '../format.js?v=af6b1c5adb';
-import {T} from '../i18n.js?v=af6b1c5adb';
-import {LOC} from '../lang.js?v=af6b1c5adb';
-import {placedClubs, unplacedClubs} from '../model/places.js?v=af6b1c5adb';
-import {S} from '../state.js?v=af6b1c5adb';
-import {byName} from './marks.js?v=af6b1c5adb';
+import {$, sayCount} from '../dom.js?v=607278f575';
+import {esc} from '../format.js?v=607278f575';
+import {T} from '../i18n.js?v=607278f575';
+import {LOC} from '../lang.js?v=607278f575';
+import {placedClubs, unplacedClubs} from '../model/places.js?v=607278f575';
+import {S} from '../state.js?v=607278f575';
+import {byName} from './marks.js?v=607278f575';
 
 /* What the reader picked. The pins, the chip's count and the lists all read it
    through the two functions below, which is what stops them disagreeing: every
@@ -50,28 +50,27 @@ function buildDivisions(){
   };
 }
 
-/* Membership, day and time are each one of several: the group's element, and
-   the key its buttons' data attribute and F share. */
-const CHOICES=[['mpRestrict','rst','restrict'],['mpDay','day','day'],['mpTime','time','time']];
+/* Day and time are dropdowns: the select's id and its key in F. */
+const SELECTS=[['mpDay','day'],['mpTime','time']];
 
-function bindChoice([id,attr,key]){
-  const box=$(id);
-  box.onclick=e=>{
-    const b=e.target.closest('button'); if(!b) return;
-    F[key]=b.dataset[attr];
-    press(box,attr,F[key]);
-    redraw();
-    sayCount(shownPlaced().length);
-  };
+function choose(key,value){
+  F[key]=value;
+  redraw();
+  sayCount(shownPlaced().length);
 }
 
-const press=(box,attr,value)=>box.querySelectorAll('button').forEach(b=>
-  b.setAttribute('aria-pressed',String(b.dataset[attr]===value)));
+const pressMembership=()=>$('mpRestrict').querySelectorAll('button').forEach(b=>
+  b.setAttribute('aria-pressed',String(b.dataset.rst===F.restrict)));
 
 /* Online is a single toggle, so a click flips it. All are wired once, not
    rebuilt per district: unlike the divisions, their choices never change. */
 function bindToggles(){
-  CHOICES.forEach(bindChoice);
+  SELECTS.forEach(([id,key])=>{$(id).onchange=e=>choose(key,e.target.value);});
+  $('mpRestrict').onclick=e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    choose('restrict',b.dataset.rst);
+    pressMembership();
+  };
   const onl=$('mpOnline');
   onl.onclick=e=>{
     const b=e.target.closest('button'); if(!b) return;
@@ -82,10 +81,11 @@ function bindToggles(){
   };
 }
 
-/* The chips are in the markup, so after a district change the state and the
-   buttons have to be put back in step. */
+/* The controls are in the markup, so after a district change they have to be
+   put back in step with the state. */
 function syncToggles(){
-  CHOICES.forEach(([id,attr,key])=>press($(id),attr,F[key]));
+  SELECTS.forEach(([id,key])=>{$(id).value=F[key];});
+  pressMembership();
   $('mpOnline').querySelector('button')
     .setAttribute('aria-pressed',String(F.online));
 }

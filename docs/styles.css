@@ -1020,19 +1020,20 @@ th[data-k][aria-sort]{color:var(--ink)}
    line to itself; the filters and the search box share the one under it,
    search pinned to that line's own far end the same way division and search
    used to share a line together. */
-.mapbar .mapfilters2{order:2}
+.mapbar .mapfilters2,.mapbar select{order:2}
 .mapbar::after{content:"";flex-basis:100%;order:1}
 /* Ties with the chips (both order:2) resolve by source order, which is
-   mpRestrict then mpOnline — this is what keeps the filters to the left of
-   search rather than search landing between them. mpOnline keeps its own
+   mpRestrict, mpOnline, mpDay, mpTime — this is what keeps the filters to the left of
+   search rather than search landing between them. mpTime keeps its own
    trailing auto margin too: once the row narrows enough that search wraps
-   away by itself, mpOnline is the row's last item again, and without an
-   auto margin of its own space-between would fling it away from mpRestrict
-   the way it did before. */
+   away by itself, mpTime is the row's last item again, and without an
+   auto margin of its own space-between would fling it away from the rest. */
 .mapbar .mapsearch{order:3;margin-inline-start:auto}
-#mpOnline{margin-inline-end:auto}
-/* Day and time each start a line of their own under that row. */
-.mapbar #mpDay,.mapbar #mpTime{order:4;flex-basis:100%}
+#mpTime{margin-inline-end:auto}
+/* Dropdowns shaped like the chips beside them; a picked one takes the maroon
+   rule so it reads as filtering. */
+.mapbar select{font-size:13px;height:30px;border-radius:999px;padding:0 10px}
+.mapbar select:has(option:checked:not([value=""])){border-color:var(--maroon);color:var(--maroon-ink)}
 .mapfilters button{font:500 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
   color:var(--muted);background:var(--card);border:1px solid var(--control-edge);
   border-radius:999px;padding:7px 13px;cursor:pointer}

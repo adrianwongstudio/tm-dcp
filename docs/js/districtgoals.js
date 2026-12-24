@@ -1,8 +1,8 @@
-import {$} from './dom.js?v=af6b1c5adb';
-import {esc} from './format.js?v=af6b1c5adb';
-import {T} from './i18n.js?v=af6b1c5adb';
-import {S} from './state.js?v=af6b1c5adb';
-import {LOC} from './lang.js?v=af6b1c5adb';
+import {$} from './dom.js?v=607278f575';
+import {esc} from './format.js?v=607278f575';
+import {T} from './i18n.js?v=607278f575';
+import {S} from './state.js?v=607278f575';
+import {LOC} from './lang.js?v=607278f575';
 
 /* The district's progress to each recognition level, as Toastmasters' own
    district page published it, for a chosen program year. A finished year

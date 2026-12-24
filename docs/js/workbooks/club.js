@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=cbc1ea7d81';
-import {fetchAway} from '../away.js?v=cbc1ea7d81';
-import {shortYr, visCells} from '../format.js?v=cbc1ea7d81';
-import {asofText, fmtDate} from '../livefmt.js?v=cbc1ea7d81';
-import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=cbc1ea7d81';
-import {S} from '../state.js?v=cbc1ea7d81';
-import {B, H, TTL, buildXlsx} from './xlsx.js?v=cbc1ea7d81';
+import {districtName} from '../district.js?v=ce8892f89f';
+import {fetchAway} from '../away.js?v=ce8892f89f';
+import {shortYr, visCells} from '../format.js?v=ce8892f89f';
+import {asofText, fmtDate} from '../livefmt.js?v=ce8892f89f';
+import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=ce8892f89f';
+import {S} from '../state.js?v=ce8892f89f';
+import {B, H, TTL, buildXlsx} from './xlsx.js?v=ce8892f89f';
 
 /* ---------- one club, as a workbook ----------
    What an area director opens next to a club officer: where the club stands
@@ -78,6 +78,8 @@ export function clubXlsx(ref,D,L,away){
     /* Every goal the club has not met yet, with the shortfall spelled out per
        report row: a paired goal can be half done, and "4 more" against the
        wrong window is advice a club cannot act on. */
+    /* a club electing once a year had to file its officer list before the year began */
+    const actBy=r=>r===11&&!live.twice?`${L.py.slice(0,4)}-06-30`:L.acts[r];
     const todo=[],shut=[];
     g10.forEach((g,j)=>{
       if(live.st[j]==='m') return;
@@ -91,7 +93,7 @@ export function clubXlsx(ref,D,L,away){
         what:short.map(s=>pair?`${r12[s.r]}: ${s.gap} more`:`${s.gap} more`).join(' \u00b7 '),
         have:short.map(s=>s.have).join(' / '),
         need:short.map(s=>s.need).join(' / '),
-        by:fmtDate(short.map(s=>L.acts[s.r]).filter(Boolean).sort()[0])};
+        by:fmtDate(short.map(s=>actBy(s.r)).filter(Boolean).sort()[0])};
       (live.st[j]==='d'?shut:todo).push(rec);
     });
 
@@ -135,7 +137,7 @@ export function clubXlsx(ref,D,L,away){
       const style=met?2:(st==='d'?4:3);
       rows.push([{v:g,s:style},{v:need,s:style},{v:v==null?'\u2014':v,s:style},
         {v:met?'met':(st==='d'?'window closed':'still reachable'),s:style},
-        {v:met?'':fmtDate(L.acts[j]),s:style}]);
+        {v:met?'':fmtDate(actBy(j)),s:style}]);
     });
     rows.push([]);
     rows.push(['Rows 9 and 10 together earn one goal, and so do rows 11 and 12.']);

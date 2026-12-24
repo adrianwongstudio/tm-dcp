@@ -13,6 +13,7 @@ import dashboards
 import dcp
 import oct1
 import schedule
+import standing
 
 
 
@@ -91,7 +92,8 @@ def build_history(district, fetch=dashboards.club_performance, today=None):
     }
 
 
-def build_live(district, fetch=dashboards.club_performance, today=None):
+def build_live(district, fetch=dashboards.club_performance, today=None,
+               elects_twice=standing.elects_twice):
     """The live.json document: where the district stands in the open year."""
     today = today or C.today_local()
     season = C.season_start(today)
@@ -102,10 +104,12 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
     text, _ = fetch(district, py)
     rows, asof, asof_iso = csvmap.read(text)
 
+    twice = elects_twice(district) if rows else set()
+
     out = []
     for r in rows:
         vals = r["goals"]
-        st, why = dcp.goal_states(vals, win, today, end)
+        st, why = dcp.goal_states(vals, win, today, end, r["n"] in twice)
         hdr = r["met"]
         # A club chartered mid-window has its training goal waived, so the
         # dashboard can credit a goal the rows say is unmet. Trust the header.
@@ -129,7 +133,7 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
             "best": None if blocked else next(n for t, n in dcp.LEVELS if ceil >= t),
             "now": next((n for t, n in dcp.LEVELS if met >= t), None),
             "asof": asof, "csp": r["csp"], "status": r["status"],
-            "out": blocked,
+            "out": blocked, "twice": r["n"] in twice,
         })
     out.sort(key=lambda c: (c["ceil"], c["met"], -len(c["m"])))
 
@@ -140,7 +144,8 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
         act, _dead, opens = win[i]
         if act < today:
             continue
-        n = sum(1 for c in out if c["v"][i] is not None and c["v"][i] < dcp.TARGETS[i])
+        n = sum(1 for c in out if c["v"][i] is not None and c["v"][i] < dcp.TARGETS[i]
+                and (i != dcp.OFFICER_LIST or c["twice"] and c["md"]))
         if n:
             close.append({"lbl": dcp.ROW_NAMES[i], "date": act.isoformat(),
                           "days": (act - today).days, "clubs": n,
@@ -150,7 +155,7 @@ def build_live(district, fetch=dashboards.club_performance, today=None):
     for c in out:
         nd = [(win[i][0], dcp.ROW_NAMES[i]) for g in dcp.GOALS for i in g["r"]
               if not (c["v"][i] is not None and c["v"][i] >= dcp.TARGETS[i])
-              and win[i][0] >= today]
+              and win[i][0] >= today and (i != dcp.OFFICER_LIST or c["twice"])]
         c["nd"], c["ndl"] = (min(nd)[0].isoformat(), min(nd)[1]) if nd else ("", "")
 
     # A club with no members is not running: it counts toward no average or tally.

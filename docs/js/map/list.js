@@ -1,9 +1,9 @@
-import {$} from '../dom.js?v=cbc1ea7d81';
-import {coachMark, esc} from '../format.js?v=cbc1ea7d81';
-import {T} from '../i18n.js?v=cbc1ea7d81';
-import {viewBounds} from './canvas.js?v=cbc1ea7d81';
-import {searching, shownPlaced, shownUnplaced} from './filters.js?v=cbc1ea7d81';
-import {byName, mapScore, mapSig} from './marks.js?v=cbc1ea7d81';
+import {$} from '../dom.js?v=ce8892f89f';
+import {coachMark, esc} from '../format.js?v=ce8892f89f';
+import {T} from '../i18n.js?v=ce8892f89f';
+import {viewBounds} from './canvas.js?v=ce8892f89f';
+import {searching, shownPlaced, shownUnplaced} from './filters.js?v=ce8892f89f';
+import {byName, mapScore, mapSig} from './marks.js?v=ce8892f89f';
 
 /* The map written out, alphabetically. Bounds rather than the filters alone,
    because the question it answers is "what am I looking at" — a club that is

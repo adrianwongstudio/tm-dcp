@@ -3,7 +3,7 @@
 **Intent.** List the clubs to chase, in every current district.
 
 **Data.** The same district-report endpoint as the club coaches, one tableID per report.
-- October dues: `Renewals not here`, `New Club`, `Low - Minimum requirement not yet met`.
+- October dues: `Renewals not here`, `New Club`, `Low - Minimum requirement not yet met`, `Ineligible - Minimum requirement not yet met`.
 - July and January officer lists: `List Not Here`.
 - Club Success Plan: `Not Submitted`.
 

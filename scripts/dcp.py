@@ -20,6 +20,8 @@ ROW_NAMES = [
     "Renewal dues on time", "Officer list on time",
 ]
 
+OFFICER_LIST = 11
+
 # Which report rows feed each of the ten goals.
 GOAL_ROWS = [[0], [1], [2], [3], [4], [5], [6], [7], [8, 9], [10, 11]]
 
@@ -58,8 +60,12 @@ def windows(S):
       (eom(S, 12),    datetime.date(S + 1, 2, 1), J)]                        # officer list
 
 
-def goal_states(vals, WIN, today, END):
+def goal_states(vals, WIN, today, END, twice):
     """Per DCP goal: 'm' met, 'o' still reachable, 'd' window shut.
+
+    `twice`: the club elects officers twice a year. Only such a club has an
+    officer list still to file, by 31 December; for the rest the date was the
+    30 June before the year began.
 
     Split out so it can be exercised at dates other than today - nothing is
     unreachable in August, so this would otherwise ship untested.
@@ -69,7 +75,8 @@ def goal_states(vals, WIN, today, END):
     for g in GOALS:
         if all(rowmet[i] for i in g['r']): st.append('m'); why.append('')
         else:
-            blocked = [i for i in g['r'] if not rowmet[i] and WIN[i][1] and today >= WIN[i][1]]
+            blocked = [i for i in g['r'] if not rowmet[i] and
+                       (WIN[i][1] and today >= WIN[i][1] or i == OFFICER_LIST and not twice)]
             if blocked: st.append('d'); why.append(ROWNAMES[blocked[0]] + " window closed")
             else:
                 nxt = min((WIN[i][0] for i in g['r'] if not rowmet[i]), default=END)

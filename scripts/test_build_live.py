@@ -23,9 +23,13 @@ def fake_fetch(district, program_year):
     return open(os.path.join(FIX, "cp_open.csv"), encoding="utf-8-sig").read(), "fixture"
 
 
+TWICE = {"00006676"}
+
+
 def main():
-    # March: both training windows have shut, so 'd' states exist to assert on.
-    doc = B.build_live("21", fetch=fake_fetch, today=datetime.date(2026, 3, 15))
+    # December: the first training window has shut, the officer-list date has not.
+    doc = B.build_live("21", fetch=fake_fetch, today=datetime.date(2025, 12, 1),
+                       elects_twice=lambda d: TWICE)
     clubs = doc["clubs"]
 
     check("every club in the export is present", len(clubs) > 150, True)
@@ -37,7 +41,7 @@ def main():
     check("the as-of date came off the CSV", bool(doc["asof"]), True)
     check("ceiling is never below goals met",
           all(c["ceil"] >= c["met"] for c in clubs), True)
-    check("by March the first training window has shut for someone",
+    check("by December the first training window has shut for someone",
           any(c["st"][8] == "d" for c in clubs), True)
     check("the success plan came through as Y or N",
           {c["csp"] for c in clubs} <= {"Y", "N", ""}, True)
@@ -54,9 +58,18 @@ def main():
           all(("nd" in c and "ndl" in c) for c in clubs), True)
     check("aggregate club count leaves out clubs with no members", doc["agg"]["clubs"],
           sum(1 for c in clubs if c["md"]))
-    check("days left is positive in March", doc["days"] > 0, True)
+    check("days left is positive mid-year", doc["days"] > 0, True)
     check("district id in the source line",
           doc["source"].endswith("District 21"), True)
+
+    missed = [c for c in clubs if c["v"][11] == 0]
+    check("elects once a year and missed the list: admin goal is gone",
+          {c["st"][9] for c in missed if c["n"] not in TWICE}, {"d"})
+    check("and the list is not their next deadline",
+          any(c["ndl"] == "Officer list on time" for c in missed if c["n"] not in TWICE), False)
+    check("officer lists still due counts only clubs that elect twice",
+          [x["clubs"] for x in doc["agg"]["close"] if x["lbl"] == "Officer list on time"],
+          [sum(1 for c in missed if c["n"] in TWICE and c["md"])])
 
     # A district dissolved in a realignment: finished years, no open year. Its
     # live.json must not exist at all, so the page can tell "no longer a

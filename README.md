@@ -322,6 +322,9 @@ In page order:
   not met each. A goal is unreachable once its window has shut. The officer
   training and administrative windows close mid-year, so a club can lose its
   chance at Distinguished long before June.
+  The officer list is the exception: a club that elects once a year had to file
+  by 30 June before the year began, so only clubs on the January report (those
+  that elect twice a year) can still earn it, by 31 December.
 - *Where the District Stands*: how many goals clubs have achieved so far.
 
 **Dues Renewals**, **Club Officer Lists**, **Club Success Plan** and **At-Risk
@@ -364,7 +367,7 @@ downloaded workbook carries the coach and begin date, so `coaches.py` runs befor
 ## Clubs to chase
 
 Three tables sit above *At-Risk Clubs*. *Dues Renewals* is October dues (renewals not
-here, new club, low), *Club Officer Lists* is the July and January lists not here,
+here, new club, low, ineligible), *Club Officer Lists* is the July and January lists not here,
 and *Club Success Plan* is the plans not submitted. `standing.py` saves them from the Toastmasters daily
 reports in the Sunday refresh. April dues is left out until the April 2027
 report opens; add its tableID to `REPORTS` then.

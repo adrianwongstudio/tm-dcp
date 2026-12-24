@@ -1,11 +1,11 @@
-import {$} from './dom.js?v=cbc1ea7d81';
-import {coachMark, esc, coachCells} from './format.js?v=cbc1ea7d81';
-import {T} from './i18n.js?v=cbc1ea7d81';
-import {S} from './state.js?v=cbc1ea7d81';
-import {openDetail, openLiveDetail} from './detail.js?v=cbc1ea7d81';
-import {dprefix} from './district.js?v=cbc1ea7d81';
-import {findClub} from './model/clubs.js?v=cbc1ea7d81';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=cbc1ea7d81';
+import {$} from './dom.js?v=ce8892f89f';
+import {coachMark, esc, coachCells} from './format.js?v=ce8892f89f';
+import {T} from './i18n.js?v=ce8892f89f';
+import {S} from './state.js?v=ce8892f89f';
+import {openDetail, openLiveDetail} from './detail.js?v=ce8892f89f';
+import {dprefix} from './district.js?v=ce8892f89f';
+import {findClub} from './model/clubs.js?v=ce8892f89f';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=ce8892f89f';
 
 /* ---------- clubs under 8 members on October 1st ----------
    live.json's oct1 block: [this year, last year] member counts per club, for

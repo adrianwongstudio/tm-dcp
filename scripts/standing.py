@@ -10,6 +10,7 @@ import os, re, sys, json, html, argparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
+import dashboards
 import pool
 
 URL = ("https://www.toastmasters.org/api/sitecore/DistrictReports/GetDistrictReport"
@@ -18,7 +19,8 @@ URL = ("https://www.toastmasters.org/api/sitecore/DistrictReports/GetDistrictRep
 # table, tableID, month, years after the program year began, status heading, statuses kept
 REPORTS = [
     ("dues", "0d56c054-0cd2-46ba-b3b1-3bf17221bd6c", 10, 0, "Renewal Status",
-     ("Renewals not here", "New Club", "Low - Minimum requirement not yet met")),
+     ("Renewals not here", "New Club", "Low - Minimum requirement not yet met",
+      "Ineligible - Minimum requirement not yet met")),
     ("officers", "68d834ff-90c1-40ae-a79e-c9270bd9919c", 7, 0, "List Status",
      ("List Not Here",)),
     ("officers", "43abeb51-40a6-4514-868a-d697d6481753", 1, 1, "List Status",
@@ -56,6 +58,16 @@ def parse(text, status_heading, keep):
                         "m": r.get("Name") or r["Club Name"],
                         "d": r["Division"], "a": r["Area"], "s": status})
     return out
+
+
+def elects_twice(district):
+    """Numbers of the clubs that elect officers twice a year: the January list report."""
+    _, tid, _, _, heading, _ = REPORTS[2]
+    text = C.get(URL.format(table=tid, district=district))
+    rows = None if text is None else parse(text, heading, ("",))
+    if rows is None:
+        raise dashboards.FetchError(f"{district}: no January officer list report")
+    return {r["n"] for r in rows}
 
 
 def build(district):

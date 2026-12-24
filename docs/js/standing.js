@@ -1,12 +1,12 @@
-import {$} from './dom.js?v=cbc1ea7d81';
-import {coachMark, esc, coachCells} from './format.js?v=cbc1ea7d81';
-import {T} from './i18n.js?v=cbc1ea7d81';
-import {S} from './state.js?v=cbc1ea7d81';
-import {LOC} from './lang.js?v=cbc1ea7d81';
-import {openClub} from './smallclubs.js?v=cbc1ea7d81';
-import {dprefix} from './district.js?v=cbc1ea7d81';
-import {findClub} from './model/clubs.js?v=cbc1ea7d81';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=cbc1ea7d81';
+import {$} from './dom.js?v=ce8892f89f';
+import {coachMark, esc, coachCells} from './format.js?v=ce8892f89f';
+import {T} from './i18n.js?v=ce8892f89f';
+import {S} from './state.js?v=ce8892f89f';
+import {LOC} from './lang.js?v=ce8892f89f';
+import {openClub} from './smallclubs.js?v=ce8892f89f';
+import {dprefix} from './district.js?v=ce8892f89f';
+import {findClub} from './model/clubs.js?v=ce8892f89f';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=ce8892f89f';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */
@@ -28,6 +28,7 @@ const heads=t=>[T('Division'),T('Area'),...(t.month?[T('Month')]:[]),T('Status')
    An unmapped status is shown as it arrived, which reads as untranslated
    rather than as missing. */
 const STATUS=['Renewals not here','Low - Minimum requirement not yet met',
+  'Ineligible - Minimum requirement not yet met',
   'List Not Here','Not Submitted'];
 
 /* "New Club" carries the charter date, which the report writes US-style

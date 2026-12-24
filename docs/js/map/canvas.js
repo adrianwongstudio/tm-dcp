@@ -1,9 +1,9 @@
-import {T} from '../i18n.js?v=cbc1ea7d81';
-import {openLiveDetail} from '../detail.js?v=cbc1ea7d81';
-import {findClub} from '../model/clubs.js?v=cbc1ea7d81';
-import {S} from '../state.js?v=cbc1ea7d81';
-import {mapScore, mapSig, worstSig} from './marks.js?v=cbc1ea7d81';
-import {clusterPopup, mapPopup} from './popups.js?v=cbc1ea7d81';
+import {T} from '../i18n.js?v=ce8892f89f';
+import {openLiveDetail} from '../detail.js?v=ce8892f89f';
+import {findClub} from '../model/clubs.js?v=ce8892f89f';
+import {S} from '../state.js?v=ce8892f89f';
+import {mapScore, mapSig, worstSig} from './marks.js?v=ce8892f89f';
+import {clusterPopup, mapPopup} from './popups.js?v=ce8892f89f';
 
 /* ---------- the Leaflet map ----------
    The one module that talks to Leaflet: the basemap, the pins and where the

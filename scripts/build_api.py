@@ -1,165 +1,21 @@
-"""Every district's published files -> docs/api/v1/, the public API.
-
-    clubs.json      live.json, the open year
-    history.json    data.json, the finished years
-    meetings.json   geo.json, where and when clubs meet
-    forecast.json   forecast.json, the chance of finishing Distinguished
+"""Every district's built files -> docs/api/v1/, the public API.
 
 The page's own files use short field names and change whenever the page does.
 These are the same figures under full names that other people's tools can rely
-on: within v1 a field may be added, never renamed or removed. API.md documents
-them.
+on: within v1 a field may be added, never renamed or removed. api_clubs.py and
+api_district.py hold the shape of each file, and API.md documents them.
 
 Reads only files already built, so run it after whatever rebuilt them.
 
     uv run scripts/build_api.py
 """
-import os, re, sys, json, shutil
+import os, sys, json, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import api_clubs
+import api_district
 import common as C
-import dcp
 
 BASE_URL = "https://adrianwongstudio.github.io/tm-dcp/api/v1"
-
-# In the order of dcp.ROW_NAMES and dcp.GOAL_NAMES.
-COUNTS = ["level_1_awards", "level_2_awards", "more_level_2_awards", "level_3_awards",
-          "level_4_awards", "more_level_4_awards", "new_members", "more_new_members",
-          "officers_trained_jun_aug", "officers_trained_nov_feb",
-          "dues_on_time", "officer_list_on_time"]
-GOALS = COUNTS[:8] + ["officers_trained", "dues_and_officer_list"]
-GOAL_STATUS = {"m": "met", "o": "open", "d": "closed"}
-PLAN = {"Y": True, "N": False}
-LEVELS = ["distinguished", "select", "presidents", "smedley"]
-DISTRICT_GOALS = {"paid": "paid_clubs", "payments": "membership_payments", "dist": "distinguished_clubs"}
-
-# Officers type meeting details freely, and some include an email, a login or a phone number.
-EMAIL = r"[\w.+-]@([\w-]*[a-z][\w-]*\.|gmail)"
-LOGIN = r"pass(code|word)|\b(pwd|pswd|pw)\W*[:=]|(zoom|meeting|webex|mtg)\W*id\b|zoom\W*\d{9}"
-JOIN_LINK = r"zoom\.us|meet\.google|teams\.microsoft|meeting\.tencent"
-PRIVATE = re.compile(f"{EMAIL}|{LOGIN}|{JOIN_LINK}", re.I)
-LONG_NUMBER = re.compile(r"\d(?:[ .()-]{0,2}\d){9,}")   # a phone or online meeting number
-
-
-def club(c):
-    """One club's live.json record under its published names."""
-    deadline = {"date": c["nd"], "item": COUNTS[dcp.ROW_NAMES.index(c["ndl"])]} if c["nd"] else None
-    return {
-        "number": c["n"],
-        "name": c["m"],
-        "division": c["d"],
-        "area": c["a"],
-        "status": c["status"],
-        "members": c["md"],
-        "member_base": c["mb"],
-        "net_growth": c["ng"],
-        "membership_requirement_met": c["memok"],
-        "success_plan_submitted": PLAN.get(c["csp"]),
-        "goals_met": c["met"],
-        "goals_reachable": c["ceil"],
-        "highest_level_reachable": c["best"],
-        "next_deadline": deadline,
-        "goals": {name: GOAL_STATUS[s] for name, s in zip(GOALS, c["st"])},
-        "counts": dict(zip(COUNTS, c["v"])),
-    }
-
-
-def clubs(did, live):
-    """The clubs.json document for one district."""
-    return {
-        "district": did,
-        "program_year": live["py"],
-        "as_of": live["asof_iso"],
-        "updated": live["today"],
-        "source": "dashboards.toastmasters.org",
-        "targets": dict(zip(COUNTS, live["targets"])),
-        "clubs": sorted((club(c) for c in live["clubs"]), key=lambda c: c["number"]),
-    }
-
-
-def club_year(y):
-    """One club's finished year."""
-    return {
-        "division": y["d"],
-        "area": y["a"],
-        "members": y["md"],
-        "member_base": y["mb"],
-        "goals_met": y["f"],
-        "recognition": y["st"] or None,
-        "success_plan_submitted": PLAN.get(y["csp"]),
-        "counts": dict(zip(COUNTS, y["g"])),
-    }
-
-
-def history(did, data):
-    """The history.json document: only the years this district held each club."""
-    return {
-        "district": did,
-        "program_years": data["years"],
-        "updated": data["generated"],
-        "source": "dashboards.toastmasters.org",
-        "targets": dict(zip(COUNTS, dcp.TARGETS)),
-        "clubs": [{"number": c["n"], "name": c["m"],
-                   "years": {py: club_year(y) for py, y in c["y"].items()}}
-                  for c in sorted(data["clubs"], key=lambda c: c["n"])],
-    }
-
-
-def public_link(url):
-    """A club's website, or None where it is blank or opens an online meeting."""
-    return None if not url or PRIVATE.search(url) else url
-
-
-def public_text(text):
-    """What a club typed, or None where it is blank or holds something private."""
-    return None if not text or PRIVATE.search(text) or LONG_NUMBER.search(text) else text
-
-
-def meeting(c):
-    """One club's geo.json record under its published names."""
-    return {
-        "number": c["n"],
-        "name": c["m"],
-        "division": c["d"],
-        "area": c["a"],
-        "latitude": c["lat"],
-        "longitude": c["lng"],
-        "address": public_text(c.get("ad")),
-        "city": public_text(c.get("c")),
-        "country": c.get("co"),
-        "day": public_text(c.get("day")),
-        "time": public_text(c.get("t")),
-        "website": public_link(c.get("w")),
-        "online_attendance": "v" in c,
-        "membership_restricted": "r" in c,
-    }
-
-
-def meetings(did, geo):
-    """The meetings.json document for one district."""
-    return {
-        "district": did,
-        "updated": geo["generated"][:10],
-        "source": "www.toastmasters.org/find-a-club",
-        "clubs": [meeting(c) for c in geo["clubs"]],
-    }
-
-
-def forecast(did, f):
-    """The forecast.json document. Too early in the year, the figures are null."""
-    ready = f["status"] == "ok"
-    return {
-        "district": did,
-        "program_year": f["py"],
-        "as_of": f["asof_iso"],
-        "status": f["status"],
-        "chances": dict(zip(LEVELS, f["p"])) if ready else None,
-        "goals": {name: {"projected": f["goals"][k]["proj"], "needed": f["goals"][k]["goal"],
-                         "chance": f["goals"][k]["p_met"]}
-                  for k, name in DISTRICT_GOALS.items()} if ready else None,
-        "weakest_goal": DISTRICT_GOALS[f["weakest"]] if ready else None,
-        "uses_district_history": f.get("own_history"),
-        "past_accuracy_percent": f.get("accuracy_pct"),
-    }
 
 
 def read(did, name):
@@ -178,31 +34,53 @@ def write(doc, *parts):
         json.dump(doc, fh, separators=(",", ":"), ensure_ascii=False)
 
 
-def publish(did, name, doc):
-    """Write one district file and return its address."""
-    write(doc, "districts", did, name)
+def publish(did, name, build, source, *more):
+    """Write one file from its source and return its address, or None without a source."""
+    if source is None:
+        return None
+    write(build(did, source, *more), "districts", did, name)
     return f"{BASE_URL}/districts/{did}/{name}"
 
 
-def publish_history(did):
-    data = read(did, "data.json")
-    return publish(did, "history.json", history(did, data)) if data and data["years"] else None
+def publish_months(did):
+    """{program year: address} for each year the month-end archive has clubs in."""
+    out = {}
+    for py in sorted(os.listdir(C.p("data", "monthly"))):
+        archive = C.load_monthly(py, did)
+        if any(archive.values()):
+            name = f"months/{py}.json"
+            write(api_clubs.months(did, py, archive), "districts", did, name)
+            out[py] = f"{BASE_URL}/districts/{did}/{name}"
+    return out
+
+
+def publish_past(did, data):
+    """The files a district keeps after it is dissolved."""
+    return {
+        "history_url": publish(did, "history.json", api_clubs.history, data if data["years"] else None),
+        "goals_history_url": publish(did, "goals-history.json", api_district.goals_history,
+                                     read(did, "distyears.json")),
+        "months_urls": publish_months(did),
+    }
 
 
 def publish_current(did, region):
     """Every file for a district with an open year. Returns its index entry."""
-    doc = clubs(did, read(did, "live.json"))
-    geo, chance = read(did, "geo.json"), read(did, "forecast.json")
+    live, data = read(did, "live.json"), read(did, "data.json")
+    names = {c["n"]: c["m"] for c in data["clubs"] + live["clubs"]}
     return {
         "id": did,
         "name": C.district_name(did),
         "region": region,
-        "clubs": len(doc["clubs"]),
-        "as_of": doc["as_of"],
-        "url": publish(did, "clubs.json", doc),
-        "history_url": publish_history(did),
-        "meetings_url": publish(did, "meetings.json", meetings(did, geo)) if geo else None,
-        "forecast_url": publish(did, "forecast.json", forecast(did, chance)) if chance else None,
+        "clubs": len(live["clubs"]),
+        "as_of": live["asof_iso"],
+        "url": publish(did, "clubs.json", api_clubs.clubs, live),
+        "meetings_url": publish(did, "meetings.json", api_clubs.meetings, read(did, "geo.json")),
+        "follow_up_url": publish(did, "follow-up.json", api_clubs.follow_up, read(did, "standing.json"), live),
+        "coaches_url": publish(did, "coaches.json", api_clubs.coaches, read(did, "coaches.json"), names),
+        "goals_url": publish(did, "goals.json", api_district.goals, live),
+        "forecast_url": publish(did, "forecast.json", api_district.forecast, read(did, "forecast.json")),
+        **publish_past(did, data),
     }
 
 
@@ -212,7 +90,7 @@ def main():
     shutil.rmtree(C.p("docs", "api", "v1"), ignore_errors=True)
     current = [publish_current(did, region["r"]) for region in index["regions"]
                for did in region["d"] if os.path.exists(C.p("docs", "d", did, "live.json"))]
-    dissolved = [{"id": did, "name": C.district_name(did), "history_url": publish_history(did)}
+    dissolved = [{"id": did, "name": C.district_name(did), **publish_past(did, read(did, "data.json"))}
                  for did in index["retired"]]
     write({"documentation": f"{C.SITE.get('repo_url')}/blob/main/API.md",
            "districts": current, "dissolved_districts": dissolved}, "districts.json")

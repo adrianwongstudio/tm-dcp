@@ -1,7 +1,8 @@
 name: Archive month-end reports
 
 # The dashboard keeps one stored report per month-end. This pulls last month's
-# for every district into data/monthly, the training history for the forecast.
+# for every district into data/monthly, the training history for the forecast,
+# and publishes it in the API.
 # The 4th: the script waits three days past month-end before it asks.
 on:
   schedule:
@@ -34,12 +35,18 @@ jobs:
         # a rerun after a failure only fills the gaps.
         run: uv run python scripts/build_monthly.py
 
+      - name: Publish the API files
+        if: always()
+        run: |
+          uv run python scripts/test_build_api.py
+          uv run python scripts/build_api.py
+
       - name: Commit if anything moved
         if: always()              # keep what was fetched even if some districts failed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/monthly
+          git add data/monthly docs/api
           if git diff --cached --quiet; then
             echo "no new month-end; nothing to commit"
             exit 0

@@ -406,5 +406,21 @@
  "District Distinguished Progress": "大區優秀進度",
  "Dashboard to visualized clubs, areas, divisions, and districts who strive to be distinguished": "直觀呈現力爭優秀的分會、小區、中區和大區",
  "Excel workbook · {clubs} clubs": "Excel 工作簿 · {clubs} 個分會",
- "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">本大區</span>最後一次出現在國際演講會名單中是在<span id=\"gdLast\">它的最後一個年度</span>。它已不復存在，因此沒有<em>大區優秀進度</em>版塊，也沒有進行中年度的工作簿。"
+ "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">本大區</span>最後一次出現在國際演講會名單中是在<span id=\"gdLast\">它的最後一個年度</span>。它已不復存在，因此沒有<em>大區優秀進度</em>版塊，也沒有進行中年度的工作簿。",
+ "Any day": "任何日期",
+ "Mon": "週一",
+ "Tue": "週二",
+ "Wed": "週三",
+ "Thu": "週四",
+ "Fri": "週五",
+ "Sat": "週六",
+ "Sun": "週日",
+ "Weekend": "週末",
+ "Any time": "任何時間",
+ "Morning": "上午",
+ "Lunch": "午間",
+ "Evening": "晚上",
+ "Meeting day": "聚會日",
+ "Meeting time": "聚會時間",
+ "Day and time come from the meeting details each club wrote. Morning means a start before 11:00, lunch from 11:00 to before 2:00, and evening 5:00 or later. A club whose details cannot be read is left out while a day or time is picked.": "日期和時間來自各分會自行填寫的聚會資訊。上午指 11:00 前開始，午間指 11:00 至 14:00 前，晚上指 17:00 及以後。選擇了日期或時間時，資訊無法辨識的分會不顯示。"
 }

@@ -406,5 +406,21 @@
  "District Distinguished Progress": "Progreso del Distrito hacia Distinguido",
  "Dashboard to visualized clubs, areas, divisions, and districts who strive to be distinguished": "Un panel para ver los clubes, áreas, divisiones y distritos que aspiran a ser Distinguidos",
  "Excel workbook · {clubs} clubs": "Libro de Excel · {clubs} clubes",
- "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Este distrito</span> figuró por última vez en Toastmasters en <span id=\"gdLast\">su último año</span>. Ya no existe, por lo que no aparece la sección <em>Progreso del Distrito hacia Distinguido</em> ni hay libro de Excel del año en curso."
+ "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Este distrito</span> figuró por última vez en Toastmasters en <span id=\"gdLast\">su último año</span>. Ya no existe, por lo que no aparece la sección <em>Progreso del Distrito hacia Distinguido</em> ni hay libro de Excel del año en curso.",
+ "Any day": "Cualquier día",
+ "Mon": "Lun",
+ "Tue": "Mar",
+ "Wed": "Mié",
+ "Thu": "Jue",
+ "Fri": "Vie",
+ "Sat": "Sáb",
+ "Sun": "Dom",
+ "Weekend": "Fin de semana",
+ "Any time": "Cualquier hora",
+ "Morning": "Mañana",
+ "Lunch": "Mediodía",
+ "Evening": "Tarde-noche",
+ "Meeting day": "Día de reunión",
+ "Meeting time": "Hora de reunión",
+ "Day and time come from the meeting details each club wrote. Morning means a start before 11:00, lunch from 11:00 to before 2:00, and evening 5:00 or later. A club whose details cannot be read is left out while a day or time is picked.": "El día y la hora salen de los datos de reunión que escribió cada club. Mañana es un inicio antes de las 11:00, mediodía de las 11:00 a antes de las 14:00, y tarde-noche a partir de las 17:00. Un club cuyos datos no se pueden leer queda fuera mientras haya un día u hora elegidos."
 }

@@ -1031,6 +1031,8 @@ th[data-k][aria-sort]{color:var(--ink)}
    the way it did before. */
 .mapbar .mapsearch{order:3;margin-inline-start:auto}
 #mpOnline{margin-inline-end:auto}
+/* Day and time each start a line of their own under that row. */
+.mapbar #mpDay,.mapbar #mpTime{order:4;flex-basis:100%}
 .mapfilters button{font:500 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;
   color:var(--muted);background:var(--card);border:1px solid var(--control-edge);
   border-radius:999px;padding:7px 13px;cursor:pointer}

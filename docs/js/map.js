@@ -1,10 +1,10 @@
-import {$} from './dom.js?v=ce8892f89f';
-import {T} from './i18n.js?v=ce8892f89f';
-import {S} from './state.js?v=ce8892f89f';
-import {drawSite, openLiveDetail} from './detail.js?v=ce8892f89f';
-import {canDraw, createMap, drawPins, fitPins, hasMap, openClubPopup, remeasure, zoomToClub} from './map/canvas.js?v=ce8892f89f';
-import {bindFilters, drawFilters, resetFilters, shownPlaced, shownUnplaced} from './map/filters.js?v=ce8892f89f';
-import {drawMapList, drawUnplaced} from './map/list.js?v=ce8892f89f';
+import {$} from './dom.js?v=af6b1c5adb';
+import {T} from './i18n.js?v=af6b1c5adb';
+import {S} from './state.js?v=af6b1c5adb';
+import {drawSite, openLiveDetail} from './detail.js?v=af6b1c5adb';
+import {canDraw, createMap, drawPins, fitPins, hasMap, openClubPopup, remeasure, zoomToClub} from './map/canvas.js?v=af6b1c5adb';
+import {bindFilters, drawFilters, resetFilters, shownPlaced, shownUnplaced} from './map/filters.js?v=af6b1c5adb';
+import {drawMapList, drawUnplaced} from './map/list.js?v=af6b1c5adb';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third
@@ -59,6 +59,8 @@ export function standDownMap(why){
   $('mpq').hidden=true;
   $('mpRestrict').hidden=true;
   $('mpOnline').hidden=true;
+  $('mpDay').hidden=true;
+  $('mpTime').hidden=true;
   $('mpList').hidden=true;
   const fb=$('mpFallback'); fb.hidden=false; fb.textContent=why;
 }
@@ -70,7 +72,7 @@ function drawUnplacedOnly(){
   if(!sec||!S.l||!shownUnplaced().length){standDownMap('');return;}
   sec.hidden=false;
   for(const el of [$('mpCanvas'),$('mpDiv'),$('mpq'),$('mpRestrict'),$('mpOnline'),
-    $('mpList'),$('mpChip'),$('mpLeads'),$('mpNote'),$('mpFallback'),
+    $('mpDay'),$('mpTime'),$('mpList'),$('mpChip'),$('mpLeads'),$('mpNote'),$('mpFallback'),
     sec.querySelector('.maplegend'),sec.querySelector('.howto')]) if(el) el.hidden=true;
   drawUnplaced();
   $('mpUnplaced').open=true;
@@ -108,6 +110,8 @@ export function drawMap(){
   $('mpList').hidden=false;
   $('mpRestrict').hidden=false;
   $('mpOnline').hidden=false;
+  $('mpDay').hidden=false;
+  $('mpTime').hidden=false;
   drawFilters();
   redraw();
   setTimeout(()=>{try{remeasure();drawMapList();}catch(e){}},0);

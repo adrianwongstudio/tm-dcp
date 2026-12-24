@@ -701,10 +701,11 @@ two tables that are read in the reader's own language agree, and `workbooks/`
 stays English for the reason above: it is the file a district officer passes
 around beside Toastmasters' own English exports.
 
-`smallclubs.js` uses a short key, `Below Eight on Oct 1`, rather than the
-section heading. *Clubs Below Eight Members* runs to **38 characters in German**
-and 34 in Arabic, so reusing that key would have cost the end of the name in two
-languages — the gate below catches exactly that, and did.
+`smallclubs.js` uses a short key, `Fewer Than 12 Members`, rather than the
+section heading. The heading was once *Clubs Below Eight Members*, which runs to
+**38 characters in German** and 34 in Arabic, so reusing that key would have cost
+the end of the name in two languages — the gate below catches exactly that, and
+did.
 
 Translating a sheet name is riskier than translating a cell: Excel caps a sheet
 name at 31 characters, rejects `: \ / ? * [ ]`, and refuses to open a workbook

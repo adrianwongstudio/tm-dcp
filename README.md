@@ -25,8 +25,8 @@ there, and the site remembers the last district you chose.
       districts.json                   the region-grouped index, plus each
                                        district's content hashes
       d/<id>/data.json                 finished years
-      d/<id>/live.json                 the open year, plus oct1: clubs under 8 members
-                                       on October 1st (built by scripts/oct1.py)
+      d/<id>/live.json                 the open year, plus oct1: clubs under 12 members
+                                       now or on October 1st (built by scripts/oct1.py)
       d/<id>/distyears.json            district goals at June 30, finished years
       d/<id>/forecast.json             chance of finishing Distinguished, weekly
       d/<id>/inyear.xlsx               the area-director workbook
@@ -123,7 +123,7 @@ works, from the years their clubs spent in other districts.
       api_clubs.py        the shape of each club file in the API
       api_district.py     the shape of each district file in the API
       crosslink.py        each club's other districts, and the scores it brought
-      oct1.py             clubs under 8 members on October 1st, for live.json
+      oct1.py             clubs under 12 members now or on October 1st, for live.json
       i18n_extract.py     every English string on the page, checked against docs/i18n/
       stamp_assets.py     content hashes onto the URLs index.html loads
       check_empty.py      refuses a run where too many districts came back empty
@@ -403,8 +403,8 @@ page now formats through the reader's locale. A status the map does not know is
 shown as it arrived. The downloaded workbook keeps the report's own words, so a
 sheet can be read beside the report it came from.
 
-These three table titles are also workbook sheet names, as is *Below Eight on
-Oct 1* in `docs/js/smallclubs.js`, and Excel stops a sheet name at 31
+These three table titles are also workbook sheet names, as is *Fewer Than 12
+Members* in `docs/js/smallclubs.js`, and Excel stops a sheet name at 31
 characters. `i18n_extract.py --check` fails when a translation of one goes over,
 listed in its `SHEET_KEYS` — keep that in step with `TABLES` in
 `docs/js/standing.js` and the `buildXlsx` call in `docs/js/smallclubs.js`. The
@@ -420,19 +420,18 @@ Members*, until December 2026. Policy 2.0, section 4 of Toastmasters' Policy and
 settles good standing on dues, not on a head count: a club is "considered paid
 and in good standing when its dues have been received by World Headquarters for
 the current dues period for a minimum of eight (8) members—at least three (3) of
-whom were members of the club during the previous renewal period." Eight is
-therefore the right number, but the three-renewing-member test is one this table
-never checks, and the table reads 20 October rather than the renewal deadline.
+whom were members of the club during the previous renewal period." This table
+never checks that.
 The daily reports also measure deficient clubs against the start-of-year
 membership base rather than a current count. So the old title claimed a status
 this table only approximates; *Dues Renewals* above is the closer record.
 
-The table now names what it counts, and carries the 30 June membership base
-(headed *Base*, defined above the table)
-beside the two October counts, read from the live club record so the figure
-needs no rebuild. A base under eight means the club was already short when the
-year began. A club whose current membership is above eight is left off the
-table and its workbook. Note that eight is not a charter threshold — Policy 2.0, section 2
+The table lists every club with fewer than 12 members now; a club at 12 or more is
+left off the table and its workbook, and so is one with no members. It carries
+the current count and the 30 June membership base (headed *Base*, defined above
+the table), both read from the live club record, beside the two October counts.
+A base or October count under 12 is marked in red. The API's
+`under_eight_on_october_1` keeps its own line of eight. Note that eight is not a charter threshold — Policy 2.0, section 2
 requires 20 members to charter a club, and the stated consequence of unpaid dues
 is suspension from active status, not loss of charter.
 

@@ -851,6 +851,7 @@ th[data-k][aria-sort]{color:var(--ink)}
 .duo .dlbar{align-self:start}
 .duo .s8 th,.duo .s8 td{padding:6px 8px}
 .duo .s8wrap{max-height:420px}
+#s8Table th.num{white-space:normal;line-height:1.2}
 @media (max-width:940px){.duo,.duo>section{display:block}.duo>section+section{margin-top:24px}}
 
 .foot{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--muted)}

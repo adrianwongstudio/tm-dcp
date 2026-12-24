@@ -1,10 +1,10 @@
-import {$} from './dom.js?v=607278f575';
-import {T} from './i18n.js?v=607278f575';
-import {S} from './state.js?v=607278f575';
-import {drawSite, openLiveDetail} from './detail.js?v=607278f575';
-import {canDraw, createMap, drawPins, fitPins, hasMap, openClubPopup, remeasure, zoomToClub} from './map/canvas.js?v=607278f575';
-import {bindFilters, drawFilters, resetFilters, shownPlaced, shownUnplaced} from './map/filters.js?v=607278f575';
-import {drawMapList, drawUnplaced} from './map/list.js?v=607278f575';
+import {$} from './dom.js?v=c005d85724';
+import {T} from './i18n.js?v=c005d85724';
+import {S} from './state.js?v=c005d85724';
+import {drawSite, openLiveDetail} from './detail.js?v=c005d85724';
+import {canDraw, createMap, drawPins, fitPins, hasMap, openClubPopup, remeasure, zoomToClub} from './map/canvas.js?v=c005d85724';
+import {bindFilters, drawFilters, resetFilters, shownPlaced, shownUnplaced} from './map/filters.js?v=c005d85724';
+import {drawMapList, drawUnplaced} from './map/list.js?v=c005d85724';
 
 /* ---------- where the clubs are ----------------------------------------
    The board read geographically, and the only section built from a third

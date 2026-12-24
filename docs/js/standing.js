@@ -1,12 +1,12 @@
-import {$} from './dom.js?v=607278f575';
-import {coachMark, esc, coachCells} from './format.js?v=607278f575';
-import {T} from './i18n.js?v=607278f575';
-import {S} from './state.js?v=607278f575';
-import {LOC} from './lang.js?v=607278f575';
-import {openClub} from './smallclubs.js?v=607278f575';
-import {dprefix} from './district.js?v=607278f575';
-import {findClub} from './model/clubs.js?v=607278f575';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=607278f575';
+import {$} from './dom.js?v=c005d85724';
+import {coachMark, esc, coachCells} from './format.js?v=c005d85724';
+import {T} from './i18n.js?v=c005d85724';
+import {S} from './state.js?v=c005d85724';
+import {LOC} from './lang.js?v=c005d85724';
+import {openClub} from './smallclubs.js?v=c005d85724';
+import {dprefix} from './district.js?v=c005d85724';
+import {findClub} from './model/clubs.js?v=c005d85724';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=c005d85724';
 
 /* ---------- dues, officer lists, success plan ----------
    standing.json holds one row per club and report: {n, m, d, a, s, mo, y}. */

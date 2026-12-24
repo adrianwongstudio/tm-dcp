@@ -1,9 +1,9 @@
-import {dprefix} from '../district.js?v=607278f575';
-import {coachCells, shortYr, visCells} from '../format.js?v=607278f575';
-import {asofText, fmtDate} from '../livefmt.js?v=607278f575';
-import {ROWGOAL, TARGETS, clubYear, clubYears, findClub} from '../model/clubs.js?v=607278f575';
-import {S} from '../state.js?v=607278f575';
-import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=607278f575';
+import {dprefix} from '../district.js?v=c005d85724';
+import {coachCells, shortYr, visCells} from '../format.js?v=c005d85724';
+import {asofText, fmtDate} from '../livefmt.js?v=c005d85724';
+import {ROWGOAL, TARGETS, clubYear, clubYears, findClub} from '../model/clubs.js?v=c005d85724';
+import {S} from '../state.js?v=c005d85724';
+import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=c005d85724';
 
 /* ---------- an area or a division, as a workbook ----------
    The district file is too wide for one conversation and a single club is too

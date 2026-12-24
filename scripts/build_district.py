@@ -263,7 +263,7 @@ def write(district, keep_history=False):
     if live["clubs"]:
         names = {c["n"]: c["m"] for c in hist["clubs"]}
         names.update({c["n"]: c["m"] for c in live["clubs"]})
-        live["oct1"] = oct1.build(district, live["py"], names)
+        live["oct1"] = oct1.build(district, live["py"], names, live["clubs"])
         live["divgoals"] = dashboards.division_goals(district)
         live["distgoals"] = dashboards.district_goals(district)
         live["distreqs"] = dashboards.district_requirements().get(district)

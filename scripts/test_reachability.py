@@ -11,7 +11,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import dcp as G
 
 S=2026; WIN=G.windows(S); END=datetime.date(S+1,6,30)
-def run(vals,d): return G.goal_states(vals,WIN,d,END)[0]
+def run(vals,d,twice=True): return G.goal_states(vals,WIN,d,END,twice)[0]
 
 FAILED=[]
 def check(label,got,want):
@@ -45,6 +45,11 @@ def main():
 
     check("a club that met everything never goes dead",
           run([9]*12,datetime.date(2027,6,29)),list('mmmmmmmmmm'))
+
+    check("elects once a year: list missed by 30 June, admin goal already gone",
+          run(zero,datetime.date(2026,8,24),twice=False),list('ooooooooo')+['d'])
+    check("elects once a year: list in on time, admin goal still open",
+          run([0]*11+[1],datetime.date(2026,12,1),twice=False)[9],'o')
 
     seq=[datetime.date(2026,8,24),datetime.date(2026,11,15),
          datetime.date(2027,5,15),datetime.date(2027,6,20)]

@@ -18,6 +18,8 @@ keep = standing.REPORTS[0][5]
 assert standing.parse(DUES, "Renewal Status", keep) == [
     {"n": "00000872", "m": "West", "d": "A", "a": "11", "s": "Renewals not here"},
     {"n": "00006676", "m": "Night & Day", "d": "B", "a": "20", "s": "New Club - 08/01/2026"},
+    {"n": "00000099", "m": "Elm", "d": "B", "a": "21",
+     "s": "Ineligible - Minimum requirement not yet met"},
 ]
 PLAN = table(["Club Number", "Division", "Area", "Submission Date", "Club Name"],
              ["872", "A", "11", "Not Submitted", "West"],

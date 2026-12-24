@@ -321,6 +321,7 @@
  "Every club. Sorted by score, lowest last.",
  ", short of 20 members and of +5 net growth",
  "Clubs on a map, coloured by goals achieved",
+ "Ineligible - Minimum requirement not yet met",
  "Chance of meeting the Distinguished goal: {p}",
  "{club} — {met} of 10 goals in {year}{members}",
  "{pct}% Distinguished ({met} of {total} clubs)",

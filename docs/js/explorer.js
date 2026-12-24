@@ -1,10 +1,10 @@
-import {$} from './dom.js?v=cbc1ea7d81';
-import {T} from './i18n.js?v=cbc1ea7d81';
-import {S} from './state.js?v=cbc1ea7d81';
-import {dprefix} from './district.js?v=cbc1ea7d81';
-import {historyXlsx} from './workbooks/history.js?v=cbc1ea7d81';
-import {saveBlob} from './workbooks/xlsx.js?v=cbc1ea7d81';
-import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=cbc1ea7d81';
+import {$} from './dom.js?v=ce8892f89f';
+import {T} from './i18n.js?v=ce8892f89f';
+import {S} from './state.js?v=ce8892f89f';
+import {dprefix} from './district.js?v=ce8892f89f';
+import {historyXlsx} from './workbooks/history.js?v=ce8892f89f';
+import {saveBlob} from './workbooks/xlsx.js?v=ce8892f89f';
+import {clubYear, districtClubs, tableYears} from './model/clubs.js?v=ce8892f89f';
 
 /* ---------- explorer ---------- */
 

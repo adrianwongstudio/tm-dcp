@@ -1,4 +1,4 @@
-import {T} from './i18n.js?v=cbc1ea7d81';
+import {T} from './i18n.js?v=ce8892f89f';
 
 export const $=id=>document.getElementById(id);
 

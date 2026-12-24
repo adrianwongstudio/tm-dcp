@@ -406,5 +406,21 @@
  "District Distinguished Progress": "Progression du District vers Distingué",
  "Dashboard to visualized clubs, areas, divisions, and districts who strive to be distinguished": "Un tableau de bord pour voir les clubs, secteurs, divisions et Districts qui visent le statut Distingué",
  "Excel workbook · {clubs} clubs": "Classeur Excel · {clubs} clubs",
- "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Ce district</span> a été répertorié par Toastmasters pour la dernière fois en <span id=\"gdLast\">sa dernière année</span>. Il n'existe plus : la section <em>Progression du District vers Distingué</em> est donc absente et il n'y a pas de classeur pour l'année en cours."
+ "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Ce district</span> a été répertorié par Toastmasters pour la dernière fois en <span id=\"gdLast\">sa dernière année</span>. Il n'existe plus : la section <em>Progression du District vers Distingué</em> est donc absente et il n'y a pas de classeur pour l'année en cours.",
+ "Any day": "Tous les jours",
+ "Mon": "Lun",
+ "Tue": "Mar",
+ "Wed": "Mer",
+ "Thu": "Jeu",
+ "Fri": "Ven",
+ "Sat": "Sam",
+ "Sun": "Dim",
+ "Weekend": "Week-end",
+ "Any time": "Toute heure",
+ "Morning": "Matin",
+ "Lunch": "Midi",
+ "Evening": "Soir",
+ "Meeting day": "Jour de réunion",
+ "Meeting time": "Heure de réunion",
+ "Day and time come from the meeting details each club wrote. Morning means a start before 11:00, lunch from 11:00 to before 2:00, and evening 5:00 or later. A club whose details cannot be read is left out while a day or time is picked.": "Le jour et l'heure proviennent des informations de réunion rédigées par chaque club. Matin signifie un début avant 11 h, midi de 11 h à avant 14 h, et soir à partir de 17 h. Un club dont les informations sont illisibles est écarté tant qu'un jour ou une heure est choisi."
 }

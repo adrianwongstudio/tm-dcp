@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=3822623680">
+<link rel="stylesheet" href="styles.css?v=d49b293e34">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=347f519c1e" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=3822623680","app.js":"app.js?v=ce8892f89f","districts.json":"districts.json?v=347f519c1e","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=73b33c6c56","i18n/de.json":"i18n/de.json?v=48f6c414b1","i18n/es.json":"i18n/es.json?v=b7dbf492a3","i18n/fr.json":"i18n/fr.json?v=e9c7ee55d5","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=3a8e176743","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=6cfd99e64e"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=d49b293e34","app.js":"app.js?v=af6b1c5adb","districts.json":"districts.json?v=347f519c1e","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=61cc2b5cf0","i18n/de.json":"i18n/de.json?v=59ae3c0f1e","i18n/es.json":"i18n/es.json?v=03435d997d","i18n/fr.json":"i18n/fr.json?v=455e0c4fec","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=b08894aabb","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=6019c2a42a"}</script>
 </head>
 <body>
 
@@ -420,10 +420,10 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
            year is selectable here too. The two are the same choice, not two:
            picking here moves the grid above, and picking there moves this. -->
       <label class="sr" for="lfyear" data-i18n>Year</label><select id="lfyear"></select>
-      <label class="sr" for="lq" data-i18n>Search clubs</label>
-      <input type="search" id="lq" placeholder="Search club name or number" data-i18n-ph>
       <label class="sr" for="lfdiv" data-i18n>Division</label><select id="lfdiv"></select>
       <label class="lvtog" id="lfcspWrap"><input type="checkbox" id="lfcsp"><span data-i18n>No Success Plan</span></label>
+      <label class="sr" for="lq" data-i18n>Search clubs</label>
+      <input type="search" id="lq" placeholder="Search club name or number" data-i18n-ph>
     </div>
   </div>
   <div class="panel lvpanel stick"><div class="scroller" style="max-height:640px">
@@ -503,6 +503,9 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
         Toastmasters uses one sentence for professional and educational prerequisites alike,
         so this covers a company club and an advanced club equally and does not say which kind a club is. Meets online marks a club a member could attend without travelling, whether
         it meets online only or in a room as well.</p>
+        <p data-i18n>Day and time come from the meeting details each club wrote. Morning means a start before
+        11:00, lunch from 11:00 to before 2:00, and evening 5:00 or later. A club whose details cannot be
+        read is left out while a day or time is picked.</p>
         <p data-i18n>A club appears here only if it has an address on Toastmasters' Find a Club
         listing. A club that meets online, or has never filled its address in, is counted in the
         line below the map but has no pin.</p>
@@ -523,6 +526,23 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     </div>
     <div class="mapfilters mapfilters2" id="mpOnline" role="group" aria-label="Attendance" data-i18n-label>
       <button type="button" aria-pressed="false" data-i18n>Meets online</button>
+    </div>
+    <div class="mapfilters mapfilters2" id="mpDay" role="group" aria-label="Meeting day" data-i18n-label>
+      <button type="button" data-day="" aria-pressed="true" data-i18n>Any day</button>
+      <button type="button" data-day="mon" aria-pressed="false" data-i18n>Mon</button>
+      <button type="button" data-day="tue" aria-pressed="false" data-i18n>Tue</button>
+      <button type="button" data-day="wed" aria-pressed="false" data-i18n>Wed</button>
+      <button type="button" data-day="thu" aria-pressed="false" data-i18n>Thu</button>
+      <button type="button" data-day="fri" aria-pressed="false" data-i18n>Fri</button>
+      <button type="button" data-day="sat" aria-pressed="false" data-i18n>Sat</button>
+      <button type="button" data-day="sun" aria-pressed="false" data-i18n>Sun</button>
+      <button type="button" data-day="weekend" aria-pressed="false" data-i18n>Weekend</button>
+    </div>
+    <div class="mapfilters mapfilters2" id="mpTime" role="group" aria-label="Meeting time" data-i18n-label>
+      <button type="button" data-time="" aria-pressed="true" data-i18n>Any time</button>
+      <button type="button" data-time="morning" aria-pressed="false" data-i18n>Morning</button>
+      <button type="button" data-time="lunch" aria-pressed="false" data-i18n>Lunch</button>
+      <button type="button" data-time="evening" aria-pressed="false" data-i18n>Evening</button>
     </div>
   </div>
 
@@ -613,7 +633,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=ce8892f89f"></script>
+<script type="module" src="app.js?v=af6b1c5adb"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

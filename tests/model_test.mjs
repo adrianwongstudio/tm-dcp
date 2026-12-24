@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {LIVE} from '../docs/js/year.js';
 import * as M from '../docs/js/model/clubs.js';
-import {placedClubs, unplacedClubs} from '../docs/js/model/places.js';
+import {meetingDays, meetingSlot, placedClubs, unplacedClubs} from '../docs/js/model/places.js';
 
 const doc=p=>JSON.parse(readFileSync(new URL(`../docs/d/${p}`,import.meta.url)));
 
@@ -128,7 +128,23 @@ test("a finished year's table reads that year's record", ()=>{
   assert.equal(M.tableRows(D,null,'a')[0].gone,false);   // unknown until the roster lands
 });
 
-const pick=over=>({div:'',q:'',restrict:'',online:false,...over});
+test('meeting days are read from free text', ()=>{
+  assert.deepEqual(meetingDays('2nd & 4th Wednesdays'),['wed']);
+  assert.deepEqual(meetingDays('1st and 3rd Tuesday of the Month'),['tue']);
+  assert.deepEqual(meetingDays('Tues and Thurs'),['tue','thu']);
+  assert.deepEqual(meetingDays('mercredi'),[]);
+  assert.deepEqual(meetingDays(undefined),[]);
+});
+
+test('the start time decides morning, lunch or evening', ()=>{
+  const slots=list=>list.map(meetingSlot);
+  assert.deepEqual(slots(['7:00 am - 8:10 am','10:00 am']),['morning','morning']);
+  assert.deepEqual(slots(['12:05 pm','11:00 - 1:00 pm','noon','12 - 1 PM']),['lunch','lunch','lunch','lunch']);
+  assert.deepEqual(slots(['7:00-8:30pm','19:00','2nd: 7:30-9:00 pm','6-8 pm','5:00 PM','1830']),Array(6).fill('evening'));
+  assert.deepEqual(slots(['2:00 PM','',undefined]),['','','']);
+});
+
+const pick=over=>({div:'',q:'',restrict:'',online:false,day:'',time:'',...over});
 const GEO={clubs:[{n:'0012',m:'Alpha',d:'A',r:1,v:1},{n:'0034',m:'Beta',d:'B'}]};
 const nos=list=>list.map(c=>c.n);
 
@@ -153,4 +169,17 @@ test('active clubs with no pin are listed, unless a membership filter is on', ()
   assert.deepEqual(shown({div:'B'}),[]);
   assert.deepEqual(shown({restrict:'open'}),[]);
   assert.deepEqual(unplacedClubs(GEO,null,pick()),[]);
+});
+
+test('day and time filters stack, and stand down clubs with no pin', ()=>{
+  const geo={clubs:[{n:'1',m:'A',day:'Tuesdays',t:'7:00 pm'},{n:'2',m:'B',day:'Saturday',t:'10:00 am'},
+                    {n:'3',m:'C'}]};
+  const shown=over=>nos(placedClubs(geo,pick(over)));
+  assert.deepEqual(shown({day:'tue'}),['1']);
+  assert.deepEqual(shown({day:'weekend'}),['2']);
+  assert.deepEqual(shown({time:'evening'}),['1']);
+  assert.deepEqual(shown({day:'tue',time:'morning'}),[]);
+  const live={clubs:[{n:'9',m:'Z',status:'Active'}]};
+  assert.deepEqual(unplacedClubs(geo,live,pick({day:'tue'})),[]);
+  assert.deepEqual(unplacedClubs(geo,live,pick({time:'lunch'})),[]);
 });

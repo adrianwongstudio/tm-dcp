@@ -1,7 +1,7 @@
-import {coachMark, esc} from '../format.js?v=ce8892f89f';
-import {T} from '../i18n.js?v=ce8892f89f';
-import {S} from '../state.js?v=ce8892f89f';
-import {byName, mapScore, mapSig} from './marks.js?v=ce8892f89f';
+import {coachMark, esc} from '../format.js?v=af6b1c5adb';
+import {T} from '../i18n.js?v=af6b1c5adb';
+import {S} from '../state.js?v=af6b1c5adb';
+import {byName, mapScore, mapSig} from './marks.js?v=af6b1c5adb';
 
 export function mapPopup(c){
   const met=mapScore(c.n), sg=mapSig(met);

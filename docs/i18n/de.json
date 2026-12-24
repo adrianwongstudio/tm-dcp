@@ -406,5 +406,21 @@
  "District Distinguished Progress": "Distinguished-Fortschritt des Distrikts",
  "Dashboard to visualized clubs, areas, divisions, and districts who strive to be distinguished": "Ein Dashboard für Clubs, Areas, Divisions und Distrikte, die Distinguished anstreben",
  "Excel workbook · {clubs} clubs": "Excel-Arbeitsmappe · {clubs} Clubs",
- "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Dieser Distrikt</span> wurde von Toastmasters zuletzt in <span id=\"gdLast\">seinem letzten Jahr</span> geführt. Er besteht nicht mehr, daher fehlt der Abschnitt <em>Distinguished-Fortschritt des Distrikts</em> und es gibt keine Arbeitsmappe zum laufenden Jahr."
+ "<span id=\"gdName\">This district</span> was last listed by Toastmasters in <span id=\"gdLast\">its final year</span>. It no longer exists, so the <em>District Distinguished Progress</em> section is absent and there is no in-year workbook.": "<span id=\"gdName\">Dieser Distrikt</span> wurde von Toastmasters zuletzt in <span id=\"gdLast\">seinem letzten Jahr</span> geführt. Er besteht nicht mehr, daher fehlt der Abschnitt <em>Distinguished-Fortschritt des Distrikts</em> und es gibt keine Arbeitsmappe zum laufenden Jahr.",
+ "Any day": "Jeder Tag",
+ "Mon": "Mo",
+ "Tue": "Di",
+ "Wed": "Mi",
+ "Thu": "Do",
+ "Fri": "Fr",
+ "Sat": "Sa",
+ "Sun": "So",
+ "Weekend": "Wochenende",
+ "Any time": "Jede Uhrzeit",
+ "Morning": "Vormittags",
+ "Lunch": "Mittags",
+ "Evening": "Abends",
+ "Meeting day": "Treffen am",
+ "Meeting time": "Treffen um",
+ "Day and time come from the meeting details each club wrote. Morning means a start before 11:00, lunch from 11:00 to before 2:00, and evening 5:00 or later. A club whose details cannot be read is left out while a day or time is picked.": "Tag und Uhrzeit stammen aus den Angaben, die jeder Club selbst gemacht hat. Vormittags heißt Beginn vor 11:00, mittags von 11:00 bis vor 14:00, abends ab 17:00. Ein Club, dessen Angaben nicht lesbar sind, wird ausgeblendet, solange ein Tag oder eine Uhrzeit gewählt ist."
 }

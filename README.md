@@ -298,8 +298,8 @@ after anything that rewrites `docs/`.
 
 ## What the site shows
 
-The masthead carries five destinations: **This year**, **Trends**, **Areas**,
-**Clubs** and **Map**. On narrower screens they fold into one *Sections* button.
+The masthead carries five destinations: **Progress**, **Trends**,
+**Divisions**, **Club list** and **Map**. On narrower screens they fold into one *Sections* button.
 Contact, *Switch district*, the language picker and the theme toggle sit beside
 them. On a phone the destinations and Contact fold into a menu, while the
 district, language and theme controls stay on the bar.

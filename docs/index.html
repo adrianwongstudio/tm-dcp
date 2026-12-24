@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=fcefd43b12">
+<link rel="stylesheet" href="styles.css?v=3822623680">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=59730ebc85" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=fcefd43b12","app.js":"app.js?v=cbc1ea7d81","districts.json":"districts.json?v=59730ebc85","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=195a3aedc3","i18n/de.json":"i18n/de.json?v=1ab7fbe213","i18n/es.json":"i18n/es.json?v=f55f259d4e","i18n/fr.json":"i18n/fr.json?v=8c003be9a0","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=ebc1f46f68","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=0e8cb7a10d"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=3822623680","app.js":"app.js?v=cbc1ea7d81","districts.json":"districts.json?v=59730ebc85","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=4c0bbe4f21","i18n/de.json":"i18n/de.json?v=1e68b47c81","i18n/es.json":"i18n/es.json?v=cb1f77902e","i18n/fr.json":"i18n/fr.json?v=30c7de8a17","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=abc945100f","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=fc150822fc"}</script>
 </head>
 <body>
 
@@ -63,10 +63,10 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <div class="mastright" id="mastright">
-    <!-- Four destinations, named for the task and in page order. Movement is
+    <!-- Five destinations, named for what they show and in page order. Movement is
          read against the charts beside it, so the two share Trends. -->
     <nav class="mastnav" id="mastnav" aria-label="Sections" data-i18n-label>
-      <a href="#inyear" data-i18n>This year</a><a href="#signals" data-i18n>Trends</a><a href="#board" data-i18n>Areas</a><a href="#clubtable" data-i18n>Clubs</a><a href="#map" data-i18n>Map</a>
+      <a href="#inyear" data-i18n>Progress</a><a href="#signals" data-i18n>Trends</a><a href="#board" data-i18n>Divisions</a><a href="#clubtable" data-i18n>Club list</a><a href="#map" data-i18n>Map</a>
     </nav>
     <!-- Below the width the five links need to breathe, they fold into one
          pill rather than wrap the bar onto a second line. Same mechanism as
@@ -80,10 +80,10 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
         <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <select id="navsel" class="navsel" aria-label="Sections" data-i18n-label>
-        <option value="#inyear" data-i18n>This year</option>
+        <option value="#inyear" data-i18n>Progress</option>
         <option value="#signals" data-i18n>Trends</option>
-        <option value="#board" data-i18n>Areas</option>
-        <option value="#clubtable" data-i18n>Clubs</option>
+        <option value="#board" data-i18n>Divisions</option>
+        <option value="#clubtable" data-i18n>Club list</option>
         <option value="#map" data-i18n>Map</option>
       </select>
     </span>

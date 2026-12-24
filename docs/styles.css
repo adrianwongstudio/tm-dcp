@@ -155,7 +155,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
   margin-inline-start:auto;flex-wrap:wrap;min-width:0}
 .mastnav{display:flex;gap:4px;align-items:center}
 .mastnav a{font-size:15px;font-weight:600;color:var(--ink2);text-decoration:none;
-  padding:7px 14px;border-radius:4px;white-space:nowrap;transition:color .15s,background .15s}
+  padding:7px 11px;border-radius:4px;white-space:nowrap;transition:color .15s,background .15s}
 .mastnav a:hover,.mastnav a:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .mastnav a[aria-current="true"]{font-weight:700;color:var(--ink);background:var(--maroon-wash)}
 .mastutil{display:flex;align-items:center;gap:18px;padding-inline-start:28px;border-inline-start:1px solid var(--line)}
@@ -248,12 +248,15 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .navbtn svg{width:10px;height:6px;flex:none}
 .navsel option{background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
 /* Between a cramped single row and the phone menu: the five links fold into
-   the pill above, and nothing else about the bar changes. Measured against
-   the English wordmark and labels — a longer translation can need the switch
-   a little sooner, the same tradeoff the phone breakpoint already carries. */
-@media (max-width:1300px) and (min-width:761px){
+   the pill above, and nothing else about the bar changes. German, Spanish and
+   French labels are longer, so theirs fold sooner. */
+@media (max-width:1340px) and (min-width:761px){
   .mastnav{display:none}
   .navpick{display:inline-flex}
+}
+@media (max-width:1435px) and (min-width:761px){
+  :is(:lang(de),:lang(es),:lang(fr)) .mastnav{display:none}
+  :is(:lang(de),:lang(es),:lang(fr)) .navpick{display:inline-flex}
 }
 
 /* ---------- hero ---------- */

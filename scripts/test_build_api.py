@@ -24,7 +24,7 @@ def check(label, got, want):
 CLUB = {"n": "00000965", "m": "Abbotsford Sundown Club", "d": "H", "a": "72",
         "met": 2, "ceil": 9, "st": ["m", "o", "o", "o", "o", "o", "m", "o", "d", "o"],
         "v": [5, 1, 0, 0, 0, 0, 4, 2, 3, 4, 1, 0],
-        "mb": 17, "md": 18, "ng": 1, "memok": False, "best": "President's",
+        "mb": 17, "md": 18, "ng": 1, "memok": False, "memlv": None, "best": "President's",
         "csp": "Y", "status": "Active", "nd": "2027-02-28", "ndl": "Officers trained Nov-Feb",
         "vis": [1, 0]}
 LIVE = {"py": "2026-2027", "asof_iso": "2026-12-22", "today": "2026-12-23",
@@ -46,7 +46,7 @@ def test_club():
     got = api_clubs.club(CLUB)
     check("a club has exactly the published fields", list(got), [
         "number", "name", "division", "area", "status", "members", "member_base",
-        "net_growth", "membership_requirement_met", "success_plan_submitted",
+        "net_growth", "membership_requirement_met", "membership_level", "success_plan_submitted",
         "goals_met", "goals_reachable", "highest_level_reachable",
         "next_deadline", "area_director_visits", "goals", "counts"])
     check("the club number keeps its leading zeros", got["number"], "00000965")
@@ -60,6 +60,11 @@ def test_club():
     check("visits by round", got["area_director_visits"], {"november": True, "may": False})
     check("visits nobody reported are null",
           api_clubs.club({k: v for k, v in CLUB.items() if k != "vis"})["area_director_visits"], None)
+    grew = api_clubs.club(dict(CLUB, md=15, ng=4, memok=True, memlv="Distinguished"))
+    check("the membership requirement met, and the highest level it is met for",
+          (got["membership_requirement_met"], got["membership_level"],
+           grew["membership_requirement_met"], grew["membership_level"]),
+          (False, None, True, "Distinguished"))
     done = api_clubs.club(dict(CLUB, nd="", ndl="", csp="N"))
     check("nothing left to do is null", done["next_deadline"], None)
     check("no plan is false", done["success_plan_submitted"], False)

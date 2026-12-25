@@ -651,6 +651,18 @@ def test_at_risk(browser, base):
     page.close()
 
 
+def test_membership_rule(browser, base):
+    with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
+        live = json.load(f)
+    want = {c["n"]: f"meets the membership rule for {c['memlv']}" if c["memlv"]
+            else "short of 20 members and of +3 net growth" for c in live["clubs"]}
+    page = open_page(browser, f"{base}/?d=21&lang=en", [])
+    got = page.locator("#lvtb .lvrow:has(.lvmem[title])").evaluate_all(
+        "rows => rows.map(r => [r.dataset.n, r.querySelector('.lvmem').title.split(', ').pop()])")
+    check("the club table says which level each club's members are enough for", dict(got), want)
+    page.close()
+
+
 def test_goals_on_rebuilt_data(browser, base):
     """The committed files, whatever this week's figures are."""
     with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
@@ -1183,7 +1195,7 @@ def main():
                       test_map_layering,
                       test_menu,
                       test_bar_is_one_row_in_every_language, test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
-                      test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
+                      test_language, test_at_risk, test_membership_rule, test_new_district_downloads, test_scope_download_has_newcomers,
                       test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
                       test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up, test_api_guide):
                 print(t.__name__)

@@ -72,7 +72,7 @@ def build(district):
     wb=Workbook(); ws=wb.active; ws.title="Club Health"
 
     head=["Division","Area","Club No","Club Name","Goals met","of 10","Ceiling",
-          "Best still possible","Nov visit","May visit","Members","Base","Net growth","Meets membership rule",
+          "Best still possible","Nov visit","May visit","Members","Base","Net growth","Membership rule met for",
           "Next deadline","What closes then","Club Success Plan"]
     head+= [f"{ROWLBL[i]} (need {TARGETS[i]})" for i in range(12)]
     head+= [f"{pyl} final",f"{pyl} status"] if pyl else []
@@ -88,7 +88,7 @@ def build(district):
     for c in clubs:
         pf,pst=prior.get(c['n'],(None,''))
         row=[c['d'],c['a'],int(c['n']),c['m'],c['met'],10,c['ceil'],c['best'] or "none",
-             *visit_cells(c),c['md'],c['mb'],c['ng'],"yes" if c['memok'] else "no",
+             *visit_cells(c),c['md'],c['mb'],c['ng'],c['memlv'] or "none",
              (datetime.date.fromisoformat(c['nd']) if c['nd'] else None),c['ndl'] or "",
              plan_cell(c.get("csp"))]
         row+= [(c['v'][i] if c['v'][i] is not None else "") for i in range(12)]
@@ -162,7 +162,8 @@ def build(district):
         tail=f"{c['clubs']} clubs short" if c.get('open',True) else f"window opens {c['opens']}"
         lines.append((f"   {c['lbl']} - closes {c['date']} ({c['days']} days) - {tail}",False))
     lines+=[("",False),("Membership rule",True),
-      ("Distinguished also requires 20 members or a net growth of five over base.",False),
+      ("Each level also needs members: Distinguished 20, or a net growth of three over base; Select 20,",False),
+      ("or a net growth of five; President's 20; Smedley 25.",False),
       ("",False),("Colour",True),
       ("Green means the goal is met, pink means short, grey means the window has closed.",False),
       ("",False),

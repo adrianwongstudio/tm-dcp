@@ -6,6 +6,7 @@ in August nothing is unreachable and the interesting code never runs.
 import os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_district as B
+import dcp
 
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fixtures")
 FAILED = []
@@ -26,7 +27,30 @@ def fake_fetch(district, program_year):
 TWICE = {"00006676"}
 
 
+# (members, net growth) -> the levels whose membership requirement that meets
+MEMBERSHIP = [
+    ((15, 2), []),
+    ((15, 3), ["Distinguished"]),
+    ((15, 4), ["Distinguished"]),
+    ((15, 5), ["Select", "Distinguished"]),
+    ((19, 10), ["Select", "Distinguished"]),
+    ((20, -5), ["President's", "Select", "Distinguished"]),
+    ((24, 10), ["President's", "Select", "Distinguished"]),
+    ((25, -5), ["Smedley", "President's", "Select", "Distinguished"]),
+    ((15, None), []),
+    ((None, None), []),
+]
+
+
+def test_membership():
+    for (members, growth), want in MEMBERSHIP:
+        check(f"{members} members, {growth} net growth meets {want or 'no level'}",
+              [n for _, n in dcp.LEVELS if dcp.membership_met(n, members, growth)], want)
+
+
 def main():
+    test_membership()
+
     # December: the first training window has shut, the officer-list date has not.
     doc = B.build_live("21", fetch=fake_fetch, today=datetime.date(2025, 12, 1),
                        elects_twice=lambda d: TWICE)
@@ -58,6 +82,16 @@ def main():
           all(("nd" in c and "ndl" in c) for c in clubs), True)
     check("aggregate club count leaves out clubs with no members", doc["agg"]["clubs"],
           sum(1 for c in clubs if c["md"]))
+    grew = [c for c in clubs if c["md"] and c["md"] < 20 and c["ng"] in (3, 4)]
+    check("the fixture has small clubs that grew by 3 or 4", bool(grew), True)
+    check("and they meet Distinguished's membership rule, no higher",
+          {(c["memok"], c["memlv"]) for c in grew}, {(True, "Distinguished")})
+    check("no club under 25 members meets Smedley's",
+          any(c["memlv"] == "Smedley" or c["now"] == "Smedley" for c in clubs if (c["md"] or 0) < 25), False)
+    check("the level reached so far needs both its goals and its members",
+          [c["now"] for c in clubs],
+          [next((n for t, n in dcp.LEVELS
+                 if c["met"] >= t and dcp.membership_met(n, c["md"], c["ng"])), None) for c in clubs])
     check("days left is positive mid-year", doc["days"] > 0, True)
     check("district id in the source line",
           doc["source"].endswith("District 21"), True)

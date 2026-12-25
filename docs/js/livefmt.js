@@ -1,8 +1,8 @@
-import {esc, ink} from './format.js?v=19537b82d4';
-import {T} from './i18n.js?v=19537b82d4';
-import {S} from './state.js?v=19537b82d4';
-import {LOC} from './lang.js?v=19537b82d4';
-import {cspRank} from './model/clubs.js?v=19537b82d4';
+import {esc, ink} from './format.js?v=e436d8050a';
+import {T} from './i18n.js?v=e436d8050a';
+import {S} from './state.js?v=e436d8050a';
+import {LOC} from './lang.js?v=e436d8050a';
+import {cspRank} from './model/clubs.js?v=e436d8050a';
 
 /* ---------- in-year text and cells ----------
    The open year's dates, roster and membership cells, as every view that
@@ -42,21 +42,23 @@ export function goneFromRoster(n){
    evaluated, only by the time anything draws. */
 export const goneNote=()=>T('no longer in the district roster');
 
+/* The best level whose membership requirement a club meets, in words. */
+const memRule=level=>level?T(', meets the membership rule for {level}',{level:T(level)})
+  :T(', short of 20 members and of +3 net growth');
+
 /* Members, at the right of each board row. The lamp is the signal and this is
    the number an area director reaches for next: how big is the club, and is it
    growing. It reads as reference rather than alarm, so the count stays ink and
    only the direction of travel carries colour \u2014 the same deal the in-year
    table makes. A finished year never recorded whether the club met the
    membership rule, so only the open year's tooltip says. */
-export function memWord(md,ng,memok){
+export function memWord(md,ng,memok,level){
   if(md==null) return '';
   const g=(ng==null||ng===0)?''
     :ng>0?T(', up {n}',{n:Math.abs(ng)}):T(', down {n}',{n:Math.abs(ng)});
-  const rule=memok==null?'':memok?T(', meets the membership rule')
-    :T(', short of 20 members and of +5 net growth');
   // one member and many are different words in most languages, and in some
   // the number itself changes the ending, so the whole phrase is translated
-  return (md===1?T(' \u2014 {n} member',{n:md}):T(' \u2014 {n} members',{n:md}))+g+rule;
+  return (md===1?T(' \u2014 {n} member',{n:md}):T(' \u2014 {n} members',{n:md}))+g+(memok==null?'':memRule(level));
 }
 
 /* Net growth as the cells print it: '+3' green, '-2' red, and nothing for no
@@ -78,8 +80,7 @@ export function memCell(c){
   const [g,gcol]=growth(c.ng);
   const vars={n:c.md,base:c.mb};
   const tip=c.memok==null?T('{n} members, base {base}',vars)
-    :T('{n} members now, base {base}',vars)+(c.memok?T(', meets the membership rule')
-      :T(', short of 20 members and of +5 net growth'));
+    :T('{n} members now, base {base}',vars)+memRule(c.memlv);
   return `<span class="lvmem" title="${esc(tip)}">`+
     `<span class="memn">${c.md}</span>`+
     `<span class="memg" style="color:${ink(gcol)}">${g}</span></span>`;

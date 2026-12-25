@@ -35,6 +35,11 @@ GOAL_NAMES = [
 # Goals needed for each recognition level, best first.
 LEVELS = [(10, "Smedley"), (9, "President's"), (7, "Select"), (5, "Distinguished")]
 
+# Members, or net growth over base, that each level also needs. In force since
+# 2025-2026. Finished years carry the level Toastmasters awarded instead.
+MEMBERSHIP = {"Smedley": (25, None), "President's": (20, None),
+              "Select": (20, 5), "Distinguished": (20, 3)}
+
 GOALS = [{"n": n, "r": r} for n, r in zip(GOAL_NAMES, GOAL_ROWS)]
 ROWNAMES = ROW_NAMES
 
@@ -82,6 +87,13 @@ def goal_states(vals, WIN, today, END, twice):
                 nxt = min((WIN[i][0] for i in g['r'] if not rowmet[i]), default=END)
                 st.append('o'); why.append(nxt.isoformat())
     return st, why
+
+
+def membership_met(level, members, growth):
+    """Whether a club's members, or its net growth, are enough for a level."""
+    need, need_growth = MEMBERSHIP[level]
+    return (members is not None and members >= need
+            or None not in (need_growth, growth) and growth >= need_growth)
 
 
 DISTINGUISHED = 5      # the threshold both movement lists pivot on

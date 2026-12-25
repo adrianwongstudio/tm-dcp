@@ -1,5 +1,5 @@
-import {getJSON} from './dom.js?v=c005d85724';
-import {S} from './state.js?v=c005d85724';
+import {getJSON} from './dom.js?v=19537b82d4';
+import {S} from './state.js?v=19537b82d4';
 
 /* The club's record in another district, read into the drawer already open.
    This used to be a navigation — ?d=227&c=… — which answered a question about one

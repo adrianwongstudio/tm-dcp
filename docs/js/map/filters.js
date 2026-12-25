@@ -1,10 +1,10 @@
-import {$, sayCount} from '../dom.js?v=c005d85724';
-import {esc} from '../format.js?v=c005d85724';
-import {T} from '../i18n.js?v=c005d85724';
-import {LOC} from '../lang.js?v=c005d85724';
-import {placedClubs, unplacedClubs} from '../model/places.js?v=c005d85724';
-import {S} from '../state.js?v=c005d85724';
-import {byName} from './marks.js?v=c005d85724';
+import {$, sayCount} from '../dom.js?v=19537b82d4';
+import {esc} from '../format.js?v=19537b82d4';
+import {T} from '../i18n.js?v=19537b82d4';
+import {LOC} from '../lang.js?v=19537b82d4';
+import {placedClubs, unplacedClubs} from '../model/places.js?v=19537b82d4';
+import {S} from '../state.js?v=19537b82d4';
+import {byName} from './marks.js?v=19537b82d4';
 
 /* What the reader picked. The pins, the chip's count and the lists all read it
    through the two functions below, which is what stops them disagreeing: every

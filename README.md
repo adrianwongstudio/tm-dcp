@@ -122,6 +122,8 @@ works, from the years their clubs spent in other districts.
       build_api.py        the built files under full field names -> docs/api/v1/
       api_clubs.py        the shape of each club file in the API
       api_district.py     the shape of each district file in the API
+      hubspot.py          District 21's club results -> its HubSpot account, weekly
+      goals_picture.py    District 21's goals card as a picture, shown in HubSpot, weekly
       crosslink.py        each club's other districts, and the scores it brought
       oct1.py             clubs under 8 members on October 1st, for live.json
       i18n_extract.py     every English string on the page, checked against docs/i18n/
@@ -143,6 +145,14 @@ forecast log. It refuses to commit if the browser tests fail or more than a tent
 districts come back with no clubs. Finished years do
 not change, so it keeps the ones on file (`build_all.py --keep-history`) and fetches
 them only for a district whose file is older than 15 August of this program year.
+
+The same run then copies District 21's club results into the district's HubSpot
+account (`scripts/hubspot.py`), using the repository secret `HUBSPOT_SERVICE_KEY`.
+It fills only the TI fields on Chartered Clubs, matched by club number, and leaves
+out the clubs in `SKIP`. Run it without `--apply` to see how much would change.
+
+HubSpot's District Trio dashboard shows `docs/d/21/goals.png` from the live site. The run
+redraws it (`scripts/goals_picture.py`), so that needs no key.
 
 **Refresh club locations** runs on the 1st of each month. Where a club meets
 changes on its own clock (a club charters, changes hall or closes) and the data

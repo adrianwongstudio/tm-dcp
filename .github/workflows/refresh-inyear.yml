@@ -111,3 +111,10 @@ jobs:
         env:
           HUBSPOT_SERVICE_KEY: ${{ secrets.HUBSPOT_SERVICE_KEY }}
         run: uv run python scripts/hubspot.py --apply
+
+      - name: Add this week's snapshots for the Trio dashboards
+        # Reads Toastmasters directly, so it needs nothing the run built.
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
+        env:
+          HUBSPOT_SERVICE_KEY: ${{ secrets.HUBSPOT_SERVICE_KEY }}
+        run: uv run python scripts/hubspot_snapshots.py --apply

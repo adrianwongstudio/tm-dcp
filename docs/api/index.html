@@ -386,7 +386,9 @@ for club in clubs:
         <div><dt><code>net_growth</code> <span class="type">integer</span></dt>
         <dd><code>members</code> minus <code>member_base</code></dd></div>
         <div><dt><code>membership_requirement_met</code> <span class="type">boolean</span></dt>
-        <dd><code>true</code> if the club has at least 20 members or net growth of at least 5</dd></div>
+        <dd><code>true</code> if the club has at least 20 members or net growth of at least 3, which Distinguished needs</dd></div>
+        <div><dt><code>membership_level</code> <span class="type">nullable string</span></dt>
+        <dd>The highest level whose membership requirement the club meets, whatever its goals. <code>Distinguished</code> needs 20 members or net growth of 3, <code>Select</code> 20 members or net growth of 5, <code>President's</code> 20 members and <code>Smedley</code> 25 members. <code>null</code> for none</dd></div>
         <div><dt><code>success_plan_submitted</code> <span class="type">nullable boolean</span></dt>
         <dd><code>null</code> if Toastmasters does not say</dd></div>
         <div><dt><code>goals_met</code> <span class="type">integer</span></dt>
@@ -457,6 +459,7 @@ for club in clubs:
       "member_base": 27,
       "net_growth": -1,
       "membership_requirement_met": true,
+      "membership_level": "Smedley",
       "success_plan_submitted": true,
       "goals_met": 5,
       "goals_reachable": 10,

@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=19537b82d4';
-import {fetchAway} from '../away.js?v=19537b82d4';
-import {shortYr, visCells} from '../format.js?v=19537b82d4';
-import {asofText, fmtDate} from '../livefmt.js?v=19537b82d4';
-import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=19537b82d4';
-import {S} from '../state.js?v=19537b82d4';
-import {B, H, TTL, buildXlsx} from './xlsx.js?v=19537b82d4';
+import {districtName} from '../district.js?v=e436d8050a';
+import {fetchAway} from '../away.js?v=e436d8050a';
+import {shortYr, visCells} from '../format.js?v=e436d8050a';
+import {asofText, fmtDate} from '../livefmt.js?v=e436d8050a';
+import {GOAL10, GOALROWS, ROWGOAL, TARGETS, clubYears, findClub} from '../model/clubs.js?v=e436d8050a';
+import {S} from '../state.js?v=e436d8050a';
+import {B, H, TTL, buildXlsx} from './xlsx.js?v=e436d8050a';
 
 /* ---------- one club, as a workbook ----------
    What an area director opens next to a club officer: where the club stands
@@ -124,8 +124,9 @@ export function clubXlsx(ref,D,L,away){
     rows.push([B('Membership')]);
     rows.push([`${live.md} members against a base of ${live.mb}, ${
       live.ng>0?'+':''}${live.ng} net. `+(live.memok
-        ?'Meets the membership rule: 20 members, or five net new.'
-        :'Short of the membership rule \u2014 20 members, or five net new \u2014 which gates every recognition level, whatever the goal count.')]);
+        ?`Meets the membership rule for ${live.memlv}.`
+        :'Short of the membership rule \u2014 20 members, or three net new \u2014 which gates every recognition level, whatever the goal count.')]);
+    rows.push(["Distinguished needs 20 members or three net new, Select 20 or five net new, President's 20, Smedley 25."]);
     rows.push([]);
 
     rows.push([B(`Every goal, ${L.py}`)]);

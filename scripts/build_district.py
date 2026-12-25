@@ -123,15 +123,16 @@ def build_live(district, fetch=dashboards.club_performance, today=None,
         ng = r["ng"]
         if ng is None and r["mb"] is not None and r["md"] is not None:
             ng = r["md"] - r["mb"]
-        memok = bool(r["md"] is not None and (r["md"] >= 20 or (ng is not None and ng >= 5)))
+        member_levels = [n for _, n in dcp.LEVELS if dcp.membership_met(n, r["md"], ng)]
         # no Success Plan, no recognition, however many goals are open
         blocked = ceil < dcp.DISTINGUISHED or r["csp"] == "N"
         out.append({
             "n": r["n"], "m": r["m"], "d": r["d"], "a": r["a"],
             "met": met, "ceil": ceil, "st": st, "why": why, "v": vals,
-            "mb": r["mb"], "md": r["md"], "ng": ng, "memok": memok,
+            "mb": r["mb"], "md": r["md"], "ng": ng,
+            "memok": bool(member_levels), "memlv": member_levels[0] if member_levels else None,
             "best": None if blocked else next(n for t, n in dcp.LEVELS if ceil >= t),
-            "now": next((n for t, n in dcp.LEVELS if met >= t), None),
+            "now": next((n for t, n in dcp.LEVELS if met >= t and n in member_levels), None),
             "asof": asof, "csp": r["csp"], "status": r["status"],
             "out": blocked, "twice": r["n"] in twice,
         })

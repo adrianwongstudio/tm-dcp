@@ -1,4 +1,4 @@
-import {LIVE} from '../year.js?v=19537b82d4';
+import {LIVE} from '../year.js?v=e436d8050a';
 
 /* The club logic that needs no page: the DCP's rules, and reading a club's
    record out of the two documents. `D` is a district's data.json (its finished
@@ -126,7 +126,7 @@ export const tableRows=(D,L,year)=>year===LIVE?openRows(D,L):closedRows(D,L,year
 
 function openRows(D,L){
   const now=(L?L.clubs:[]).map(c=>({n:c.n,m:c.m,d:c.d,a:c.a,met:c.met,st:c.st,
-    md:c.md,mb:c.mb,ng:c.ng,memok:c.memok,csp:c.csp,ceil:c.ceil,nd:c.nd,ndl:c.ndl,
+    md:c.md,mb:c.mb,ng:c.ng,memok:c.memok,memlv:c.memlv,csp:c.csp,ceil:c.ceil,nd:c.nd,ndl:c.ndl,
     goals:(L.goals||GOAL10),short:0,gone:false,live:true}));
   /* a club the district has lost has no open year, but it is still part of
      the district's record, so it stays in the table marked off roster */

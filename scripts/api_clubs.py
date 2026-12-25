@@ -35,6 +35,7 @@ def club(c):
         "member_base": c["mb"],
         "net_growth": c["ng"],
         "membership_requirement_met": c["memok"],
+        "membership_level": c["memlv"],
         "success_plan_submitted": PLAN.get(c["csp"]),
         "goals_met": c["met"],
         "goals_reachable": c["ceil"],

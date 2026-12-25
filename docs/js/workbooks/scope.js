@@ -1,9 +1,9 @@
-import {dprefix} from '../district.js?v=19537b82d4';
-import {coachCells, shortYr, visCells} from '../format.js?v=19537b82d4';
-import {asofText, fmtDate} from '../livefmt.js?v=19537b82d4';
-import {ROWGOAL, TARGETS, clubYear, clubYears, findClub} from '../model/clubs.js?v=19537b82d4';
-import {S} from '../state.js?v=19537b82d4';
-import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=19537b82d4';
+import {dprefix} from '../district.js?v=e436d8050a';
+import {coachCells, shortYr, visCells} from '../format.js?v=e436d8050a';
+import {asofText, fmtDate} from '../livefmt.js?v=e436d8050a';
+import {ROWGOAL, TARGETS, clubYear, clubYears, findClub} from '../model/clubs.js?v=e436d8050a';
+import {S} from '../state.js?v=e436d8050a';
+import {B, H, TTL, buildXlsx, saveBlob} from './xlsx.js?v=e436d8050a';
 
 /* ---------- an area or a division, as a workbook ----------
    The district file is too wide for one conversation and a single club is too
@@ -47,14 +47,14 @@ function scopeXlsx(kind,label,clubs){
   r1.push([]);
   r1.push([H('Area'),H('Club No'),H('Club'),H('Goals met'),H('Of'),H('Ceiling'),
     H('Best still possible'),H('Nov visit'),H('May visit'),H('Members'),H('Base'),H('Net growth'),
-    H('Meets membership rule'),H('Next deadline'),H('What closes then'),
+    H('Membership rule met for'),H('Next deadline'),H('What closes then'),
     ...G12.map((g,j)=>H(`${g} (need ${TG[j]})`)),H('Club coach'),H('Coach began')]);
   inScope.forEach(c=>{
     const l=live(c);
     if(!l){ r1.push([c.a,Number(c.n),c.m,'no current data']); return; }
     r1.push([l.a||c.a,Number(c.n),c.m,{v:l.met,s:1},10,
       {v:l.ceil,s:l.ceil<5?3:0},l.best||'none',...visCells(l.vis),l.md,l.mb,l.ng,
-      {v:l.memok?'yes':'no',s:l.memok?0:3},
+      {v:l.memlv||'none',s:l.memok?0:3},
       l.nd?fmtDate(l.nd):'',l.ndl||'',
       ...G12.map((g,j)=>{
         const v=l.v[j],need=TG[j],met=v!=null&&v>=need;

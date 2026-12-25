@@ -1,14 +1,14 @@
-import {drawYearTable} from './clubtable.js?v=19537b82d4';
-import {$} from './dom.js?v=19537b82d4';
-import {badge, band, coachMark, esc, ink, sig} from './format.js?v=19537b82d4';
-import {T} from './i18n.js?v=19537b82d4';
-import {S} from './state.js?v=19537b82d4';
-import {openDetail, openLiveDetail} from './detail.js?v=19537b82d4';
-import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=19537b82d4';
-import {tallyClubs} from './live.js?v=19537b82d4';
-import {scopeDownload} from './workbooks/scope.js?v=19537b82d4';
-import {districtClubs} from './model/clubs.js?v=19537b82d4';
-import {LIVE, setYear} from './year.js?v=19537b82d4';
+import {drawYearTable} from './clubtable.js?v=e436d8050a';
+import {$} from './dom.js?v=e436d8050a';
+import {badge, band, coachMark, esc, ink, sig} from './format.js?v=e436d8050a';
+import {T} from './i18n.js?v=e436d8050a';
+import {S} from './state.js?v=e436d8050a';
+import {openDetail, openLiveDetail} from './detail.js?v=e436d8050a';
+import {daysTo, goneFromRoster, goneNote, memCell2, memWord} from './livefmt.js?v=e436d8050a';
+import {tallyClubs} from './live.js?v=e436d8050a';
+import {scopeDownload} from './workbooks/scope.js?v=e436d8050a';
+import {districtClubs} from './model/clubs.js?v=e436d8050a';
+import {LIVE, setYear} from './year.js?v=e436d8050a';
 
 /* The area director's two club visits, November and May, filled once reported. */
 const rounds=()=>[T('Nov'),T('May')];
@@ -57,14 +57,14 @@ function boardRows(){
          district red in week ten. Three things are settled mid-year and each
          earns its colour — recognition already banked, Distinguished put out
          of reach, and a deadline about to shut. Everything else is a rank. */
-      const sg=c.now?'g':out?'r':soon?'a':'n';
+      const sg=c.met>=5?'g':out?'r':soon?'a':'n';
       const why=c.now?T(', {recog} already',{recog:T(c.now)})
         :out?T(', Distinguished out of reach')
         :soon?T(', {window} closes in {days} days',{window:c.ndl?T(c.ndl):T('the next deadline'),days:d}):'';
       return {n:c.n,m:c.m,d:c.d||'\u2014',a:c.a||'\u2014',v:c.met,sg,gone:false,
               md:c.md,ng:c.ng,memok:c.memok,vis:c.vis,
               lbl:T('{club} \u2014 {met} of 10 goals so far{why}{members}',
-                    {club:c.m,met:c.met,why,members:memWord(c.md,c.ng,c.memok)})};
+                    {club:c.m,met:c.met,why,members:memWord(c.md,c.ng,c.memok,c.memlv)})};
     });
   }
   const rows=[];

@@ -1,11 +1,11 @@
-import {$} from './dom.js?v=19537b82d4';
-import {coachMark, esc, coachCells} from './format.js?v=19537b82d4';
-import {T} from './i18n.js?v=19537b82d4';
-import {S} from './state.js?v=19537b82d4';
-import {openDetail, openLiveDetail} from './detail.js?v=19537b82d4';
-import {dprefix} from './district.js?v=19537b82d4';
-import {findClub} from './model/clubs.js?v=19537b82d4';
-import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=19537b82d4';
+import {$} from './dom.js?v=e436d8050a';
+import {coachMark, esc, coachCells} from './format.js?v=e436d8050a';
+import {T} from './i18n.js?v=e436d8050a';
+import {S} from './state.js?v=e436d8050a';
+import {openDetail, openLiveDetail} from './detail.js?v=e436d8050a';
+import {dprefix} from './district.js?v=e436d8050a';
+import {findClub} from './model/clubs.js?v=e436d8050a';
+import {buildXlsx, saveBlob} from './workbooks/xlsx.js?v=e436d8050a';
 
 /* ---------- clubs under 12 members ----------
    Current membership picks the list. live.json's oct1 block adds the October 1st

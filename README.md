@@ -33,7 +33,8 @@ there, and the site remembers the last district you chose.
       d/<id>/geo.json                  where each club meets, monthly
       d/<id>/coaches.json              pending club coaches, weekly
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
-      api/v1/                          the public API, for other people's tools; see API.md
+      api/v1/                          the public API, for other people's tools
+      api/index.html                   the public guide to those files
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 35 MB in the repo, of which a visitor downloads one:
@@ -257,7 +258,8 @@ they have no clubs to put on a map.
 
 `scripts/build_api.py` republishes the site's data under `docs/api/v1/` with full
 field names, as plain files with no server. `api_clubs.py` and `api_district.py` hold
-the shape of each file, and [API.md](API.md) is the documentation. All four data jobs
+the shape of each file, and `docs/api/index.html` is the public guide,
+at https://adrianwongstudio.github.io/tm-dcp/api/. Change it when a field changes. All four data jobs
 run it. Other people's tools read these files, so within v1 add fields but never
 rename or remove one.
 

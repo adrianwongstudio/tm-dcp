@@ -3,7 +3,7 @@
 The page's own files use short field names and change whenever the page does.
 These are the same figures under full names that other people's tools can rely
 on: within v1 a field may be added, never renamed or removed. api_clubs.py and
-api_district.py hold the shape of each file, and API.md documents them.
+api_district.py hold the shape of each file, and docs/api/index.html documents them.
 
 Reads only files already built, so run it after whatever rebuilt them.
 
@@ -15,7 +15,8 @@ import api_clubs
 import api_district
 import common as C
 
-BASE_URL = "https://adrianwongstudio.github.io/tm-dcp/api/v1"
+GUIDE_URL = "https://adrianwongstudio.github.io/tm-dcp/api/"
+BASE_URL = GUIDE_URL + "v1"
 
 
 def read(did, name):
@@ -92,7 +93,7 @@ def main():
                for did in region["d"] if os.path.exists(C.p("docs", "d", did, "live.json"))]
     dissolved = [{"id": did, "name": C.district_name(did), **publish_past(did, read(did, "data.json"))}
                  for did in index["retired"]]
-    write({"documentation": f"{C.SITE.get('repo_url')}/blob/main/API.md",
+    write({"documentation": GUIDE_URL,
            "districts": current, "dissolved_districts": dissolved}, "districts.json")
     print(f"published {len(current)} districts and {len(dissolved)} dissolved ones to docs/api/v1")
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8Tr7jCJtnP099RJzHrmgWajw1BSAoZIvahhJxauK1vQ='; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>District 21 Trio dashboard</title>
+<meta name="description" content="Where District 21 stands on finishing Distinguished, and which clubs to help next.">
+<!-- The theme chosen on the dashboard. Editing this line changes its hash in the policy above. -->
+<script>try{var t=localStorage.getItem('tm-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="trio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the dashboard</a>
+
+<header class="mast"><div class="wrap">
+  <div class="brandmark">
+    <img class="tmlogo" src="../assets/toastmasters-160.png"
+      srcset="../assets/toastmasters-160.png 1x, ../assets/toastmasters-320.png 2x"
+      width="160" height="133" alt="Toastmasters International">
+    <div class="brandtext"><span class="brandname">District 21 Trio</span></div>
+  </div>
+  <div class="mastright"><div class="mastutil"><a href="../?d=21">Full dashboard</a></div></div>
+</div></header>
+
+<main id="main" class="wrap trio">
+  <h1>Will District 21 be Distinguished?</h1>
+  <p class="lede" id="lede">Loading the latest figures.</p>
+
+  <section id="forecast" hidden>
+    <div class="odds">
+      <p class="chance" id="chance"></p>
+      <p id="chanceNote"></p>
+    </div>
+    <div id="goals"></div>
+  </section>
+
+  <section id="renewals" hidden>
+    <h2>Clubs to bring back</h2>
+    <p class="lede" id="renewNote"></p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Div.</th><th>Club</th><th>Status</th><th class="n">Members</th><th class="n july">On July 1</th></tr></thead>
+      <tbody id="renewRows"></tbody>
+    </table></div>
+    <p class="note" id="suspendedNote"></p>
+  </section>
+
+  <section id="divisions" hidden>
+    <h2>Paid clubs by division</h2>
+    <p class="lede" id="divisionNote"></p>
+    <div id="divisionRows"></div>
+  </section>
+
+  <section id="closest" hidden>
+    <h2>Closest to Distinguished</h2>
+    <p class="lede" id="closestNote"></p>
+    <div class="cols">
+      <div>
+        <h3 id="needHead"></h3>
+        <p class="note">Five goals met, but short on members. Fewest to add comes first.</p>
+        <ul class="clubs" id="needRows"></ul>
+      </div>
+      <div>
+        <h3 id="readyHead"></h3>
+        <p class="note">Five goals, enough members and a Club Success Plan. They have to hold it to June 30.</p>
+        <ul class="clubs" id="readyRows"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions" hidden>
+    <h2>Act now</h2>
+    <p class="lede">Paperwork and training that clubs can finish now.</p>
+    <div class="cols">
+      <div>
+        <h3 id="planHead"></h3>
+        <p class="note">Without one, a club cannot be Distinguished.</p>
+        <ul class="clubs" id="planRows"></ul>
+      </div>
+      <div class="tasks">
+        <div id="training">
+          <h3 id="trainHead"></h3>
+          <p class="note" id="trainNote"></p>
+        </div>
+        <div>
+          <h3 id="listHead"></h3>
+          <p class="note">Toastmasters has no officer list from these clubs.</p>
+          <ul class="clubs" id="listRows"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div>Figures from <a href="https://dashboards.toastmasters.org">dashboards.toastmasters.org</a>, through the <a href="../api/">progress API</a>. The forecast is this site's own estimate.</div>
+  <div><a href="https://github.com/adrianwongstudio/tm-dcp">Source</a></div>
+  <div class="disclaimer">The information on this website is for the sole use of Toastmasters' members, for Toastmasters business only. It is not to be used for solicitation and distribution of non-Toastmasters material or information.</div>
+</div></footer>
+<script type="module" src="trio.js"></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ there, and the site remembers the last district you chose.
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
       api/v1/                          the public API, for other people's tools
       api/index.html, api/guide.js     the public guide to those files
+      trio/                            District 21's Trio dashboard, drawn from the API
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 35 MB in the repo, of which a visitor downloads one:

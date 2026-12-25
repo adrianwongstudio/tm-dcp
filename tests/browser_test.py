@@ -1172,12 +1172,44 @@ def test_api_guide(browser, base):
     page.close()
 
 
+def test_trio(browser, base):
+    """The Trio page shows what District 21's API files say, before and during the forecast season."""
+    def api(name):
+        with open(os.path.join(DOCS, "api", "v1", "districts", "21", f"{name}.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    goals, clubs, follow_up = api("goals"), api("clubs")["clubs"], api("follow-up")
+    problems = []
+    page = open_page(browser, f"{base}/?d=21&lang=en", problems)
+    page.goto(f"{base}/trio/")
+    page.wait_for_selector("#actions:not([hidden])")
+    rows = lambda selector: page.locator(selector).count()
+    five = [c for c in clubs if c["goals_met"] >= 5 and c["success_plan_submitted"]]
+    ready = sum(c["membership_requirement_met"] for c in five)
+    check("trio: paid clubs", page.locator(".goalhead span").first.inner_text(),
+          f"{goals['goals']['paid_clubs']['current']} of {goals['goals']['paid_clubs']['needed']['distinguished']}")
+    check("trio: clubs to bring back", rows("#renewRows tr"),
+          sum(c["status"] in ("Low", "Ineligible") for c in clubs))
+    check("trio: divisions", rows(".division"), len(goals["divisions"]))
+    check("trio: clubs that would qualify", rows("#readyRows li"), ready)
+    check("trio: clubs short of members", rows("#needRows li"), len(five) - ready)
+    check("trio: missing plans", rows("#planRows li"), len(follow_up["success_plans"]))
+    check("trio: missing officer lists", rows("#listRows li"), len(follow_up["officer_lists"]))
+    early = {**api("forecast"), "status": "too_early", "chances": None, "goals": None}
+    page.route("**/forecast.json", lambda route: route.fulfill(json=early))
+    page.reload()
+    page.wait_for_selector("#actions:not([hidden])")
+    check("trio: no chance is shown too early in the year",
+          page.locator("#chance").inner_text(), "Too early to say")
+    check("trio: loads clean", problems, [])
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            for t in (test_loads_clean, test_live_region, test_contact_dialog,
+            for t in (test_loads_clean, test_trio, test_live_region, test_contact_dialog,
                       test_club_drawer, test_explanations_run_full_width, test_year_scrub, test_area_visits, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,

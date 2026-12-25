@@ -49,7 +49,8 @@ def rgb_hex(literal):
 
 
 def css_declarations():
-    css = re.sub(r"/\*.*?\*/", "", (DOCS / "styles.css").read_text(), flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "",
+                 (DOCS / "styles.css").read_text() + (DOCS / "trio" / "trio.css").read_text(), flags=re.S)
     return [d.strip() for d in re.split(r"[;{}]", css)]
 
 
@@ -63,7 +64,8 @@ def families(declaration):
 
 
 def scripts_and_page():
-    return [DOCS / "index.html", DOCS / "api" / "index.html", DOCS / "api" / "guide.js", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
+    return [DOCS / "index.html", DOCS / "api" / "index.html", DOCS / "api" / "guide.js",
+            DOCS / "trio" / "index.html", DOCS / "trio" / "trio.js", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
 
 
 def test_colours():
@@ -102,6 +104,9 @@ def test_disclaimer(browser, base):
     page.goto(f"{base}/api/")
     footer = " ".join(page.locator(".foot").inner_text().split())
     check("so does the API guide's", DISCLAIMER in footer, True)
+    page.goto(f"{base}/trio/")
+    footer = " ".join(page.locator(".foot").inner_text().split())
+    check("so does the Trio page's", DISCLAIMER in footer, True)
     page.close()
     missing = [lang for lang in LANGS
                if DISCLAIMER not in json.loads((DOCS / "i18n" / f"{lang}.json").read_text())]
@@ -187,6 +192,9 @@ def test_theme(browser, base, theme):
     page.goto(f"{base}/api/")
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     audit(page, f"{theme} API guide")
+    page.goto(f"{base}/trio/")
+    page.wait_for_selector("#actions:not([hidden])")
+    audit(page, f"{theme} Trio page")
     page.close()
 
 

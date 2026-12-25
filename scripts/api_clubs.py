@@ -1,5 +1,5 @@
 """The public API's club files: each function turns a built file into its
-documented form. build_api.py writes them, and API.md describes them.
+documented form. build_api.py writes them, and docs/api/index.html describes them.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

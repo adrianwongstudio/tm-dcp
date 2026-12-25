@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8Tr7jCJtnP099RJzHrmgWajw1BSAoZIvahhJxauK1vQ='; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API guide: Toastmasters Distinguished Status</title>
+<meta name="description" content="How to use Toastmasters club and district progress in your own spreadsheet, website or app. Free, with no key and no sign-up.">
+<!-- The theme chosen on the dashboard. Editing this line changes its hash in the policy above. -->
+<script>try{var t=localStorage.getItem('tm-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html{scroll-padding-top:96px}
+  .guide{padding-block:28px 40px}
+  .guide h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.018em}
+  .guide h2{font-size:27px;margin:44px 0 12px}
+  .guide h3{font-size:18px;margin:26px 0 8px}
+  .guide p,.guide ul,.guide ol{max-width:72ch;margin:0 0 12px}
+  .guide ul,.guide ol{padding-inline-start:22px}
+  .guide li{margin-bottom:6px}
+  .guide a{color:var(--maroon-ink)}
+  .guide .lede{margin:14px 0}
+  .guide pre,.guide code{font-family:inherit}
+  .guide code{font-weight:600;overflow-wrap:anywhere}
+  .guide pre{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;margin:0 0 14px;overflow-x:auto;font-size:15px;line-height:1.5}
+  .guide pre code{font-weight:400;overflow-wrap:normal}
+  .guide pre:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
+  .guide table{font-size:15px;margin:0 0 16px;background:var(--card);border:1px solid var(--line)}
+  .guide th{position:static}
+  .guide td{vertical-align:top;padding-block:8px}
+  .guide .fields td:first-child{width:34%}
+  @media (max-width:600px){
+    .guide .files thead{display:none}
+    .guide .files tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+    .guide .files td{display:block;padding:2px 0;border:0}
+    .guide .fields th,.guide .fields td{padding-inline:10px}
+    .guide .fields td:first-child{width:42%}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="mast"><div class="wrap">
+  <div class="brandmark">
+    <img class="tmlogo" src="../assets/toastmasters-160.png"
+      srcset="../assets/toastmasters-160.png 1x, ../assets/toastmasters-320.png 2x"
+      width="160" height="133" alt="Toastmasters International">
+    <div class="brandtext"><span class="brandname">API guide</span></div>
+  </div>
+  <div class="mastright"><div class="mastutil"><a href="../">Back to the dashboard</a></div></div>
+</div></header>
+
+<main id="main" class="wrap guide">
+
+<h1>Use this data in your own tools</h1>
+<p class="lede">Everything behind the dashboard is free to read from a spreadsheet, a website or an app.
+  There is no key and no sign-up.</p>
+<p>An API is a set of web addresses that return data instead of a page. Each address here returns
+  one JSON file about one district. The figures come from
+  <a href="https://dashboards.toastmasters.org">dashboards.toastmasters.org</a> and cover every district,
+  this year and the five before it.</p>
+<p>This is an independent project, not an official Toastmasters International API.</p>
+<p>If you only want a spreadsheet, you do not need the API: the
+  <a href="../">dashboard</a> has a button to download one.</p>
+
+<h2 id="start">Get started</h2>
+<ol>
+  <li>Open <a href="v1/districts/21/clubs.json">the clubs in District 21</a>. That is the API: the page you see is the data.</li>
+  <li>Change <code>21</code> in the address to your own district. Districts 1 to 9 need two digits, such as
+    <code>02</code>. Districts F and U use their letter.</li>
+  <li>Copy one of the examples below into your tool.</li>
+</ol>
+<p>Every address starts with <code>https://adrianwongstudio.github.io/tm-dcp/api/v1/</code></p>
+<p>You always get the whole file. To find certain clubs, download their district and filter it in your
+  tool, as the examples do.</p>
+
+<h2 id="examples">Examples</h2>
+
+<h3>Google Sheets</h3>
+<p>In your sheet, open Extensions, then Apps Script. Paste this in place of what is there and save:</p>
+<pre tabindex="0"><code id="ex-sheets">function DISTRICT_CLUBS(district) {
+  const url = `https://adrianwongstudio.github.io/tm-dcp/api/v1/districts/${district}/clubs.json`;
+  const { clubs } = JSON.parse(UrlFetchApp.fetch(url).getContentText());
+  const rows = clubs.map(c =&gt; [c.name, c.division, c.area, c.members, c.goals_met]);
+  return [['Club', 'Division', 'Area', 'Members', 'Goals met'], ...rows];
+}</code></pre>
+<p>Then type <code>=DISTRICT_CLUBS("21")</code> in an empty cell. Keep the quotation marks, so that a
+  district such as <code>"02"</code> keeps its zero.</p>
+
+<h3>JavaScript</h3>
+<p>Clubs in Division B that have met five goals or more. This works from a page on any website.</p>
+<pre tabindex="0"><code id="ex-js">const url = 'https://adrianwongstudio.github.io/tm-dcp/api/v1/districts/21/clubs.json';
+const { clubs } = await (await fetch(url)).json();
+const found = clubs.filter(c =&gt; c.division === 'B' &amp;&amp; c.goals_met &gt;= 5);
+console.log(found.map(c =&gt; c.name));</code></pre>
+
+<h3>Python</h3>
+<p>Clubs with fewer than 12 members. Nothing to install.</p>
+<pre tabindex="0"><code id="ex-python">import json
+from urllib.request import urlopen
+
+url = "https://adrianwongstudio.github.io/tm-dcp/api/v1/districts/21/clubs.json"
+clubs = json.load(urlopen(url))["clubs"]
+for club in clubs:
+    if 0 &lt; club["members"] &lt; 12:
+        print(club["name"], club["members"])</code></pre>
+
+<h2 id="files">Files</h2>
+<p>Each name leads to its details. Each example opens the file for District 21.</p>
+<table class="files">
+  <thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Updated</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#districts">districts.json</a></td><td>Every district, with the address of each file it has</td><td>Weekly</td><td><a href="v1/districts.json">Open the district list</a></td></tr>
+    <tr><td><a href="#clubs">clubs.json</a></td><td>This year's progress, club by club</td><td>Weekly</td><td><a href="v1/districts/21/clubs.json">Open clubs</a></td></tr>
+    <tr><td><a href="#goals">goals.json</a></td><td>This year's district, division and area goals</td><td>Weekly</td><td><a href="v1/districts/21/goals.json">Open goals</a></td></tr>
+    <tr><td><a href="#follow-up">follow-up.json</a></td><td>Clubs behind on dues, officer lists or plans, and small clubs</td><td>Weekly</td><td><a href="v1/districts/21/follow-up.json">Open follow-up</a></td></tr>
+    <tr><td><a href="#coaches">coaches.json</a></td><td>Club coaches</td><td>Weekly</td><td><a href="v1/districts/21/coaches.json">Open coaches</a></td></tr>
+    <tr><td><a href="#forecast">forecast.json</a></td><td>The district's chance of finishing Distinguished</td><td>Weekly</td><td><a href="v1/districts/21/forecast.json">Open the forecast</a></td></tr>
+    <tr><td><a href="#meetings">meetings.json</a></td><td>Where and when clubs meet</td><td>Monthly</td><td><a href="v1/districts/21/meetings.json">Open meetings</a></td></tr>
+    <tr><td><a href="#months">months/{year}.json</a></td><td>Every club at each month end since July 2021</td><td>Monthly</td><td><a href="v1/districts/21/months/2025-2026.json">Open 2025-2026</a></td></tr>
+    <tr><td><a href="#history">history.json</a></td><td>Finished years, club by club</td><td>Each August</td><td><a href="v1/districts/21/history.json">Open history</a></td></tr>
+    <tr><td><a href="#goals-history">goals-history.json</a></td><td>Finished years' district goals, month by month</td><td>Each August</td><td><a href="v1/districts/21/goals-history.json">Open goals history</a></td></tr>
+  </tbody>
+</table>
+<p>All but the first sit in a district's own folder, such as <code>districts/21/clubs.json</code>.</p>
+
+<h2 id="districts">districts.json</h2>
+<p>Start here if your tool covers more than one district.</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>documentation</code></td><td>The address of this guide</td></tr>
+    <tr><td><code>districts</code></td><td>The current districts</td></tr>
+    <tr><td><code>dissolved_districts</code></td><td>Districts that no longer exist. They keep only their finished years and month ends</td></tr>
+  </tbody>
+</table>
+<p>Each district:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code></td><td>District id, as text: <code>21</code>, <code>02</code> or <code>F</code></td></tr>
+    <tr><td><code>name</code>, <code>region</code>, <code>clubs</code></td><td>Its name, its region and how many clubs it has</td></tr>
+    <tr><td><code>as_of</code></td><td>The date Toastmasters gives for the figures</td></tr>
+    <tr><td><code>url</code></td><td>The address of its <code>clubs.json</code></td></tr>
+    <tr><td><code>goals_url</code>, <code>follow_up_url</code>, <code>coaches_url</code>, <code>forecast_url</code>, <code>meetings_url</code>, <code>history_url</code>, <code>goals_history_url</code></td><td>The address of each other file, or <code>null</code> if the district has none. A district created this year has no finished years</td></tr>
+    <tr><td><code>months_urls</code></td><td>The month-end files, by program year</td></tr>
+  </tbody>
+</table>
+
+<h2 id="clubs">clubs.json</h2>
+<p>One club looks like this, shortened:</p>
+<pre tabindex="0"><code>{
+  "number": "00000322",
+  "name": "North Vancouver Toastmasters",
+  "division": "C",
+  "area": "22",
+  "members": 26,
+  "member_base": 27,
+  "goals_met": 5,
+  "goals": { "level_1_awards": "met", "more_level_2_awards": "open", ... },
+  "counts": { "level_1_awards": 5, "more_level_2_awards": 1, ... }
+}</code></pre>
+<p>The file:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>district</code></td><td>District id</td></tr>
+    <tr><td><code>program_year</code></td><td>July to June, such as <code>2026-2027</code></td></tr>
+    <tr><td><code>as_of</code></td><td>The date Toastmasters gives for the figures</td></tr>
+    <tr><td><code>updated</code></td><td>The date this site last read them</td></tr>
+    <tr><td><code>source</code></td><td>Where the figures come from</td></tr>
+    <tr><td><code>targets</code></td><td>The number each entry in a club's <code>counts</code> has to reach</td></tr>
+    <tr><td><code>clubs</code></td><td>One entry per club, by club number</td></tr>
+  </tbody>
+</table>
+<p>Each club:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>number</code></td><td>Club number, as eight-digit text. Keep the leading zeros</td></tr>
+    <tr><td><code>name</code>, <code>division</code>, <code>area</code></td><td>As Toastmasters lists them</td></tr>
+    <tr><td><code>status</code></td><td>Toastmasters' own word, such as <code>Active</code>, <code>Low</code>, <code>Ineligible</code> or <code>Suspended</code></td></tr>
+    <tr><td><code>members</code></td><td>Current members. <code>0</code> means the club is not running</td></tr>
+    <tr><td><code>member_base</code></td><td>Members at the start of the program year</td></tr>
+    <tr><td><code>net_growth</code></td><td><code>members</code> minus <code>member_base</code></td></tr>
+    <tr><td><code>membership_requirement_met</code></td><td><code>true</code> with 20 members or more, or net growth of 5 or more</td></tr>
+    <tr><td><code>success_plan_submitted</code></td><td><code>true</code> or <code>false</code>, or <code>null</code> if Toastmasters does not say</td></tr>
+    <tr><td><code>goals_met</code></td><td>Goals met so far, out of 10</td></tr>
+    <tr><td><code>goals_reachable</code></td><td>Goals met plus goals still open</td></tr>
+    <tr><td><code>highest_level_reachable</code></td><td><code>Distinguished</code>, <code>Select</code>, <code>President's</code> or <code>Smedley</code>, from goals alone. <code>null</code> if fewer than five goals are reachable or there is no Club Success Plan</td></tr>
+    <tr><td><code>next_deadline</code></td><td>The next <code>date</code> something unmet is due, and one <code>item</code> due then (a name from <code>counts</code>). <code>null</code> if nothing is left</td></tr>
+    <tr><td><code>area_director_visits</code></td><td>Whether the <code>november</code> and <code>may</code> visits are reported, or <code>null</code> if Toastmasters does not say</td></tr>
+    <tr><td><code>goals</code></td><td>The ten goals, each <code>met</code>, <code>open</code> or <code>closed</code> (can no longer be met this year)</td></tr>
+    <tr><td><code>counts</code></td><td>The twelve figures behind the goals</td></tr>
+  </tbody>
+</table>
+<p>The names in <code>goals</code> and <code>counts</code>:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Goal</th><th scope="col">Counts behind it</th></tr></thead>
+  <tbody>
+    <tr><td><code>level_1_awards</code>, <code>level_2_awards</code>, <code>more_level_2_awards</code>, <code>level_3_awards</code>, <code>level_4_awards</code>, <code>more_level_4_awards</code></td><td>Pathways awards, under the same names. The <code>more_</code> goals count awards beyond the first goal's. The level 4 goals also take Path completions and DTM awards</td></tr>
+    <tr><td><code>new_members</code>, <code>more_new_members</code></td><td>New members, under the same names</td></tr>
+    <tr><td><code>officers_trained</code></td><td>Needs both <code>officers_trained_jun_aug</code> and <code>officers_trained_nov_feb</code></td></tr>
+    <tr><td><code>dues_and_officer_list</code></td><td>Needs both <code>dues_on_time</code> and <code>officer_list_on_time</code></td></tr>
+  </tbody>
+</table>
+<p>A club that has met five goals is not Distinguished yet. It also needs the membership requirement and a
+  Club Success Plan, and recognition is settled on 30 June.</p>
+
+<h2 id="goals">goals.json</h2>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>requirements</code></td><td>Whether the district has met each other requirement for recognition: <code>district_success_plan</code>, <code>officer_training</code>, <code>marketing_plan</code> and <code>communication_plan</code></td></tr>
+    <tr><td><code>goals</code></td><td><code>paid_clubs</code>, <code>membership_payments</code> and <code>distinguished_clubs</code> for the district</td></tr>
+    <tr><td><code>divisions</code></td><td>Each <code>division</code> with its <code>paid_clubs</code>, <code>distinguished_clubs</code> and <code>areas</code>. Each <code>area</code> has the same two goals</td></tr>
+    <tr><td><code>months</code></td><td>The district's <code>goals</code> at each month end so far, oldest first, dated by <code>as_of</code></td></tr>
+  </tbody>
+</table>
+<p>Each goal has its <code>base</code> at the start of the year, the <code>current</code> figure and the figure
+  <code>needed</code> for each level. Divisions and areas have no <code>smedley</code> level, and their
+  <code>base</code> is the number of clubs for both goals. <code>requirements</code>, <code>goals</code> or
+  <code>divisions</code> is <code>null</code> if Toastmasters did not give it.</p>
+
+<h2 id="follow-up">follow-up.json</h2>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>dues_renewals</code></td><td>Clubs whose October dues are missing or short, or that are new</td></tr>
+    <tr><td><code>officer_lists</code></td><td>Clubs whose July or January officer list is missing</td></tr>
+    <tr><td><code>success_plans</code></td><td>Clubs with no Club Success Plan</td></tr>
+    <tr><td><code>under_eight_on_october_1</code></td><td>Clubs with fewer than eight members, with <code>members</code> and <code>members_last_year</code> (<code>null</code> if the club was not found then). Read from the 20 October report, which is when October renewals show. The whole field is <code>null</code> until then</td></tr>
+  </tbody>
+</table>
+<p>The first three give each club's <code>number</code>, <code>name</code>, <code>division</code>,
+  <code>area</code>, the report's own <code>status</code> and the <code>period</code> it is for, such as
+  <code>2026-10</code>. <code>division</code> or <code>area</code> may be <code>null</code>.</p>
+
+<h2 id="coaches">coaches.json</h2>
+<p>Each club with a coach has a <code>number</code>, a <code>name</code> and <code>coaches</code>. Each coach has
+  a <code>name</code> and the date they began, <code>since</code>. The club's <code>name</code> is
+  <code>null</code> if the district no longer lists it.</p>
+
+<h2 id="forecast">forecast.json</h2>
+<p>An estimate made by this project, not by Toastmasters. It starts from the last month end.</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>program_year</code>, <code>as_of</code></td><td>The year, and the month end the forecast starts from</td></tr>
+    <tr><td><code>status</code></td><td><code>ok</code>, or <code>too_early</code> in the first months of the year and at its end, when the figures are <code>null</code></td></tr>
+    <tr><td><code>chances</code></td><td>The chance, from 0 to 1, of finishing at each level or better: <code>distinguished</code>, <code>select</code>, <code>presidents</code>, <code>smedley</code></td></tr>
+    <tr><td><code>goals</code></td><td><code>paid_clubs</code>, <code>membership_payments</code> and <code>distinguished_clubs</code>, each with the figure <code>projected</code> for 30 June, the figure <code>needed</code> for Distinguished and the <code>chance</code> of reaching it</td></tr>
+    <tr><td><code>weakest_goal</code></td><td>The goal most likely to hold the district back</td></tr>
+    <tr><td><code>uses_district_history</code></td><td><code>false</code> for a new district, whose forecast is rougher</td></tr>
+    <tr><td><code>past_accuracy_percent</code></td><td>How often the same method was right about Distinguished in past years</td></tr>
+  </tbody>
+</table>
+
+<h2 id="meetings">meetings.json</h2>
+<p><code>updated</code> is the date the details were read. Each club:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>number</code>, <code>name</code>, <code>division</code>, <code>area</code></td><td>As in <code>clubs.json</code></td></tr>
+    <tr><td><code>latitude</code>, <code>longitude</code></td><td>Where Toastmasters places the club</td></tr>
+    <tr><td><code>address</code>, <code>city</code>, <code>country</code></td><td>As the club gave them</td></tr>
+    <tr><td><code>day</code>, <code>time</code></td><td>The club's own words, such as <code>2nd &amp; 4th Wednesday</code>. Not a fixed format</td></tr>
+    <tr><td><code>website</code></td><td>The club's site</td></tr>
+    <tr><td><code>online_attendance</code></td><td><code>true</code> if the club says people can attend online</td></tr>
+    <tr><td><code>membership_restricted</code></td><td><code>true</code> if the club limits who can join</td></tr>
+  </tbody>
+</table>
+<p>Any of <code>address</code>, <code>city</code>, <code>country</code>, <code>day</code>, <code>time</code> and
+  <code>website</code> is <code>null</code> if the club left it out. These are published as the club typed them,
+  so an <code>address</code> may hold a contact or an online meeting login instead of a place. A club with no
+  physical location is often missing from this file altogether.</p>
+
+<h2 id="months">months/{year}.json</h2>
+<p>Every club at each month end of a program year, from July 2021. To keep these files small, clubs are rows
+  rather than objects: <code>columns</code> names the values, in order, and <code>months</code> holds the rows
+  for each month, such as <code>2025-10</code>. The columns mean what they do in
+  <a href="#history">history.json</a>. There are no club names, so match on <code>number</code>.</p>
+<p>This turns October's rows back into clubs with named fields:</p>
+<pre tabindex="0"><code id="ex-months">const url = 'https://adrianwongstudio.github.io/tm-dcp/api/v1/districts/21/months/2025-2026.json';
+const { columns, months } = await (await fetch(url)).json();
+const october = months['2025-10'].map(row =&gt;
+  Object.fromEntries(columns.map((name, i) =&gt; [name, row[i]])));</code></pre>
+
+<h2 id="history">history.json</h2>
+<p><code>district</code>, <code>source</code> and <code>targets</code> are as in
+  <a href="#clubs">clubs.json</a>. <code>program_years</code> lists the years covered, and <code>updated</code>
+  is the date they were last read. Each club has a <code>number</code>, a <code>name</code> and
+  <code>years</code>. Each year has:</p>
+<table class="fields">
+  <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>division</code>, <code>area</code></td><td>Where the club sat that year</td></tr>
+    <tr><td><code>members</code>, <code>member_base</code></td><td>Members at the end and the start of the year</td></tr>
+    <tr><td><code>goals_met</code></td><td>Goals met, out of 10</td></tr>
+    <tr><td><code>recognition</code></td><td>The level Toastmasters awarded, such as <code>Select Distinguished</code>, or <code>null</code> for none</td></tr>
+    <tr><td><code>success_plan_submitted</code></td><td><code>true</code> or <code>false</code>. <code>null</code> before 2025-2026, when it was not published</td></tr>
+    <tr><td><code>counts</code></td><td>The twelve figures behind the goals</td></tr>
+  </tbody>
+</table>
+<p>A club is listed under the district that held it that year. One that changed district has its earlier years
+  in the other district's file, under the same <code>number</code>. <code>Smedley Distinguished</code> appears
+  from 2025-2026. Before that, a ten-goal club was recorded as <code>President's Distinguished</code>.</p>
+
+<h2 id="goals-history">goals-history.json</h2>
+<p><code>years</code> holds each program year with its <code>requirements</code> and <code>months</code>, as in
+  <a href="#goals">goals.json</a>. The last month is where the year finished. The plans for
+  marketing and communication appear from 2025-2026, which also has <code>region_advisor_meetings</code>. A month
+  Toastmasters no longer holds is missing.</p>
+
+<h2 id="updates">Updates and changes</h2>
+<ul>
+  <li>The weekly files are rebuilt every Sunday. Checking more than once a day gains nothing.</li>
+  <li>If a district could not be read, its file keeps the earlier figures. Check <code>as_of</code> or
+    <code>updated</code>.</li>
+  <li>A new program year begins on 1 July, and <code>clubs.json</code> starts over.</li>
+  <li>Fields may be added to these files, but never renamed or removed. A change that would break your tool gets
+    a new address, with <code>v2</code> in place of <code>v1</code>.</li>
+</ul>
+
+<h2 id="fair-use">Using it well</h2>
+<ul>
+  <li>Some files name people or hold contact details that clubs typed in. Use them for Toastmasters business
+    only, never for a mailing list or a sales pitch.</li>
+  <li>If you publish something built on this, say where the figures came from and the date in <code>as_of</code>.</li>
+  <li>For a question, use Contact on the <a href="../">dashboard</a>.</li>
+</ul>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div>Built from <a href="https://dashboards.toastmasters.org">dashboards.toastmasters.org</a>.</div>
+  <div><a href="https://github.com/adrianwongstudio/tm-dcp">Source</a></div>
+  <div class="disclaimer">The information on this website is for the sole use of Toastmasters' members, for Toastmasters business only. It is not to be used for solicitation and distribution of non-Toastmasters material or information.</div>
+</div></footer>
+</body>
+</html>

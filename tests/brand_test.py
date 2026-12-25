@@ -63,7 +63,7 @@ def families(declaration):
 
 
 def scripts_and_page():
-    return [DOCS / "index.html", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
+    return [DOCS / "index.html", DOCS / "api" / "index.html", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
 
 
 def test_colours():
@@ -99,6 +99,9 @@ def test_disclaimer(browser, base):
     page = open_page(browser, f"{base}/?d=21&lang=en", [])
     footer = " ".join(page.locator(".foot").inner_text().split())
     check("the footer carries the manual's disclaimer (p.37)", DISCLAIMER in footer, True)
+    page.goto(f"{base}/api/")
+    footer = " ".join(page.locator(".foot").inner_text().split())
+    check("so does the API guide's", DISCLAIMER in footer, True)
     page.close()
     missing = [lang for lang in LANGS
                if DISCLAIMER not in json.loads((DOCS / "i18n" / f"{lang}.json").read_text())]
@@ -181,6 +184,8 @@ def test_theme(browser, base, theme):
     page.keyboard.press("Escape")
     page.locator("#contactbtn").click()
     audit(page, f"{theme} contact dialog")
+    page.goto(f"{base}/api/")
+    audit(page, f"{theme} API guide")
     page.close()
 
 

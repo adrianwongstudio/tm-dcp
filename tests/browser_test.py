@@ -1121,6 +1121,41 @@ def test_map_error_is_logged(browser, base):
     page.close()
 
 
+def field_names(doc):
+    """Every named field in an API file, leaving out keys that are years or months."""
+    if isinstance(doc, list):
+        return set().union(*map(field_names, doc))
+    if not isinstance(doc, dict):
+        return set()
+    return {k for k in doc if not k[0].isdigit()}.union(*map(field_names, doc.values()))
+
+
+def test_api_guide(browser, base):
+    """The guide opens from the board, its links work and it names every field."""
+    problems = []
+    page = open_page(browser, f"{base}/?d=21&lang=en", problems)
+    page.locator(".foot a[href='api/']").click()
+    page.wait_for_selector(".guide h1")
+    links = page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)")
+    local = {u.split("#")[0] for u in links if u.startswith(base)}
+    check("every link on this site opens", [u for u in local if not page.request.get(u).ok], [])
+    check("every jump link lands", page.evaluate(
+        "[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.hash).filter(h => !document.querySelector(h))"), [])
+
+    named = set(page.locator(".guide code").all_inner_texts())
+    for path in sorted(u for u in local if u.endswith(".json")):
+        doc = page.request.get(path).json()
+        fields = field_names(doc) | set(doc.get("columns", []))
+        missing = {f for f in fields if f not in named}
+        check(f"{path.rsplit('/', 1)[1]}: every field is in the guide", sorted(missing), [])
+    for width in (320, 1440):
+        page.set_viewport_size({"width": width, "height": 900})
+        check(f"the guide fits a {width}px screen",
+              page.evaluate("document.documentElement.scrollWidth <= innerWidth"), True)
+    check("the guide loads clean", problems, [])
+    page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -1134,7 +1169,7 @@ def main():
                       test_nav_fits_one_row_in_every_language, test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
                       test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
                       test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
-                      test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up):
+                      test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up, test_api_guide):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

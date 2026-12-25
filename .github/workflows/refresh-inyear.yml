@@ -81,7 +81,14 @@ jobs:
           uv run playwright install --with-deps chromium
           uv run tests/browser_test.py
 
+      - name: Draw District 21's goals card for HubSpot
+        # Here because it needs the browser installed above. If it fails, last
+        # week's picture stays and the data still publishes.
+        continue-on-error: true
+        run: uv run python scripts/goals_picture.py
+
       - name: Commit if anything moved
+        id: publish
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -96,3 +103,11 @@ jobs:
       - name: Fail if any district was not refreshed
         # After the push, so the data still publishes and the job goes red.
         run: uv run python scripts/check_fresh.py
+
+      - name: Update District 21's clubs in HubSpot
+        # Only figures that were published, but a stale district elsewhere
+        # does not hold District 21 back.
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
+        env:
+          HUBSPOT_SERVICE_KEY: ${{ secrets.HUBSPOT_SERVICE_KEY }}
+        run: uv run python scripts/hubspot.py --apply

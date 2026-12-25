@@ -63,7 +63,7 @@ def families(declaration):
 
 
 def scripts_and_page():
-    return [DOCS / "index.html", DOCS / "api" / "index.html", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
+    return [DOCS / "index.html", DOCS / "api" / "index.html", DOCS / "api" / "guide.js", DOCS / "app.js", *sorted((DOCS / "js").glob("*.js"))]
 
 
 def test_colours():
@@ -185,6 +185,7 @@ def test_theme(browser, base, theme):
     page.locator("#contactbtn").click()
     audit(page, f"{theme} contact dialog")
     page.goto(f"{base}/api/")
+    page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     audit(page, f"{theme} API guide")
     page.close()
 

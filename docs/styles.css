@@ -128,10 +128,10 @@ body,body *{font-variant-numeric:tabular-nums!important}
 /* Loyal Blue in both themes (manual p.15: primaries carry the large areas).
    It redefines the tokens its controls already read. Happy Yellow is the
    hover and focus highlight, since maroon does not show on blue. */
-.mast{--card:#004165; --ink:#FFFFFF; --ink2:#FFFFFF; --muted:#F5F5F5;
+.mast,.codepanel{--card:#004165; --ink:#FFFFFF; --ink2:#FFFFFF; --muted:#F5F5F5;
   --line:rgba(255,255,255,.22); --control-edge:#A9B2B1;
-  --maroon-ink:#F2DF74; --maroon-wash:rgba(255,255,255,.16);
-  position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);
+  --maroon-ink:#F2DF74; --maroon-wash:rgba(255,255,255,.16);}
+.mast{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);
   background:var(--card);color:var(--ink)}
 /* The mark and the wordmark hold the left on one row, whatever the width:
    when the destinations and the utilities outrun the space they stack on the

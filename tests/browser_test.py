@@ -543,42 +543,45 @@ def test_map_layering(browser, base):
     page.close()
 
 
-def test_nav_collapses_before_phone_width(browser, base):
-    """Between the full links and the phone menu, the five destinations fold
-    into one Sections pill instead of wrapping the bar onto a second line."""
-    page = open_page(browser, f"{base}/?d=21", [], viewport={"width": 1100, "height": 800})
-    check("the links fold away in the narrow band",
-          page.locator("#mastnav").is_visible(), False)
-    check("the Sections pill takes their place",
-          page.locator("#navpick").is_visible(), True)
-    check("the utilities stay on the row, unlike at phone width",
-          page.locator("#contactbtn").is_visible(), True)
-    # Rows, not a height number: the row's own box has enough padding that a
-    # clean single line and a genuine wrap differ by very little in height,
-    # which measuring a threshold against got wrong once already. Same top as
-    # the brand mark is what "one line" actually means.
-    brand_top = page.locator(".brandmark").bounding_box()["y"]
-    pick_top = page.locator("#navpick").bounding_box()["y"]
-    check("the bar stays one line", abs(brand_top - pick_top) < 20, True)
-
-    page.locator("#navsel").select_option("#map")
-    check("choosing a destination navigates to it", page.evaluate("location.hash"), "#map")
+def test_menu(browser, base):
+    page = open_page(browser, f"{base}/?d=21", [], viewport={"width": 1400, "height": 800})
+    btn, nav = page.locator("#menubtn"), page.locator("#mastnav")
+    check("the links start folded away", nav.is_visible(), False)
+    check("the utilities stay in the bar",
+          [page.locator(s).is_visible() for s in ("#contactbtn", ".distpick", ".langpick", "#themetoggle")], [True] * 4)
+    btn.click()
+    check("the menu opens", [nav.is_visible(), btn.get_attribute("aria-expanded")], [True, "true"])
+    check("it holds the sections and the API guide", nav.locator("a").evaluate_all("as => as.map(a => a.getAttribute('href'))"),
+          ["#inyear", "#signals", "#board", "#clubtable", "#map", "api/"])
+    page.locator("h1").click()
+    check("a click elsewhere folds it", nav.is_visible(), False)
+    btn.click()
+    page.keyboard.press("Escape")
+    check("Escape folds it and returns focus",
+          [nav.is_visible(), page.evaluate("document.activeElement.id")], [False, "menubtn"])
+    btn.click()
+    nav.locator("a", has_text="Map").click()
+    check("choosing a section goes to it and folds the menu",
+          [page.evaluate("location.hash"), nav.is_visible()], ["#map", False])
     page.close()
 
 
-def test_nav_fits_one_row_in_every_language(browser, base):
-    """Just above and just below each width where the links fold away."""
+def test_bar_is_one_row_in_every_language(browser, base):
     for lang in ("en", "ar", "de", "es", "fr", "zh-Hans", "zh-Hant"):
         page = open_page(browser, f"{base}/?d=21&lang={lang}", [], viewport={"width": 1341, "height": 800})
-        wraps = []
-        for width in (1340, 1341, 1366, 1435, 1436):
+        page.locator("#menubtn").click()
+        wraps, spills = [], []
+        for width in (761, 1100, 1440):
             page.set_viewport_size({"width": width, "height": 800})
             middles = page.eval_on_selector_all(
-                ".brandmark,.mastnav,.navpick,.mastutil", "els => els.filter(e => e.offsetWidth)"
-                ".map(e => { const r = e.getBoundingClientRect(); return r.y + r.height / 2 })")
+                ".brandmark,.menubtn,.contactbtn,.distpick,.langpick,.themetoggle",
+                "els => els.map(e => { const r = e.getBoundingClientRect(); return r.y + r.height / 2 })")
             if max(middles) - min(middles) > 20:
                 wraps.append(width)
-        check(f"{lang}: the bar keeps one row", wraps, [])
+            box = page.locator("#mastnav").bounding_box()
+            if box["x"] < 0 or box["x"] + box["width"] > width:
+                spills.append(width)
+        check(f"{lang}: the bar keeps one row and the menu stays on screen", [wraps, spills], [[], []])
         page.close()
 
 
@@ -609,15 +612,6 @@ def test_phone_menu(browser, base):
     btn.click()
     page.locator("#mastnav a", has_text="Club list").click()
     check("choosing a link folds the menu", page.locator("#mastnav").is_visible(), False)
-    page.close()
-
-    # Explicit, not Playwright's own default viewport: 1280 sits inside the
-    # band where the five links fold into the Sections pill, and a "wide
-    # screen" case should mean a width that never does that, not whatever a
-    # default happens to be today.
-    page = open_page(browser, f"{base}/?d=21", [], viewport={"width": 1400, "height": 800})
-    check("no menu button on a wide screen", page.locator("#menubtn").is_visible(), False)
-    check("the links are in the bar", page.locator("#mastnav").is_visible(), True)
     page.close()
 
 
@@ -1134,7 +1128,8 @@ def test_api_guide(browser, base):
     """The guide opens from the board, its links work and it names every field."""
     problems = []
     page = open_page(browser, f"{base}/?d=21&lang=en", problems)
-    page.locator(".foot a[href='api/']").click()
+    page.locator("#menubtn").click()
+    page.locator("#mastnav a[href='api/']").click()
     page.wait_for_selector(".guide h1")
     links = page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)")
     local = {u.split("#")[0] for u in links if u.startswith(base)}
@@ -1165,8 +1160,8 @@ def main():
                       test_club_drawer, test_explanations_run_full_width, test_year_scrub, test_area_visits, test_sort, test_map, test_map_filters, test_map_filters_without_restriction_data,
                       test_map_list, test_map_list_edges, test_map_stands_down_completely,
                       test_map_layering,
-                      test_nav_collapses_before_phone_width,
-                      test_nav_fits_one_row_in_every_language, test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
+                      test_menu,
+                      test_bar_is_one_row_in_every_language, test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
                       test_language, test_at_risk, test_new_district_downloads, test_scope_download_has_newcomers,
                       test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
                       test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up, test_api_guide):

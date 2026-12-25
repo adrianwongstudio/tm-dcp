@@ -1,10 +1,10 @@
-import {districtName} from '../district.js?v=c005d85724';
-import {coachCells, shortYr, visCells} from '../format.js?v=c005d85724';
-import {asofText, goneFromRoster} from '../livefmt.js?v=c005d85724';
-import {TARGETS, clubYear, clubYears, districtClubs, findClub, tableYears} from '../model/clubs.js?v=c005d85724';
-import {S} from '../state.js?v=c005d85724';
-import {LIVE} from '../year.js?v=c005d85724';
-import {H, TTL, buildXlsx} from './xlsx.js?v=c005d85724';
+import {districtName} from '../district.js?v=19537b82d4';
+import {coachCells, shortYr, visCells} from '../format.js?v=19537b82d4';
+import {asofText, goneFromRoster} from '../livefmt.js?v=19537b82d4';
+import {TARGETS, clubYear, clubYears, districtClubs, findClub, tableYears} from '../model/clubs.js?v=19537b82d4';
+import {S} from '../state.js?v=19537b82d4';
+import {LIVE} from '../year.js?v=19537b82d4';
+import {H, TTL, buildXlsx} from './xlsx.js?v=19537b82d4';
 
 /* ---------- every finished year, as a workbook ----------
    The counterpart to the in-year workbook: that one is the open year across

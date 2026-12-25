@@ -247,27 +247,26 @@ and then cropped to its ink, so the asset is 160×133 rather than square. On the
 carry it; it needs no reversed variant and no white plate. It ships at 160 and
 320 wide, chosen by `srcset`.
 
-Right: **five destinations, named for what they show and in page
-order** (*Progress*, *Trends*, *Divisions*, *Club list*, *Map*), then a utility cluster (Contact,
-Switch district, language, theme toggle) behind a `padding-left: 28px` rule. Nav items are
-15px/600 at `7px 11px`; the active one is 700 `--ink` on `--maroon-wash`, set by
-an `IntersectionObserver` that maps every section to one of the anchors.
-*Who Climbed, and Who Slipped* is read against the charts beside it, so the two
-share *Trends*. Utilities are 13px `--muted`. Labels stay short because the bar is
-full: the links fold into the *Sections* pill at 1340px, and at 1435px in German,
-Spanish and French.
+Right: a **Menu** button (`#menubtn`, `aria-expanded`, `aria-controls`), then a
+utility cluster (Contact, Switch district, language, theme toggle) behind a
+`padding-left: 28px` rule. The menu holds five destinations, named for what they
+show and in page order (*Progress*, *Trends*, *Divisions*, *Club list*, *Map*),
+then the *API guide*, which is its own page. Its links are 15px/600; the active
+one is 700 `--ink` on `--maroon-wash`, set by an `IntersectionObserver` that maps
+every section to one of the anchors. *Who Climbed, and Who Slipped* is read
+against the charts beside it, so the two share *Trends*. Utilities are 13px
+`--muted`. Choosing a link, clicking elsewhere or pressing Escape closes the
+menu, and Escape returns focus to the button.
 
 The bar is sticky at `z-masthead`, so the destinations, the district and the
 theme stay in reach down a board that runs to several screens.
 
 At 760px and below the bar keeps one row: the wordmark, the district picker
 (chevron only, beside the district it switches), the language picker (globe and
-chevron only), the theme toggle and a menu button (`#menubtn`,
-`aria-expanded`, `aria-controls`). It fits from 375px up; narrower phones can
-wrap. The destinations and Contact
-fold into a panel under that row, opened by the button. Choosing a link or
-pressing Escape closes it, and Escape returns focus to the button. The
-wrappers `.mastright` and `.mastutil` become `display: contents` there, so
+chevron only), the theme toggle and the menu button, without its word. It fits
+from 375px up; narrower phones can wrap. The menu opens as a panel under that
+row, and Contact folds into it. The wrappers `.menu`, `.mastright` and
+`.mastutil` become `display: contents` there, so
 every control is a flex item of the bar and `order` places it.
 
 **One district control.** The wordmark names the district and the utilities

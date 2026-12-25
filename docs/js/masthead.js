@@ -1,12 +1,12 @@
-import {$} from './dom.js?v=c005d85724';
-import {esc, spanYr} from './format.js?v=c005d85724';
-import {T} from './i18n.js?v=c005d85724';
-import {S} from './state.js?v=c005d85724';
-import {dName} from './district.js?v=c005d85724';
-import {LOC} from './lang.js?v=c005d85724';
-import {LIVE} from './year.js?v=c005d85724';
-import {retileMap} from './map/canvas.js?v=c005d85724';
-import {goalRows, goalShares} from './model/clubs.js?v=c005d85724';
+import {$} from './dom.js?v=19537b82d4';
+import {esc, spanYr} from './format.js?v=19537b82d4';
+import {T} from './i18n.js?v=19537b82d4';
+import {S} from './state.js?v=19537b82d4';
+import {dName} from './district.js?v=19537b82d4';
+import {LOC} from './lang.js?v=19537b82d4';
+import {LIVE} from './year.js?v=19537b82d4';
+import {retileMap} from './map/canvas.js?v=19537b82d4';
+import {goalRows, goalShares} from './model/clubs.js?v=19537b82d4';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -32,21 +32,15 @@ import {goalRows, goalShares} from './model/clubs.js?v=c005d85724';
   Object.keys(OWNER).forEach(id=>{const el=$(id); if(el) io.observe(el);});
 })();
 
-/* ---------- the nav, folded into one pill between the two breakpoints ---------- */
-(function(){
-  const sel=$('navsel'); if(!sel) return;
-  // A native select triggers nothing on its own; an anchor link does the
-  // actual scrolling, so this just points the page at one.
-  sel.onchange=()=>{if(sel.value) location.hash=sel.value;};
-})();
-
-/* ---------- phone menu ---------- */
+/* ---------- menu ---------- */
 (function(){
   const mast=document.querySelector('.mast'),btn=$('menubtn');
   const set=open=>{mast.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',String(open));};
   btn.onclick=()=>set(btn.getAttribute('aria-expanded')!=='true');
   $('mastnav').addEventListener('click',e=>{if(e.target.closest('a')) set(false);});
-  mast.addEventListener('keydown',e=>{
+  // Contact folds into the open menu on a phone, and takes focus back when its dialog shuts.
+  document.addEventListener('click',e=>{if(!e.target.closest('.menu,.contactbtn')) set(false);});
+  document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){set(false);btn.focus();}
   });
 })();

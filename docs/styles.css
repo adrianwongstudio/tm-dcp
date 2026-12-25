@@ -152,25 +152,32 @@ body,body *{font-variant-numeric:tabular-nums!important}
 
 
 .mastright{display:flex;align-items:center;justify-content:flex-end;gap:10px 28px;
-  margin-inline-start:auto;flex-wrap:wrap;min-width:0}
-.mastnav{display:flex;gap:4px;align-items:center}
+  flex-wrap:wrap;min-width:0}
+.menu{position:relative;margin-inline-start:auto}
+.menubtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  font:600 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:7px 12px;
+  border-radius:999px;border:1px solid var(--control-edge);background:transparent;
+  color:var(--ink2);white-space:nowrap;transition:color .15s,border-color .15s}
+.menubtn:hover,.menubtn:focus-visible{color:var(--maroon-ink);border-color:var(--maroon-ink)}
+.menubtn:focus-visible{outline:2px solid var(--maroon-ink);outline-offset:2px}
+.menubtn svg{width:16px;height:16px;display:block}
+.mastnav{display:none;flex-direction:column;gap:2px}
+.menu-open .mastnav{display:flex;position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:190px;
+  padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .mastnav a{font-size:15px;font-weight:600;color:var(--ink2);text-decoration:none;
-  padding:7px 11px;border-radius:4px;white-space:nowrap;transition:color .15s,background .15s}
+  padding:9px 11px;border-radius:4px;white-space:nowrap;transition:color .15s,background .15s}
 .mastnav a:hover,.mastnav a:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .mastnav a[aria-current="true"]{font-weight:700;color:var(--ink);background:var(--maroon-wash)}
 .mastutil{display:flex;align-items:center;gap:18px;padding-inline-start:28px;border-inline-start:1px solid var(--line)}
 .mastutil a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
 .mastutil a:hover,.mastutil a:focus-visible{color:var(--ink)}
-.menubtn{display:none;place-items:center;width:40px;height:40px;flex:none;cursor:pointer;
-  border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
-.menubtn svg{width:22px;height:22px;display:block}
 @media (max-width:760px){
   /* On a phone the bar keeps the brand, the language, the theme and the menu
      button on one row. The nav and the other utilities fold under it, so the
      wrappers around them dissolve and every control becomes a flex item of
      the bar, ordered by hand. */
   .mast .wrap{padding-block:12px;flex-wrap:wrap;gap:6px}
-  .mastright,.mastutil{display:contents}
+  .menu,.mastright,.mastutil{display:contents}
   .brandmark{gap:8px}
   .brandname{font-size:18px}
   /* The district pill keeps one tap but drops its words: a chevron beside
@@ -178,11 +185,12 @@ body,body *{font-variant-numeric:tabular-nums!important}
   .distpick{margin-inline-end:auto}
   .mast .distbtn{width:28px;height:28px;padding:0;justify-content:center}
   .mast .distbtn span{display:none}
-  .distpick{order:1}.langpick{order:2}.themetoggle{order:3}.menubtn{display:grid;order:4}
+  .distpick{order:1}.langpick{order:2}.themetoggle{order:3}.menubtn{order:4;width:40px;height:40px;flex:none;padding:0;justify-content:center;border-color:var(--line);border-radius:8px}
+  .menubtn span{display:none}.menubtn svg{width:22px;height:22px}
   .langbtn #langLabel{display:none}
-  .mast .mastnav,.mast .contactbtn{display:none}
-  .mast.menu-open .mastnav{display:flex;order:5;flex:0 0 100%;flex-direction:column;
-    align-items:stretch;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
+  .mast .contactbtn{display:none}
+  .mast.menu-open .mastnav{position:static;order:5;flex:0 0 100%;
+    padding:8px 0 0;border:0;border-top:1px solid var(--line);border-radius:0}
   .mast.menu-open .contactbtn{display:inline-flex;order:6;margin-inline-end:auto}
   .mastnav a{padding:12px 10px;font-size:16px}
 }
@@ -231,34 +239,6 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .langbtn .chev{width:10px;height:6px}
 .langpick:hover .langbtn,.langpick:focus-within .langbtn{color:var(--maroon-ink);border-color:var(--maroon-ink)}
 .langpick:focus-within .langbtn{outline:2px solid var(--maroon-ink);outline-offset:2px}
-/* The five destinations, folded into one pill below the width they need to
-   sit on a row without wrapping the bar onto a second line. Same shape and
-   mechanism as the pickers either side of it. Hidden by default: it only
-   shows in the band the media query below opens, between the full links and
-   the phone menu taking over everything. */
-.navpick{position:relative;display:none}
-.navbtn{display:inline-flex;align-items:center;gap:8px;
-  font:600 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:8px 12px;
-  border-radius:999px;border:1px solid var(--control-edge);background:transparent;
-  color:var(--ink2);white-space:nowrap;transition:color .15s,border-color .15s}
-.navsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
-  appearance:none;-webkit-appearance:none;border:none;font-size:16px}
-.navpick:hover .navbtn,.navpick:focus-within .navbtn{color:var(--maroon-ink);border-color:var(--maroon-ink)}
-.navpick:focus-within .navbtn{outline:2px solid var(--maroon-ink);outline-offset:2px}
-.navbtn svg{width:10px;height:6px;flex:none}
-.navsel option{background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
-/* Between a cramped single row and the phone menu: the five links fold into
-   the pill above, and nothing else about the bar changes. German, Spanish and
-   French labels are longer, so theirs fold sooner. */
-@media (max-width:1340px) and (min-width:761px){
-  .mastnav{display:none}
-  .navpick{display:inline-flex}
-}
-@media (max-width:1435px) and (min-width:761px){
-  :is(:lang(de),:lang(es),:lang(fr)) .mastnav{display:none}
-  :is(:lang(de),:lang(es),:lang(fr)) .navpick{display:inline-flex}
-}
-
 /* ---------- hero ---------- */
 /* side padding comes from .wrap; only the block axis is set here */
 .hero{padding-block:22px 18px}

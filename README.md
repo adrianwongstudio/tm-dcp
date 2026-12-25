@@ -156,7 +156,8 @@ out the clubs in `SKIP`. Run it without `--apply` to see how much would change.
 It also adds a dated snapshot of the district, each division and each club
 (`scripts/hubspot_snapshots.py`), which HubSpot's three Trio dashboards read. The key
 needs read and write access to projects for that. A date is never added twice, and
-running it without `--apply` adds nothing.
+running it without `--apply` adds nothing. The newest date's records are marked
+"Latest TI snapshot", which is what a report should filter on to stay current.
 
 HubSpot's District Trio dashboard shows `docs/d/21/goals.png` from the live site. The run
 redraws it (`scripts/goals_picture.py`), so that needs no key.

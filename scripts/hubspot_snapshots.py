@@ -72,6 +72,7 @@ def record(as_of, scope, key, title, fields):
         "hs_name": f"{as_of} | TI Performance | {title}",
         OURS + "snapshot_key": f"{as_of}|{scope}|{key}",
         OURS + "scope": scope,
+        OURS + "latest": "true",
         OURS + "source": f"Toastmasters dashboard exports dated {as_of}",
         TI + "as_of": as_of,
         TI + "program_year": C.current_program_year(),
@@ -167,18 +168,35 @@ def snapshots(clubs, goals, as_of):
             *(club_record(as_of, club, row) for club, row in sorted(clubs.items()))]
 
 
-def saved_keys(key, as_of):
-    """The snapshot keys HubSpot already has for this date, which its search takes only in milliseconds."""
-    midnight = int(datetime.datetime.fromisoformat(f"{as_of}T00:00Z").timestamp() * 1000)
+def midnight(day):
+    """A date as HubSpot's search takes it: milliseconds, not text."""
+    return str(int(datetime.datetime.fromisoformat(f"{day}T00:00Z").timestamp() * 1000))
+
+
+def search(key, *filters):
+    """Every snapshot that passes all the (field, operator, value) filters."""
     query = {"limit": 200, "properties": [OURS + "snapshot_key"],
-             "filterGroups": [{"filters": [{"propertyName": TI + "as_of", "operator": "EQ", "value": str(midnight)}]}]}
-    keys = set()
+             "filterGroups": [{"filters": [{"propertyName": name, "operator": operator, "value": value}
+                                           for name, operator, value in filters]}]}
+    found = []
     while True:
         page = call(f"{PROJECTS}/search", key, query)
-        keys |= {r["properties"][OURS + "snapshot_key"] for r in page["results"]}
+        found += page["results"]
         if "paging" not in page:
-            return keys
+            return found
         query["after"] = page["paging"]["next"]["after"]
+
+
+def saved_keys(key, as_of):
+    """The snapshot keys HubSpot already has for this date."""
+    return {r["properties"][OURS + "snapshot_key"] for r in search(key, (TI + "as_of", "EQ", midnight(as_of)))}
+
+
+def send(key, action, inputs):
+    for start in range(0, len(inputs), BATCH):
+        answer = call(f"{PROJECTS}/batch/{action}", key, {"inputs": inputs[start:start + BATCH]})
+        if answer.get("numErrors"):     # HubSpot answers 207, not an error, when only some fail
+            sys.exit(f"HubSpot refused to {action} {answer['numErrors']} snapshots: {answer['errors'][0]['message']}")
 
 
 def snapshot_place(key):
@@ -203,11 +221,14 @@ def create_inputs(records, place, company_ids):
 def add(key, records):
     company_ids = {int(c["properties"]["club_id"]): c["id"]
                    for c in companies(key, []) if c["properties"]["club_id"]}
-    inputs = create_inputs(records, snapshot_place(key), company_ids)
-    for start in range(0, len(inputs), BATCH):
-        answer = call(f"{PROJECTS}/batch/create", key, {"inputs": inputs[start:start + BATCH]})
-        if answer.get("numErrors"):     # HubSpot answers 207, not an error, when only some fail
-            sys.exit(f"HubSpot refused {answer['numErrors']} snapshots: {answer['errors'][0]['message']}")
+    send(key, "create", create_inputs(records, snapshot_place(key), company_ids))
+
+
+def unmark_older(key, as_of):
+    """Only the newest date stays marked: reports filter on the mark, and two dates would add up."""
+    older = search(key, (OURS + "latest", "EQ", "true"), (TI + "as_of", "LT", midnight(as_of)))
+    send(key, "update", [{"id": r["id"], "properties": {OURS + "latest": ""}} for r in older])
+    return len(older)
 
 
 def main():
@@ -227,7 +248,7 @@ def main():
     saved = saved_keys(key, as_of)
     new = [r for r in records if r[OURS + "snapshot_key"] not in saved]
     add(key, new)
-    print(f"{len(new)} added, {len(records) - len(new)} already there")
+    print(f"{len(new)} added, {len(records) - len(new)} already there, {unmark_older(key, as_of)} older ones unmarked")
 
 
 if __name__ == "__main__":

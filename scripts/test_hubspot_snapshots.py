@@ -56,4 +56,24 @@ inputs = S.create_inputs(records, {"hs_pipeline": "p", "hs_pipeline_stage": "s"}
 assert [i["associations"][0]["to"]["id"] if i["associations"] else None for i in inputs] == [
     None, None, None, "900", None, None]
 assert inputs[0]["properties"]["hs_pipeline_stage"] == "s"
+assert all(i["properties"]["d21_perf_latest"] == "true" for i in inputs)
+assert S.midnight("2026-12-23") == "1797984000000"
+
+# Two pages of older marked snapshots: every one is unmarked, in batches of 100.
+pages = [{"results": [{"id": str(n)} for n in range(150)], "paging": {"next": {"after": "150"}}},
+         {"results": [{"id": "150"}]}]
+sent = []
+
+
+def fake_call(url, key, body):
+    if url.endswith("/search"):
+        return pages.pop(0)
+    sent.append((url.rsplit("/", 1)[1], body["inputs"]))
+    return {}
+
+
+S.call = fake_call
+assert S.unmark_older("key", "2026-12-24") == 151
+assert [(action, len(batch)) for action, batch in sent] == [("update", 100), ("update", 51)]
+assert sent[1][1][-1] == {"id": "150", "properties": {"d21_perf_latest": ""}}
 print("ok")

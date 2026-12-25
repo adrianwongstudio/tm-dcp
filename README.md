@@ -34,7 +34,7 @@ there, and the site remembers the last district you chose.
       d/<id>/coaches.json              pending club coaches, weekly
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
       api/v1/                          the public API, for other people's tools
-      api/index.html                   the public guide to those files
+      api/index.html, api/guide.js     the public guide to those files
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 35 MB in the repo, of which a visitor downloads one:

@@ -508,6 +508,20 @@ not a coloured numeral. `matchMedia` drives the order and redraws on change.
 
 ---
 
+### API guide
+
+`docs/api/index.html` is a page of its own, laid out like Stripe's API reference:
+contents on the left, prose and each field's name, type and meaning in the
+middle, and sticky code panels on the right. Under 1100px the panels follow the
+text; at 760px and below the contents fold behind a button in the bar.
+
+The panels are Loyal Blue in both themes and share the masthead's tokens through
+`.codepanel`. Strings are Happy Yellow. Code is set in Source Sans 3, because the
+brand has no monospace face. `guide.js` adds the copy buttons, the language
+picker and the contents highlight; every sample is on the page without it.
+
+---
+
 ## What the October review changed
 
 The design system handed back in October 2026 reads the board's own stylesheet

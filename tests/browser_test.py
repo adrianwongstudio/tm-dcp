@@ -1137,16 +1137,37 @@ def test_api_guide(browser, base):
     check("every jump link lands", page.evaluate(
         "[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.hash).filter(h => !document.querySelector(h))"), [])
 
-    named = set(page.locator(".guide code").all_inner_texts())
+    named = set(page.locator(".guide .text code").all_text_contents())
     for path in sorted(u for u in local if u.endswith(".json")):
         doc = page.request.get(path).json()
         fields = field_names(doc) | set(doc.get("columns", []))
         missing = {f for f in fields if f not in named}
         check(f"{path.rsplit('/', 1)[1]}: every field is in the guide", sorted(missing), [])
-    for width in (320, 1440):
+
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    panel = page.locator("#start .panel")
+    page.locator("#lang").select_option("python")
+    check("one language shows at a time", panel.locator("pre:visible").count(), 1)
+    panel.locator(".copy").click()
+    panel.locator(".copy", has_text="Copied").wait_for()
+    check("Copy takes the language on show", page.evaluate("navigator.clipboard.readText()"),
+          panel.locator("pre:visible").text_content())
+
+    toc = page.locator("#toc")
+    toc.locator("a", has_text="Forecast").click()
+    toc.locator("[aria-current][href='#forecast']").wait_for()
+    check("the contents mark one section, the one being read", toc.locator("[aria-current]").all_inner_texts(), ["Forecast"])
+    for width in (320, 761, 1101, 1440):
         page.set_viewport_size({"width": width, "height": 900})
         check(f"the guide fits a {width}px screen",
               page.evaluate("document.documentElement.scrollWidth <= innerWidth"), True)
+
+    page.set_viewport_size({"width": 375, "height": 800})
+    check("the contents fold away on a phone", toc.is_visible(), False)
+    page.locator("#tocbtn").click()
+    toc.locator("a", has_text="Coaches").click()
+    check("choosing a section goes to it and folds them",
+          [page.evaluate("location.hash"), toc.is_visible()], ["#coaches", False])
     check("the guide loads clean", problems, [])
     page.close()
 

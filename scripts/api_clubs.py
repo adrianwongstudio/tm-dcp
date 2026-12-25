@@ -149,8 +149,10 @@ def to_chase(r):
 
 
 def under_eight(oct1):
+    """The block runs to twelve members, now or in October; this field is October's under eight."""
     return [{"number": c["n"], "name": c["m"], "division": c["d"], "area": c["a"],
-             "members": c["c"][0], "members_last_year": c["c"][1]} for c in oct1["clubs"]]
+             "members": c["c"][0], "members_last_year": c["c"][1]}
+            for c in oct1["clubs"] if c["c"][0] and c["c"][0] < 8]
 
 
 def follow_up(did, standing, live):

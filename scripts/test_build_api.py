@@ -134,8 +134,10 @@ LIVE.update({
     "distreqs": {"dsp": True, "training": True, "mkt": False, "comm": True},
     "distmonths": [MONTH, dict(MONTH, asof_iso="2026-10-31")],
     "divgoals": {"A": dict(UNIT, areas={"01": UNIT})},
-    "oct1": {"years": [2026, 2025], "limit": 8, "clubs": [
-        {"n": "01827173", "m": "PARAKEETS", "d": "F", "a": "50", "c": [1, None]}]}})
+    "oct1": {"years": [2026, 2025], "limit": 12, "clubs": [
+        {"n": "01827173", "m": "PARAKEETS", "d": "F", "a": "50", "c": [1, None]},
+        {"n": "00000008", "m": "Eight", "d": "F", "a": "50", "c": [8, 7]},
+        {"n": "00000009", "m": "New", "d": "F", "a": "50", "c": [None, None]}]}})
 STANDING = {"dues": [{"n": "00006382", "m": "Advocates", "d": "A", "a": "2",
                       "s": "Renewals not here", "mo": 10, "y": 2026}],
             "officers": [{"n": "00006382", "m": "Advocates", "d": "A", "a": "",
@@ -175,7 +177,7 @@ def test_follow_up():
     check("officer lists; a missing area is null",
           [(c["area"], c["period"]) for c in got["officer_lists"]], [(None, "2027-01")])
     check("nobody to chase is an empty list", got["success_plans"], [])
-    check("clubs under eight", got["under_eight_on_october_1"], [
+    check("only clubs under eight in October", got["under_eight_on_october_1"], [
         {"number": "01827173", "name": "PARAKEETS", "division": "F", "area": "50",
          "members": 1, "members_last_year": None}])
     check("before the October report it is null",

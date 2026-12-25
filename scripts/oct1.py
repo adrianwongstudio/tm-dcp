@@ -1,4 +1,4 @@
-"""Clubs under 8 members on 1 October of this program year, with last year's count from whichever district held the club then.
+"""Clubs under 12 members now or on 1 October of this program year, with last year's count from whichever district held the club then.
 
 The dashboard does not reflect the October renewals until mid-month (District
 21's 2025 report still showed September's counts on 10/10 and the renewed
@@ -14,7 +14,7 @@ import csvmap
 import dashboards
 import pool
 
-LIMIT = 8
+LIMIT = 12
 DAY = 20
 
 
@@ -64,22 +64,29 @@ def _members_by_club(py):
     return _INDEX[py]
 
 
-def build(district, py, names):
-    """The oct1 block: clubs short of LIMIT this year, with [this year, last year] counts.
+def _short(members):
+    return bool(members) and members < LIMIT
+
+
+def build(district, py, names, live):
+    """The oct1 block: clubs short of LIMIT now or on 1 October, with [this year, last year] counts.
 
     None if this year's report could not be read, or is not out yet. Last
     year's count is found by club number in whichever district held the club
-    then. `names` maps club number to club name.
+    then. `names` maps club number to club name; `live` is the open year's clubs.
+    A club chartered since October has no count for this year.
     """
     y = int(py[:4])
     cur = _snap(py, district)
     if not cur:
         return None
     prev = _members_by_club(f"{y - 1}-{y}")
+    now = {c["n"]: c["md"] for c in live}
+    rows = {c["n"]: (None, c["d"], c["a"]) for c in live} | cur
     clubs = []
-    for n, (members, d, a) in cur.items():
-        if members and members < LIMIT:
+    for n, (members, d, a) in rows.items():
+        if _short(members) or _short(now.get(n)):
             clubs.append({"n": n, "m": names.get(n, n), "d": d, "a": a,
                           "c": [members, prev.get(n)]})
-    clubs.sort(key=lambda c: (c["c"][0], c["m"]))
+    clubs.sort(key=lambda c: (c["c"][0] is None, c["c"][0] or 0, c["m"]))
     return {"years": [y, y - 1], "limit": LIMIT, "clubs": clubs}

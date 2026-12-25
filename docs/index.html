@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=feaabaed23">
+<link rel="stylesheet" href="styles.css?v=d5a02014c3">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
-<link rel="preload" href="districts.json?v=74bd2f6d46" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=feaabaed23","app.js":"app.js?v=607278f575","districts.json":"districts.json?v=74bd2f6d46","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=388cb2ad26","i18n/de.json":"i18n/de.json?v=8a5513608b","i18n/es.json":"i18n/es.json?v=e6123cc94f","i18n/fr.json":"i18n/fr.json?v=82ade4b54f","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=e12590b8bc","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=633a24ba74"}</script>
+<link rel="preload" href="districts.json?v=f6b6c16153" as="fetch" type="application/json" crossorigin>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=d5a02014c3","app.js":"app.js?v=c005d85724","districts.json":"districts.json?v=f6b6c16153","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=0f4bd62ea0","i18n/de.json":"i18n/de.json?v=4211af12be","i18n/es.json":"i18n/es.json?v=7e8f90fc7f","i18n/fr.json":"i18n/fr.json?v=ef54d5afca","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=2fed98e0c1","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=af0ccac6c6"}</script>
 </head>
 <body>
 
@@ -296,16 +296,16 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
   <p class="note" data-i18n>From the Toastmasters daily reports, saved every Sunday. Select any club for its full record.</p>
 </section>
 
-<!-- Clubs under 8 members on October 1st, this program year and last, with the
-     30 June membership base alongside. Drawn by
+<!-- Clubs under 12 members now, with the 30 June membership base and the
+     October 1st counts, this program year and last, alongside. Drawn by
      live.js from live.json's oct1 block, so a dissolved district never shows it. -->
 <section id="small8" hidden>
   <div class="sechead">
     <div class="secheadrow"><h2 data-i18n>At-Risk Clubs</h2>
       <span class="secchip" id="s8Chip"></span></div>
-    <p class="instruct" data-i18n>Every club with fewer than eight members on 1 October this year, with its base and last year's count alongside. Select a club for its full record.</p>
-    <p class="s8key" data-i18n><strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under eight means the club was already short when the year began.</p>
-    <p class="s8key" data-i18n>A club that now has more than eight members is taken off this list.</p>
+    <p class="instruct" data-i18n>Every club with fewer than 12 members now, with its base and its 1 October counts alongside. Select a club for its full record.</p>
+    <p class="s8key" data-i18n><strong>Base</strong> is the club's paid membership on 30 June, its starting number for this program year. A base under 12 means the club was already short when the year began.</p>
+    <p class="s8key" data-i18n><strong>Oct 1st</strong> in red means the club had fewer than 12 members on 1 October too. A club that now has 12 or more members is not on this list.</p>
   </div>
   <div class="s8wrap"><table class="s8" id="s8Table"></table></div>
   <div class="dlbar">
@@ -315,7 +315,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
       <span data-i18n>Download the spreadsheet</span></button>
     <p class="dlwhy" data-i18n>The same list as an Excel workbook, for the club growth director.</p>
   </div>
-  <p class="note" data-i18n>The data is collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Eight is also the line for good standing, but Toastmasters decides that on dues received for eight members, three of them renewing. This table does not check that, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on last year's report. Clubs with no members are left out.</p>
+  <p class="note" data-i18n>The 1 October counts are collected on 20 October of every year, because the dashboard does not show the October renewals until mid-month. Toastmasters decides good standing on dues received for eight members, three of them renewing. This table does not check that, so read it as a warning list and Dues Renewals as the record. A dash means the club was not on that year's report. Clubs with no members are left out.</p>
 </section>
 </div>
 
@@ -634,7 +634,7 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
 <p id="srStatus" class="srnote" role="status" aria-live="polite"></p>
 <script src="vendor/leaflet.js?v=db49d009c8" defer></script>
 <script src="vendor/leaflet.markercluster.js?v=1e4e1d2297" defer></script>
-<script type="module" src="app.js?v=607278f575"></script>
+<script type="module" src="app.js?v=c005d85724"></script>
 
 <!-- How many people read the board, and from how many places. Cloudflare Web
      Analytics sets no cookie and keeps no IP, which is why it needs no consent

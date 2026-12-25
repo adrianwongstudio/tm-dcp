@@ -78,7 +78,7 @@ ARRAYS = ("SHORT", "GOAL10", "NUM", "STATUS")
 # docs/js/standing.js and the buildXlsx call in docs/js/smallclubs.js.
 SHEET_CAP = 31
 SHEET_KEYS = ("Dues Renewals", "Club Officer Lists", "Club Success Plan",
-              "Below Eight on Oct 1")
+              "Fewer Than 12 Members")
 
 # config.json's own wording reaches the page through the data documents
 CONFIG_KEYS = ("eyebrow", "title_suffix")

@@ -642,12 +642,18 @@ def test_language(browser, base):
 def test_at_risk(browser, base):
     with open(os.path.join(DOCS, "d", "21", "live.json")) as f:
         live = json.load(f)
-    now = {c["n"]: c["md"] for c in live["clubs"]}
-    want = [c["n"] for c in live["oct1"]["clubs"] if now.get(c["n"], 0) <= 8]
+    want = {c["n"]: str(c["md"]) for c in live["clubs"] if 0 < c["md"] < 12}
     page = open_page(browser, f"{base}/?d=21&lang=en", [])
-    check("a club now above eight members is off the At-Risk list",
-          page.locator("#s8Table tbody tr").evaluate_all("rows => rows.map(r => r.dataset.n)"), want)
+    got = page.locator("#s8Table tbody tr").evaluate_all(
+        "rows => Object.fromEntries(rows.map(r => [r.dataset.n, r.cells[3].textContent]))")
+    check("At-Risk lists every club under 12 members now, with its count", got, want)
     check("the count matches the rows", page.locator("#s8Chip").inner_text(), f"{len(want)} clubs")
+    october = page.locator("#s8Table tbody tr td:nth-child(6)").evaluate_all(
+        "cells => cells.every(c => c.classList.contains('low') === (+c.textContent > 0 && +c.textContent < 12))")
+    check("an October count under 12 is marked", october, True)
+    page.set_viewport_size({"width": 1280, "height": 900})
+    check("every At-Risk column fits a laptop", page.locator("#s8Table").evaluate(
+        "t => t.parentElement.scrollWidth <= t.parentElement.clientWidth"), True)
     page.close()
 
 

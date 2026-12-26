@@ -1202,8 +1202,9 @@ def test_api_guide_bar(browser, base):
     before = page.evaluate("getComputedStyle(document.body).backgroundColor")
     page.locator("#themetoggle").click()
     check("the theme turns over", page.evaluate("getComputedStyle(document.body).backgroundColor") != before, True)
-    page.locator("#districtPick").select_option("21")
-    page.locator("#districtLabel", has_text="21").wait_for()
+    # not the label: the markup says District 21 before any script has run
+    with page.expect_navigation(wait_until="networkidle"):
+        page.locator("#districtPick").select_option("21")
     check("switching district stays on the guide", page.url, f"{base}/api/?d=21")
     page.locator("#menubtn").click()
     check("the menu marks the guide", page.locator("#mastnav [aria-current]").inner_text(), "API guide")

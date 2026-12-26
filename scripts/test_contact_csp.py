@@ -1,7 +1,7 @@
-"""The page's security policy must let the contact form reach its endpoint.
+"""Each page's security policy must let the contact form reach its endpoint.
 
 The form POSTs to site.contact_endpoint with fetch, which connect-src in
-index.html governs. Setting an endpoint without adding its origin there would
+index.html and api/index.html governs. Setting an endpoint without adding its origin there would
 leave a form that fails on every send.
 """
 import os, re, sys
@@ -40,11 +40,12 @@ def main():
           allowed("https://formspree.io/f/abc", ["'self'"]), False)
     check("a listed origin is allowed",
           allowed("https://formspree.io/f/abc", ["'self'", "https://formspree.io"]), True)
-    with open(C.p("docs", "index.html"), encoding="utf-8") as fh:
-        sources = connect_src(fh.read())
     endpoint = C.SITE.get("contact_endpoint", "")
-    check(f"connect-src in index.html allows contact_endpoint {endpoint!r}",
-          allowed(endpoint, sources), True)
+    for name in ("index.html", "api/index.html"):
+        with open(C.p("docs", name), encoding="utf-8") as fh:
+            sources = connect_src(fh.read())
+        check(f"connect-src in {name} allows contact_endpoint {endpoint!r}",
+              allowed(endpoint, sources), True)
     print("FAILED" if FAILED else "all passed")
     sys.exit(1 if FAILED else 0)
 

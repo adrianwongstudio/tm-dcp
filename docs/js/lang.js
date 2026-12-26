@@ -1,6 +1,6 @@
-import {$, assetUrl, getJSON} from './dom.js?v=e436d8050a';
-import {esc} from './format.js?v=e436d8050a';
-import {DICT, setDict} from './i18n.js?v=e436d8050a';
+import {$, assetUrl, getJSON} from './dom.js?v=c88da66978';
+import {esc} from './format.js?v=c88da66978';
+import {DICT, setDict} from './i18n.js?v=c88da66978';
 
 /* ---------- language ---------- */
 /* The board is read worldwide, and Toastmasters publishes its own material in
@@ -72,15 +72,18 @@ function applyI18n(){
 }
 /* Fetched before anything draws, so no section is ever built in one language
    and labelled in another. A catalogue that fails to load leaves the English
-   in place, which is a working page, so the failure is logged and not shown. */
-export async function loadLang(){
+   in place, which is a working page, so the failure is logged and not shown.
+   `extra` names a page's own folder of catalogues, read on top of the board's. */
+export async function loadLang(extra){
   const lang=langPicked();
   try{localStorage.setItem(LKEY,lang);}catch(e){}
   document.documentElement.lang=lang;
   document.documentElement.dir=RTL[lang]?'rtl':'ltr';
   if(lang==='en') return;
   try{
-    setDict(await getJSON(assetUrl(`i18n/${lang}.json`)));
+    const files=[`i18n/${lang}.json`];
+    if(extra) files.push(`i18n/${extra}/${lang}.json`);
+    setDict(Object.assign({},...await Promise.all(files.map(f=>getJSON(assetUrl(f))))));
   }catch(e){ console.error('language catalogue failed, staying in English',e); setDict({}); }
   applyI18n();
 }

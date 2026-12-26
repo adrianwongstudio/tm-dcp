@@ -1184,6 +1184,69 @@ def test_api_guide(browser, base):
     page.close()
 
 
+BAR = ".brandmark, .menubtn, .contactbtn, .distpick, .langpick, .themetoggle"
+
+
+def test_api_guide_bar(browser, base):
+    """The guide keeps the board's bar, and every control on it works there."""
+    problems = []
+    page = open_page(browser, f"{base}/?d=02&lang=en", problems, viewport={"width": 1440, "height": 900})
+    texts = "els => els.map(e => e.innerText.trim())"
+    on_board = page.eval_on_selector_all(BAR, texts)
+    page.goto(f"{base}/api/", wait_until="networkidle")
+    check("the guide's bar reads as the board's does", page.eval_on_selector_all(BAR, texts), on_board)
+
+    page.locator("#contactbtn").click()
+    check("Contact opens on the guide", page.locator("#contactModal").is_visible(), True)
+    page.keyboard.press("Escape")
+    before = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    page.locator("#themetoggle").click()
+    check("the theme turns over", page.evaluate("getComputedStyle(document.body).backgroundColor") != before, True)
+    page.locator("#districtPick").select_option("21")
+    page.locator("#districtLabel", has_text="21").wait_for()
+    check("switching district stays on the guide", page.url, f"{base}/api/?d=21")
+    page.locator("#menubtn").click()
+    check("the menu marks the guide", page.locator("#mastnav [aria-current]").inner_text(), "API guide")
+    page.locator("#mastnav a", has_text="Club list").click()
+    page.wait_for_selector(".clubrow", state="attached")
+    check("a section link goes back to the board", page.url, f"{base}/#clubtable")
+    check("in the district picked on the guide", page.locator("#districtPick").input_value(), "21")
+    check("the bar works clean", problems, [])
+    page.close()
+
+
+def test_api_guide_languages(browser, base):
+    """Every string on the guide is translated, and it fits the screen."""
+    folder = os.path.join(DOCS, "i18n", "api")
+    for lang in ("ar", "de", "es", "fr", "zh-Hans", "zh-Hant"):
+        with open(os.path.join(folder, f"{lang}.json")) as f:
+            words = json.load(f)
+        problems = []
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on("pageerror", lambda e: problems.append(str(e)))
+        page.on("console", lambda m: m.type == "error" and problems.append(m.text))
+        page.goto(f"{base}/api/?lang={lang}#coaches")
+        page.wait_for_selector("#districtPick option[value='02']", state="attached")
+        check(f"{lang}: the guide's title and heading are translated",
+              [page.title(), page.locator(".guide h1").inner_text()],
+              [words["API guide: Toastmasters Distinguished Status"], words["Toastmasters progress API"]])
+        left = page.evaluate("""words => [...document.querySelectorAll('[data-i18n]')]
+            .map(e => e.innerHTML.replace(/\\s+/g, ' ').trim())
+            .filter(t => t in words && words[t] !== t)""", words)
+        check(f"{lang}: nothing is left in English", left, [])
+        check(f"{lang}: a link to a section lands on it", page.locator("#toc [aria-current]").get_attribute("href"), "#coaches")
+        check(f"{lang}: code still runs left to right",
+              page.eval_on_selector(".panel pre", "e => getComputedStyle(e).direction"), "ltr")
+        spills = []
+        for width in (320, 375, 761, 1101, 1440):
+            page.set_viewport_size({"width": width, "height": 900})
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                spills.append(width)
+        check(f"{lang}: the guide fits every screen", spills, [])
+        check(f"{lang}: the guide loads clean", problems, [])
+        page.close()
+
+
 def main():
     server, base = serve()
     try:
@@ -1197,7 +1260,7 @@ def main():
                       test_bar_is_one_row_in_every_language, test_phone_menu, test_phone_bar_is_one_row, test_trend_percentages,
                       test_language, test_at_risk, test_membership_rule, test_new_district_downloads, test_scope_download_has_newcomers,
                       test_history_names_other_districts, test_follow_up_tables_by_keyboard, test_side_files_never_hold_the_page,
-                      test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up, test_api_guide):
+                      test_missing_requirements, test_map_error_is_logged, test_goals_on_rebuilt_data, test_district_goals, test_district_forecast, test_district_past_years, test_district_level, test_district_paths, test_history_fails_loudly, test_startup_stalls_give_up, test_away_chip_stall_gives_up, test_api_guide, test_api_guide_bar, test_api_guide_languages):
                 print(t.__name__)
                 t(browser, base)
             browser.close()

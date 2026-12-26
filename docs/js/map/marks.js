@@ -1,7 +1,7 @@
-import {sig} from '../format.js?v=e436d8050a';
-import {LOC} from '../lang.js?v=e436d8050a';
-import {findClub} from '../model/clubs.js?v=e436d8050a';
-import {S} from '../state.js?v=e436d8050a';
+import {sig} from '../format.js?v=c88da66978';
+import {LOC} from '../lang.js?v=c88da66978';
+import {findClub} from '../model/clubs.js?v=c88da66978';
+import {S} from '../state.js?v=c88da66978';
 
 /* A club's colour on the map, for its score in the year still running. The map
    is drawn as soon as geo.json lands, which may be before live.json; an

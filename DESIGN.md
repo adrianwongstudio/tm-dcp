@@ -513,12 +513,20 @@ not a coloured numeral. `matchMedia` drives the order and redraws on change.
 `docs/api/index.html` is a page of its own, laid out like Stripe's API reference:
 contents on the left, prose and each field's name, type and meaning in the
 middle, and sticky code panels on the right. Under 1100px the panels follow the
-text; at 760px and below the contents fold behind a button in the bar.
+text; at 760px and below the contents fold behind a button under the bar.
+
+It keeps the board's bar and contact dialog. `stamp_assets.py` copies both from
+`docs/index.html`, so edit them there. Switching district or language stays on
+the guide, and the section links go back to the board.
+
+Its own strings are in `docs/i18n/api/`, so the board does not download them.
+Field names, values, addresses and code stay in English, left to right.
 
 The panels are Loyal Blue in both themes and share the masthead's tokens through
 `.codepanel`. Strings are Happy Yellow. Code is set in Source Sans 3, because the
 brand has no monospace face. `guide.js` adds the copy buttons, the language
-picker and the contents highlight; every sample is on the page without it.
+picker and the contents highlight, and starts the bar; every sample is on the
+page without it.
 
 ---
 

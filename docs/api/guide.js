@@ -1,5 +1,16 @@
-/* The API guide: copy buttons, the language picker, coloured strings and the
-   contents list. Without it every sample is still on the page. */
+/* The API guide: the board's bar in the reader's language, copy buttons, the
+   language picker, coloured strings and the contents list. Without it every
+   sample is still on the page. */
+import '../js/bar.js?v=c88da66978';
+import {wireContact} from '../js/contact.js?v=c88da66978';
+import {assetUrl, getJSON} from '../js/dom.js?v=c88da66978';
+import {buildDistrictNav, pickDistrict} from '../js/district.js?v=c88da66978';
+import {T} from '../js/i18n.js?v=c88da66978';
+import {buildLangNav, loadLang} from '../js/lang.js?v=c88da66978';
+import {S} from '../js/state.js?v=c88da66978';
+
+await loadLang('api');
+buildLangNav();
 
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // Strings in yellow. A quoted name before a colon is a JSON field, so it stays white.
@@ -13,12 +24,12 @@ for (const head of document.querySelectorAll('.panel[data-copy] .panelhead')) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'copy';
-  button.textContent = 'Copy';
+  button.textContent = T('Copy');
   button.onclick = async () => {
     const shown = [...head.parentElement.querySelectorAll('pre')].find(pre => !pre.hidden);
     await navigator.clipboard.writeText(shown.textContent);
-    button.textContent = 'Copied';
-    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    button.textContent = T('Copied');
+    setTimeout(() => { button.textContent = T('Copy'); }, 2000);
   };
   head.append(button);
 }
@@ -43,6 +54,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && toc.classList.contains('open')) { setOpen(false); button.focus(); }
 });
 
+/* The translated text is longer or shorter than the English the browser scrolled by. */
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+
 /* The section being read is the last one whose top has passed under the bar. */
 const sections = [...document.querySelectorAll('.guide section')];
 const links = [...toc.querySelectorAll('a')];
@@ -60,3 +74,11 @@ const mark = () => {
 };
 addEventListener('scroll', mark, { passive: true });
 mark();
+
+/* The bar names the reader's district, and Contact reads its address from that
+   district's file, as on the board. */
+const index = await getJSON(assetUrl('districts.json'));
+const did = pickDistrict(index);
+buildDistrictNav(index, did);
+S.d = await getJSON(`../d/${did}/data.json?v=${index.districts[did].vd}`);
+wireContact();

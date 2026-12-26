@@ -31,12 +31,12 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
      popup with white text in it. -->
 <link rel="stylesheet" href="vendor/leaflet.css?v=a783710282">
 <link rel="stylesheet" href="vendor/leaflet.markercluster.css?v=614dea0a98">
-<link rel="stylesheet" href="styles.css?v=b5803e25f7">
+<link rel="stylesheet" href="styles.css?v=9303ccfd65">
 <!-- Without this the fetch inside app.js cannot start until the script has
      downloaded and run. The index names the district's own two files, so it is
      the one thing worth warming before the script knows which district it is. -->
 <link rel="preload" href="districts.json?v=9112ad5468" as="fetch" type="application/json" crossorigin>
-<script type="application/json" id="assets">{"styles.css":"styles.css?v=b5803e25f7","app.js":"app.js?v=c88da66978","districts.json":"districts.json?v=9112ad5468","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=fa735a570a","i18n/de.json":"i18n/de.json?v=728d91a24d","i18n/es.json":"i18n/es.json?v=7ef39040d0","i18n/fr.json":"i18n/fr.json?v=fd51a515b2","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=318460d9d3","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=27015bc444"}</script>
+<script type="application/json" id="assets">{"styles.css":"styles.css?v=9303ccfd65","app.js":"app.js?v=c88da66978","districts.json":"districts.json?v=9112ad5468","vendor/leaflet.css":"vendor/leaflet.css?v=a783710282","vendor/leaflet.js":"vendor/leaflet.js?v=db49d009c8","vendor/leaflet.markercluster.css":"vendor/leaflet.markercluster.css?v=614dea0a98","vendor/leaflet.markercluster.js":"vendor/leaflet.markercluster.js?v=1e4e1d2297","i18n/ar.json":"i18n/ar.json?v=fa735a570a","i18n/de.json":"i18n/de.json?v=728d91a24d","i18n/es.json":"i18n/es.json?v=7ef39040d0","i18n/fr.json":"i18n/fr.json?v=fd51a515b2","i18n/zh-Hans.json":"i18n/zh-Hans.json?v=318460d9d3","i18n/zh-Hant.json":"i18n/zh-Hant.json?v=27015bc444"}</script>
 </head>
 <body>
 
@@ -56,22 +56,22 @@ if(l&&/^[a-zA-Z-]{2,7}$/.test(l)){document.documentElement.lang=l;
     <div class="brandtext">
       <span class="brandname" id="districtLabel">District&nbsp;21</span></div>
   </div>
-  <!-- The destinations, in page order, then the API guide. Movement is read
-       against the charts beside it, so the two share Trends. -->
-  <div class="menu">
-    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mastnav"
-      aria-label="Menu" data-i18n-label>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <span data-i18n>Menu</span>
-    </button>
-    <nav class="mastnav" id="mastnav" aria-label="Sections" data-i18n-label>
-      <a href="#inyear" data-i18n>Progress</a><a href="#signals" data-i18n>Trends</a><a href="#board" data-i18n>Divisions</a><a href="#clubtable" data-i18n>Club list</a><a href="#map" data-i18n>Map</a><a href="api/" data-i18n>API guide</a>
-    </nav>
-  </div>
   <div class="mastright" id="mastright">
     <div class="mastutil">
     <button class="contactbtn" id="contactbtn" type="button" data-i18n>Contact</button>
+    <!-- The destinations, in page order, then the API guide. Movement is read
+         against the charts beside it, so the two share Trends. -->
+    <div class="menu">
+      <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mastnav"
+        aria-label="Menu" data-i18n-label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-i18n>Menu</span>
+      </button>
+      <nav class="mastnav" id="mastnav" aria-label="Sections" data-i18n-label>
+        <a href="#inyear" data-i18n>Progress</a><a href="#signals" data-i18n>Trends</a><a href="#board" data-i18n>Divisions</a><a href="#clubtable" data-i18n>Club list</a><a href="#map" data-i18n>Map</a><a href="api/" data-i18n>API guide</a>
+      </nav>
+    </div>
     <!-- The only district control on the page. A select sizes itself to its
          widest option, which here would be a pill wide enough for "No longer a
          district"; the pill is what is read, the select lies over it and is

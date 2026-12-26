@@ -247,9 +247,9 @@ and then cropped to its ink, so the asset is 160×133 rather than square. On the
 carry it; it needs no reversed variant and no white plate. It ships at 160 and
 320 wide, chosen by `srcset`.
 
-Right: a **Menu** button (`#menubtn`, `aria-expanded`, `aria-controls`), then a
-utility cluster (Contact, Switch district, language, theme toggle) behind a
-`padding-left: 28px` rule. The menu holds five destinations, named for what they
+Right: one row of controls, in the order Contact, **Menu** (`#menubtn`,
+`aria-expanded`, `aria-controls`), Switch district, language, theme toggle, with
+no rule between them. The menu holds five destinations, named for what they
 show and in page order (*Progress*, *Trends*, *Divisions*, *Club list*, *Map*),
 then the *API guide*, which is its own page. Its links are 15px/600; the active
 one is 700 `--ink` on `--maroon-wash`, set by an `IntersectionObserver` that maps

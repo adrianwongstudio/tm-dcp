@@ -120,9 +120,8 @@ body,body *{font-variant-numeric:tabular-nums!important}
 .skip:focus{top:12px;outline:2px solid var(--maroon-ink);outline-offset:3px}
 
 /* ---------- masthead ---------- */
-/* Three task-named destinations carry the nav. Everything else — the
-   spreadsheet, Contact, the theme — is a utility, and sits behind a rule at a
-   smaller size so it cannot compete with them. */
+/* One row of controls: Contact, the menu that holds the destinations, the
+   district, the language and the theme. */
 /* Sticky: the board runs to several screens, and the destinations, the
    district and the theme have to stay in reach the whole way down. */
 /* Loyal Blue in both themes (manual p.15: primaries carry the large areas).
@@ -153,7 +152,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
 
 .mastright{display:flex;align-items:center;justify-content:flex-end;gap:10px 28px;
   flex-wrap:wrap;min-width:0}
-.menu{position:relative;margin-inline-start:auto}
+.menu{position:relative}
 .menubtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;
   font:600 13px/1 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:7px 12px;
   border-radius:999px;border:1px solid var(--control-edge);background:transparent;
@@ -168,9 +167,7 @@ body,body *{font-variant-numeric:tabular-nums!important}
   padding:9px 11px;border-radius:4px;white-space:nowrap;transition:color .15s,background .15s}
 .mastnav a:hover,.mastnav a:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .mastnav a[aria-current="true"]{font-weight:700;color:var(--ink);background:var(--maroon-wash)}
-.mastutil{display:flex;align-items:center;gap:18px;padding-inline-start:28px;border-inline-start:1px solid var(--line)}
-.mastutil a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
-.mastutil a:hover,.mastutil a:focus-visible{color:var(--ink)}
+.mastutil{display:flex;align-items:center;gap:18px}
 @media (max-width:760px){
   /* On a phone the bar keeps the brand, the language, the theme and the menu
      button on one row. The nav and the other utilities fold under it, so the

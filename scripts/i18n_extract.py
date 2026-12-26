@@ -7,6 +7,9 @@ falls back to the words already in the markup rather than to a blank or a
 label like "hero.lede.1". That is also why this script exists: nothing points
 at the catalogues from the page, so without a check they drift silently.
 
+The API guide's own strings are in docs/i18n/api/, so the board does not
+download them. What the guide shares with the board stays in the board's.
+
   uv run scripts/i18n_extract.py          # write _source.json, report drift
   uv run scripts/i18n_extract.py --check  # report only, non-zero if stale
 
@@ -130,29 +133,23 @@ def js_sources():
     return sorted(p for p in paths if os.path.exists(p))
 
 
-def main():
-    check = "--check" in sys.argv
-    sources = js_sources()
-    # from_data looks for whole array literals, so it is given the modules
-    # joined rather than one at a time: SHORT, GOAL10, NUM, STATUS and LVL now
-    # live in five different ones.
-    js_src = "".join(open(p, encoding="utf-8").read() for p in sources)
-    keys = from_markup(C.p("docs", "index.html"))
-    for path in sources:
-        keys += from_js(path)
-    keys += from_data(js_src)
-    keys = [k for k in keys if k]
-    uniq = sorted(set(keys), key=lambda s: (len(s), s))
-    print(f"  {len(keys)} strings, {len(uniq)} unique")
+def guide_keys():
+    """Every string on the API guide, its title included."""
+    path = C.p("docs", "api", "index.html")
+    with open(path, encoding="utf-8") as fh:
+        title = re.search(r"<title>(.*?)</title>", fh.read())[1]
+    return [norm(title)] + from_markup(path) + from_js(C.p("docs", "api", "guide.js"))
 
-    d = C.p("docs", "i18n")
-    os.makedirs(d, exist_ok=True)
-    src_path = os.path.join(d, "_source.json")
+
+def check_catalogues(d, keys, check):
+    """Write the folder's _source.json unless only checking, and report each
+    catalogue's drift. Returns (stale, overlong)."""
+    uniq = sorted(set(k for k in keys if k), key=lambda s: (len(s), s))
+    print(f"  {os.path.relpath(d, C.p())}: {len(uniq)} strings")
     if not check:
-        with open(src_path, "w", encoding="utf-8") as fh:
+        with open(os.path.join(d, "_source.json"), "w", encoding="utf-8") as fh:
             json.dump(uniq, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
-        print(f"  wrote {os.path.relpath(src_path, C.p())}")
 
     stale = overlong = 0
     for name in sorted(os.listdir(d)):
@@ -177,6 +174,24 @@ def main():
         for k, v in over:
             print(f"      sheet name {len(v)} > {SHEET_CAP} chars: {v}  ({k})")
         overlong += len(over)
+    return stale, overlong
+
+
+def main():
+    check = "--check" in sys.argv
+    sources = js_sources()
+    # from_data looks for whole array literals, so it is given the modules
+    # joined rather than one at a time: SHORT, GOAL10, NUM, STATUS and LVL now
+    # live in five different ones.
+    js_src = "".join(open(p, encoding="utf-8").read() for p in sources)
+    board = from_markup(C.p("docs", "index.html"))
+    for path in sources:
+        board += from_js(path)
+    board += from_data(js_src)
+
+    stale, overlong = check_catalogues(C.p("docs", "i18n"), board, check)
+    stale += check_catalogues(C.p("docs", "i18n", "api"),
+                              set(guide_keys()) - set(board), check)[0]
 
     if overlong:
         print(f"  {overlong} sheet name(s) over {SHEET_CAP} characters: Excel "

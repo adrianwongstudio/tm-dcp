@@ -46,6 +46,13 @@ def test_t_calls_in_a_module():
     check("and another", "No score this year" in keys, True)
 
 
+def test_guide_keys():
+    keys = I.guide_keys()
+    check("the API guide's markup is read", "Month ends" in keys, True)
+    check("and its script", "Copied" in keys, True)
+    check("and its title", "API guide: Toastmasters Distinguished Status" in keys, True)
+
+
 def test_data_arrays_in_modules():
     """SHORT, GOAL10, NUM and LVL all moved out of app.js as well."""
     found = I.from_data(js_text())
@@ -58,14 +65,14 @@ def test_translations_keep_markup():
     """A translation goes into the page as HTML, so it must carry the same tags
     as its English key: a lost id breaks the script that fills it."""
     tags = lambda s: sorted(re.findall(r"<[^>]+>", s))
-    for path in sorted(glob.glob(C.p("docs", "i18n", "[!_]*.json"))):
+    for path in sorted(glob.glob(C.p("docs", "i18n", "**", "[!_]*.json"), recursive=True)):
         d = json.load(open(path, encoding="utf-8"))
         bad = [k for k, v in d.items() if not k.startswith("_") and tags(k) != tags(v)]
-        check(f"{os.path.basename(path)} keeps every key's markup", bad, [])
+        check(f"{os.path.relpath(path, C.p('docs', 'i18n'))} keeps every key's markup", bad, [])
 
 
 def main():
-    for t in (test_js_sources, test_t_calls_in_a_module, test_data_arrays_in_modules,
+    for t in (test_js_sources, test_t_calls_in_a_module, test_guide_keys, test_data_arrays_in_modules,
               test_translations_keep_markup):
         print(t.__name__)
         t()

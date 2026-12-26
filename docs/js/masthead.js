@@ -1,12 +1,13 @@
-import {$} from './dom.js?v=e436d8050a';
-import {esc, spanYr} from './format.js?v=e436d8050a';
-import {T} from './i18n.js?v=e436d8050a';
-import {S} from './state.js?v=e436d8050a';
-import {dName} from './district.js?v=e436d8050a';
-import {LOC} from './lang.js?v=e436d8050a';
-import {LIVE} from './year.js?v=e436d8050a';
-import {retileMap} from './map/canvas.js?v=e436d8050a';
-import {goalRows, goalShares} from './model/clubs.js?v=e436d8050a';
+import {$} from './dom.js?v=c88da66978';
+import {onTheme} from './bar.js?v=c88da66978';
+import {esc, spanYr} from './format.js?v=c88da66978';
+import {T} from './i18n.js?v=c88da66978';
+import {S} from './state.js?v=c88da66978';
+import {dName} from './district.js?v=c88da66978';
+import {LOC} from './lang.js?v=c88da66978';
+import {LIVE} from './year.js?v=c88da66978';
+import {retileMap} from './map/canvas.js?v=c88da66978';
+import {goalRows, goalShares} from './model/clubs.js?v=c88da66978';
 
 /* ---------- masthead state ---------- */
 /* Four destinations cover the sections: Climbed and Slipped is read against
@@ -32,19 +33,6 @@ import {goalRows, goalShares} from './model/clubs.js?v=e436d8050a';
   Object.keys(OWNER).forEach(id=>{const el=$(id); if(el) io.observe(el);});
 })();
 
-/* ---------- menu ---------- */
-(function(){
-  const mast=document.querySelector('.mast'),btn=$('menubtn');
-  const set=open=>{mast.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',String(open));};
-  btn.onclick=()=>set(btn.getAttribute('aria-expanded')!=='true');
-  $('mastnav').addEventListener('click',e=>{if(e.target.closest('a')) set(false);});
-  // Contact folds into the open menu on a phone, and takes focus back when its dialog shuts.
-  document.addEventListener('click',e=>{if(!e.target.closest('.menu,.contactbtn')) set(false);});
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){set(false);btn.focus();}
-  });
-})();
-
 /* The caveats are one click away on screen, but a printed page has no clicks —
    so every disclosure opens for the print and closes again afterwards. */
 (function(){
@@ -56,28 +44,9 @@ import {goalRows, goalShares} from './model/clubs.js?v=e436d8050a';
   addEventListener('afterprint',()=>{reopened.forEach(d=>d.open=false);reopened=[];});
 })();
 
-/* ---------- theme ---------- */
-(function(){
-  const root=document.documentElement,btn=$('themetoggle');
-  const isDark=()=>root.getAttribute('data-theme')==='dark'||
-    (!root.hasAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
-  const label=()=>btn.setAttribute('aria-label',isDark()?T('Switch to light theme'):T('Switch to dark theme'));
-  btn.onclick=()=>{
-    const next=isDark()?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('tm-theme',next);}catch(e){}
-    label();
-    // Every other colour on the page is a token and turns over on its own.
-    // The basemap is an image from somewhere else, so it has to be swapped.
-    if(typeof retileMap==='function') retileMap();
-  };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
-    label();
-    if(typeof retileMap==='function') retileMap();
-  });
-  label();
-})();
-
+// Every colour on the page is a token and turns over on its own. The basemap
+// is an image from somewhere else, so it has to be swapped.
+onTheme(retileMap);
 
 /* Everything that names a district or points off-site comes from config.json,
    travels in data.json, and is applied here — so a new district is a config

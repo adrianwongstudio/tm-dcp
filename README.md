@@ -35,6 +35,7 @@ there, and the site remembers the last district you chose.
       d/<id>/standing.json             clubs to chase on dues, officer lists, plan; weekly
       api/v1/                          the public API, for other people's tools
       api/index.html, api/guide.js     the public guide to those files
+      i18n/, i18n/api/                 translations of the board and of the guide
       vendor/                          Leaflet and its cluster layer
 
 162 districts is about 35 MB in the repo, of which a visitor downloads one:
@@ -329,7 +330,8 @@ Scripts resolve paths from this folder, so the working directory is free.
     uv run tests/browser_test.py         # the site in a real browser
     uv run tests/brand_test.py           # brand colours, fonts, contrast
 
-`stamp_assets.py` puts a content hash on each asset `index.html` loads, and
+`stamp_assets.py` copies the bar and contact dialog from `index.html` into
+`api/index.html`, puts a content hash on each asset the two pages load, and
 each district's data hash into `districts.json`. Pages caches every file for
 ten minutes independently, so without it a browser can hold new markup beside a
 stale `app.js`, which looks like a feature that shipped broken. Run it
